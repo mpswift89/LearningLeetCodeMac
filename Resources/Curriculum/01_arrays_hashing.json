@@ -1,0 +1,5577 @@
+[
+ {
+  "day": 1,
+  "id": 217,
+  "slug": "contains-duplicate",
+  "title": "Contains Duplicate",
+  "difficulty": "Easy",
+  "category": "Arrays & Hashing",
+  "leetcodeURL": "https://leetcode.com/problems/contains-duplicate/",
+  "premium": false,
+  "prerequisites": [
+   "Primer 5: Sets"
+  ],
+  "estimatedMinutes": 20,
+  "pythonConcepts": {
+   "badge": "set()",
+   "toolOfTheDay": "A **set** holds unique values and answers \"have I seen this?\" in O(1) time on average. Create an empty one with `set()`, add with `.add(x)`, test with `x in seen`. Careful: `{}` makes an empty *dict*, not a set.",
+   "warmupCode": "seen = set()\nseen.add(3)\nseen.add(3)\nprint(3 in seen, 5 in seen)\nprint(len(seen))\n",
+   "expectedWarmupOutput": "True False\n1\n",
+   "cStyleComparison": "`seen.add(x)` is Swift's `seen.insert(x)`; `x in seen` is `seen.contains(x)`. `len(seen)` replaces `.count`."
+  },
+  "statement": {
+   "description": "You are given a list of integers `nums`. Return `True` if at least one value appears more than once, and `False` if every value is different.",
+   "constraints": [
+    "1 ≤ len(nums) ≤ 100,000",
+    "Values fit in a 32-bit integer and may be negative"
+   ],
+   "examples": [
+    {
+     "input": "nums = [4, 9, 2, 9]",
+     "output": "True",
+     "explanation": "9 appears at positions 1 and 3."
+    },
+    {
+     "input": "nums = [8, 6, 7]",
+     "output": "False",
+     "explanation": "All three values are different."
+    },
+    {
+     "input": "nums = [-1, 0, -1]",
+     "output": "True",
+     "explanation": "Negative numbers repeat like any others."
+    }
+   ],
+   "edgeCaseQuiz": {
+    "question": "What should the function return for a list with one element?",
+    "choices": [
+     "It should raise an error",
+     "False, because nothing can repeat",
+     "True, because it equals itself"
+    ],
+    "answer": 1,
+    "rationale": "A duplicate needs two positions. The loop runs once, finds nothing stored, and falls through to `return False`."
+   }
+  },
+  "visualizer": {
+   "title": "Checking a set while scanning",
+   "frames": [
+    {
+     "caption": "Start with an empty set. It will hold every number already read.",
+     "panels": [
+      {
+       "type": "array",
+       "title": "nums",
+       "values": [
+        "4",
+        "9",
+        "2",
+        "9"
+       ]
+      },
+      {
+       "type": "set",
+       "title": "seen",
+       "entries": []
+      }
+     ]
+    },
+    {
+     "caption": "Is 4 in the set? No, so this is its first appearance.",
+     "panels": [
+      {
+       "type": "array",
+       "title": "nums",
+       "values": [
+        "4",
+        "9",
+        "2",
+        "9"
+       ],
+       "active": [
+        0
+       ],
+       "pointers": [
+        {
+         "name": "i",
+         "index": 0
+        }
+       ]
+      },
+      {
+       "type": "set",
+       "title": "seen",
+       "entries": []
+      }
+     ]
+    },
+    {
+     "caption": "Add 4 so that a later 4 will be recognised.",
+     "panels": [
+      {
+       "type": "array",
+       "title": "nums",
+       "values": [
+        "4",
+        "9",
+        "2",
+        "9"
+       ],
+       "done": [
+        0
+       ],
+       "pointers": [
+        {
+         "name": "i",
+         "index": 0
+        }
+       ]
+      },
+      {
+       "type": "set",
+       "title": "seen",
+       "entries": [
+        {
+         "key": "4"
+        }
+       ],
+       "activeKey": "4"
+      }
+     ]
+    },
+    {
+     "caption": "Is 9 in the set? No, so this is its first appearance.",
+     "panels": [
+      {
+       "type": "array",
+       "title": "nums",
+       "values": [
+        "4",
+        "9",
+        "2",
+        "9"
+       ],
+       "active": [
+        1
+       ],
+       "done": [
+        0
+       ],
+       "pointers": [
+        {
+         "name": "i",
+         "index": 1
+        }
+       ]
+      },
+      {
+       "type": "set",
+       "title": "seen",
+       "entries": [
+        {
+         "key": "4"
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "caption": "Add 9 so that a later 9 will be recognised.",
+     "panels": [
+      {
+       "type": "array",
+       "title": "nums",
+       "values": [
+        "4",
+        "9",
+        "2",
+        "9"
+       ],
+       "done": [
+        0,
+        1
+       ],
+       "pointers": [
+        {
+         "name": "i",
+         "index": 1
+        }
+       ]
+      },
+      {
+       "type": "set",
+       "title": "seen",
+       "entries": [
+        {
+         "key": "4"
+        },
+        {
+         "key": "9"
+        }
+       ],
+       "activeKey": "9"
+      }
+     ]
+    },
+    {
+     "caption": "Is 2 in the set? No, so this is its first appearance.",
+     "panels": [
+      {
+       "type": "array",
+       "title": "nums",
+       "values": [
+        "4",
+        "9",
+        "2",
+        "9"
+       ],
+       "active": [
+        2
+       ],
+       "done": [
+        0,
+        1
+       ],
+       "pointers": [
+        {
+         "name": "i",
+         "index": 2
+        }
+       ]
+      },
+      {
+       "type": "set",
+       "title": "seen",
+       "entries": [
+        {
+         "key": "4"
+        },
+        {
+         "key": "9"
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "caption": "Add 2 so that a later 2 will be recognised.",
+     "panels": [
+      {
+       "type": "array",
+       "title": "nums",
+       "values": [
+        "4",
+        "9",
+        "2",
+        "9"
+       ],
+       "done": [
+        0,
+        1,
+        2
+       ],
+       "pointers": [
+        {
+         "name": "i",
+         "index": 2
+        }
+       ]
+      },
+      {
+       "type": "set",
+       "title": "seen",
+       "entries": [
+        {
+         "key": "2"
+        },
+        {
+         "key": "4"
+        },
+        {
+         "key": "9"
+        }
+       ],
+       "activeKey": "2"
+      }
+     ]
+    },
+    {
+     "caption": "9 is already in the set, so it appeared earlier. Return True without reading further.",
+     "panels": [
+      {
+       "type": "array",
+       "title": "nums",
+       "values": [
+        "4",
+        "9",
+        "2",
+        "9"
+       ],
+       "active": [
+        3
+       ],
+       "done": [
+        0,
+        1,
+        2
+       ],
+       "pointers": [
+        {
+         "name": "i",
+         "index": 3
+        }
+       ]
+      },
+      {
+       "type": "set",
+       "title": "seen",
+       "entries": [
+        {
+         "key": "2"
+        },
+        {
+         "key": "4"
+        },
+        {
+         "key": "9"
+        }
+       ],
+       "activeKey": "9"
+      }
+     ]
+    }
+   ]
+  },
+  "starterCode": {
+   "independent": "class Solution:\n    def containsDuplicate(self, nums: list[int]) -> bool:\n        pass\n",
+   "guided": "class Solution:\n    def containsDuplicate(self, nums: list[int]) -> bool:\n        seen = ____  # an empty set, not {}\n        for n in nums:  # loops over the values themselves, no index needed\n            if ____:  # is n already in the set?\n                return True  # stop at the first repeat\n            ____  # remember n for later\n        return False  # the loop finished without a repeat\n",
+   "blanks": [
+    {
+     "answer": "set()",
+     "nudge": "an empty set, not {}"
+    },
+    {
+     "answer": "n in seen",
+     "nudge": "is n already in the set?"
+    },
+    {
+     "answer": "seen.add(n)",
+     "nudge": "remember n for later"
+    }
+   ]
+  },
+  "hints": [
+   "While reading the list left to right, the only question at each number is: have I met this one before?",
+   "Keep a set of the numbers already read. Check the set before adding the current number. The first hit means you can stop.",
+   "```\nmake an empty set\nfor each number:\n    if it is in the set: return True\n    add it to the set\nreturn False\n```\nUse `for n in nums:`, the `in` operator and `seen.add(n)`.",
+   "Read the comments from top to bottom. Then close this hint and write it again from memory.\n\n```python\nclass Solution:\n    def containsDuplicate(self, nums: list[int]) -> bool:\n        seen = set()  # {} would be an empty dict\n        for n in nums:  # loops over the values themselves, no index needed\n            if n in seen:  # O(1) average lookup\n                return True  # stop at the first repeat\n            seen.add(n)  # sets use add, lists use append\n        return False  # the loop finished without a repeat\n```"
+  ],
+  "solutions": {
+   "bruteForce": "class Solution:\n    def containsDuplicate(self, nums: list[int]) -> bool:\n        for i in range(len(nums)):\n            for j in range(i + 1, len(nums)):\n                if nums[i] == nums[j]:\n                    return True\n        return False\n",
+   "bruteForceNote": "Compares every pair, so 100,000 numbers need about 5 billion comparisons.",
+   "optimal": "class Solution:\n    def containsDuplicate(self, nums: list[int]) -> bool:\n        seen = set()  # {} would be an empty dict\n        for n in nums:  # loops over the values themselves, no index needed\n            if n in seen:  # O(1) average lookup\n                return True  # stop at the first repeat\n            seen.add(n)  # sets use add, lists use append\n        return False  # the loop finished without a repeat\n",
+   "comparison": "`in` on a set replaces the whole inner loop. The one-liner `len(set(nums)) < len(nums)` also works, but it always reads the entire list, while the loop stops at the first repeat."
+  },
+  "complexity": {
+   "time": "O(n)",
+   "space": "O(n)",
+   "rationale": "Each number is looked up and added once, both O(1) on average. In the worst case every number ends up in the set.",
+   "distractors": [
+    {
+     "time": "O(n²)",
+     "space": "O(1)"
+    },
+    {
+     "time": "O(n log n)",
+     "space": "O(1)"
+    },
+    {
+     "time": "O(n)",
+     "space": "O(1)"
+    }
+   ]
+  },
+  "takeaway": "“Have I seen this before?” means a hash set.",
+  "tests": {
+   "spec": {
+    "kind": "function",
+    "method": "containsDuplicate",
+    "paramNames": [
+     "nums"
+    ]
+   },
+   "visible": [
+    {
+     "name": "Example 1",
+     "args": [
+      [
+       4,
+       9,
+       2,
+       9
+      ]
+     ],
+     "expected": true
+    },
+    {
+     "name": "Example 2",
+     "args": [
+      [
+       8,
+       6,
+       7
+      ]
+     ],
+     "expected": false
+    },
+    {
+     "name": "Example 3",
+     "args": [
+      [
+       -1,
+       0,
+       -1
+      ]
+     ],
+     "expected": true
+    }
+   ],
+   "hidden": [
+    {
+     "name": "single element",
+     "hidden": true,
+     "args": [
+      [
+       5
+      ]
+     ],
+     "expected": false
+    },
+    {
+     "name": "two equal",
+     "hidden": true,
+     "args": [
+      [
+       0,
+       0
+      ]
+     ],
+     "expected": true
+    },
+    {
+     "name": "duplicate at the ends",
+     "hidden": true,
+     "args": [
+      [
+       7,
+       1,
+       2,
+       3,
+       7
+      ]
+     ],
+     "expected": true
+    },
+    {
+     "name": "sign matters",
+     "hidden": true,
+     "args": [
+      [
+       1,
+       -1,
+       2,
+       -2
+      ]
+     ],
+     "expected": false
+    },
+    {
+     "name": "large, all different",
+     "hidden": true,
+     "argsExpr": "[list(range(60000))]",
+     "expected": false
+    },
+    {
+     "name": "large, repeat at the end",
+     "hidden": true,
+     "argsExpr": "[list(range(60000)) + [0]]",
+     "expected": true
+    }
+   ]
+  }
+ },
+ {
+  "day": 2,
+  "id": 242,
+  "slug": "valid-anagram",
+  "title": "Valid Anagram",
+  "difficulty": "Easy",
+  "category": "Arrays & Hashing",
+  "leetcodeURL": "https://leetcode.com/problems/valid-anagram/",
+  "premium": false,
+  "prerequisites": [
+   "217"
+  ],
+  "estimatedMinutes": 20,
+  "pythonConcepts": {
+   "badge": "Counter",
+   "toolOfTheDay": "`collections.Counter` counts how often each item occurs. `Counter(\"level\")` behaves like a dict: `c[\"l\"]` is 2. A missing key gives 0 instead of an error, and two Counters are equal when every count matches.",
+   "warmupCode": "from collections import Counter\nc = Counter(\"level\")\nprint(c[\"l\"], c[\"z\"])\nprint(Counter(\"ab\") == Counter(\"ba\"))\n",
+   "expectedWarmupOutput": "2 0\nTrue\n",
+   "cStyleComparison": "Swift has no built-in Counter. You would write `counts[ch, default: 0] += 1` in a loop."
+  },
+  "statement": {
+   "description": "Two strings are anagrams when one can be rearranged into the other using every letter exactly once. Given `s` and `t`, return `True` if they are anagrams.",
+   "constraints": [
+    "1 ≤ len(s), len(t) ≤ 50,000",
+    "Only lowercase English letters"
+   ],
+   "examples": [
+    {
+     "input": "s = 'stone', t = 'notes'",
+     "output": "True",
+     "explanation": "Both words use s, t, o, n and e once."
+    },
+    {
+     "input": "s = 'cat', t = 'act'",
+     "output": "True",
+     "explanation": "Same three letters in another order."
+    },
+    {
+     "input": "s = 'aab', t = 'abb'",
+     "output": "False",
+     "explanation": "The first has two a's, the second only one."
+    }
+   ],
+   "edgeCaseQuiz": {
+    "question": "`s = \"aab\"`, `t = \"abb\"`: same letters, same length. What is the answer?",
+    "choices": [
+     "True, because the lengths match",
+     "False, because the counts differ",
+     "True, because both use only a and b"
+    ],
+    "answer": 1,
+    "rationale": "Comparing sets of letters is not enough. How many times each letter occurs has to match too."
+   }
+  },
+  "visualizer": {
+   "title": "Counting up, then counting down",
+   "frames": [
+    {
+     "caption": "Count letters of s upwards, then use the letters of t to count back down.",
+     "panels": [
+      {
+       "type": "array",
+       "title": "s",
+       "values": [
+        "t",
+        "e",
+        "a"
+       ]
+      },
+      {
+       "type": "array",
+       "title": "t",
+       "values": [
+        "e",
+        "a",
+        "t"
+       ]
+      },
+      {
+       "type": "map",
+       "title": "count",
+       "entries": []
+      }
+     ]
+    },
+    {
+     "caption": "Read 't' from s and add 1 to its count.",
+     "panels": [
+      {
+       "type": "array",
+       "title": "s",
+       "values": [
+        "t",
+        "e",
+        "a"
+       ],
+       "active": [
+        0
+       ],
+       "pointers": [
+        {
+         "name": "i",
+         "index": 0
+        }
+       ]
+      },
+      {
+       "type": "array",
+       "title": "t",
+       "values": [
+        "e",
+        "a",
+        "t"
+       ]
+      },
+      {
+       "type": "map",
+       "title": "count",
+       "entries": [
+        {
+         "key": "t",
+         "value": "1"
+        }
+       ],
+       "activeKey": "t"
+      }
+     ]
+    },
+    {
+     "caption": "Read 'e' from s and add 1 to its count.",
+     "panels": [
+      {
+       "type": "array",
+       "title": "s",
+       "values": [
+        "t",
+        "e",
+        "a"
+       ],
+       "active": [
+        1
+       ],
+       "pointers": [
+        {
+         "name": "i",
+         "index": 1
+        }
+       ]
+      },
+      {
+       "type": "array",
+       "title": "t",
+       "values": [
+        "e",
+        "a",
+        "t"
+       ]
+      },
+      {
+       "type": "map",
+       "title": "count",
+       "entries": [
+        {
+         "key": "t",
+         "value": "1"
+        },
+        {
+         "key": "e",
+         "value": "1"
+        }
+       ],
+       "activeKey": "e"
+      }
+     ]
+    },
+    {
+     "caption": "Read 'a' from s and add 1 to its count.",
+     "panels": [
+      {
+       "type": "array",
+       "title": "s",
+       "values": [
+        "t",
+        "e",
+        "a"
+       ],
+       "active": [
+        2
+       ],
+       "pointers": [
+        {
+         "name": "i",
+         "index": 2
+        }
+       ]
+      },
+      {
+       "type": "array",
+       "title": "t",
+       "values": [
+        "e",
+        "a",
+        "t"
+       ]
+      },
+      {
+       "type": "map",
+       "title": "count",
+       "entries": [
+        {
+         "key": "t",
+         "value": "1"
+        },
+        {
+         "key": "e",
+         "value": "1"
+        },
+        {
+         "key": "a",
+         "value": "1"
+        }
+       ],
+       "activeKey": "a"
+      }
+     ]
+    },
+    {
+     "caption": "Read 'e' from t and subtract 1. It cancels one 'e' from s.",
+     "panels": [
+      {
+       "type": "array",
+       "title": "s",
+       "values": [
+        "t",
+        "e",
+        "a"
+       ],
+       "done": [
+        0,
+        1,
+        2
+       ]
+      },
+      {
+       "type": "array",
+       "title": "t",
+       "values": [
+        "e",
+        "a",
+        "t"
+       ],
+       "active": [
+        0
+       ],
+       "pointers": [
+        {
+         "name": "i",
+         "index": 0
+        }
+       ]
+      },
+      {
+       "type": "map",
+       "title": "count",
+       "entries": [
+        {
+         "key": "t",
+         "value": "1"
+        },
+        {
+         "key": "e",
+         "value": "0"
+        },
+        {
+         "key": "a",
+         "value": "1"
+        }
+       ],
+       "activeKey": "e"
+      }
+     ]
+    },
+    {
+     "caption": "Read 'a' from t and subtract 1. It cancels one 'a' from s.",
+     "panels": [
+      {
+       "type": "array",
+       "title": "s",
+       "values": [
+        "t",
+        "e",
+        "a"
+       ],
+       "done": [
+        0,
+        1,
+        2
+       ]
+      },
+      {
+       "type": "array",
+       "title": "t",
+       "values": [
+        "e",
+        "a",
+        "t"
+       ],
+       "active": [
+        1
+       ],
+       "pointers": [
+        {
+         "name": "i",
+         "index": 1
+        }
+       ]
+      },
+      {
+       "type": "map",
+       "title": "count",
+       "entries": [
+        {
+         "key": "t",
+         "value": "1"
+        },
+        {
+         "key": "e",
+         "value": "0"
+        },
+        {
+         "key": "a",
+         "value": "0"
+        }
+       ],
+       "activeKey": "a"
+      }
+     ]
+    },
+    {
+     "caption": "Read 't' from t and subtract 1. It cancels one 't' from s.",
+     "panels": [
+      {
+       "type": "array",
+       "title": "s",
+       "values": [
+        "t",
+        "e",
+        "a"
+       ],
+       "done": [
+        0,
+        1,
+        2
+       ]
+      },
+      {
+       "type": "array",
+       "title": "t",
+       "values": [
+        "e",
+        "a",
+        "t"
+       ],
+       "active": [
+        2
+       ],
+       "pointers": [
+        {
+         "name": "i",
+         "index": 2
+        }
+       ]
+      },
+      {
+       "type": "map",
+       "title": "count",
+       "entries": [
+        {
+         "key": "t",
+         "value": "0"
+        },
+        {
+         "key": "e",
+         "value": "0"
+        },
+        {
+         "key": "a",
+         "value": "0"
+        }
+       ],
+       "activeKey": "t"
+      }
+     ]
+    },
+    {
+     "caption": "Every count is back to 0, so the words use the same letters. Two Counters being equal says the same thing.",
+     "panels": [
+      {
+       "type": "array",
+       "title": "s",
+       "values": [
+        "t",
+        "e",
+        "a"
+       ],
+       "done": [
+        0,
+        1,
+        2
+       ]
+      },
+      {
+       "type": "array",
+       "title": "t",
+       "values": [
+        "e",
+        "a",
+        "t"
+       ],
+       "done": [
+        0,
+        1,
+        2
+       ]
+      },
+      {
+       "type": "map",
+       "title": "count",
+       "entries": [
+        {
+         "key": "t",
+         "value": "0"
+        },
+        {
+         "key": "e",
+         "value": "0"
+        },
+        {
+         "key": "a",
+         "value": "0"
+        }
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  "starterCode": {
+   "independent": "class Solution:\n    def isAnagram(self, s: str, t: str) -> bool:\n        pass\n",
+   "guided": "from collections import Counter\n\n\nclass Solution:\n    def isAnagram(self, s: str, t: str) -> bool:\n        if ____:  # different lengths can never match\n            return False\n        return ____  # compare the two letter counts\n",
+   "blanks": [
+    {
+     "answer": "len(s) != len(t)",
+     "nudge": "different lengths can never match"
+    },
+    {
+     "answer": "Counter(s) == Counter(t)",
+     "nudge": "compare the two letter counts"
+    }
+   ]
+  },
+  "hints": [
+   "The order of letters does not matter. What stays the same when you shuffle a word?",
+   "Count each letter in both strings and compare the counts. If the lengths differ you can answer immediately.",
+   "```\nif the lengths differ: return False\ncount letters of s, count letters of t\nreturn whether the two counts are equal\n```\nUse `Counter(s)`. Two Counters can be compared with `==`.",
+   "Read the comments from top to bottom. Then close this hint and write it again from memory.\n\n```python\nfrom collections import Counter\n\n\nclass Solution:\n    def isAnagram(self, s: str, t: str) -> bool:\n        if len(s) != len(t):  # cheap early exit\n            return False\n        return Counter(s) == Counter(t)  # dict-style equality: same keys, same counts\n```"
+  ],
+  "solutions": {
+   "bruteForce": "class Solution:\n    def isAnagram(self, s: str, t: str) -> bool:\n        letters = list(t)\n        for ch in s:\n            if ch not in letters:\n                return False\n            letters.remove(ch)\n        return not letters\n",
+   "bruteForceNote": "`in` and `.remove` both scan the list, so this is O(n²).",
+   "optimal": "from collections import Counter\n\n\nclass Solution:\n    def isAnagram(self, s: str, t: str) -> bool:\n        if len(s) != len(t):  # cheap early exit\n            return False\n        return Counter(s) == Counter(t)  # dict-style equality: same keys, same counts\n",
+   "comparison": "Counter turns a counting loop into one word and `==` compares the whole table. `sorted(s) == sorted(t)` is even shorter, but it costs O(n log n)."
+  },
+  "complexity": {
+   "time": "O(n)",
+   "space": "O(1)",
+   "rationale": "Both strings are read once. The counts hold at most 26 letters, so the extra memory does not grow with the input.",
+   "distractors": [
+    {
+     "time": "O(n log n)",
+     "space": "O(n)"
+    },
+    {
+     "time": "O(n²)",
+     "space": "O(1)"
+    },
+    {
+     "time": "O(1)",
+     "space": "O(1)"
+    }
+   ]
+  },
+  "takeaway": "Order does not matter but amounts do: compare counts.",
+  "tests": {
+   "spec": {
+    "kind": "function",
+    "method": "isAnagram",
+    "paramNames": [
+     "s",
+     "t"
+    ]
+   },
+   "visible": [
+    {
+     "name": "Example 1",
+     "args": [
+      "stone",
+      "notes"
+     ],
+     "expected": true
+    },
+    {
+     "name": "Example 2",
+     "args": [
+      "cat",
+      "act"
+     ],
+     "expected": true
+    },
+    {
+     "name": "Example 3",
+     "args": [
+      "aab",
+      "abb"
+     ],
+     "expected": false
+    }
+   ],
+   "hidden": [
+    {
+     "name": "one letter, equal",
+     "hidden": true,
+     "args": [
+      "a",
+      "a"
+     ],
+     "expected": true
+    },
+    {
+     "name": "one letter, different",
+     "hidden": true,
+     "args": [
+      "a",
+      "b"
+     ],
+     "expected": false
+    },
+    {
+     "name": "different lengths",
+     "hidden": true,
+     "args": [
+      "ab",
+      "a"
+     ],
+     "expected": false
+    },
+    {
+     "name": "subset trap",
+     "hidden": true,
+     "args": [
+      "aacc",
+      "ccac"
+     ],
+     "expected": false
+    },
+    {
+     "name": "identical words",
+     "hidden": true,
+     "args": [
+      "swift",
+      "swift"
+     ],
+     "expected": true
+    },
+    {
+     "name": "large anagram",
+     "hidden": true,
+     "argsExpr": "['abcdefghij' * 4000, 'jihgfedcba' * 4000]",
+     "expected": true
+    },
+    {
+     "name": "large, one letter off",
+     "hidden": true,
+     "argsExpr": "['ab' * 20000, 'ab' * 19999 + 'aa']",
+     "expected": false
+    }
+   ]
+  }
+ },
+ {
+  "day": 3,
+  "id": 1,
+  "slug": "two-sum",
+  "title": "Two Sum",
+  "difficulty": "Easy",
+  "category": "Arrays & Hashing",
+  "leetcodeURL": "https://leetcode.com/problems/two-sum/",
+  "premium": false,
+  "prerequisites": [
+   "217"
+  ],
+  "estimatedMinutes": 25,
+  "pythonConcepts": {
+   "badge": "enumerate()",
+   "toolOfTheDay": "`enumerate(nums)` yields pairs of (index, value), so a loop gets both without `range(len(nums))`. A **dict** maps a key to a value: `d[key] = value` stores, `d[key]` reads, `key in d` tests in O(1).",
+   "warmupCode": "where = {}\nfor i, n in enumerate([5, 8]):\n    where[n] = i\nprint(where)\nprint(8 in where, where[8])\n",
+   "expectedWarmupOutput": "{5: 0, 8: 1}\nTrue 1\n",
+   "cStyleComparison": "`for i, n in enumerate(nums)` is `for (i, n) in nums.enumerated()`. A dict literal `{5: 0}` is Swift's `[5: 0]`."
+  },
+  "statement": {
+   "description": "Given a list `nums` and a number `target`, find two different positions whose values add up to `target`. Exactly one such pair exists. Return the two indexes in any order.",
+   "constraints": [
+    "2 ≤ len(nums) ≤ 10,000",
+    "Values may be negative",
+    "Exactly one valid pair; one element cannot be used twice"
+   ],
+   "examples": [
+    {
+     "input": "nums = [5, 1, 8, 3], target = 9",
+     "output": "[1, 2]",
+     "explanation": "1 + 8 = 9."
+    },
+    {
+     "input": "nums = [3, 2, 4], target = 6",
+     "output": "[1, 2]",
+     "explanation": "2 + 4 = 6. Using 3 twice is not allowed."
+    },
+    {
+     "input": "nums = [-4, 10, 7], target = 3",
+     "output": "[0, 2]",
+     "explanation": "-4 + 7 = 3."
+    }
+   ],
+   "edgeCaseQuiz": {
+    "question": "`nums = [3, 2, 4]`, `target = 6`. Why is `[0, 0]` wrong even though 3 + 3 = 6?",
+    "choices": [
+     "The indexes must be increasing",
+     "3 is not in the list",
+     "It uses the same element twice"
+    ],
+    "answer": 2,
+    "rationale": "Look for the partner among earlier elements only. If you look before storing the current number, it can never pair with itself."
+   }
+  },
+  "visualizer": {
+   "title": "Looking up the partner",
+   "frames": [
+    {
+     "caption": "The dict will remember value → index for numbers already read.",
+     "panels": [
+      {
+       "type": "array",
+       "title": "nums",
+       "values": [
+        "5",
+        "1",
+        "8",
+        "3"
+       ]
+      },
+      {
+       "type": "map",
+       "title": "seen",
+       "entries": []
+      },
+      {
+       "type": "vars",
+       "title": "Variables",
+       "entries": [
+        {
+         "key": "target",
+         "value": "9"
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "caption": "5 needs 9 - 5 = 4. It is not in the dict yet.",
+     "panels": [
+      {
+       "type": "array",
+       "title": "nums",
+       "values": [
+        "5",
+        "1",
+        "8",
+        "3"
+       ],
+       "active": [
+        0
+       ],
+       "pointers": [
+        {
+         "name": "i",
+         "index": 0
+        }
+       ]
+      },
+      {
+       "type": "map",
+       "title": "seen",
+       "entries": []
+      },
+      {
+       "type": "vars",
+       "title": "Variables",
+       "entries": [
+        {
+         "key": "target",
+         "value": "9"
+        },
+        {
+         "key": "need",
+         "value": "4"
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "caption": "Store 5 with its index 0. A later number may need it.",
+     "panels": [
+      {
+       "type": "array",
+       "title": "nums",
+       "values": [
+        "5",
+        "1",
+        "8",
+        "3"
+       ],
+       "done": [
+        0
+       ],
+       "pointers": [
+        {
+         "name": "i",
+         "index": 0
+        }
+       ]
+      },
+      {
+       "type": "map",
+       "title": "seen",
+       "entries": [
+        {
+         "key": "5",
+         "value": "0"
+        }
+       ],
+       "activeKey": "5"
+      },
+      {
+       "type": "vars",
+       "title": "Variables",
+       "entries": [
+        {
+         "key": "target",
+         "value": "9"
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "caption": "1 needs 9 - 1 = 8. It is not in the dict yet.",
+     "panels": [
+      {
+       "type": "array",
+       "title": "nums",
+       "values": [
+        "5",
+        "1",
+        "8",
+        "3"
+       ],
+       "active": [
+        1
+       ],
+       "pointers": [
+        {
+         "name": "i",
+         "index": 1
+        }
+       ]
+      },
+      {
+       "type": "map",
+       "title": "seen",
+       "entries": [
+        {
+         "key": "5",
+         "value": "0"
+        }
+       ]
+      },
+      {
+       "type": "vars",
+       "title": "Variables",
+       "entries": [
+        {
+         "key": "target",
+         "value": "9"
+        },
+        {
+         "key": "need",
+         "value": "8"
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "caption": "Store 1 with its index 1. A later number may need it.",
+     "panels": [
+      {
+       "type": "array",
+       "title": "nums",
+       "values": [
+        "5",
+        "1",
+        "8",
+        "3"
+       ],
+       "done": [
+        0,
+        1
+       ],
+       "pointers": [
+        {
+         "name": "i",
+         "index": 1
+        }
+       ]
+      },
+      {
+       "type": "map",
+       "title": "seen",
+       "entries": [
+        {
+         "key": "5",
+         "value": "0"
+        },
+        {
+         "key": "1",
+         "value": "1"
+        }
+       ],
+       "activeKey": "1"
+      },
+      {
+       "type": "vars",
+       "title": "Variables",
+       "entries": [
+        {
+         "key": "target",
+         "value": "9"
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "caption": "8 needs 1, and 1 is stored with index 1. Return [1, 2].",
+     "panels": [
+      {
+       "type": "array",
+       "title": "nums",
+       "values": [
+        "5",
+        "1",
+        "8",
+        "3"
+       ],
+       "active": [
+        1,
+        2
+       ],
+       "pointers": [
+        {
+         "name": "i",
+         "index": 2
+        }
+       ]
+      },
+      {
+       "type": "map",
+       "title": "seen",
+       "entries": [
+        {
+         "key": "5",
+         "value": "0"
+        },
+        {
+         "key": "1",
+         "value": "1"
+        }
+       ],
+       "activeKey": "1"
+      },
+      {
+       "type": "vars",
+       "title": "Variables",
+       "entries": [
+        {
+         "key": "target",
+         "value": "9"
+        },
+        {
+         "key": "need",
+         "value": "1"
+        }
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  "starterCode": {
+   "independent": "class Solution:\n    def twoSum(self, nums: list[int], target: int) -> list[int]:\n        pass\n",
+   "guided": "class Solution:\n    def twoSum(self, nums: list[int], target: int) -> list[int]:\n        seen = {}  # value -> index where it was found\n        for i, n in ____:  # index and value together\n            need = ____  # the partner that completes the sum\n            if ____:  # has the partner gone by already?\n                return [seen[need], i]\n            ____  # store n's index after checking\n",
+   "blanks": [
+    {
+     "answer": "enumerate(nums)",
+     "nudge": "index and value together"
+    },
+    {
+     "answer": "target - n",
+     "nudge": "the partner that completes the sum"
+    },
+    {
+     "answer": "need in seen",
+     "nudge": "has the partner gone by already?"
+    },
+    {
+     "answer": "seen[n] = i",
+     "nudge": "store n's index after checking"
+    }
+   ]
+  },
+  "hints": [
+   "For a number n, you know exactly which partner it needs: `target - n`. The question is whether you have already passed that partner.",
+   "Keep a dict from number to index for everything already read. For each number, look up its partner first, then store the number.",
+   "```\nseen = {}\nfor each index i and number n:\n    need = target - n\n    if need is in seen: return both indexes\n    seen[n] = i\n```\nUse `for i, n in enumerate(nums):`.",
+   "Read the comments from top to bottom. Then close this hint and write it again from memory.\n\n```python\nclass Solution:\n    def twoSum(self, nums: list[int], target: int) -> list[int]:\n        seen = {}  # value -> index where it was found\n        for i, n in enumerate(nums):  # unpacks each (index, value) pair\n            need = target - n\n            if need in seen:  # `in` on a dict checks the keys\n                return [seen[need], i]\n            seen[n] = i  # storing last stops n pairing with itself\n```"
+  ],
+  "solutions": {
+   "bruteForce": "class Solution:\n    def twoSum(self, nums: list[int], target: int) -> list[int]:\n        for i in range(len(nums)):\n            for j in range(i + 1, len(nums)):\n                if nums[i] + nums[j] == target:\n                    return [i, j]\n",
+   "bruteForceNote": "Tries every pair. The inner loop is really a search, which a dict does in O(1).",
+   "optimal": "class Solution:\n    def twoSum(self, nums: list[int], target: int) -> list[int]:\n        seen = {}  # value -> index where it was found\n        for i, n in enumerate(nums):  # unpacks each (index, value) pair\n            need = target - n\n            if need in seen:  # `in` on a dict checks the keys\n                return [seen[need], i]\n            seen[n] = i  # storing last stops n pairing with itself\n",
+   "comparison": "`enumerate` removes index bookkeeping, and the dict replaces the inner loop. One pass is enough because the later element of the pair always finds the earlier one."
+  },
+  "complexity": {
+   "time": "O(n)",
+   "space": "O(n)",
+   "rationale": "One pass with O(1) dict work per number. The dict may store almost every number before the pair is found.",
+   "distractors": [
+    {
+     "time": "O(n²)",
+     "space": "O(1)"
+    },
+    {
+     "time": "O(n log n)",
+     "space": "O(n)"
+    },
+    {
+     "time": "O(n)",
+     "space": "O(1)"
+    }
+   ]
+  },
+  "takeaway": "Need a partner value? Store what you have passed in a dict and look up `target - n`.",
+  "tests": {
+   "spec": {
+    "kind": "function",
+    "method": "twoSum",
+    "paramNames": [
+     "nums",
+     "target"
+    ],
+    "compare": "unordered"
+   },
+   "visible": [
+    {
+     "name": "Example 1",
+     "args": [
+      [
+       5,
+       1,
+       8,
+       3
+      ],
+      9
+     ],
+     "expected": [
+      1,
+      2
+     ]
+    },
+    {
+     "name": "Example 2",
+     "args": [
+      [
+       3,
+       2,
+       4
+      ],
+      6
+     ],
+     "expected": [
+      1,
+      2
+     ]
+    },
+    {
+     "name": "Example 3",
+     "args": [
+      [
+       -4,
+       10,
+       7
+      ],
+      3
+     ],
+     "expected": [
+      0,
+      2
+     ]
+    }
+   ],
+   "hidden": [
+    {
+     "name": "minimum size",
+     "hidden": true,
+     "args": [
+      [
+       1,
+       2
+      ],
+      3
+     ],
+     "expected": [
+      0,
+      1
+     ]
+    },
+    {
+     "name": "equal values",
+     "hidden": true,
+     "args": [
+      [
+       6,
+       6
+      ],
+      12
+     ],
+     "expected": [
+      0,
+      1
+     ]
+    },
+    {
+     "name": "zero target",
+     "hidden": true,
+     "args": [
+      [
+       0,
+       4,
+       3,
+       0
+      ],
+      0
+     ],
+     "expected": [
+      0,
+      3
+     ]
+    },
+    {
+     "name": "all negative",
+     "hidden": true,
+     "args": [
+      [
+       -1,
+       -2,
+       -3,
+       -4
+      ],
+      -7
+     ],
+     "expected": [
+      2,
+      3
+     ]
+    },
+    {
+     "name": "pair at both ends",
+     "hidden": true,
+     "args": [
+      [
+       9,
+       1,
+       1,
+       1,
+       20
+      ],
+      29
+     ],
+     "expected": [
+      0,
+      4
+     ]
+    },
+    {
+     "name": "large input",
+     "hidden": true,
+     "argsExpr": "[list(range(0, 40000, 2)) + [100001, 100003], 200004]",
+     "expected": [
+      20000,
+      20001
+     ]
+    }
+   ]
+  }
+ },
+ {
+  "day": 4,
+  "id": 49,
+  "slug": "group-anagrams",
+  "title": "Group Anagrams",
+  "difficulty": "Medium",
+  "category": "Arrays & Hashing",
+  "leetcodeURL": "https://leetcode.com/problems/group-anagrams/",
+  "premium": false,
+  "prerequisites": [
+   "242"
+  ],
+  "estimatedMinutes": 30,
+  "pythonConcepts": {
+   "badge": "defaultdict(list)",
+   "toolOfTheDay": "`defaultdict(list)` creates an empty list the first time you touch a new key, so you can append without checking whether the key exists. Dict keys must be immutable: a `tuple` or `str` works, a `list` does not.",
+   "warmupCode": "from collections import defaultdict\ngroups = defaultdict(list)\nfor w in [\"hi\", \"yes\", \"no\"]:\n    groups[len(w)].append(w)\nprint(dict(groups))\n",
+   "expectedWarmupOutput": "{2: ['hi', 'no'], 3: ['yes']}\n",
+   "cStyleComparison": "Same idea as Swift's `groups[key, default: []].append(w)`."
+  },
+  "statement": {
+   "description": "Given a list of words `strs`, collect the words that are anagrams of each other into groups. Return the groups in any order, with the words inside each group in any order.",
+   "constraints": [
+    "1 ≤ len(strs) ≤ 10,000",
+    "0 ≤ len(word) ≤ 100, lowercase letters",
+    "A word may be empty"
+   ],
+   "examples": [
+    {
+     "input": "strs = ['tea', 'pin', 'eat', 'nip', 'sun']",
+     "output": "[['tea', 'eat'], ['pin', 'nip'], ['sun']]",
+     "explanation": "Two pairs share letters; “sun” is alone."
+    },
+    {
+     "input": "strs = ['a']",
+     "output": "[['a']]",
+     "explanation": "One word makes one group."
+    },
+    {
+     "input": "strs = ['', 'b', '']",
+     "output": "[['', ''], ['b']]",
+     "explanation": "The two empty words belong together."
+    }
+   ],
+   "edgeCaseQuiz": {
+    "question": "What should `[\"\", \"\"]` return?",
+    "choices": [
+     "[[\"\"], [\"\"]]: each stands alone",
+     "[]: empty words are ignored",
+     "[[\"\", \"\"]]: both empty words share a group"
+    ],
+    "answer": 2,
+    "rationale": "An empty word has the same (empty) letters as another empty word, so they are anagrams."
+   }
+  },
+  "visualizer": {
+   "title": "Same letters, same key",
+   "frames": [
+    {
+     "caption": "Every word gets a key: its letters in alphabetical order. Anagrams get the same key.",
+     "panels": [
+      {
+       "type": "array",
+       "title": "strs",
+       "values": [
+        "tea",
+        "pin",
+        "eat",
+        "nip"
+       ]
+      },
+      {
+       "type": "map",
+       "title": "groups",
+       "entries": []
+      }
+     ]
+    },
+    {
+     "caption": "sorted(\"tea\") gives \"aet\". The key is new, so a new list starts.",
+     "panels": [
+      {
+       "type": "array",
+       "title": "strs",
+       "values": [
+        "tea",
+        "pin",
+        "eat",
+        "nip"
+       ],
+       "active": [
+        0
+       ],
+       "pointers": [
+        {
+         "name": "i",
+         "index": 0
+        }
+       ]
+      },
+      {
+       "type": "map",
+       "title": "groups",
+       "entries": [
+        {
+         "key": "aet",
+         "value": "['tea']"
+        }
+       ],
+       "activeKey": "aet"
+      }
+     ]
+    },
+    {
+     "caption": "sorted(\"pin\") gives \"inp\". The key is new, so a new list starts.",
+     "panels": [
+      {
+       "type": "array",
+       "title": "strs",
+       "values": [
+        "tea",
+        "pin",
+        "eat",
+        "nip"
+       ],
+       "active": [
+        1
+       ],
+       "done": [
+        0
+       ],
+       "pointers": [
+        {
+         "name": "i",
+         "index": 1
+        }
+       ]
+      },
+      {
+       "type": "map",
+       "title": "groups",
+       "entries": [
+        {
+         "key": "aet",
+         "value": "['tea']"
+        },
+        {
+         "key": "inp",
+         "value": "['pin']"
+        }
+       ],
+       "activeKey": "inp"
+      }
+     ]
+    },
+    {
+     "caption": "sorted(\"eat\") gives \"aet\". The key exists, so the word joins that group.",
+     "panels": [
+      {
+       "type": "array",
+       "title": "strs",
+       "values": [
+        "tea",
+        "pin",
+        "eat",
+        "nip"
+       ],
+       "active": [
+        2
+       ],
+       "done": [
+        0,
+        1
+       ],
+       "pointers": [
+        {
+         "name": "i",
+         "index": 2
+        }
+       ]
+      },
+      {
+       "type": "map",
+       "title": "groups",
+       "entries": [
+        {
+         "key": "aet",
+         "value": "['tea', 'eat']"
+        },
+        {
+         "key": "inp",
+         "value": "['pin']"
+        }
+       ],
+       "activeKey": "aet"
+      }
+     ]
+    },
+    {
+     "caption": "sorted(\"nip\") gives \"inp\". The key exists, so the word joins that group.",
+     "panels": [
+      {
+       "type": "array",
+       "title": "strs",
+       "values": [
+        "tea",
+        "pin",
+        "eat",
+        "nip"
+       ],
+       "active": [
+        3
+       ],
+       "done": [
+        0,
+        1,
+        2
+       ],
+       "pointers": [
+        {
+         "name": "i",
+         "index": 3
+        }
+       ]
+      },
+      {
+       "type": "map",
+       "title": "groups",
+       "entries": [
+        {
+         "key": "aet",
+         "value": "['tea', 'eat']"
+        },
+        {
+         "key": "inp",
+         "value": "['pin', 'nip']"
+        }
+       ],
+       "activeKey": "inp"
+      }
+     ]
+    },
+    {
+     "caption": "The dict's values are the answer. The keys were only labels.",
+     "panels": [
+      {
+       "type": "array",
+       "title": "strs",
+       "values": [
+        "tea",
+        "pin",
+        "eat",
+        "nip"
+       ],
+       "done": [
+        0,
+        1,
+        2,
+        3
+       ]
+      },
+      {
+       "type": "map",
+       "title": "groups",
+       "entries": [
+        {
+         "key": "aet",
+         "value": "['tea', 'eat']"
+        },
+        {
+         "key": "inp",
+         "value": "['pin', 'nip']"
+        }
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  "starterCode": {
+   "independent": "class Solution:\n    def groupAnagrams(self, strs: list[str]) -> list[list[str]]:\n        pass\n",
+   "guided": "from collections import defaultdict\n\n\nclass Solution:\n    def groupAnagrams(self, strs: list[str]) -> list[list[str]]:\n        groups = ____  # a dict whose missing keys start as []\n        for word in strs:\n            key = ____  # the letters in order, joined into a str\n            ____  # add the word to its group\n        return ____  # just the groups, as a list\n",
+   "blanks": [
+    {
+     "answer": "defaultdict(list)",
+     "nudge": "a dict whose missing keys start as []"
+    },
+    {
+     "answer": "\"\".join(sorted(word))",
+     "nudge": "the letters in order, joined into a str"
+    },
+    {
+     "answer": "groups[key].append(word)",
+     "nudge": "add the word to its group"
+    },
+    {
+     "answer": "list(groups.values())",
+     "nudge": "just the groups, as a list"
+    }
+   ]
+  },
+  "hints": [
+   "All words in a group have something identical about them once order is ignored. Find a label that is the same for the whole group.",
+   "Use a dict from label to list of words. The word's letters in sorted order make a good label.",
+   "```\ngroups = dict whose missing keys start as []\nfor each word:\n    key = its letters sorted, as something hashable\n    append the word to groups[key]\nreturn all the lists\n```\n`sorted(\"tea\")` gives a list; make it hashable with `\"\".join(...)`. Return `list(groups.values())`.",
+   "Read the comments from top to bottom. Then close this hint and write it again from memory.\n\n```python\nfrom collections import defaultdict\n\n\nclass Solution:\n    def groupAnagrams(self, strs: list[str]) -> list[list[str]]:\n        groups = defaultdict(list)\n        for word in strs:\n            key = \"\".join(sorted(word))  # sorted() returns a list, which cannot be a key\n            groups[key].append(word)  # creates the list on first use\n        return list(groups.values())  # .values() is a view, so wrap it\n```"
+  ],
+  "solutions": {
+   "bruteForce": "class Solution:\n    def groupAnagrams(self, strs: list[str]) -> list[list[str]]:\n        groups = []\n        for word in strs:\n            for group in groups:\n                if sorted(group[0]) == sorted(word):\n                    group.append(word)\n                    break\n            else:\n                groups.append([word])\n        return groups\n",
+   "bruteForceNote": "Compares each word with every existing group, sorting again each time.",
+   "optimal": "from collections import defaultdict\n\n\nclass Solution:\n    def groupAnagrams(self, strs: list[str]) -> list[list[str]]:\n        groups = defaultdict(list)\n        for word in strs:\n            key = \"\".join(sorted(word))  # sorted() returns a list, which cannot be a key\n            groups[key].append(word)  # creates the list on first use\n        return list(groups.values())  # .values() is a view, so wrap it\n",
+   "comparison": "`defaultdict` removes the \"is this key new?\" branch. Counting 26 letters into a tuple gives an O(k) key instead of O(k log k), but for short words sorting is simpler and just as fast."
+  },
+  "complexity": {
+   "time": "O(n · k log k)",
+   "space": "O(n · k)",
+   "rationale": "Each of n words of length k is sorted once. Every word is stored in some group.",
+   "distractors": [
+    {
+     "time": "O(n² · k)",
+     "space": "O(n · k)"
+    },
+    {
+     "time": "O(n)",
+     "space": "O(n)"
+    },
+    {
+     "time": "O(n log n)",
+     "space": "O(1)"
+    }
+   ]
+  },
+  "takeaway": "To group things that are “the same”, compute a shared key and use it in a dict of lists.",
+  "tests": {
+   "spec": {
+    "kind": "function",
+    "method": "groupAnagrams",
+    "paramNames": [
+     "strs"
+    ],
+    "compare": "unorderedDeep"
+   },
+   "visible": [
+    {
+     "name": "Example 1",
+     "args": [
+      [
+       "tea",
+       "pin",
+       "eat",
+       "nip",
+       "sun"
+      ]
+     ],
+     "expected": [
+      [
+       "tea",
+       "eat"
+      ],
+      [
+       "pin",
+       "nip"
+      ],
+      [
+       "sun"
+      ]
+     ]
+    },
+    {
+     "name": "Example 2",
+     "args": [
+      [
+       "a"
+      ]
+     ],
+     "expected": [
+      [
+       "a"
+      ]
+     ]
+    },
+    {
+     "name": "Example 3",
+     "args": [
+      [
+       "",
+       "b",
+       ""
+      ]
+     ],
+     "expected": [
+      [
+       "",
+       ""
+      ],
+      [
+       "b"
+      ]
+     ]
+    }
+   ],
+   "hidden": [
+    {
+     "name": "all the same",
+     "hidden": true,
+     "args": [
+      [
+       "ab",
+       "ab",
+       "ab"
+      ]
+     ],
+     "expected": [
+      [
+       "ab",
+       "ab",
+       "ab"
+      ]
+     ]
+    },
+    {
+     "name": "no anagrams",
+     "hidden": true,
+     "args": [
+      [
+       "a",
+       "b",
+       "c"
+      ]
+     ],
+     "expected": [
+      [
+       "a"
+      ],
+      [
+       "b"
+      ],
+      [
+       "c"
+      ]
+     ]
+    },
+    {
+     "name": "counts matter",
+     "hidden": true,
+     "args": [
+      [
+       "aab",
+       "abb",
+       "baa",
+       "bba"
+      ]
+     ],
+     "expected": [
+      [
+       "aab",
+       "baa"
+      ],
+      [
+       "abb",
+       "bba"
+      ]
+     ]
+    },
+    {
+     "name": "lengths differ",
+     "hidden": true,
+     "args": [
+      [
+       "ab",
+       "abc",
+       "ba",
+       "cab"
+      ]
+     ],
+     "expected": [
+      [
+       "ab",
+       "ba"
+      ],
+      [
+       "abc",
+       "cab"
+      ]
+     ]
+    },
+    {
+     "name": "single empty word",
+     "hidden": true,
+     "args": [
+      [
+       ""
+      ]
+     ],
+     "expected": [
+      [
+       ""
+      ]
+     ]
+    },
+    {
+     "name": "many words",
+     "hidden": true,
+     "argsExpr": "[[''.join(random.choice('abcdefgh') for _ in range(6)) for _ in range(9000)]]",
+     "expectedHash": "5ac72dd8f288a4eb2a1b052ec807c80cafdc2512fec484e76ad6aa298a981439",
+     "expectedPreview": "[['fgddeh', 'fddheg', 'fgdhde', 'dgdefh', 'hegfdd', 'ddfheg', 'hegddf', 'ghdefd', 'fdedhg', 'fghdde', 'deghfd', 'dgfdeh', 'fghdde'], ['ccgbef', 'efgbcc', 'gccfeb', 'cgbfec', 'egccfb', 'ecfcgb', 'bfcegc', 'ebgccf', 'ecgfbc', 'cgbcfe', 'gcecfb', 'gbeccf', 'bgfecc', 'fcebcg', 'cfgceb'], ['ehgacc', 'ccg … (93004 characters)"
+    }
+   ]
+  }
+ },
+ {
+  "day": 5,
+  "id": 347,
+  "slug": "top-k-frequent-elements",
+  "title": "Top K Frequent Elements",
+  "difficulty": "Medium",
+  "category": "Arrays & Hashing",
+  "leetcodeURL": "https://leetcode.com/problems/top-k-frequent-elements/",
+  "premium": false,
+  "prerequisites": [
+   "242"
+  ],
+  "estimatedMinutes": 30,
+  "pythonConcepts": {
+   "badge": "Counter.items()",
+   "toolOfTheDay": "Loop over a dict's keys and values together with `for key, value in d.items():`. To build a list of separate empty lists, write `[[] for _ in range(n)]`. The shortcut `[[]] * n` repeats *one* list n times.",
+   "warmupCode": "from collections import Counter\nbuckets = [[] for _ in range(4)]\nfor n, times in Counter([7, 7, 5]).items():\n    buckets[times].append(n)\nprint(buckets)\n",
+   "expectedWarmupOutput": "[[], [5], [7], []]\n",
+   "cStyleComparison": "`d.items()` is like iterating a Swift dictionary as `(key, value)`. `_` is the same throwaway name."
+  },
+  "statement": {
+   "description": "Given a list `nums` and a number `k`, return the `k` values that occur most often, in any order. The answer is guaranteed to be unique.",
+   "constraints": [
+    "1 ≤ len(nums) ≤ 100,000",
+    "k is between 1 and the number of different values",
+    "Try to beat O(n log n)"
+   ],
+   "examples": [
+    {
+     "input": "nums = [4, 4, 4, 6, 6, 9], k = 2",
+     "output": "[4, 6]",
+     "explanation": "4 occurs three times and 6 twice."
+    },
+    {
+     "input": "nums = [1], k = 1",
+     "output": "[1]",
+     "explanation": "Only one value exists."
+    },
+    {
+     "input": "nums = [-2, -2, 5], k = 1",
+     "output": "[-2]",
+     "explanation": "-2 occurs twice."
+    }
+   ],
+   "edgeCaseQuiz": {
+    "question": "What is the largest count any value can have in a list of n numbers?",
+    "choices": [
+     "n, when every number is the same",
+     "k",
+     "n - 1"
+    ],
+    "answer": 0,
+    "rationale": "So counts always lie between 1 and n, and a list with n + 1 slots can be indexed by count."
+   }
+  },
+  "visualizer": {
+   "title": "Buckets indexed by count",
+   "frames": [
+    {
+     "caption": "First count every value.",
+     "panels": [
+      {
+       "type": "array",
+       "title": "nums",
+       "values": [
+        "4",
+        "6",
+        "4",
+        "9",
+        "6",
+        "4"
+       ]
+      },
+      {
+       "type": "map",
+       "title": "count",
+       "entries": [
+        {
+         "key": "4",
+         "value": "3"
+        },
+        {
+         "key": "6",
+         "value": "2"
+        },
+        {
+         "key": "9",
+         "value": "1"
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "caption": "4 occurs 3×, so it goes into bucket 3. No sorting is needed.",
+     "panels": [
+      {
+       "type": "map",
+       "title": "count",
+       "entries": [
+        {
+         "key": "4",
+         "value": "3"
+        },
+        {
+         "key": "6",
+         "value": "2"
+        },
+        {
+         "key": "9",
+         "value": "1"
+        }
+       ],
+       "activeKey": "4"
+      },
+      {
+       "type": "array",
+       "title": "buckets",
+       "values": [
+        "·",
+        "·",
+        "·",
+        "[4]",
+        "·",
+        "·",
+        "·"
+       ],
+       "active": [
+        3
+       ]
+      }
+     ]
+    },
+    {
+     "caption": "6 occurs 2×, so it goes into bucket 2. No sorting is needed.",
+     "panels": [
+      {
+       "type": "map",
+       "title": "count",
+       "entries": [
+        {
+         "key": "4",
+         "value": "3"
+        },
+        {
+         "key": "6",
+         "value": "2"
+        },
+        {
+         "key": "9",
+         "value": "1"
+        }
+       ],
+       "activeKey": "6"
+      },
+      {
+       "type": "array",
+       "title": "buckets",
+       "values": [
+        "·",
+        "·",
+        "[6]",
+        "[4]",
+        "·",
+        "·",
+        "·"
+       ],
+       "active": [
+        2
+       ]
+      }
+     ]
+    },
+    {
+     "caption": "9 occurs 1×, so it goes into bucket 1. No sorting is needed.",
+     "panels": [
+      {
+       "type": "map",
+       "title": "count",
+       "entries": [
+        {
+         "key": "4",
+         "value": "3"
+        },
+        {
+         "key": "6",
+         "value": "2"
+        },
+        {
+         "key": "9",
+         "value": "1"
+        }
+       ],
+       "activeKey": "9"
+      },
+      {
+       "type": "array",
+       "title": "buckets",
+       "values": [
+        "·",
+        "[9]",
+        "[6]",
+        "[4]",
+        "·",
+        "·",
+        "·"
+       ],
+       "active": [
+        1
+       ]
+      }
+     ]
+    },
+    {
+     "caption": "Bucket 6 is empty: nothing occurs 6 times. Move left.",
+     "panels": [
+      {
+       "type": "array",
+       "title": "buckets",
+       "values": [
+        "·",
+        "[9]",
+        "[6]",
+        "[4]",
+        "·",
+        "·",
+        "·"
+       ],
+       "active": [
+        6
+       ],
+       "pointers": [
+        {
+         "name": "i",
+         "index": 6
+        }
+       ]
+      },
+      {
+       "type": "array",
+       "title": "result",
+       "values": []
+      }
+     ]
+    },
+    {
+     "caption": "Bucket 5 is empty: nothing occurs 5 times. Move left.",
+     "panels": [
+      {
+       "type": "array",
+       "title": "buckets",
+       "values": [
+        "·",
+        "[9]",
+        "[6]",
+        "[4]",
+        "·",
+        "·",
+        "·"
+       ],
+       "active": [
+        5
+       ],
+       "pointers": [
+        {
+         "name": "i",
+         "index": 5
+        }
+       ]
+      },
+      {
+       "type": "array",
+       "title": "result",
+       "values": []
+      }
+     ]
+    },
+    {
+     "caption": "Bucket 3 holds [4]. These are the most frequent values left.",
+     "panels": [
+      {
+       "type": "array",
+       "title": "buckets",
+       "values": [
+        "·",
+        "[9]",
+        "[6]",
+        "[4]",
+        "·",
+        "·",
+        "·"
+       ],
+       "active": [
+        3
+       ],
+       "pointers": [
+        {
+         "name": "i",
+         "index": 3
+        }
+       ]
+      },
+      {
+       "type": "array",
+       "title": "result",
+       "values": [
+        "4"
+       ],
+       "done": [
+        0
+       ]
+      }
+     ]
+    },
+    {
+     "caption": "Bucket 2 holds [6]. These are the most frequent values left. We have k values, so stop.",
+     "panels": [
+      {
+       "type": "array",
+       "title": "buckets",
+       "values": [
+        "·",
+        "[9]",
+        "[6]",
+        "[4]",
+        "·",
+        "·",
+        "·"
+       ],
+       "active": [
+        2
+       ],
+       "pointers": [
+        {
+         "name": "i",
+         "index": 2
+        }
+       ]
+      },
+      {
+       "type": "array",
+       "title": "result",
+       "values": [
+        "4",
+        "6"
+       ],
+       "done": [
+        0,
+        1
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  "starterCode": {
+   "independent": "class Solution:\n    def topKFrequent(self, nums: list[int], k: int) -> list[int]:\n        pass\n",
+   "guided": "from collections import Counter\n\n\nclass Solution:\n    def topKFrequent(self, nums: list[int], k: int) -> list[int]:\n        buckets = ____  # one separate empty list per count, 0 to n\n        for n, times in ____:  # pairs of value and count\n            buckets[____].append(n)  # which bucket does n belong to?\n        result = []\n        for bucket in ____:  # from the highest count down\n            result.extend(bucket)  # extend adds each item; append would add the list itself\n            if len(result) >= k:\n                return result[:k]\n",
+   "blanks": [
+    {
+     "answer": "[[] for _ in range(len(nums) + 1)]",
+     "nudge": "one separate empty list per count, 0 to n"
+    },
+    {
+     "answer": "Counter(nums).items()",
+     "nudge": "pairs of value and count"
+    },
+    {
+     "answer": "times",
+     "nudge": "which bucket does n belong to?"
+    },
+    {
+     "answer": "reversed(buckets)",
+     "nudge": "from the highest count down"
+    }
+   ]
+  },
+  "hints": [
+   "Counting is easy. The slow part is sorting the counts, but a count can never be larger than the length of the list.",
+   "Make one bucket per possible count and drop each number into the bucket for its count. Then read the buckets from the highest count down.",
+   "```\ncount the numbers\nbuckets = n + 1 empty lists\nput each number into buckets[its count]\nwalk buckets from the back, collecting numbers until you have k\n```\nUse `Counter(nums).items()` and `reversed(buckets)`.",
+   "Read the comments from top to bottom. Then close this hint and write it again from memory.\n\n```python\nfrom collections import Counter\n\n\nclass Solution:\n    def topKFrequent(self, nums: list[int], k: int) -> list[int]:\n        buckets = [[] for _ in range(len(nums) + 1)]  # index = how often\n        for n, times in Counter(nums).items():\n            buckets[times].append(n)\n        result = []\n        for bucket in reversed(buckets):\n            result.extend(bucket)  # extend adds each item; append would add the list itself\n            if len(result) >= k:\n                return result[:k]\n```"
+  ],
+  "solutions": {
+   "bruteForce": "class Solution:\n    def topKFrequent(self, nums: list[int], k: int) -> list[int]:\n        unique = []\n        for n in nums:\n            if n not in unique:\n                unique.append(n)\n        unique.sort(key=lambda n: nums.count(n), reverse=True)\n        return unique[:k]\n",
+   "bruteForceNote": "`nums.count(n)` rescans the list for every different value.",
+   "optimal": "from collections import Counter\n\n\nclass Solution:\n    def topKFrequent(self, nums: list[int], k: int) -> list[int]:\n        buckets = [[] for _ in range(len(nums) + 1)]  # index = how often\n        for n, times in Counter(nums).items():\n            buckets[times].append(n)\n        result = []\n        for bucket in reversed(buckets):\n            result.extend(bucket)  # extend adds each item; append would add the list itself\n            if len(result) >= k:\n                return result[:k]\n",
+   "comparison": "`Counter(nums).most_common(k)` solves this in one line and is what you would write at work. Bucketing shows how to avoid sorting when the key has a small known range."
+  },
+  "complexity": {
+   "time": "O(n)",
+   "space": "O(n)",
+   "rationale": "Counting, filling the buckets and reading them back are each linear, because there are n + 1 buckets and at most n values.",
+   "distractors": [
+    {
+     "time": "O(n log n)",
+     "space": "O(1)"
+    },
+    {
+     "time": "O(n · k)",
+     "space": "O(k)"
+    },
+    {
+     "time": "O(n²)",
+     "space": "O(n)"
+    }
+   ]
+  },
+  "takeaway": "Sorting by a count or a small integer? Use the number as a bucket index.",
+  "tests": {
+   "spec": {
+    "kind": "function",
+    "method": "topKFrequent",
+    "paramNames": [
+     "nums",
+     "k"
+    ],
+    "compare": "unordered"
+   },
+   "visible": [
+    {
+     "name": "Example 1",
+     "args": [
+      [
+       4,
+       4,
+       4,
+       6,
+       6,
+       9
+      ],
+      2
+     ],
+     "expected": [
+      4,
+      6
+     ]
+    },
+    {
+     "name": "Example 2",
+     "args": [
+      [
+       1
+      ],
+      1
+     ],
+     "expected": [
+      1
+     ]
+    },
+    {
+     "name": "Example 3",
+     "args": [
+      [
+       -2,
+       -2,
+       5
+      ],
+      1
+     ],
+     "expected": [
+      -2
+     ]
+    }
+   ],
+   "hidden": [
+    {
+     "name": "k equals all values",
+     "hidden": true,
+     "args": [
+      [
+       1,
+       2,
+       3
+      ],
+      3
+     ],
+     "expected": [
+      1,
+      2,
+      3
+     ]
+    },
+    {
+     "name": "all the same",
+     "hidden": true,
+     "args": [
+      [
+       8,
+       8,
+       8,
+       8
+      ],
+      1
+     ],
+     "expected": [
+      8
+     ]
+    },
+    {
+     "name": "late favourite",
+     "hidden": true,
+     "args": [
+      [
+       1,
+       2,
+       3,
+       3
+      ],
+      1
+     ],
+     "expected": [
+      3
+     ]
+    },
+    {
+     "name": "zero and negatives",
+     "hidden": true,
+     "args": [
+      [
+       0,
+       0,
+       0,
+       -1,
+       -1,
+       2
+      ],
+      2
+     ],
+     "expected": [
+      0,
+      -1
+     ]
+    },
+    {
+     "name": "k = 3",
+     "hidden": true,
+     "args": [
+      [
+       5,
+       5,
+       5,
+       5,
+       1,
+       1,
+       1,
+       2,
+       2,
+       3
+      ],
+      3
+     ],
+     "expected": [
+      5,
+      1,
+      2
+     ]
+    },
+    {
+     "name": "many different values",
+     "hidden": true,
+     "argsExpr": "[list(range(20000)) + [7] * 5 + [9] * 4, 2]",
+     "expected": [
+      7,
+      9
+     ]
+    }
+   ]
+  }
+ },
+ {
+  "day": 6,
+  "id": 238,
+  "slug": "product-of-array-except-self",
+  "title": "Product of Array Except Self",
+  "difficulty": "Medium",
+  "category": "Arrays & Hashing",
+  "leetcodeURL": "https://leetcode.com/problems/product-of-array-except-self/",
+  "premium": false,
+  "prerequisites": [
+   "Primer 3: Lists"
+  ],
+  "estimatedMinutes": 30,
+  "pythonConcepts": {
+   "badge": "range() backwards",
+   "toolOfTheDay": "`range(start, stop, step)` stops *before* `stop`. To walk backwards over n indexes, use `range(n - 1, -1, -1)`. `[1] * n` builds a list of n ones, which is safe because numbers are immutable.",
+   "warmupCode": "n = 4\nprint([1] * n)\nfor i in range(n - 1, -1, -1):\n    print(i, end=\" \")\nprint()\n",
+   "expectedWarmupOutput": "[1, 1, 1, 1]\n3 2 1 0 \n",
+   "cStyleComparison": "Equivalent to `stride(from: n - 1, to: -1, by: -1)` and `Array(repeating: 1, count: n)`."
+  },
+  "statement": {
+   "description": "Given a list `nums`, return a list `answer` of the same length in which `answer[i]` is the product of every number *except* `nums[i]`. Do not use division.",
+   "constraints": [
+    "2 ≤ len(nums) ≤ 100,000",
+    "Each value is between -30 and 30",
+    "Zeros are allowed"
+   ],
+   "examples": [
+    {
+     "input": "nums = [2, 3, 4, 5]",
+     "output": "[60, 40, 30, 24]",
+     "explanation": "For index 0: 3 · 4 · 5 = 60."
+    },
+    {
+     "input": "nums = [7, 0, 2]",
+     "output": "[0, 14, 0]",
+     "explanation": "Only the position of the zero avoids the zero."
+    },
+    {
+     "input": "nums = [-1, 1]",
+     "output": "[1, -1]",
+     "explanation": "Each one becomes the other."
+    }
+   ],
+   "edgeCaseQuiz": {
+    "question": "`nums = [0, 4, 0]`. What is the answer?",
+    "choices": [
+     "[4, 0, 4]",
+     "[0, 0, 0]",
+     "[0, 0, 4]"
+    ],
+    "answer": 1,
+    "rationale": "Each position still has at least one other zero. This is also why dividing a total product fails: you would divide by zero."
+   }
+  },
+  "visualizer": {
+   "title": "Left products, then right products",
+   "frames": [
+    {
+     "caption": "answer[i] = (product of everything left of i) × (product of everything right of i).",
+     "panels": [
+      {
+       "type": "array",
+       "title": "nums",
+       "values": [
+        "2",
+        "3",
+        "4",
+        "5"
+       ]
+      },
+      {
+       "type": "array",
+       "title": "answer",
+       "values": [
+        "1",
+        "1",
+        "1",
+        "1"
+       ]
+      }
+     ]
+    },
+    {
+     "caption": "Store left = 1 at index 0, then multiply left by 2 for the next index.",
+     "panels": [
+      {
+       "type": "array",
+       "title": "nums",
+       "values": [
+        "2",
+        "3",
+        "4",
+        "5"
+       ],
+       "active": [
+        0
+       ],
+       "pointers": [
+        {
+         "name": "i",
+         "index": 0
+        }
+       ]
+      },
+      {
+       "type": "array",
+       "title": "answer",
+       "values": [
+        "1",
+        "1",
+        "1",
+        "1"
+       ],
+       "active": [
+        0
+       ]
+      },
+      {
+       "type": "vars",
+       "title": "Variables",
+       "entries": [
+        {
+         "key": "left",
+         "value": "1"
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "caption": "Store left = 2 at index 1, then multiply left by 3 for the next index.",
+     "panels": [
+      {
+       "type": "array",
+       "title": "nums",
+       "values": [
+        "2",
+        "3",
+        "4",
+        "5"
+       ],
+       "active": [
+        1
+       ],
+       "done": [
+        0
+       ],
+       "pointers": [
+        {
+         "name": "i",
+         "index": 1
+        }
+       ]
+      },
+      {
+       "type": "array",
+       "title": "answer",
+       "values": [
+        "1",
+        "2",
+        "1",
+        "1"
+       ],
+       "active": [
+        1
+       ]
+      },
+      {
+       "type": "vars",
+       "title": "Variables",
+       "entries": [
+        {
+         "key": "left",
+         "value": "2"
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "caption": "Store left = 6 at index 2, then multiply left by 4 for the next index.",
+     "panels": [
+      {
+       "type": "array",
+       "title": "nums",
+       "values": [
+        "2",
+        "3",
+        "4",
+        "5"
+       ],
+       "active": [
+        2
+       ],
+       "done": [
+        0,
+        1
+       ],
+       "pointers": [
+        {
+         "name": "i",
+         "index": 2
+        }
+       ]
+      },
+      {
+       "type": "array",
+       "title": "answer",
+       "values": [
+        "1",
+        "2",
+        "6",
+        "1"
+       ],
+       "active": [
+        2
+       ]
+      },
+      {
+       "type": "vars",
+       "title": "Variables",
+       "entries": [
+        {
+         "key": "left",
+         "value": "6"
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "caption": "Store left = 24 at index 3, then multiply left by 5 for the next index.",
+     "panels": [
+      {
+       "type": "array",
+       "title": "nums",
+       "values": [
+        "2",
+        "3",
+        "4",
+        "5"
+       ],
+       "active": [
+        3
+       ],
+       "done": [
+        0,
+        1,
+        2
+       ],
+       "pointers": [
+        {
+         "name": "i",
+         "index": 3
+        }
+       ]
+      },
+      {
+       "type": "array",
+       "title": "answer",
+       "values": [
+        "1",
+        "2",
+        "6",
+        "24"
+       ],
+       "active": [
+        3
+       ]
+      },
+      {
+       "type": "vars",
+       "title": "Variables",
+       "entries": [
+        {
+         "key": "left",
+         "value": "24"
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "caption": "Coming back: multiply index 3 by right = 1. It now has both sides.",
+     "panels": [
+      {
+       "type": "array",
+       "title": "nums",
+       "values": [
+        "2",
+        "3",
+        "4",
+        "5"
+       ],
+       "active": [
+        3
+       ],
+       "pointers": [
+        {
+         "name": "i",
+         "index": 3
+        }
+       ]
+      },
+      {
+       "type": "array",
+       "title": "answer",
+       "values": [
+        "1",
+        "2",
+        "6",
+        "24"
+       ],
+       "active": [
+        3
+       ]
+      },
+      {
+       "type": "vars",
+       "title": "Variables",
+       "entries": [
+        {
+         "key": "right",
+         "value": "1"
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "caption": "Coming back: multiply index 2 by right = 5. It now has both sides.",
+     "panels": [
+      {
+       "type": "array",
+       "title": "nums",
+       "values": [
+        "2",
+        "3",
+        "4",
+        "5"
+       ],
+       "active": [
+        2
+       ],
+       "done": [
+        3
+       ],
+       "pointers": [
+        {
+         "name": "i",
+         "index": 2
+        }
+       ]
+      },
+      {
+       "type": "array",
+       "title": "answer",
+       "values": [
+        "1",
+        "2",
+        "30",
+        "24"
+       ],
+       "active": [
+        2
+       ],
+       "done": [
+        3
+       ]
+      },
+      {
+       "type": "vars",
+       "title": "Variables",
+       "entries": [
+        {
+         "key": "right",
+         "value": "5"
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "caption": "Coming back: multiply index 1 by right = 20. It now has both sides.",
+     "panels": [
+      {
+       "type": "array",
+       "title": "nums",
+       "values": [
+        "2",
+        "3",
+        "4",
+        "5"
+       ],
+       "active": [
+        1
+       ],
+       "done": [
+        2,
+        3
+       ],
+       "pointers": [
+        {
+         "name": "i",
+         "index": 1
+        }
+       ]
+      },
+      {
+       "type": "array",
+       "title": "answer",
+       "values": [
+        "1",
+        "40",
+        "30",
+        "24"
+       ],
+       "active": [
+        1
+       ],
+       "done": [
+        2,
+        3
+       ]
+      },
+      {
+       "type": "vars",
+       "title": "Variables",
+       "entries": [
+        {
+         "key": "right",
+         "value": "20"
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "caption": "Coming back: multiply index 0 by right = 60. It now has both sides.",
+     "panels": [
+      {
+       "type": "array",
+       "title": "nums",
+       "values": [
+        "2",
+        "3",
+        "4",
+        "5"
+       ],
+       "active": [
+        0
+       ],
+       "done": [
+        1,
+        2,
+        3
+       ],
+       "pointers": [
+        {
+         "name": "i",
+         "index": 0
+        }
+       ]
+      },
+      {
+       "type": "array",
+       "title": "answer",
+       "values": [
+        "60",
+        "40",
+        "30",
+        "24"
+       ],
+       "active": [
+        0
+       ],
+       "done": [
+        1,
+        2,
+        3
+       ]
+      },
+      {
+       "type": "vars",
+       "title": "Variables",
+       "entries": [
+        {
+         "key": "right",
+         "value": "60"
+        }
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  "starterCode": {
+   "independent": "class Solution:\n    def productExceptSelf(self, nums: list[int]) -> list[int]:\n        pass\n",
+   "guided": "class Solution:\n    def productExceptSelf(self, nums: list[int]) -> list[int]:\n        n = len(nums)\n        answer = [1] * n\n        left = 1  # product of everything before i\n        for i in range(n):\n            answer[i] = ____  # everything before i\n            ____  # now include nums[i] for the next index\n        right = 1  # product of everything after i\n        for i in ____:  # from the last index down to 0\n            answer[i] ____ right  # combine with the left product already stored\n            right *= nums[i]\n        return answer\n",
+   "blanks": [
+    {
+     "answer": "left",
+     "nudge": "everything before i"
+    },
+    {
+     "answer": "left *= nums[i]",
+     "nudge": "now include nums[i] for the next index"
+    },
+    {
+     "answer": "range(n - 1, -1, -1)",
+     "nudge": "from the last index down to 0"
+    },
+    {
+     "answer": "*=",
+     "nudge": "combine with the left product already stored"
+    }
+   ]
+  },
+  "hints": [
+   "For position i, the answer is everything to its left multiplied by everything to its right.",
+   "Sweep left to right, storing the product of what came before each index. Then sweep right to left, multiplying in the product of what comes after.",
+   "```\nanswer = n ones\nleft = 1\nfor i going forward: answer[i] = left; left *= nums[i]\nright = 1\nfor i going backward: answer[i] *= right; right *= nums[i]\n```\nThe backward loop is `range(n - 1, -1, -1)`.",
+   "Read the comments from top to bottom. Then close this hint and write it again from memory.\n\n```python\nclass Solution:\n    def productExceptSelf(self, nums: list[int]) -> list[int]:\n        n = len(nums)\n        answer = [1] * n\n        left = 1  # product of everything before i\n        for i in range(n):\n            answer[i] = left  # store before including nums[i]\n            left *= nums[i]\n        right = 1  # product of everything after i\n        for i in range(n - 1, -1, -1):\n            answer[i] *= right\n            right *= nums[i]\n        return answer\n```"
+  ],
+  "solutions": {
+   "bruteForce": "class Solution:\n    def productExceptSelf(self, nums: list[int]) -> list[int]:\n        answer = []\n        for i in range(len(nums)):\n            product = 1\n            for j in range(len(nums)):\n                if i != j:\n                    product *= nums[j]\n            answer.append(product)\n        return answer\n",
+   "bruteForceNote": "Recomputes almost the same product for every index.",
+   "optimal": "class Solution:\n    def productExceptSelf(self, nums: list[int]) -> list[int]:\n        n = len(nums)\n        answer = [1] * n\n        left = 1  # product of everything before i\n        for i in range(n):\n            answer[i] = left  # store before including nums[i]\n            left *= nums[i]\n        right = 1  # product of everything after i\n        for i in range(n - 1, -1, -1):\n            answer[i] *= right\n            right *= nums[i]\n        return answer\n",
+   "comparison": "Two running products replace the inner loop. Reusing `answer` for the left products means the only extra memory is two numbers."
+  },
+  "complexity": {
+   "time": "O(n)",
+   "space": "O(1)",
+   "rationale": "Two passes over the list. Apart from the list that must be returned, only `left` and `right` are stored.",
+   "distractors": [
+    {
+     "time": "O(n²)",
+     "space": "O(1)"
+    },
+    {
+     "time": "O(n log n)",
+     "space": "O(n)"
+    },
+    {
+     "time": "O(n)",
+     "space": "O(n²)"
+    }
+   ]
+  },
+  "takeaway": "“Everything except me” = running value from the left combined with running value from the right.",
+  "tests": {
+   "spec": {
+    "kind": "function",
+    "method": "productExceptSelf",
+    "paramNames": [
+     "nums"
+    ]
+   },
+   "visible": [
+    {
+     "name": "Example 1",
+     "args": [
+      [
+       2,
+       3,
+       4,
+       5
+      ]
+     ],
+     "expected": [
+      60,
+      40,
+      30,
+      24
+     ]
+    },
+    {
+     "name": "Example 2",
+     "args": [
+      [
+       7,
+       0,
+       2
+      ]
+     ],
+     "expected": [
+      0,
+      14,
+      0
+     ]
+    },
+    {
+     "name": "Example 3",
+     "args": [
+      [
+       -1,
+       1
+      ]
+     ],
+     "expected": [
+      1,
+      -1
+     ]
+    }
+   ],
+   "hidden": [
+    {
+     "name": "two zeros",
+     "hidden": true,
+     "args": [
+      [
+       0,
+       4,
+       0
+      ]
+     ],
+     "expected": [
+      0,
+      0,
+      0
+     ]
+    },
+    {
+     "name": "minimum size",
+     "hidden": true,
+     "args": [
+      [
+       9,
+       3
+      ]
+     ],
+     "expected": [
+      3,
+      9
+     ]
+    },
+    {
+     "name": "all ones",
+     "hidden": true,
+     "args": [
+      [
+       1,
+       1,
+       1,
+       1
+      ]
+     ],
+     "expected": [
+      1,
+      1,
+      1,
+      1
+     ]
+    },
+    {
+     "name": "negatives",
+     "hidden": true,
+     "args": [
+      [
+       -2,
+       -3,
+       4
+      ]
+     ],
+     "expected": [
+      -12,
+      -8,
+      6
+     ]
+    },
+    {
+     "name": "zero first",
+     "hidden": true,
+     "args": [
+      [
+       0,
+       5,
+       6
+      ]
+     ],
+     "expected": [
+      30,
+      0,
+      0
+     ]
+    },
+    {
+     "name": "large input",
+     "hidden": true,
+     "argsExpr": "[[random.choice([1, -1]) for _ in range(20000)]]",
+     "expectedHash": "04ea1cd221d560cc470cae0dbfcb22756527b3a13b1932cee648a3d16cb28d9a",
+     "expectedPreview": "[1, 1, -1, -1, 1, 1, -1, -1, 1, -1, 1, 1, 1, 1, 1, -1, -1, -1, 1, 1, -1, 1, 1, 1, -1, -1, -1, -1, -1, -1, 1, 1, 1, -1, 1, -1, -1, -1, 1, 1, -1, 1, -1, -1, 1, -1, 1, -1, -1, -1, 1, -1, 1, 1, 1, -1, -1, 1, 1, -1, 1, -1, -1, -1, -1, 1, 1, 1, 1, 1, -1, -1, 1, -1, -1, 1, -1, 1, 1, 1, 1, -1, 1, -1, 1, 1,  … (70011 characters)"
+    }
+   ]
+  }
+ },
+ {
+  "day": 7,
+  "id": 36,
+  "slug": "valid-sudoku",
+  "title": "Valid Sudoku",
+  "difficulty": "Medium",
+  "category": "Arrays & Hashing",
+  "leetcodeURL": "https://leetcode.com/problems/valid-sudoku/",
+  "premium": false,
+  "prerequisites": [
+   "217",
+   "49"
+  ],
+  "estimatedMinutes": 30,
+  "pythonConcepts": {
+   "badge": "tuple keys",
+   "toolOfTheDay": "A **tuple** such as `(row, value)` is immutable, so it can be stored in a set or used as a dict key. A list cannot. `//` is integer division: `7 // 3` is 2, so `row // 3` tells which band of three a row is in.",
+   "warmupCode": "seen = set()\nseen.add((2, \"7\"))\nprint((2, \"7\") in seen, (2, \"8\") in seen)\nprint([r // 3 for r in range(9)])\n",
+   "expectedWarmupOutput": "True False\n[0, 0, 0, 1, 1, 1, 2, 2, 2]\n",
+   "cStyleComparison": "Swift tuples are not Hashable, so there you would need a struct. Python's `//` matches Swift's `/` on non-negative Ints; Python's `/` always gives a float."
+  },
+  "statement": {
+   "description": "A 9×9 `board` holds digits `\"1\"`–`\"9\"` and `\".\"` for empty cells. Return `True` if no digit repeats within any row, any column or any of the nine 3×3 boxes. The puzzle does not need to be solvable.",
+   "constraints": [
+    "The board is always 9×9",
+    "Cells are one-character strings"
+   ],
+   "examples": [
+    {
+     "input": "board = [['5', '3', '.', '.', '7', '.', '.', '.', '.'], ['6', '.', '.', '1', '9', '5', '.', '.', '.'], ['.', '9', '8', '.', '.', '.', '.', '6', '.'], ['8', '.', '.', '.', '6', '.', '.', '.', '3'], ['4', '.', '.', '8', '.', '3', …",
+     "output": "True",
+     "explanation": "No row, column or box repeats a digit."
+    },
+    {
+     "input": "board = [['8', '3', '.', '.', '7', '.', '.', '.', '.'], ['6', '.', '.', '1', '9', '5', '.', '.', '.'], ['.', '9', '8', '.', '.', '.', '.', '6', '.'], ['8', '.', '.', '.', '6', '.', '.', '.', '3'], ['4', '.', '.', '8', '.', '3', …",
+     "output": "False",
+     "explanation": "The top-left box and the first column both contain 8 twice."
+    }
+   ],
+   "edgeCaseQuiz": {
+    "question": "Is a completely empty board valid?",
+    "choices": [
+     "No, since every row repeats \".\"",
+     "Yes, since nothing repeats",
+     "No, since it is not solved"
+    ],
+    "answer": 1,
+    "rationale": "Only filled cells count. Skip \".\" before doing anything else, or the dots will look like duplicates."
+   }
+  },
+  "visualizer": {
+   "title": "Three memberships per cell",
+   "frames": [
+    {
+     "caption": "Look at the top-left 3×3 box of a board. Each digit is checked against its row, its column and its box.",
+     "panels": [
+      {
+       "type": "grid",
+       "title": "board (top-left box)",
+       "rows": [
+        [
+         "8",
+         ".",
+         "3"
+        ],
+        [
+         "6",
+         ".",
+         "."
+        ],
+        [
+         ".",
+         "9",
+         "8"
+        ]
+       ]
+      },
+      {
+       "type": "set",
+       "title": "box (0, 0)",
+       "entries": []
+      }
+     ]
+    },
+    {
+     "caption": "8 at row 0, column 0 is new in its row, column and box, so record it in all three.",
+     "panels": [
+      {
+       "type": "grid",
+       "title": "board (top-left box)",
+       "rows": [
+        [
+         "8",
+         ".",
+         "3"
+        ],
+        [
+         "6",
+         ".",
+         "."
+        ],
+        [
+         ".",
+         "9",
+         "8"
+        ]
+       ],
+       "activeCells": [
+        [
+         0,
+         0
+        ]
+       ]
+      },
+      {
+       "type": "map",
+       "title": "rows",
+       "entries": [
+        {
+         "key": "0",
+         "value": "['8']"
+        }
+       ],
+       "activeKey": "0"
+      },
+      {
+       "type": "map",
+       "title": "cols",
+       "entries": [
+        {
+         "key": "0",
+         "value": "['8']"
+        }
+       ],
+       "activeKey": "0"
+      },
+      {
+       "type": "set",
+       "title": "box (0, 0)",
+       "entries": [
+        {
+         "key": "8"
+        }
+       ],
+       "activeKey": "8"
+      }
+     ]
+    },
+    {
+     "caption": "3 at row 0, column 2 is new in its row, column and box, so record it in all three.",
+     "panels": [
+      {
+       "type": "grid",
+       "title": "board (top-left box)",
+       "rows": [
+        [
+         "8",
+         ".",
+         "3"
+        ],
+        [
+         "6",
+         ".",
+         "."
+        ],
+        [
+         ".",
+         "9",
+         "8"
+        ]
+       ],
+       "activeCells": [
+        [
+         0,
+         2
+        ]
+       ]
+      },
+      {
+       "type": "map",
+       "title": "rows",
+       "entries": [
+        {
+         "key": "0",
+         "value": "['8', '3']"
+        }
+       ],
+       "activeKey": "0"
+      },
+      {
+       "type": "map",
+       "title": "cols",
+       "entries": [
+        {
+         "key": "0",
+         "value": "['8']"
+        },
+        {
+         "key": "2",
+         "value": "['3']"
+        }
+       ],
+       "activeKey": "2"
+      },
+      {
+       "type": "set",
+       "title": "box (0, 0)",
+       "entries": [
+        {
+         "key": "8"
+        },
+        {
+         "key": "3"
+        }
+       ],
+       "activeKey": "3"
+      }
+     ]
+    },
+    {
+     "caption": "6 at row 1, column 0 is new in its row, column and box, so record it in all three.",
+     "panels": [
+      {
+       "type": "grid",
+       "title": "board (top-left box)",
+       "rows": [
+        [
+         "8",
+         ".",
+         "3"
+        ],
+        [
+         "6",
+         ".",
+         "."
+        ],
+        [
+         ".",
+         "9",
+         "8"
+        ]
+       ],
+       "activeCells": [
+        [
+         1,
+         0
+        ]
+       ]
+      },
+      {
+       "type": "map",
+       "title": "rows",
+       "entries": [
+        {
+         "key": "0",
+         "value": "['8', '3']"
+        },
+        {
+         "key": "1",
+         "value": "['6']"
+        }
+       ],
+       "activeKey": "1"
+      },
+      {
+       "type": "map",
+       "title": "cols",
+       "entries": [
+        {
+         "key": "0",
+         "value": "['8', '6']"
+        },
+        {
+         "key": "2",
+         "value": "['3']"
+        }
+       ],
+       "activeKey": "0"
+      },
+      {
+       "type": "set",
+       "title": "box (0, 0)",
+       "entries": [
+        {
+         "key": "8"
+        },
+        {
+         "key": "3"
+        },
+        {
+         "key": "6"
+        }
+       ],
+       "activeKey": "6"
+      }
+     ]
+    },
+    {
+     "caption": "9 at row 2, column 1 is new in its row, column and box, so record it in all three.",
+     "panels": [
+      {
+       "type": "grid",
+       "title": "board (top-left box)",
+       "rows": [
+        [
+         "8",
+         ".",
+         "3"
+        ],
+        [
+         "6",
+         ".",
+         "."
+        ],
+        [
+         ".",
+         "9",
+         "8"
+        ]
+       ],
+       "activeCells": [
+        [
+         2,
+         1
+        ]
+       ]
+      },
+      {
+       "type": "map",
+       "title": "rows",
+       "entries": [
+        {
+         "key": "0",
+         "value": "['8', '3']"
+        },
+        {
+         "key": "1",
+         "value": "['6']"
+        },
+        {
+         "key": "2",
+         "value": "['9']"
+        }
+       ],
+       "activeKey": "2"
+      },
+      {
+       "type": "map",
+       "title": "cols",
+       "entries": [
+        {
+         "key": "0",
+         "value": "['8', '6']"
+        },
+        {
+         "key": "2",
+         "value": "['3']"
+        },
+        {
+         "key": "1",
+         "value": "['9']"
+        }
+       ],
+       "activeKey": "1"
+      },
+      {
+       "type": "set",
+       "title": "box (0, 0)",
+       "entries": [
+        {
+         "key": "8"
+        },
+        {
+         "key": "3"
+        },
+        {
+         "key": "6"
+        },
+        {
+         "key": "9"
+        }
+       ],
+       "activeKey": "9"
+      }
+     ]
+    },
+    {
+     "caption": "8 at row 2, column 2: the row and column are fine, but this box already holds an 8. Return False.",
+     "panels": [
+      {
+       "type": "grid",
+       "title": "board (top-left box)",
+       "rows": [
+        [
+         "8",
+         ".",
+         "3"
+        ],
+        [
+         "6",
+         ".",
+         "."
+        ],
+        [
+         ".",
+         "9",
+         "8"
+        ]
+       ],
+       "activeCells": [
+        [
+         2,
+         2
+        ]
+       ],
+       "depCells": [
+        [
+         0,
+         0
+        ]
+       ]
+      },
+      {
+       "type": "map",
+       "title": "rows",
+       "entries": [
+        {
+         "key": "0",
+         "value": "['8', '3']"
+        },
+        {
+         "key": "1",
+         "value": "['6']"
+        },
+        {
+         "key": "2",
+         "value": "['9']"
+        }
+       ]
+      },
+      {
+       "type": "map",
+       "title": "cols",
+       "entries": [
+        {
+         "key": "0",
+         "value": "['8', '6']"
+        },
+        {
+         "key": "2",
+         "value": "['3']"
+        },
+        {
+         "key": "1",
+         "value": "['9']"
+        }
+       ]
+      },
+      {
+       "type": "set",
+       "title": "box (0, 0)",
+       "entries": [
+        {
+         "key": "8"
+        },
+        {
+         "key": "3"
+        },
+        {
+         "key": "6"
+        },
+        {
+         "key": "9"
+        }
+       ],
+       "activeKey": "8"
+      }
+     ]
+    }
+   ]
+  },
+  "starterCode": {
+   "independent": "class Solution:\n    def isValidSudoku(self, board: list[list[str]]) -> bool:\n        pass\n",
+   "guided": "from collections import defaultdict\n\n\nclass Solution:\n    def isValidSudoku(self, board: list[list[str]]) -> bool:\n        rows = defaultdict(set)  # row number -> digits seen there\n        cols = defaultdict(set)\n        boxes = ____  # same kind of container, keyed by box\n        for r in range(9):\n            for c in range(9):\n                digit = board[r][c]\n                if digit == \".\":\n                    ____  # skip to the next cell\n                box = ____  # which 3×3 box, as a tuple\n                if ____:  # seen in the row, column or box?\n                    return False\n                rows[r].add(digit)\n                cols[c].add(digit)\n                boxes[box].add(digit)\n        return True\n",
+   "blanks": [
+    {
+     "answer": "defaultdict(set)",
+     "nudge": "same kind of container, keyed by box"
+    },
+    {
+     "answer": "continue",
+     "nudge": "skip to the next cell"
+    },
+    {
+     "answer": "(r // 3, c // 3)",
+     "nudge": "which 3×3 box, as a tuple"
+    },
+    {
+     "answer": "digit in rows[r] or digit in cols[c] or digit in boxes[box]",
+     "nudge": "seen in the row, column or box?"
+    }
+   ]
+  },
+  "hints": [
+   "This is “have I seen this before?” asked three times per cell: in its row, its column and its box.",
+   "Keep one set per row, column and box. The box of a cell is identified by (row // 3, column // 3).",
+   "```\nfor each cell (r, c):\n    skip it if empty\n    if the digit is in rows[r], cols[c] or boxes[(r//3, c//3)]: return False\n    add it to all three\nreturn True\n```\nUse `defaultdict(set)` for the three collections.",
+   "Read the comments from top to bottom. Then close this hint and write it again from memory.\n\n```python\nfrom collections import defaultdict\n\n\nclass Solution:\n    def isValidSudoku(self, board: list[list[str]]) -> bool:\n        rows = defaultdict(set)  # row number -> digits seen there\n        cols = defaultdict(set)\n        boxes = defaultdict(set)  # key is a tuple (0-2, 0-2)\n        for r in range(9):\n            for c in range(9):\n                digit = board[r][c]\n                if digit == \".\":\n                    continue\n                box = (r // 3, c // 3)\n                if digit in rows[r] or digit in cols[c] or digit in boxes[box]:\n                    return False\n                rows[r].add(digit)\n                cols[c].add(digit)\n                boxes[box].add(digit)\n        return True\n```"
+  ],
+  "solutions": {
+   "bruteForce": "class Solution:\n    def isValidSudoku(self, board: list[list[str]]) -> bool:\n        for r in range(9):\n            for c in range(9):\n                if board[r][c] == \".\":\n                    continue\n                for i in range(9):\n                    for j in range(9):\n                        same_unit = i == r or j == c or (i // 3 == r // 3 and j // 3 == c // 3)\n                        if (i, j) != (r, c) and same_unit and board[i][j] == board[r][c]:\n                            return False\n        return True\n",
+   "bruteForceNote": "Compares each cell with the whole board. It passes on 9×9, but repeats a lot of work.",
+   "optimal": "from collections import defaultdict\n\n\nclass Solution:\n    def isValidSudoku(self, board: list[list[str]]) -> bool:\n        rows = defaultdict(set)  # row number -> digits seen there\n        cols = defaultdict(set)\n        boxes = defaultdict(set)  # key is a tuple (0-2, 0-2)\n        for r in range(9):\n            for c in range(9):\n                digit = board[r][c]\n                if digit == \".\":\n                    continue\n                box = (r // 3, c // 3)\n                if digit in rows[r] or digit in cols[c] or digit in boxes[box]:\n                    return False\n                rows[r].add(digit)\n                cols[c].add(digit)\n                boxes[box].add(digit)\n        return True\n",
+   "comparison": "A tuple key names each box without any index formula, and `defaultdict(set)` avoids building 27 sets by hand."
+  },
+  "complexity": {
+   "time": "O(1)",
+   "space": "O(1)",
+   "rationale": "The board always has 81 cells. For an n×n board it would be O(n²) time and space.",
+   "distractors": [
+    {
+     "time": "O(9!)",
+     "space": "O(1)"
+    },
+    {
+     "time": "O(n)",
+     "space": "O(n)"
+    },
+    {
+     "time": "O(log n)",
+     "space": "O(1)"
+    }
+   ]
+  },
+  "takeaway": "Check several “no repeats” rules in one pass with one set per rule, keyed by a tuple.",
+  "tests": {
+   "spec": {
+    "kind": "function",
+    "method": "isValidSudoku",
+    "paramNames": [
+     "board"
+    ]
+   },
+   "visible": [
+    {
+     "name": "Example 1",
+     "args": [
+      [
+       [
+        "5",
+        "3",
+        ".",
+        ".",
+        "7",
+        ".",
+        ".",
+        ".",
+        "."
+       ],
+       [
+        "6",
+        ".",
+        ".",
+        "1",
+        "9",
+        "5",
+        ".",
+        ".",
+        "."
+       ],
+       [
+        ".",
+        "9",
+        "8",
+        ".",
+        ".",
+        ".",
+        ".",
+        "6",
+        "."
+       ],
+       [
+        "8",
+        ".",
+        ".",
+        ".",
+        "6",
+        ".",
+        ".",
+        ".",
+        "3"
+       ],
+       [
+        "4",
+        ".",
+        ".",
+        "8",
+        ".",
+        "3",
+        ".",
+        ".",
+        "1"
+       ],
+       [
+        "7",
+        ".",
+        ".",
+        ".",
+        "2",
+        ".",
+        ".",
+        ".",
+        "6"
+       ],
+       [
+        ".",
+        "6",
+        ".",
+        ".",
+        ".",
+        ".",
+        "2",
+        "8",
+        "."
+       ],
+       [
+        ".",
+        ".",
+        ".",
+        "4",
+        "1",
+        "9",
+        ".",
+        ".",
+        "5"
+       ],
+       [
+        ".",
+        ".",
+        ".",
+        ".",
+        "8",
+        ".",
+        ".",
+        "7",
+        "9"
+       ]
+      ]
+     ],
+     "expected": true
+    },
+    {
+     "name": "Example 2",
+     "args": [
+      [
+       [
+        "8",
+        "3",
+        ".",
+        ".",
+        "7",
+        ".",
+        ".",
+        ".",
+        "."
+       ],
+       [
+        "6",
+        ".",
+        ".",
+        "1",
+        "9",
+        "5",
+        ".",
+        ".",
+        "."
+       ],
+       [
+        ".",
+        "9",
+        "8",
+        ".",
+        ".",
+        ".",
+        ".",
+        "6",
+        "."
+       ],
+       [
+        "8",
+        ".",
+        ".",
+        ".",
+        "6",
+        ".",
+        ".",
+        ".",
+        "3"
+       ],
+       [
+        "4",
+        ".",
+        ".",
+        "8",
+        ".",
+        "3",
+        ".",
+        ".",
+        "1"
+       ],
+       [
+        "7",
+        ".",
+        ".",
+        ".",
+        "2",
+        ".",
+        ".",
+        ".",
+        "6"
+       ],
+       [
+        ".",
+        "6",
+        ".",
+        ".",
+        ".",
+        ".",
+        "2",
+        "8",
+        "."
+       ],
+       [
+        ".",
+        ".",
+        ".",
+        "4",
+        "1",
+        "9",
+        ".",
+        ".",
+        "5"
+       ],
+       [
+        ".",
+        ".",
+        ".",
+        ".",
+        "8",
+        ".",
+        ".",
+        "7",
+        "9"
+       ]
+      ]
+     ],
+     "expected": false
+    }
+   ],
+   "hidden": [
+    {
+     "name": "empty board",
+     "hidden": true,
+     "argsExpr": "[[['.'] * 9 for _ in range(9)]]",
+     "expected": true
+    },
+    {
+     "name": "repeat in a row only",
+     "hidden": true,
+     "argsExpr": "[[list('5...5....')] + [['.'] * 9 for _ in range(8)]]",
+     "expected": false
+    },
+    {
+     "name": "repeat in a column only",
+     "hidden": true,
+     "argsExpr": "[[list('4........') if r in (0, 8) else ['.'] * 9 for r in range(9)]]",
+     "expected": false
+    },
+    {
+     "name": "repeat in a box only",
+     "hidden": true,
+     "argsExpr": "[[list('2........'), list('.........'), list('..2......')] + [['.'] * 9 for _ in range(6)]]",
+     "expected": false
+    },
+    {
+     "name": "full valid grid",
+     "hidden": true,
+     "argsExpr": "[[[str((r * 3 + r // 3 + c) % 9 + 1) for c in range(9)] for r in range(9)]]",
+     "expected": true
+    },
+    {
+     "name": "last cell breaks it",
+     "hidden": true,
+     "argsExpr": "[[list('........1')] + [['.'] * 9 for _ in range(7)] + [list('........1')]]",
+     "expected": false
+    }
+   ]
+  }
+ },
+ {
+  "day": 8,
+  "id": 271,
+  "slug": "encode-and-decode-strings",
+  "title": "Encode and Decode Strings",
+  "difficulty": "Medium",
+  "category": "Arrays & Hashing",
+  "leetcodeURL": "https://leetcode.com/problems/encode-and-decode-strings/",
+  "premium": true,
+  "prerequisites": [
+   "Primer 2: Strings"
+  ],
+  "estimatedMinutes": 30,
+  "pythonConcepts": {
+   "badge": "str.join & slicing",
+   "toolOfTheDay": "Slicing `s[a:b]` copies characters from a up to but not including b. `s.index(\"#\", i)` finds the next `#` at or after i. Build long strings by collecting parts in a list and calling `\"\".join(parts)`, because `+=` in a loop may copy the string each time.",
+   "warmupCode": "s = \"3#cat\"\nj = s.index(\"#\")\nsize = int(s[:j])\nprint(s[j + 1 : j + 1 + size])\nprint(\"\".join([\"a\", \"b\"]))\n",
+   "expectedWarmupOutput": "cat\nab\n",
+   "cStyleComparison": "`s[a:b]` replaces Swift's `String.Index` arithmetic. `int(\"3\")` is `Int(\"3\")!`: it raises an error on bad input rather than returning nil."
+  },
+  "statement": {
+   "description": "Write a class `Codec` with two methods. `encode(strs)` packs a list of strings into one string. `decode(s)` turns that string back into the original list. The strings may contain *any* characters, including whatever separator you pick.",
+   "constraints": [
+    "0 ≤ len(strs) ≤ 200",
+    "0 ≤ len(string) ≤ 200",
+    "Any characters are possible",
+    "decode runs on a new object, so nothing can be remembered between calls"
+   ],
+   "examples": [
+    {
+     "input": "strs = ['red', 'blue']",
+     "output": "['red', 'blue']",
+     "explanation": "Packed as 3#red4#blue."
+    },
+    {
+     "input": "strs = ['a#b', '12#']",
+     "output": "['a#b', '12#']",
+     "explanation": "The marker may appear inside the text."
+    },
+    {
+     "input": "strs = ['']",
+     "output": "['']",
+     "explanation": "One empty string is different from no strings."
+    }
+   ],
+   "edgeCaseQuiz": {
+    "question": "Why is `\",\".join(strs)` not good enough?",
+    "choices": [
+     "A string may itself contain a comma",
+     "join only works on numbers",
+     "join is too slow"
+    ],
+    "answer": 0,
+    "rationale": "`[\"a,b\"]` and `[\"a\", \"b\"]` would look identical. Writing each length first avoids guessing."
+   }
+  },
+  "visualizer": {
+   "title": "Reading by length",
+   "frames": [
+    {
+     "caption": "encode writes each length, a #, then the text itself.",
+     "panels": [
+      {
+       "type": "array",
+       "title": "strs",
+       "values": [
+        "red",
+        "a#b"
+       ]
+      },
+      {
+       "type": "array",
+       "title": "encoded",
+       "values": [
+        "3",
+        "#",
+        "r",
+        "e",
+        "d",
+        "3",
+        "#",
+        "a",
+        "#",
+        "b"
+       ]
+      }
+     ]
+    },
+    {
+     "caption": "Read the digits before the #: the next string has 3 characters.",
+     "panels": [
+      {
+       "type": "array",
+       "title": "encoded",
+       "values": [
+        "3",
+        "#",
+        "r",
+        "e",
+        "d",
+        "3",
+        "#",
+        "a",
+        "#",
+        "b"
+       ],
+       "active": [
+        0,
+        1
+       ],
+       "pointers": [
+        {
+         "name": "i",
+         "index": 0
+        },
+        {
+         "name": "j",
+         "index": 1
+        }
+       ]
+      },
+      {
+       "type": "array",
+       "title": "result",
+       "values": []
+      }
+     ]
+    },
+    {
+     "caption": "Take exactly 3 characters: \"red\".",
+     "panels": [
+      {
+       "type": "array",
+       "title": "encoded",
+       "values": [
+        "3",
+        "#",
+        "r",
+        "e",
+        "d",
+        "3",
+        "#",
+        "a",
+        "#",
+        "b"
+       ],
+       "window": [
+        2,
+        4
+       ]
+      },
+      {
+       "type": "array",
+       "title": "result",
+       "values": [
+        "red"
+       ],
+       "active": [
+        0
+       ]
+      }
+     ]
+    },
+    {
+     "caption": "Read the digits before the #: the next string has 3 characters.",
+     "panels": [
+      {
+       "type": "array",
+       "title": "encoded",
+       "values": [
+        "3",
+        "#",
+        "r",
+        "e",
+        "d",
+        "3",
+        "#",
+        "a",
+        "#",
+        "b"
+       ],
+       "active": [
+        5,
+        6
+       ],
+       "done": [
+        0,
+        1,
+        2,
+        3,
+        4
+       ],
+       "pointers": [
+        {
+         "name": "i",
+         "index": 5
+        },
+        {
+         "name": "j",
+         "index": 6
+        }
+       ]
+      },
+      {
+       "type": "array",
+       "title": "result",
+       "values": [
+        "red"
+       ]
+      }
+     ]
+    },
+    {
+     "caption": "Take exactly 3 characters: \"a#b\". The # inside it is never treated as a marker.",
+     "panels": [
+      {
+       "type": "array",
+       "title": "encoded",
+       "values": [
+        "3",
+        "#",
+        "r",
+        "e",
+        "d",
+        "3",
+        "#",
+        "a",
+        "#",
+        "b"
+       ],
+       "window": [
+        7,
+        9
+       ],
+       "done": [
+        0,
+        1,
+        2,
+        3,
+        4
+       ]
+      },
+      {
+       "type": "array",
+       "title": "result",
+       "values": [
+        "red",
+        "a#b"
+       ],
+       "active": [
+        1
+       ]
+      }
+     ]
+    },
+    {
+     "caption": "i reached the end, so decoding is finished.",
+     "panels": [
+      {
+       "type": "array",
+       "title": "encoded",
+       "values": [
+        "3",
+        "#",
+        "r",
+        "e",
+        "d",
+        "3",
+        "#",
+        "a",
+        "#",
+        "b"
+       ],
+       "done": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9
+       ]
+      },
+      {
+       "type": "array",
+       "title": "result",
+       "values": [
+        "red",
+        "a#b"
+       ],
+       "done": [
+        0,
+        1
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  "starterCode": {
+   "independent": "class Codec:\n    def encode(self, strs: list[str]) -> str:\n        pass\n\n    def decode(self, s: str) -> list[str]:\n        pass\n",
+   "guided": "class Codec:\n    def encode(self, strs: list[str]) -> str:\n        return \"\".join(____ for s in strs)  # length, then #, then the text\n\n    def decode(self, s: str) -> list[str]:\n        result, i = [], 0\n        while i < len(s):\n            j = ____  # the next # at or after i\n            size = ____  # the digits before #, as a number\n            start = j + 1\n            result.append(____)  # exactly size characters\n            i = ____  # jump to the next length\n        return result\n",
+   "blanks": [
+    {
+     "answer": "f\"{len(s)}#{s}\"",
+     "nudge": "length, then #, then the text"
+    },
+    {
+     "answer": "s.index(\"#\", i)",
+     "nudge": "the next # at or after i"
+    },
+    {
+     "answer": "int(s[i:j])",
+     "nudge": "the digits before #, as a number"
+    },
+    {
+     "answer": "s[start:start + size]",
+     "nudge": "exactly size characters"
+    },
+    {
+     "answer": "start + size",
+     "nudge": "jump to the next length"
+    }
+   ]
+  },
+  "hints": [
+   "No separator is safe by itself. What could you write in front of each string so the reader knows exactly how far to go?",
+   "Prefix every string with its length and a marker, such as `5#hello`. The decoder reads the number, jumps past the marker and takes that many characters.",
+   "```\nencode: join  length + \"#\" + text  for every string\ndecode: i = 0; while i is inside s:\n    j = position of \"#\" from i\n    size = number between i and j\n    take size characters after j\n    move i past them\n```\nUse an f-string `f\"{len(s)}#{s}\"` and `s.index(\"#\", i)`.",
+   "Read the comments from top to bottom. Then close this hint and write it again from memory.\n\n```python\nclass Codec:\n    def encode(self, strs: list[str]) -> str:\n        return \"\".join(f\"{len(s)}#{s}\" for s in strs)  # e.g. \"2#hi0#\"\n\n    def decode(self, s: str) -> list[str]:\n        result, i = [], 0\n        while i < len(s):\n            j = s.index(\"#\", i)  # the first # always ends the number\n            size = int(s[i:j])\n            start = j + 1\n            result.append(s[start:start + size])\n            i = start + size\n        return result\n```"
+  ],
+  "solutions": {
+   "bruteForce": "class Codec:\n    def encode(self, strs: list[str]) -> str:\n        return \",\".join(\" \".join(str(ord(ch)) for ch in s) + \"!\" for s in strs)\n\n    def decode(self, s: str) -> list[str]:\n        if not s:\n            return []\n        return [\"\".join(chr(int(code)) for code in part[:-1].split()) for part in s.split(\",\")]\n",
+   "bruteForceNote": "Turns every character into its number. It is correct, but the result is several times longer than the input.",
+   "optimal": "class Codec:\n    def encode(self, strs: list[str]) -> str:\n        return \"\".join(f\"{len(s)}#{s}\" for s in strs)  # e.g. \"2#hi0#\"\n\n    def decode(self, s: str) -> list[str]:\n        result, i = [], 0\n        while i < len(s):\n            j = s.index(\"#\", i)  # the first # always ends the number\n            size = int(s[i:j])\n            start = j + 1\n            result.append(s[start:start + size])\n            i = start + size\n        return result\n",
+   "comparison": "A generator inside `\"\".join(...)` builds the output in one expression. A `#` inside the text is harmless because the decoder jumps over the text by length and never searches inside it."
+  },
+  "complexity": {
+   "time": "O(n)",
+   "space": "O(n)",
+   "rationale": "n is the total number of characters. Each is written once and read once.",
+   "distractors": [
+    {
+     "time": "O(n²)",
+     "space": "O(1)"
+    },
+    {
+     "time": "O(n log n)",
+     "space": "O(n)"
+    },
+    {
+     "time": "O(1)",
+     "space": "O(n)"
+    }
+   ]
+  },
+  "takeaway": "Packing arbitrary data? Write the length first, so no separator can be confused with content.",
+  "tests": {
+   "spec": {
+    "kind": "roundtrip",
+    "className": "Codec",
+    "encode": "encode",
+    "decode": "decode",
+    "paramNames": [
+     "strs"
+    ]
+   },
+   "visible": [
+    {
+     "name": "Example 1",
+     "args": [
+      [
+       "red",
+       "blue"
+      ]
+     ],
+     "expected": [
+      "red",
+      "blue"
+     ]
+    },
+    {
+     "name": "Example 2",
+     "args": [
+      [
+       "a#b",
+       "12#"
+      ]
+     ],
+     "expected": [
+      "a#b",
+      "12#"
+     ]
+    },
+    {
+     "name": "Example 3",
+     "args": [
+      [
+       ""
+      ]
+     ],
+     "expected": [
+      ""
+     ]
+    }
+   ],
+   "hidden": [
+    {
+     "name": "empty list",
+     "hidden": true,
+     "args": [
+      []
+     ],
+     "expected": []
+    },
+    {
+     "name": "several empties",
+     "hidden": true,
+     "args": [
+      [
+       "",
+       "",
+       ""
+      ]
+     ],
+     "expected": [
+      "",
+      "",
+      ""
+     ]
+    },
+    {
+     "name": "looks like the format",
+     "hidden": true,
+     "args": [
+      [
+       "4#abcd",
+       "0#"
+      ]
+     ],
+     "expected": [
+      "4#abcd",
+      "0#"
+     ]
+    },
+    {
+     "name": "spaces and newlines",
+     "hidden": true,
+     "args": [
+      [
+       " ",
+       "\n",
+       "a b"
+      ]
+     ],
+     "expected": [
+      " ",
+      "\n",
+      "a b"
+     ]
+    },
+    {
+     "name": "accents and emoji",
+     "hidden": true,
+     "args": [
+      [
+       "niño",
+       "日本",
+       "🙂"
+      ]
+     ],
+     "expected": [
+      "niño",
+      "日本",
+      "🙂"
+     ]
+    },
+    {
+     "name": "digits",
+     "hidden": true,
+     "args": [
+      [
+       "1",
+       "22",
+       "333"
+      ]
+     ],
+     "expected": [
+      "1",
+      "22",
+      "333"
+     ]
+    },
+    {
+     "name": "large input",
+     "hidden": true,
+     "argsExpr": "[['x' * 200 for _ in range(200)]]",
+     "expectedHash": "5de2ca84a3cab780b850144887883496c12203617b25bfe9c149657545d73061",
+     "expectedPreview": "['xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx', 'xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx … (40800 characters)"
+    }
+   ]
+  }
+ },
+ {
+  "day": 9,
+  "id": 128,
+  "slug": "longest-consecutive-sequence",
+  "title": "Longest Consecutive Sequence",
+  "difficulty": "Medium",
+  "category": "Arrays & Hashing",
+  "leetcodeURL": "https://leetcode.com/problems/longest-consecutive-sequence/",
+  "premium": false,
+  "prerequisites": [
+   "217"
+  ],
+  "estimatedMinutes": 30,
+  "pythonConcepts": {
+   "badge": "set(iterable)",
+   "toolOfTheDay": "`set(nums)` builds a set from any iterable and drops duplicates in one step. `max(a, b)` returns the larger value. You can loop over a set, but the order is not guaranteed.",
+   "warmupCode": "numbers = set([4, 4, 5])\nprint(len(numbers))\nbest = 0\nbest = max(best, len(numbers))\nprint(best, 6 not in numbers)\n",
+   "expectedWarmupOutput": "2\n2 True\n",
+   "cStyleComparison": "`Set(nums)` in Swift. `x not in s` reads like English and replaces `!s.contains(x)`."
+  },
+  "statement": {
+   "description": "Given an unsorted list `nums`, return the length of the longest run of consecutive integers (such as 4, 5, 6) that can be formed from its values. Their positions in the list do not matter. Aim for O(n).",
+   "constraints": [
+    "0 ≤ len(nums) ≤ 100,000",
+    "Values may be negative and may repeat"
+   ],
+   "examples": [
+    {
+     "input": "nums = [10, 4, 20, 1, 3, 2]",
+     "output": "4",
+     "explanation": "1, 2, 3, 4."
+    },
+    {
+     "input": "nums = []",
+     "output": "0",
+     "explanation": "No numbers, no run."
+    },
+    {
+     "input": "nums = [1, 2, 2, 3]",
+     "output": "3",
+     "explanation": "The duplicate does not count twice."
+    }
+   ],
+   "edgeCaseQuiz": {
+    "question": "What is the answer for `[1, 2, 2, 3]`?",
+    "choices": [
+     "2, because the duplicate breaks the run",
+     "4, because there are four numbers",
+     "3, because duplicates do not extend a run"
+    ],
+    "answer": 2,
+    "rationale": "A run is made of different values. Putting the numbers in a set removes the duplicate automatically."
+   }
+  },
+  "visualizer": {
+   "title": "Counting only from run starts",
+   "frames": [
+    {
+     "caption": "Put the numbers in a set (shown sorted here only so it is easier to read).",
+     "panels": [
+      {
+       "type": "array",
+       "title": "nums",
+       "values": [
+        "10",
+        "4",
+        "1",
+        "3",
+        "2"
+       ]
+      },
+      {
+       "type": "set",
+       "title": "numbers",
+       "entries": [
+        {
+         "key": "1"
+        },
+        {
+         "key": "2"
+        },
+        {
+         "key": "3"
+        },
+        {
+         "key": "4"
+        },
+        {
+         "key": "10"
+        }
+       ]
+      },
+      {
+       "type": "vars",
+       "title": "Variables",
+       "entries": [
+        {
+         "key": "best",
+         "value": "0"
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "caption": "9 is missing, so a run starts at 10.",
+     "panels": [
+      {
+       "type": "array",
+       "title": "nums",
+       "values": [
+        "10",
+        "4",
+        "1",
+        "3",
+        "2"
+       ],
+       "active": [
+        0
+       ],
+       "pointers": [
+        {
+         "name": "n",
+         "index": 0
+        }
+       ]
+      },
+      {
+       "type": "set",
+       "title": "numbers",
+       "entries": [
+        {
+         "key": "1"
+        },
+        {
+         "key": "2"
+        },
+        {
+         "key": "3"
+        },
+        {
+         "key": "4"
+        },
+        {
+         "key": "10"
+        }
+       ],
+       "activeKey": "10"
+      },
+      {
+       "type": "vars",
+       "title": "Variables",
+       "entries": [
+        {
+         "key": "best",
+         "value": "0"
+        },
+        {
+         "key": "length",
+         "value": "1"
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "caption": "11 is missing, so this run has length 1. Best is 1.",
+     "panels": [
+      {
+       "type": "array",
+       "title": "nums",
+       "values": [
+        "10",
+        "4",
+        "1",
+        "3",
+        "2"
+       ],
+       "pointers": [
+        {
+         "name": "n",
+         "index": 0
+        }
+       ]
+      },
+      {
+       "type": "set",
+       "title": "numbers",
+       "entries": [
+        {
+         "key": "1"
+        },
+        {
+         "key": "2"
+        },
+        {
+         "key": "3"
+        },
+        {
+         "key": "4"
+        },
+        {
+         "key": "10"
+        }
+       ]
+      },
+      {
+       "type": "vars",
+       "title": "Variables",
+       "entries": [
+        {
+         "key": "best",
+         "value": "1"
+        },
+        {
+         "key": "length",
+         "value": "1"
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "caption": "3 exists, so 4 is in the middle of a run. Skip it, because the run is counted from its start.",
+     "panels": [
+      {
+       "type": "array",
+       "title": "nums",
+       "values": [
+        "10",
+        "4",
+        "1",
+        "3",
+        "2"
+       ],
+       "active": [
+        1
+       ],
+       "pointers": [
+        {
+         "name": "n",
+         "index": 1
+        }
+       ]
+      },
+      {
+       "type": "set",
+       "title": "numbers",
+       "entries": [
+        {
+         "key": "1"
+        },
+        {
+         "key": "2"
+        },
+        {
+         "key": "3"
+        },
+        {
+         "key": "4"
+        },
+        {
+         "key": "10"
+        }
+       ],
+       "activeKey": "3"
+      },
+      {
+       "type": "vars",
+       "title": "Variables",
+       "entries": [
+        {
+         "key": "best",
+         "value": "1"
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "caption": "0 is missing, so a run starts at 1.",
+     "panels": [
+      {
+       "type": "array",
+       "title": "nums",
+       "values": [
+        "10",
+        "4",
+        "1",
+        "3",
+        "2"
+       ],
+       "active": [
+        2
+       ],
+       "pointers": [
+        {
+         "name": "n",
+         "index": 2
+        }
+       ]
+      },
+      {
+       "type": "set",
+       "title": "numbers",
+       "entries": [
+        {
+         "key": "1"
+        },
+        {
+         "key": "2"
+        },
+        {
+         "key": "3"
+        },
+        {
+         "key": "4"
+        },
+        {
+         "key": "10"
+        }
+       ],
+       "activeKey": "1"
+      },
+      {
+       "type": "vars",
+       "title": "Variables",
+       "entries": [
+        {
+         "key": "best",
+         "value": "1"
+        },
+        {
+         "key": "length",
+         "value": "1"
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "caption": "2 is in the set, so the run grows to 2.",
+     "panels": [
+      {
+       "type": "array",
+       "title": "nums",
+       "values": [
+        "10",
+        "4",
+        "1",
+        "3",
+        "2"
+       ],
+       "active": [
+        2
+       ],
+       "pointers": [
+        {
+         "name": "n",
+         "index": 2
+        }
+       ]
+      },
+      {
+       "type": "set",
+       "title": "numbers",
+       "entries": [
+        {
+         "key": "1"
+        },
+        {
+         "key": "2"
+        },
+        {
+         "key": "3"
+        },
+        {
+         "key": "4"
+        },
+        {
+         "key": "10"
+        }
+       ],
+       "activeKey": "2"
+      },
+      {
+       "type": "vars",
+       "title": "Variables",
+       "entries": [
+        {
+         "key": "best",
+         "value": "1"
+        },
+        {
+         "key": "length",
+         "value": "2"
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "caption": "3 is in the set, so the run grows to 3.",
+     "panels": [
+      {
+       "type": "array",
+       "title": "nums",
+       "values": [
+        "10",
+        "4",
+        "1",
+        "3",
+        "2"
+       ],
+       "active": [
+        2
+       ],
+       "pointers": [
+        {
+         "name": "n",
+         "index": 2
+        }
+       ]
+      },
+      {
+       "type": "set",
+       "title": "numbers",
+       "entries": [
+        {
+         "key": "1"
+        },
+        {
+         "key": "2"
+        },
+        {
+         "key": "3"
+        },
+        {
+         "key": "4"
+        },
+        {
+         "key": "10"
+        }
+       ],
+       "activeKey": "3"
+      },
+      {
+       "type": "vars",
+       "title": "Variables",
+       "entries": [
+        {
+         "key": "best",
+         "value": "1"
+        },
+        {
+         "key": "length",
+         "value": "3"
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "caption": "4 is in the set, so the run grows to 4.",
+     "panels": [
+      {
+       "type": "array",
+       "title": "nums",
+       "values": [
+        "10",
+        "4",
+        "1",
+        "3",
+        "2"
+       ],
+       "active": [
+        2
+       ],
+       "pointers": [
+        {
+         "name": "n",
+         "index": 2
+        }
+       ]
+      },
+      {
+       "type": "set",
+       "title": "numbers",
+       "entries": [
+        {
+         "key": "1"
+        },
+        {
+         "key": "2"
+        },
+        {
+         "key": "3"
+        },
+        {
+         "key": "4"
+        },
+        {
+         "key": "10"
+        }
+       ],
+       "activeKey": "4"
+      },
+      {
+       "type": "vars",
+       "title": "Variables",
+       "entries": [
+        {
+         "key": "best",
+         "value": "1"
+        },
+        {
+         "key": "length",
+         "value": "4"
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "caption": "5 is missing, so this run has length 4. Best is 4.",
+     "panels": [
+      {
+       "type": "array",
+       "title": "nums",
+       "values": [
+        "10",
+        "4",
+        "1",
+        "3",
+        "2"
+       ],
+       "pointers": [
+        {
+         "name": "n",
+         "index": 2
+        }
+       ]
+      },
+      {
+       "type": "set",
+       "title": "numbers",
+       "entries": [
+        {
+         "key": "1"
+        },
+        {
+         "key": "2"
+        },
+        {
+         "key": "3"
+        },
+        {
+         "key": "4"
+        },
+        {
+         "key": "10"
+        }
+       ]
+      },
+      {
+       "type": "vars",
+       "title": "Variables",
+       "entries": [
+        {
+         "key": "best",
+         "value": "4"
+        },
+        {
+         "key": "length",
+         "value": "4"
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "caption": "2 exists, so 3 is in the middle of a run. Skip it, because the run is counted from its start.",
+     "panels": [
+      {
+       "type": "array",
+       "title": "nums",
+       "values": [
+        "10",
+        "4",
+        "1",
+        "3",
+        "2"
+       ],
+       "active": [
+        3
+       ],
+       "pointers": [
+        {
+         "name": "n",
+         "index": 3
+        }
+       ]
+      },
+      {
+       "type": "set",
+       "title": "numbers",
+       "entries": [
+        {
+         "key": "1"
+        },
+        {
+         "key": "2"
+        },
+        {
+         "key": "3"
+        },
+        {
+         "key": "4"
+        },
+        {
+         "key": "10"
+        }
+       ],
+       "activeKey": "2"
+      },
+      {
+       "type": "vars",
+       "title": "Variables",
+       "entries": [
+        {
+         "key": "best",
+         "value": "4"
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "caption": "1 exists, so 2 is in the middle of a run. Skip it, because the run is counted from its start.",
+     "panels": [
+      {
+       "type": "array",
+       "title": "nums",
+       "values": [
+        "10",
+        "4",
+        "1",
+        "3",
+        "2"
+       ],
+       "active": [
+        4
+       ],
+       "pointers": [
+        {
+         "name": "n",
+         "index": 4
+        }
+       ]
+      },
+      {
+       "type": "set",
+       "title": "numbers",
+       "entries": [
+        {
+         "key": "1"
+        },
+        {
+         "key": "2"
+        },
+        {
+         "key": "3"
+        },
+        {
+         "key": "4"
+        },
+        {
+         "key": "10"
+        }
+       ],
+       "activeKey": "1"
+      },
+      {
+       "type": "vars",
+       "title": "Variables",
+       "entries": [
+        {
+         "key": "best",
+         "value": "4"
+        }
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  "starterCode": {
+   "independent": "class Solution:\n    def longestConsecutive(self, nums: list[int]) -> int:\n        pass\n",
+   "guided": "class Solution:\n    def longestConsecutive(self, nums: list[int]) -> int:\n        numbers = ____  # unique values with O(1) lookup\n        best = 0\n        for n in numbers:  # the set, so duplicates are visited once\n            if ____:  # does a run start at n?\n                length = 1\n                while ____:  # is the next number present?\n                    length += 1\n                best = ____  # keep the longer run\n        return best  # stays 0 for an empty list\n",
+   "blanks": [
+    {
+     "answer": "set(nums)",
+     "nudge": "unique values with O(1) lookup"
+    },
+    {
+     "answer": "n - 1 not in numbers",
+     "nudge": "does a run start at n?"
+    },
+    {
+     "answer": "n + length in numbers",
+     "nudge": "is the next number present?"
+    },
+    {
+     "answer": "max(best, length)",
+     "nudge": "keep the longer run"
+    }
+   ]
+  },
+  "hints": [
+   "Sorting would work but costs O(n log n). With a set you can ask “is x + 1 here?” instantly. The trick is to not count the same run many times.",
+   "Only start counting at the beginning of a run: a number n where n - 1 is missing. From there, step upwards while the next number exists.",
+   "```\nnumbers = set of nums\nfor n in numbers:\n    if n - 1 is missing:          # n starts a run\n        length = 1\n        while n + length exists: length += 1\n        best = max(best, length)\n```\nLoop over the set, not the list, so duplicates are not repeated.",
+   "Read the comments from top to bottom. Then close this hint and write it again from memory.\n\n```python\nclass Solution:\n    def longestConsecutive(self, nums: list[int]) -> int:\n        numbers = set(nums)\n        best = 0\n        for n in numbers:  # the set, so duplicates are visited once\n            if n - 1 not in numbers:\n                length = 1\n                while n + length in numbers:\n                    length += 1\n                best = max(best, length)\n        return best  # stays 0 for an empty list\n```"
+  ],
+  "solutions": {
+   "bruteForce": "class Solution:\n    def longestConsecutive(self, nums: list[int]) -> int:\n        best = 0\n        for n in nums:\n            length = 1\n            while n + length in nums:\n                length += 1\n            best = max(best, length)\n        return best\n",
+   "bruteForceNote": "`in` on a list is a scan, and every member of a run recounts it.",
+   "optimal": "class Solution:\n    def longestConsecutive(self, nums: list[int]) -> int:\n        numbers = set(nums)\n        best = 0\n        for n in numbers:  # the set, so duplicates are visited once\n            if n - 1 not in numbers:\n                length = 1\n                while n + length in numbers:\n                    length += 1\n                best = max(best, length)\n        return best  # stays 0 for an empty list\n",
+   "comparison": "The nested `while` looks quadratic but is not: it only runs from the start of a run, so each number is stepped over once in total."
+  },
+  "complexity": {
+   "time": "O(n)",
+   "space": "O(n)",
+   "rationale": "Every number is visited once by the for loop and at most once by the while loop. The set stores up to n values.",
+   "distractors": [
+    {
+     "time": "O(n log n)",
+     "space": "O(1)"
+    },
+    {
+     "time": "O(n²)",
+     "space": "O(n)"
+    },
+    {
+     "time": "O(n)",
+     "space": "O(1)"
+    }
+   ]
+  },
+  "takeaway": "Consecutive values without sorting: put them in a set and count only from run starts.",
+  "tests": {
+   "spec": {
+    "kind": "function",
+    "method": "longestConsecutive",
+    "paramNames": [
+     "nums"
+    ]
+   },
+   "visible": [
+    {
+     "name": "Example 1",
+     "args": [
+      [
+       10,
+       4,
+       20,
+       1,
+       3,
+       2
+      ]
+     ],
+     "expected": 4
+    },
+    {
+     "name": "Example 2",
+     "args": [
+      []
+     ],
+     "expected": 0
+    },
+    {
+     "name": "Example 3",
+     "args": [
+      [
+       1,
+       2,
+       2,
+       3
+      ]
+     ],
+     "expected": 3
+    }
+   ],
+   "hidden": [
+    {
+     "name": "single",
+     "hidden": true,
+     "args": [
+      [
+       7
+      ]
+     ],
+     "expected": 1
+    },
+    {
+     "name": "no neighbours",
+     "hidden": true,
+     "args": [
+      [
+       10,
+       20,
+       30
+      ]
+     ],
+     "expected": 1
+    },
+    {
+     "name": "crossing zero",
+     "hidden": true,
+     "args": [
+      [
+       0,
+       -1,
+       1,
+       -2
+      ]
+     ],
+     "expected": 4
+    },
+    {
+     "name": "two runs",
+     "hidden": true,
+     "args": [
+      [
+       1,
+       2,
+       3,
+       10,
+       11,
+       12,
+       13
+      ]
+     ],
+     "expected": 4
+    },
+    {
+     "name": "all equal",
+     "hidden": true,
+     "args": [
+      [
+       5,
+       5,
+       5
+      ]
+     ],
+     "expected": 1
+    },
+    {
+     "name": "one long run",
+     "hidden": true,
+     "argsExpr": "[list(range(50000, 0, -1))]",
+     "expected": 50000
+    }
+   ]
+  }
+ }
+]

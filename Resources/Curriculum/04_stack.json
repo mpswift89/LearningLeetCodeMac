@@ -1,0 +1,4673 @@
+[
+ {
+  "day": 21,
+  "id": 20,
+  "slug": "valid-parentheses",
+  "title": "Valid Parentheses",
+  "difficulty": "Easy",
+  "category": "Stack",
+  "leetcodeURL": "https://leetcode.com/problems/valid-parentheses/",
+  "premium": false,
+  "prerequisites": [
+   "217"
+  ],
+  "estimatedMinutes": 20,
+  "pythonConcepts": {
+   "badge": "list as a stack",
+   "toolOfTheDay": "A plain list is Python's stack: `append(x)` pushes, `pop()` removes and returns the last item, `stack[-1]` peeks at it. `pop()` on an empty list raises IndexError, so test `if stack:` first.",
+   "warmupCode": "stack = []\nstack.append(\"(\")\nstack.append(\"[\")\nprint(stack[-1], stack.pop(), stack)\nprint(bool([]), bool([\"(\"]))\n",
+   "expectedWarmupOutput": "[ [ ['(']\nFalse True\n",
+   "cStyleComparison": "`stack[-1]` is `stack.last!` and `stack.pop()` is `removeLast()`. An empty list counts as False, so there is no `.isEmpty`."
+  },
+  "statement": {
+   "description": "The string `s` contains only the brackets `()[]{}`. Return `True` if every opening bracket is closed by the same type of bracket and in the right order.",
+   "constraints": [
+    "1 ≤ len(s) ≤ 10,000",
+    "Only the six bracket characters"
+   ],
+   "examples": [
+    {
+     "input": "s = '{[]}'",
+     "output": "True",
+     "explanation": "The inner pair closes before the outer one."
+    },
+    {
+     "input": "s = '(]'",
+     "output": "False",
+     "explanation": "] cannot close (."
+    },
+    {
+     "input": "s = '([)]'",
+     "output": "False",
+     "explanation": "Each type balances, but the order is wrong."
+    }
+   ],
+   "edgeCaseQuiz": {
+    "question": "`s = \"((\"`: every character is a valid opener. What should be returned?",
+    "choices": [
+     "True, because nothing mismatched",
+     "False, because brackets are left open",
+     "It should raise an error"
+    ],
+    "answer": 1,
+    "rationale": "Finding no mismatch is not enough. At the end, no opener may still be waiting."
+   }
+  },
+  "visualizer": {
+   "title": "Matching with a stack",
+   "frames": [
+    {
+     "caption": "Openers wait on the stack. The newest one must be closed first.",
+     "panels": [
+      {
+       "type": "array",
+       "title": "s",
+       "values": [
+        "{",
+        "[",
+        "]",
+        "(",
+        ")"
+       ]
+      },
+      {
+       "type": "stack",
+       "title": "stack",
+       "values": []
+      }
+     ]
+    },
+    {
+     "caption": "'{' opens something, so push it.",
+     "panels": [
+      {
+       "type": "array",
+       "title": "s",
+       "values": [
+        "{",
+        "[",
+        "]",
+        "(",
+        ")"
+       ],
+       "active": [
+        0
+       ],
+       "pointers": [
+        {
+         "name": "i",
+         "index": 0
+        }
+       ]
+      },
+      {
+       "type": "stack",
+       "title": "stack",
+       "values": [
+        "{"
+       ],
+       "active": [
+        0
+       ]
+      }
+     ]
+    },
+    {
+     "caption": "'[' opens something, so push it.",
+     "panels": [
+      {
+       "type": "array",
+       "title": "s",
+       "values": [
+        "{",
+        "[",
+        "]",
+        "(",
+        ")"
+       ],
+       "active": [
+        1
+       ],
+       "done": [
+        0
+       ],
+       "pointers": [
+        {
+         "name": "i",
+         "index": 1
+        }
+       ]
+      },
+      {
+       "type": "stack",
+       "title": "stack",
+       "values": [
+        "{",
+        "["
+       ],
+       "active": [
+        1
+       ]
+      }
+     ]
+    },
+    {
+     "caption": "']' needs '[' on top, and it is there. Pop it.",
+     "panels": [
+      {
+       "type": "array",
+       "title": "s",
+       "values": [
+        "{",
+        "[",
+        "]",
+        "(",
+        ")"
+       ],
+       "active": [
+        2
+       ],
+       "done": [
+        0,
+        1
+       ],
+       "pointers": [
+        {
+         "name": "i",
+         "index": 2
+        }
+       ]
+      },
+      {
+       "type": "stack",
+       "title": "stack",
+       "values": [
+        "{",
+        "["
+       ],
+       "active": [
+        1
+       ]
+      }
+     ]
+    },
+    {
+     "caption": "'(' opens something, so push it.",
+     "panels": [
+      {
+       "type": "array",
+       "title": "s",
+       "values": [
+        "{",
+        "[",
+        "]",
+        "(",
+        ")"
+       ],
+       "active": [
+        3
+       ],
+       "done": [
+        0,
+        1,
+        2
+       ],
+       "pointers": [
+        {
+         "name": "i",
+         "index": 3
+        }
+       ]
+      },
+      {
+       "type": "stack",
+       "title": "stack",
+       "values": [
+        "{",
+        "("
+       ],
+       "active": [
+        1
+       ]
+      }
+     ]
+    },
+    {
+     "caption": "')' needs '(' on top, and it is there. Pop it.",
+     "panels": [
+      {
+       "type": "array",
+       "title": "s",
+       "values": [
+        "{",
+        "[",
+        "]",
+        "(",
+        ")"
+       ],
+       "active": [
+        4
+       ],
+       "done": [
+        0,
+        1,
+        2,
+        3
+       ],
+       "pointers": [
+        {
+         "name": "i",
+         "index": 4
+        }
+       ]
+      },
+      {
+       "type": "stack",
+       "title": "stack",
+       "values": [
+        "{",
+        "("
+       ],
+       "active": [
+        1
+       ]
+      }
+     ]
+    },
+    {
+     "caption": "The string ended but '{' is still waiting. The stack is not empty, so return False.",
+     "panels": [
+      {
+       "type": "array",
+       "title": "s",
+       "values": [
+        "{",
+        "[",
+        "]",
+        "(",
+        ")"
+       ],
+       "done": [
+        0,
+        1,
+        2,
+        3,
+        4
+       ]
+      },
+      {
+       "type": "stack",
+       "title": "stack",
+       "values": [
+        "{"
+       ],
+       "active": [
+        0
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  "starterCode": {
+   "independent": "class Solution:\n    def isValid(self, s: str) -> bool:\n        pass\n",
+   "guided": "class Solution:\n    def isValid(self, s: str) -> bool:\n        partner = ____  # dict from closer to its opener\n        stack = []\n        for ch in s:\n            if ch in partner:  # `in` on a dict checks keys, so this means \"is a closer\"\n                if ____:  # nothing open, or the wrong type on top?\n                    return False\n                stack.pop()\n            else:\n                ____  # remember the opener\n        return ____  # True only if nothing is left open\n",
+   "blanks": [
+    {
+     "answer": "{\")\": \"(\", \"]\": \"[\", \"}\": \"{\"}",
+     "nudge": "dict from closer to its opener"
+    },
+    {
+     "answer": "not stack or stack[-1] != partner[ch]",
+     "nudge": "nothing open, or the wrong type on top?"
+    },
+    {
+     "answer": "stack.append(ch)",
+     "nudge": "remember the opener"
+    },
+    {
+     "answer": "not stack",
+     "nudge": "True only if nothing is left open"
+    }
+   ]
+  },
+  "hints": [
+   "A closing bracket always belongs to the most recent bracket that is still open. Which structure hands back the most recent item?",
+   "Push openers on a stack. For each closer, the top of the stack must be its partner. At the end the stack must be empty.",
+   "```\npartner = {\")\": \"(\", \"]\": \"[\", \"}\": \"{\"}\nfor ch in s:\n    if ch is a closer:\n        if the stack is empty or its top is not the partner: return False\n        pop\n    else: push ch\nreturn whether the stack is empty\n```\n`if ch in partner` tests for a closer. `not stack` is True when it is empty.",
+   "Read the comments from top to bottom. Then close this hint and write it again from memory.\n\n```python\nclass Solution:\n    def isValid(self, s: str) -> bool:\n        partner = {\")\": \"(\", \"]\": \"[\", \"}\": \"{\"}\n        stack = []\n        for ch in s:\n            if ch in partner:  # `in` on a dict checks keys, so this means \"is a closer\"\n                if not stack or stack[-1] != partner[ch]:\n                    return False\n                stack.pop()\n            else:\n                stack.append(ch)\n        return not stack\n```"
+  ],
+  "solutions": {
+   "bruteForce": "class Solution:\n    def isValid(self, s: str) -> bool:\n        size = -1\n        while size != len(s):\n            size = len(s)\n            for pair in (\"()\", \"[]\", \"{}\"):\n                s = s.replace(pair, \"\")\n        return s == \"\"\n",
+   "bruteForceNote": "Deletes innermost pairs again and again. Deep nesting makes it O(n²).",
+   "optimal": "class Solution:\n    def isValid(self, s: str) -> bool:\n        partner = {\")\": \"(\", \"]\": \"[\", \"}\": \"{\"}\n        stack = []\n        for ch in s:\n            if ch in partner:  # `in` on a dict checks keys, so this means \"is a closer\"\n                if not stack or stack[-1] != partner[ch]:\n                    return False\n                stack.pop()\n            else:\n                stack.append(ch)\n        return not stack\n",
+   "comparison": "The dict replaces three `if` branches, and `not stack` reads better than `len(stack) == 0`."
+  },
+  "complexity": {
+   "time": "O(n)",
+   "space": "O(n)",
+   "rationale": "Each bracket is pushed and popped at most once. A string of only openers fills the stack.",
+   "distractors": [
+    {
+     "time": "O(n²)",
+     "space": "O(1)"
+    },
+    {
+     "time": "O(n)",
+     "space": "O(1)"
+    },
+    {
+     "time": "O(n log n)",
+     "space": "O(n)"
+    }
+   ]
+  },
+  "takeaway": "The most recent open item must close first: use a stack.",
+  "tests": {
+   "spec": {
+    "kind": "function",
+    "method": "isValid",
+    "paramNames": [
+     "s"
+    ]
+   },
+   "visible": [
+    {
+     "name": "Example 1",
+     "args": [
+      "{[]}"
+     ],
+     "expected": true
+    },
+    {
+     "name": "Example 2",
+     "args": [
+      "(]"
+     ],
+     "expected": false
+    },
+    {
+     "name": "Example 3",
+     "args": [
+      "([)]"
+     ],
+     "expected": false
+    }
+   ],
+   "hidden": [
+    {
+     "name": "one opener",
+     "hidden": true,
+     "args": [
+      "("
+     ],
+     "expected": false
+    },
+    {
+     "name": "one closer",
+     "hidden": true,
+     "args": [
+      "]"
+     ],
+     "expected": false
+    },
+    {
+     "name": "left open",
+     "hidden": true,
+     "args": [
+      "(("
+     ],
+     "expected": false
+    },
+    {
+     "name": "side by side",
+     "hidden": true,
+     "args": [
+      "()[]{}"
+     ],
+     "expected": true
+    },
+    {
+     "name": "closer comes first",
+     "hidden": true,
+     "args": [
+      ")("
+     ],
+     "expected": false
+    },
+    {
+     "name": "extra closer",
+     "hidden": true,
+     "args": [
+      "())"
+     ],
+     "expected": false
+    },
+    {
+     "name": "deep nesting",
+     "hidden": true,
+     "argsExpr": "['(' * 5000 + ')' * 5000]",
+     "expected": true
+    }
+   ]
+  }
+ },
+ {
+  "day": 22,
+  "id": 155,
+  "slug": "min-stack",
+  "title": "Min Stack",
+  "difficulty": "Medium",
+  "category": "Stack",
+  "leetcodeURL": "https://leetcode.com/problems/min-stack/",
+  "premium": false,
+  "prerequisites": [
+   "20",
+   "Primer 9: Classes"
+  ],
+  "estimatedMinutes": 30,
+  "pythonConcepts": {
+   "badge": "class & self",
+   "toolOfTheDay": "A class groups data with methods. `__init__` runs when you create an object and `self` is that object. Every method lists `self` first and stores data as `self.name`. Forgetting `self.` creates a local variable that disappears when the method ends.",
+   "warmupCode": "class Counter2:\n    def __init__(self):\n        self.n = 0\n    def bump(self):\n        self.n += 1\nc = Counter2()\nc.bump()\nc.bump()\nprint(c.n)\n",
+   "expectedWarmupOutput": "2\n",
+   "cStyleComparison": "`__init__` is `init`, and `self` is required everywhere, in the parameter list and on every access. There is no `new` keyword."
+  },
+  "statement": {
+   "description": "Build a stack class `MinStack` with `push(val)`, `pop()`, `top()` (read the newest value) and `getMin()` (read the smallest value currently stored). Every operation must run in O(1).",
+   "constraints": [
+    "pop, top and getMin are only called on a non-empty stack",
+    "Up to 30,000 calls",
+    "Values may repeat"
+   ],
+   "examples": [
+    {
+     "input": "MinStack()\npush(5)\npush(2)\ngetMin()\npop()\ngetMin()\ntop()",
+     "output": "[None, None, None, 2, None, 5, 5]",
+     "explanation": "After removing 2 the minimum returns to 5."
+    },
+    {
+     "input": "MinStack()\npush(2)\npush(2)\npop()\ngetMin()",
+     "output": "[None, None, None, None, 2]",
+     "explanation": "One of two equal minimums is still there."
+    }
+   ],
+   "edgeCaseQuiz": {
+    "question": "You push 2, push 2, then pop. What must getMin return?",
+    "choices": [
+     "2, because one 2 is still stored",
+     "Nothing, because the minimum was removed",
+     "Infinity"
+    ],
+    "answer": 0,
+    "rationale": "Equal minimums must be recorded separately, or the first pop erases both."
+   }
+  },
+  "visualizer": {
+   "title": "Each item remembers its minimum",
+   "frames": [
+    {
+     "caption": "Every stack item is a pair: (value, smallest value so far).",
+     "panels": [
+      {
+       "type": "stack",
+       "title": "stack",
+       "values": []
+      },
+      {
+       "type": "vars",
+       "title": "Variables",
+       "entries": [
+        {
+         "key": "getMin",
+         "value": "-"
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "caption": "Push 5. The smallest so far is 5, so store the pair (5, 5).",
+     "panels": [
+      {
+       "type": "stack",
+       "title": "stack",
+       "values": [
+        "(5, 5)"
+       ],
+       "active": [
+        0
+       ]
+      },
+      {
+       "type": "vars",
+       "title": "Variables",
+       "entries": [
+        {
+         "key": "top",
+         "value": "5"
+        },
+        {
+         "key": "getMin",
+         "value": "5"
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "caption": "Push 7. The smallest so far is 5, so store the pair (7, 5).",
+     "panels": [
+      {
+       "type": "stack",
+       "title": "stack",
+       "values": [
+        "(5, 5)",
+        "(7, 5)"
+       ],
+       "active": [
+        1
+       ]
+      },
+      {
+       "type": "vars",
+       "title": "Variables",
+       "entries": [
+        {
+         "key": "top",
+         "value": "7"
+        },
+        {
+         "key": "getMin",
+         "value": "5"
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "caption": "Push 2. The smallest so far is 2, so store the pair (2, 2).",
+     "panels": [
+      {
+       "type": "stack",
+       "title": "stack",
+       "values": [
+        "(5, 5)",
+        "(7, 5)",
+        "(2, 2)"
+       ],
+       "active": [
+        2
+       ]
+      },
+      {
+       "type": "vars",
+       "title": "Variables",
+       "entries": [
+        {
+         "key": "top",
+         "value": "2"
+        },
+        {
+         "key": "getMin",
+         "value": "2"
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "caption": "Pop removes (2, 2). The pair below already knows that the minimum is 5, so nothing is recalculated.",
+     "panels": [
+      {
+       "type": "stack",
+       "title": "stack",
+       "values": [
+        "(5, 5)",
+        "(7, 5)"
+       ],
+       "active": [
+        1
+       ]
+      },
+      {
+       "type": "vars",
+       "title": "Variables",
+       "entries": [
+        {
+         "key": "top",
+         "value": "7"
+        },
+        {
+         "key": "getMin",
+         "value": "5"
+        }
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  "starterCode": {
+   "independent": "class MinStack:\n    def __init__(self):\n        pass\n\n    def push(self, val: int) -> None:\n        pass\n\n    def pop(self) -> None:\n        pass\n\n    def top(self) -> int:\n        pass\n\n    def getMin(self) -> int:\n        pass\n",
+   "guided": "class MinStack:\n    def __init__(self):\n        self.stack = []  # pairs (value, smallest value up to here)\n\n    def push(self, val: int) -> None:\n        smallest = val\n        if self.stack:\n            smallest = ____  # compare with the minimum so far\n        self.stack.append(____)  # store both as a tuple\n\n    def pop(self) -> None:\n        ____  # removes the value and its minimum together\n\n    def top(self) -> int:\n        return self.stack[-1][0]\n\n    def getMin(self) -> int:\n        return ____  # the minimum kept in the top pair\n",
+   "blanks": [
+    {
+     "answer": "min(val, self.stack[-1][1])",
+     "nudge": "compare with the minimum so far"
+    },
+    {
+     "answer": "(val, smallest)",
+     "nudge": "store both as a tuple"
+    },
+    {
+     "answer": "self.stack.pop()",
+     "nudge": "removes the value and its minimum together"
+    },
+    {
+     "answer": "self.stack[-1][1]",
+     "nudge": "the minimum kept in the top pair"
+    }
+   ]
+  },
+  "hints": [
+   "When you pop, the minimum must go back to what it was before the push. What if every item remembered the minimum at its own time?",
+   "Store pairs: the value and the smallest value in the stack up to that point. The top pair always knows the current minimum.",
+   "```\npush(val): smallest = min(val, previous minimum if there is one)\n           append (val, smallest)\npop():     remove the last pair\ntop():     first part of the last pair\ngetMin():  second part of the last pair\n```\nTuples such as `(val, smallest)` are read with `[0]` and `[1]`.",
+   "Read the comments from top to bottom. Then close this hint and write it again from memory.\n\n```python\nclass MinStack:\n    def __init__(self):\n        self.stack = []  # pairs (value, smallest value up to here)\n\n    def push(self, val: int) -> None:\n        smallest = val\n        if self.stack:\n            smallest = min(val, self.stack[-1][1])  # [-1] is the top pair, [1] its minimum\n        self.stack.append((val, smallest))\n\n    def pop(self) -> None:\n        self.stack.pop()\n\n    def top(self) -> int:\n        return self.stack[-1][0]\n\n    def getMin(self) -> int:\n        return self.stack[-1][1]\n```"
+  ],
+  "solutions": {
+   "bruteForce": "class MinStack:\n    def __init__(self):\n        self.items = []\n\n    def push(self, val: int) -> None:\n        self.items.append(val)\n\n    def pop(self) -> None:\n        self.items.pop()\n\n    def top(self) -> int:\n        return self.items[-1]\n\n    def getMin(self) -> int:\n        return min(self.items)\n",
+   "bruteForceNote": "`min(self.items)` scans the whole stack on every call.",
+   "optimal": "class MinStack:\n    def __init__(self):\n        self.stack = []  # pairs (value, smallest value up to here)\n\n    def push(self, val: int) -> None:\n        smallest = val\n        if self.stack:\n            smallest = min(val, self.stack[-1][1])  # [-1] is the top pair, [1] its minimum\n        self.stack.append((val, smallest))\n\n    def pop(self) -> None:\n        self.stack.pop()\n\n    def top(self) -> int:\n        return self.stack[-1][0]\n\n    def getMin(self) -> int:\n        return self.stack[-1][1]\n",
+   "comparison": "Tuples let two values travel together without another class. Because each pair carries its own history, `pop` needs no repair work."
+  },
+  "complexity": {
+   "time": "O(1) per call",
+   "space": "O(n)",
+   "rationale": "Every method touches only the last item. Each stored value carries one extra number.",
+   "distractors": [
+    {
+     "time": "O(n) per call",
+     "space": "O(1)"
+    },
+    {
+     "time": "O(log n) per call",
+     "space": "O(n)"
+    },
+    {
+     "time": "O(1) per call",
+     "space": "O(1)"
+    }
+   ]
+  },
+  "takeaway": "Need an aggregate that survives pops? Store it alongside every stack item.",
+  "tests": {
+   "spec": {
+    "kind": "design",
+    "className": "MinStack"
+   },
+   "visible": [
+    {
+     "name": "Example 1",
+     "args": [
+      [
+       "MinStack",
+       "push",
+       "push",
+       "getMin",
+       "pop",
+       "getMin",
+       "top"
+      ],
+      [
+       [],
+       [
+        5
+       ],
+       [
+        2
+       ],
+       [],
+       [],
+       [],
+       []
+      ]
+     ],
+     "expected": [
+      null,
+      null,
+      null,
+      2,
+      null,
+      5,
+      5
+     ]
+    },
+    {
+     "name": "Example 2",
+     "args": [
+      [
+       "MinStack",
+       "push",
+       "push",
+       "pop",
+       "getMin"
+      ],
+      [
+       [],
+       [
+        2
+       ],
+       [
+        2
+       ],
+       [],
+       []
+      ]
+     ],
+     "expected": [
+      null,
+      null,
+      null,
+      null,
+      2
+     ]
+    }
+   ],
+   "hidden": [
+    {
+     "name": "single value",
+     "hidden": true,
+     "args": [
+      [
+       "MinStack",
+       "push",
+       "top",
+       "getMin"
+      ],
+      [
+       [],
+       [
+        -3
+       ],
+       [],
+       []
+      ]
+     ],
+     "expected": [
+      null,
+      null,
+      -3,
+      -3
+     ]
+    },
+    {
+     "name": "decreasing",
+     "hidden": true,
+     "args": [
+      [
+       "MinStack",
+       "push",
+       "push",
+       "push",
+       "getMin",
+       "pop",
+       "getMin",
+       "pop",
+       "getMin"
+      ],
+      [
+       [],
+       [
+        3
+       ],
+       [
+        2
+       ],
+       [
+        1
+       ],
+       [],
+       [],
+       [],
+       [],
+       []
+      ]
+     ],
+     "expected": [
+      null,
+      null,
+      null,
+      null,
+      1,
+      null,
+      2,
+      null,
+      3
+     ]
+    },
+    {
+     "name": "increasing",
+     "hidden": true,
+     "args": [
+      [
+       "MinStack",
+       "push",
+       "push",
+       "push",
+       "getMin",
+       "top"
+      ],
+      [
+       [],
+       [
+        1
+       ],
+       [
+        2
+       ],
+       [
+        3
+       ],
+       [],
+       []
+      ]
+     ],
+     "expected": [
+      null,
+      null,
+      null,
+      null,
+      1,
+      3
+     ]
+    },
+    {
+     "name": "empty and refill",
+     "hidden": true,
+     "args": [
+      [
+       "MinStack",
+       "push",
+       "pop",
+       "push",
+       "getMin"
+      ],
+      [
+       [],
+       [
+        1
+       ],
+       [],
+       [
+        9
+       ],
+       []
+      ]
+     ],
+     "expected": [
+      null,
+      null,
+      null,
+      null,
+      9
+     ]
+    },
+    {
+     "name": "extreme values",
+     "hidden": true,
+     "args": [
+      [
+       "MinStack",
+       "push",
+       "push",
+       "getMin",
+       "top"
+      ],
+      [
+       [],
+       [
+        2147483647
+       ],
+       [
+        -2147483648
+       ],
+       [],
+       []
+      ]
+     ],
+     "expected": [
+      null,
+      null,
+      null,
+      -2147483648,
+      -2147483648
+     ]
+    },
+    {
+     "name": "many calls",
+     "hidden": true,
+     "argsExpr": "[['MinStack'] + ['push'] * 12000 + ['getMin'] * 12000, [[]] + [[i] for i in range(12000)] + [[] for _ in range(12000)]]",
+     "expectedHash": "e11fe691be5f2b8aa5e2e1e6f16b40d511cb2cef3ce24cf6b883d6204cd154a6",
+     "expectedPreview": "[None, None, None, None, None, None, None, None, None, None, None, None, None, None, None, None, None, None, None, None, None, None, None, None, None, None, None, None, None, None, None, None, None, None, None, None, None, None, None, None, None, None, None, None, None, None, None, None, None, None, … (108006 characters)"
+    }
+   ]
+  }
+ },
+ {
+  "day": 23,
+  "id": 150,
+  "slug": "evaluate-reverse-polish-notation",
+  "title": "Evaluate Reverse Polish Notation",
+  "difficulty": "Medium",
+  "category": "Stack",
+  "leetcodeURL": "https://leetcode.com/problems/evaluate-reverse-polish-notation/",
+  "premium": false,
+  "prerequisites": [
+   "20"
+  ],
+  "estimatedMinutes": 25,
+  "pythonConcepts": {
+   "badge": "int(a / b)",
+   "toolOfTheDay": "Python has two divisions: `/` always gives a float and `//` rounds *down*, so `-7 // 2` is -4. To cut toward zero as C and Swift do, write `int(-7 / 2)`, which is -3. When popping two operands, the first pop is the *right* one.",
+   "warmupCode": "print(7 // 2, -7 // 2)\nprint(int(-7 / 2))\nprint(int(\"-12\") + 2)\n",
+   "expectedWarmupOutput": "3 -4\n-3\n-10\n",
+   "cStyleComparison": "Swift's `/` on Ints cuts toward zero (-7 / 2 is -3). Python's `//` gives -4. This difference causes many bugs."
+  },
+  "statement": {
+   "description": "`tokens` is an arithmetic expression in postfix order, where each operator follows its two operands: `[\"2\", \"3\", \"+\"]` means 2 + 3. Operators are `+ - * /`. Division drops the fraction (cuts toward zero). Return the result.",
+   "constraints": [
+    "1 ≤ len(tokens) ≤ 10,000",
+    "The expression is always valid",
+    "No division by zero",
+    "Numbers may be negative, such as \"-11\""
+   ],
+   "examples": [
+    {
+     "input": "tokens = ['2', '3', '+', '4', '*']",
+     "output": "20",
+     "explanation": "(2 + 3) × 4."
+    },
+    {
+     "input": "tokens = ['3', '8', '-']",
+     "output": "-5",
+     "explanation": "3 - 8, not 8 - 3."
+    },
+    {
+     "input": "tokens = ['-7', '2', '/']",
+     "output": "-3",
+     "explanation": "-3.5 cut toward zero."
+    }
+   ],
+   "edgeCaseQuiz": {
+    "question": "What is `[\"3\", \"8\", \"-\"]`?",
+    "choices": [
+     "-5",
+     "11",
+     "5"
+    ],
+    "answer": 0,
+    "rationale": "The left operand comes first: 3 - 8. The first pop returns 8, which is the right operand."
+   }
+  },
+  "visualizer": {
+   "title": "Numbers wait, operators combine",
+   "frames": [
+    {
+     "caption": "2 is a number, so push it and wait for an operator.",
+     "panels": [
+      {
+       "type": "array",
+       "title": "tokens",
+       "values": [
+        "2",
+        "3",
+        "+",
+        "4",
+        "*"
+       ],
+       "active": [
+        0
+       ],
+       "pointers": [
+        {
+         "name": "i",
+         "index": 0
+        }
+       ]
+      },
+      {
+       "type": "stack",
+       "title": "stack",
+       "values": [
+        "2"
+       ],
+       "active": [
+        0
+       ]
+      }
+     ]
+    },
+    {
+     "caption": "3 is a number, so push it and wait for an operator.",
+     "panels": [
+      {
+       "type": "array",
+       "title": "tokens",
+       "values": [
+        "2",
+        "3",
+        "+",
+        "4",
+        "*"
+       ],
+       "active": [
+        1
+       ],
+       "done": [
+        0
+       ],
+       "pointers": [
+        {
+         "name": "i",
+         "index": 1
+        }
+       ]
+      },
+      {
+       "type": "stack",
+       "title": "stack",
+       "values": [
+        "2",
+        "3"
+       ],
+       "active": [
+        1
+       ]
+      }
+     ]
+    },
+    {
+     "caption": "'+' takes the two newest values: 2 + 3 = 5. Push the result back.",
+     "panels": [
+      {
+       "type": "array",
+       "title": "tokens",
+       "values": [
+        "2",
+        "3",
+        "+",
+        "4",
+        "*"
+       ],
+       "active": [
+        2
+       ],
+       "done": [
+        0,
+        1
+       ],
+       "pointers": [
+        {
+         "name": "i",
+         "index": 2
+        }
+       ]
+      },
+      {
+       "type": "stack",
+       "title": "stack",
+       "values": [
+        "5"
+       ],
+       "active": [
+        0
+       ]
+      },
+      {
+       "type": "vars",
+       "title": "Variables",
+       "entries": [
+        {
+         "key": "left",
+         "value": "2"
+        },
+        {
+         "key": "right",
+         "value": "3"
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "caption": "4 is a number, so push it and wait for an operator.",
+     "panels": [
+      {
+       "type": "array",
+       "title": "tokens",
+       "values": [
+        "2",
+        "3",
+        "+",
+        "4",
+        "*"
+       ],
+       "active": [
+        3
+       ],
+       "done": [
+        0,
+        1,
+        2
+       ],
+       "pointers": [
+        {
+         "name": "i",
+         "index": 3
+        }
+       ]
+      },
+      {
+       "type": "stack",
+       "title": "stack",
+       "values": [
+        "5",
+        "4"
+       ],
+       "active": [
+        1
+       ]
+      }
+     ]
+    },
+    {
+     "caption": "'*' takes the two newest values: 5 * 4 = 20. Push the result back.",
+     "panels": [
+      {
+       "type": "array",
+       "title": "tokens",
+       "values": [
+        "2",
+        "3",
+        "+",
+        "4",
+        "*"
+       ],
+       "active": [
+        4
+       ],
+       "done": [
+        0,
+        1,
+        2,
+        3
+       ],
+       "pointers": [
+        {
+         "name": "i",
+         "index": 4
+        }
+       ]
+      },
+      {
+       "type": "stack",
+       "title": "stack",
+       "values": [
+        "20"
+       ],
+       "active": [
+        0
+       ]
+      },
+      {
+       "type": "vars",
+       "title": "Variables",
+       "entries": [
+        {
+         "key": "left",
+         "value": "5"
+        },
+        {
+         "key": "right",
+         "value": "4"
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "caption": "The one value left is the answer.",
+     "panels": [
+      {
+       "type": "array",
+       "title": "tokens",
+       "values": [
+        "2",
+        "3",
+        "+",
+        "4",
+        "*"
+       ],
+       "done": [
+        0,
+        1,
+        2,
+        3,
+        4
+       ]
+      },
+      {
+       "type": "stack",
+       "title": "stack",
+       "values": [
+        "20"
+       ],
+       "active": [
+        0
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  "starterCode": {
+   "independent": "class Solution:\n    def evalRPN(self, tokens: list[str]) -> int:\n        pass\n",
+   "guided": "class Solution:\n    def evalRPN(self, tokens: list[str]) -> int:\n        stack = []\n        for token in tokens:\n            if token not in {\"+\", \"-\", \"*\", \"/\"}:\n                stack.append(____)  # text to number\n                continue\n            right = ____  # the operand pushed last\n            left = stack.pop()\n            if token == \"+\":\n                stack.append(left + right)\n            elif token == \"-\":\n                stack.append(____)  # order matters here\n            elif token == \"*\":\n                stack.append(left * right)\n            else:\n                stack.append(____)  # divide, then cut toward zero\n        return ____  # the single value left\n",
+   "blanks": [
+    {
+     "answer": "int(token)",
+     "nudge": "text to number"
+    },
+    {
+     "answer": "stack.pop()",
+     "nudge": "the operand pushed last"
+    },
+    {
+     "answer": "left - right",
+     "nudge": "order matters here"
+    },
+    {
+     "answer": "int(left / right)",
+     "nudge": "divide, then cut toward zero"
+    },
+    {
+     "answer": "stack[0]",
+     "nudge": "the single value left"
+    }
+   ]
+  },
+  "hints": [
+   "An operator always applies to the two most recent results.",
+   "Push numbers. At an operator, pop two values, combine them and push the result. One value is left at the end.",
+   "```\nfor token in tokens:\n    if it is an operator:\n        right = pop, left = pop\n        push the result of left OP right\n    else: push int(token)\nreturn the only value left\n```\nFor division use `int(left / right)`.",
+   "Read the comments from top to bottom. Then close this hint and write it again from memory.\n\n```python\nclass Solution:\n    def evalRPN(self, tokens: list[str]) -> int:\n        stack = []\n        for token in tokens:\n            if token not in {\"+\", \"-\", \"*\", \"/\"}:\n                stack.append(int(token))  # int(\"-11\") handles the sign\n                continue\n            right = stack.pop()\n            left = stack.pop()\n            if token == \"+\":\n                stack.append(left + right)\n            elif token == \"-\":\n                stack.append(left - right)\n            elif token == \"*\":\n                stack.append(left * right)\n            else:\n                stack.append(int(left / right))  # // would round -7/2 to -4\n        return stack[0]\n```"
+  ],
+  "solutions": {
+   "bruteForce": "class Solution:\n    def evalRPN(self, tokens: list[str]) -> int:\n        items = list(tokens)\n        while len(items) > 1:\n            i = next(k for k, t in enumerate(items) if t in (\"+\", \"-\", \"*\", \"/\"))\n            a, b, op = int(items[i - 2]), int(items[i - 1]), items[i]\n            if op == \"+\":\n                value = a + b\n            elif op == \"-\":\n                value = a - b\n            elif op == \"*\":\n                value = a * b\n            else:\n                value = abs(a) // abs(b) * (1 if (a >= 0) == (b >= 0) else -1)\n            items[i - 2 : i + 1] = [str(value)]\n        return int(items[0])\n",
+   "bruteForceNote": "Finds the first operator, rewrites the list and starts again from the beginning.",
+   "optimal": "class Solution:\n    def evalRPN(self, tokens: list[str]) -> int:\n        stack = []\n        for token in tokens:\n            if token not in {\"+\", \"-\", \"*\", \"/\"}:\n                stack.append(int(token))  # int(\"-11\") handles the sign\n                continue\n            right = stack.pop()\n            left = stack.pop()\n            if token == \"+\":\n                stack.append(left + right)\n            elif token == \"-\":\n                stack.append(left - right)\n            elif token == \"*\":\n                stack.append(left * right)\n            else:\n                stack.append(int(left / right))  # // would round -7/2 to -4\n        return stack[0]\n",
+   "comparison": "Testing against a set of operators avoids `isdigit()`, which returns False for \"-11\". Handling numbers first with `continue` keeps the operator branch flat."
+  },
+  "complexity": {
+   "time": "O(n)",
+   "space": "O(n)",
+   "rationale": "Each token causes a constant number of pushes and pops. The stack holds at most about half of the tokens.",
+   "distractors": [
+    {
+     "time": "O(n²)",
+     "space": "O(1)"
+    },
+    {
+     "time": "O(n)",
+     "space": "O(1)"
+    },
+    {
+     "time": "O(n log n)",
+     "space": "O(n)"
+    }
+   ]
+  },
+  "takeaway": "Operators act on the latest results: evaluate with a stack, and pop the right operand first.",
+  "tests": {
+   "spec": {
+    "kind": "function",
+    "method": "evalRPN",
+    "paramNames": [
+     "tokens"
+    ]
+   },
+   "visible": [
+    {
+     "name": "Example 1",
+     "args": [
+      [
+       "2",
+       "3",
+       "+",
+       "4",
+       "*"
+      ]
+     ],
+     "expected": 20
+    },
+    {
+     "name": "Example 2",
+     "args": [
+      [
+       "3",
+       "8",
+       "-"
+      ]
+     ],
+     "expected": -5
+    },
+    {
+     "name": "Example 3",
+     "args": [
+      [
+       "-7",
+       "2",
+       "/"
+      ]
+     ],
+     "expected": -3
+    }
+   ],
+   "hidden": [
+    {
+     "name": "single number",
+     "hidden": true,
+     "args": [
+      [
+       "42"
+      ]
+     ],
+     "expected": 42
+    },
+    {
+     "name": "negative number",
+     "hidden": true,
+     "args": [
+      [
+       "-11"
+      ]
+     ],
+     "expected": -11
+    },
+    {
+     "name": "small negative quotient",
+     "hidden": true,
+     "args": [
+      [
+       "1",
+       "-3",
+       "/"
+      ]
+     ],
+     "expected": 0
+    },
+    {
+     "name": "nested",
+     "hidden": true,
+     "args": [
+      [
+       "5",
+       "1",
+       "2",
+       "+",
+       "4",
+       "*",
+       "+",
+       "3",
+       "-"
+      ]
+     ],
+     "expected": 14
+    },
+    {
+     "name": "long mix",
+     "hidden": true,
+     "args": [
+      [
+       "10",
+       "6",
+       "9",
+       "3",
+       "+",
+       "-11",
+       "*",
+       "/",
+       "*",
+       "17",
+       "+",
+       "5",
+       "+"
+      ]
+     ],
+     "expected": 22
+    },
+    {
+     "name": "division order",
+     "hidden": true,
+     "args": [
+      [
+       "2",
+       "9",
+       "/"
+      ]
+     ],
+     "expected": 0
+    },
+    {
+     "name": "large input",
+     "hidden": true,
+     "argsExpr": "[['1'] * 5000 + ['+'] * 4999]",
+     "expected": 5000
+    }
+   ]
+  }
+ },
+ {
+  "day": 24,
+  "id": 739,
+  "slug": "daily-temperatures",
+  "title": "Daily Temperatures",
+  "difficulty": "Medium",
+  "category": "Stack",
+  "leetcodeURL": "https://leetcode.com/problems/daily-temperatures/",
+  "premium": false,
+  "prerequisites": [
+   "20",
+   "239"
+  ],
+  "estimatedMinutes": 30,
+  "pythonConcepts": {
+   "badge": "while stack and …",
+   "toolOfTheDay": "`and` stops at the first False value. In `while stack and temps[stack[-1]] < t:` the second half is never evaluated when the stack is empty, so there is no IndexError. The order matters: put the safety check first.",
+   "warmupCode": "stack = [4, 2]\nwhile stack and stack[-1] < 9:\n    stack.pop()\nprint(stack)\n",
+   "expectedWarmupOutput": "[]\n",
+   "cStyleComparison": "Short-circuit `&&` works the same way. Python writes the word `and`."
+  },
+  "statement": {
+   "description": "`temperatures[i]` is the temperature on day i. For every day, return how many days you must wait for a warmer one, or 0 if no warmer day follows.",
+   "constraints": [
+    "1 ≤ len(temperatures) ≤ 100,000",
+    "30 ≤ temperature ≤ 100"
+   ],
+   "examples": [
+    {
+     "input": "temperatures = [70, 68, 65, 72, 71]",
+     "output": "[3, 2, 1, 0, 0]",
+     "explanation": "The 72 on day 3 answers three earlier days."
+    },
+    {
+     "input": "temperatures = [50, 50, 60]",
+     "output": "[2, 1, 0]",
+     "explanation": "Equal is not warmer."
+    },
+    {
+     "input": "temperatures = [90, 80, 70]",
+     "output": "[0, 0, 0]",
+     "explanation": "It never gets warmer."
+    }
+   ],
+   "edgeCaseQuiz": {
+    "question": "`[50, 50, 60]`: what is the answer for day 0?",
+    "choices": [
+     "0",
+     "1, because the next day is at least as warm",
+     "2, because an equal temperature is not warmer"
+    ],
+    "answer": 2,
+    "rationale": "Only strictly higher counts, so day 0 waits for the 60."
+   }
+  },
+  "visualizer": {
+   "title": "Days waiting for a warmer one",
+   "frames": [
+    {
+     "caption": "The stack holds days that have not found a warmer day.",
+     "panels": [
+      {
+       "type": "array",
+       "title": "temperatures",
+       "values": [
+        "70",
+        "68",
+        "65",
+        "72",
+        "71"
+       ]
+      },
+      {
+       "type": "stack",
+       "title": "waiting (day)",
+       "values": []
+      },
+      {
+       "type": "array",
+       "title": "answer",
+       "values": [
+        "0",
+        "0",
+        "0",
+        "0",
+        "0"
+       ]
+      }
+     ]
+    },
+    {
+     "caption": "Day 0 now waits for something warmer than 70°.",
+     "panels": [
+      {
+       "type": "array",
+       "title": "temperatures",
+       "values": [
+        "70",
+        "68",
+        "65",
+        "72",
+        "71"
+       ],
+       "active": [
+        0
+       ],
+       "pointers": [
+        {
+         "name": "i",
+         "index": 0
+        }
+       ]
+      },
+      {
+       "type": "stack",
+       "title": "waiting (day)",
+       "values": [
+        "0"
+       ],
+       "active": [
+        0
+       ]
+      },
+      {
+       "type": "array",
+       "title": "answer",
+       "values": [
+        "0",
+        "0",
+        "0",
+        "0",
+        "0"
+       ]
+      }
+     ]
+    },
+    {
+     "caption": "Day 1 now waits for something warmer than 68°.",
+     "panels": [
+      {
+       "type": "array",
+       "title": "temperatures",
+       "values": [
+        "70",
+        "68",
+        "65",
+        "72",
+        "71"
+       ],
+       "active": [
+        1
+       ],
+       "pointers": [
+        {
+         "name": "i",
+         "index": 1
+        }
+       ]
+      },
+      {
+       "type": "stack",
+       "title": "waiting (day)",
+       "values": [
+        "0",
+        "1"
+       ],
+       "active": [
+        1
+       ]
+      },
+      {
+       "type": "array",
+       "title": "answer",
+       "values": [
+        "0",
+        "0",
+        "0",
+        "0",
+        "0"
+       ]
+      }
+     ]
+    },
+    {
+     "caption": "Day 2 now waits for something warmer than 65°.",
+     "panels": [
+      {
+       "type": "array",
+       "title": "temperatures",
+       "values": [
+        "70",
+        "68",
+        "65",
+        "72",
+        "71"
+       ],
+       "active": [
+        2
+       ],
+       "pointers": [
+        {
+         "name": "i",
+         "index": 2
+        }
+       ]
+      },
+      {
+       "type": "stack",
+       "title": "waiting (day)",
+       "values": [
+        "0",
+        "1",
+        "2"
+       ],
+       "active": [
+        2
+       ]
+      },
+      {
+       "type": "array",
+       "title": "answer",
+       "values": [
+        "0",
+        "0",
+        "0",
+        "0",
+        "0"
+       ]
+      }
+     ]
+    },
+    {
+     "caption": "Day 3 (72°) is warmer than day 2 (65°). Day 2 waited 3 - 2 = 1.",
+     "panels": [
+      {
+       "type": "array",
+       "title": "temperatures",
+       "values": [
+        "70",
+        "68",
+        "65",
+        "72",
+        "71"
+       ],
+       "active": [
+        2,
+        3
+       ],
+       "pointers": [
+        {
+         "name": "i",
+         "index": 3
+        },
+        {
+         "name": "j",
+         "index": 2
+        }
+       ]
+      },
+      {
+       "type": "stack",
+       "title": "waiting (day)",
+       "values": [
+        "0",
+        "1"
+       ]
+      },
+      {
+       "type": "array",
+       "title": "answer",
+       "values": [
+        "0",
+        "0",
+        "1",
+        "0",
+        "0"
+       ],
+       "active": [
+        2
+       ]
+      }
+     ]
+    },
+    {
+     "caption": "Day 3 (72°) is warmer than day 1 (68°). Day 1 waited 3 - 1 = 2.",
+     "panels": [
+      {
+       "type": "array",
+       "title": "temperatures",
+       "values": [
+        "70",
+        "68",
+        "65",
+        "72",
+        "71"
+       ],
+       "active": [
+        1,
+        3
+       ],
+       "pointers": [
+        {
+         "name": "i",
+         "index": 3
+        },
+        {
+         "name": "j",
+         "index": 1
+        }
+       ]
+      },
+      {
+       "type": "stack",
+       "title": "waiting (day)",
+       "values": [
+        "0"
+       ]
+      },
+      {
+       "type": "array",
+       "title": "answer",
+       "values": [
+        "0",
+        "2",
+        "1",
+        "0",
+        "0"
+       ],
+       "active": [
+        1
+       ]
+      }
+     ]
+    },
+    {
+     "caption": "Day 3 (72°) is warmer than day 0 (70°). Day 0 waited 3 - 0 = 3.",
+     "panels": [
+      {
+       "type": "array",
+       "title": "temperatures",
+       "values": [
+        "70",
+        "68",
+        "65",
+        "72",
+        "71"
+       ],
+       "active": [
+        0,
+        3
+       ],
+       "pointers": [
+        {
+         "name": "i",
+         "index": 3
+        },
+        {
+         "name": "j",
+         "index": 0
+        }
+       ]
+      },
+      {
+       "type": "stack",
+       "title": "waiting (day)",
+       "values": []
+      },
+      {
+       "type": "array",
+       "title": "answer",
+       "values": [
+        "3",
+        "2",
+        "1",
+        "0",
+        "0"
+       ],
+       "active": [
+        0
+       ]
+      }
+     ]
+    },
+    {
+     "caption": "Day 3 now waits for something warmer than 72°.",
+     "panels": [
+      {
+       "type": "array",
+       "title": "temperatures",
+       "values": [
+        "70",
+        "68",
+        "65",
+        "72",
+        "71"
+       ],
+       "active": [
+        3
+       ],
+       "pointers": [
+        {
+         "name": "i",
+         "index": 3
+        }
+       ]
+      },
+      {
+       "type": "stack",
+       "title": "waiting (day)",
+       "values": [
+        "3"
+       ],
+       "active": [
+        0
+       ]
+      },
+      {
+       "type": "array",
+       "title": "answer",
+       "values": [
+        "3",
+        "2",
+        "1",
+        "0",
+        "0"
+       ]
+      }
+     ]
+    },
+    {
+     "caption": "Day 4 now waits for something warmer than 71°.",
+     "panels": [
+      {
+       "type": "array",
+       "title": "temperatures",
+       "values": [
+        "70",
+        "68",
+        "65",
+        "72",
+        "71"
+       ],
+       "active": [
+        4
+       ],
+       "pointers": [
+        {
+         "name": "i",
+         "index": 4
+        }
+       ]
+      },
+      {
+       "type": "stack",
+       "title": "waiting (day)",
+       "values": [
+        "3",
+        "4"
+       ],
+       "active": [
+        1
+       ]
+      },
+      {
+       "type": "array",
+       "title": "answer",
+       "values": [
+        "3",
+        "2",
+        "1",
+        "0",
+        "0"
+       ]
+      }
+     ]
+    },
+    {
+     "caption": "The days left on the stack never got warmer, so they keep 0.",
+     "panels": [
+      {
+       "type": "array",
+       "title": "temperatures",
+       "values": [
+        "70",
+        "68",
+        "65",
+        "72",
+        "71"
+       ]
+      },
+      {
+       "type": "stack",
+       "title": "waiting (day)",
+       "values": [
+        "3",
+        "4"
+       ]
+      },
+      {
+       "type": "array",
+       "title": "answer",
+       "values": [
+        "3",
+        "2",
+        "1",
+        "0",
+        "0"
+       ],
+       "done": [
+        0,
+        1,
+        2,
+        3,
+        4
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  "starterCode": {
+   "independent": "class Solution:\n    def dailyTemperatures(self, temperatures: list[int]) -> list[int]:\n        pass\n",
+   "guided": "class Solution:\n    def dailyTemperatures(self, temperatures: list[int]) -> list[int]:\n        answer = ____  # a zero for every day\n        waiting = []  # indexes of days without an answer yet, never getting warmer\n        for i, t in enumerate(temperatures):\n            while waiting and ____:  # is the newest waiting day colder?\n                j = ____  # this day has its answer now\n                answer[j] = ____  # days between them\n            ____  # today starts waiting\n        return answer\n",
+   "blanks": [
+    {
+     "answer": "[0] * len(temperatures)",
+     "nudge": "a zero for every day"
+    },
+    {
+     "answer": "temperatures[waiting[-1]] < t",
+     "nudge": "is the newest waiting day colder?"
+    },
+    {
+     "answer": "waiting.pop()",
+     "nudge": "this day has its answer now"
+    },
+    {
+     "answer": "i - j",
+     "nudge": "days between them"
+    },
+    {
+     "answer": "waiting.append(i)",
+     "nudge": "today starts waiting"
+    }
+   ]
+  },
+  "hints": [
+   "Think of each day as a question waiting for an answer. One warm day can answer several waiting days at once. Which gets answered first?",
+   "Keep a stack of days that are still waiting. Their temperatures never increase from bottom to top. A new day answers every waiting day on top that is colder.",
+   "```\nanswer = zeros; stack of indexes\nfor i, t in enumerate(temperatures):\n    while the stack is not empty and the day on top is colder than t:\n        j = pop\n        answer[j] = i - j\n    push i\n```\nDays still on the stack at the end keep their 0.",
+   "Read the comments from top to bottom. Then close this hint and write it again from memory.\n\n```python\nclass Solution:\n    def dailyTemperatures(self, temperatures: list[int]) -> list[int]:\n        answer = [0] * len(temperatures)\n        waiting = []  # indexes of days without an answer yet, never getting warmer\n        for i, t in enumerate(temperatures):\n            while waiting and temperatures[waiting[-1]] < t:\n                j = waiting.pop()\n                answer[j] = i - j\n            waiting.append(i)\n        return answer\n```"
+  ],
+  "solutions": {
+   "bruteForce": "class Solution:\n    def dailyTemperatures(self, temperatures: list[int]) -> list[int]:\n        n = len(temperatures)\n        answer = []\n        for i in range(n):\n            wait = 0\n            for j in range(i + 1, n):\n                if temperatures[j] > temperatures[i]:\n                    wait = j - i\n                    break\n            answer.append(wait)\n        return answer\n",
+   "bruteForceNote": "In a long cooling period every day looks through all the days after it.",
+   "optimal": "class Solution:\n    def dailyTemperatures(self, temperatures: list[int]) -> list[int]:\n        answer = [0] * len(temperatures)\n        waiting = []  # indexes of days without an answer yet, never getting warmer\n        for i, t in enumerate(temperatures):\n            while waiting and temperatures[waiting[-1]] < t:\n                j = waiting.pop()\n                answer[j] = i - j\n            waiting.append(i)\n        return answer\n",
+   "comparison": "Storing indexes instead of temperatures gives both facts: `temperatures[j]` for comparing and `i - j` for the distance. This is called a monotonic stack."
+  },
+  "complexity": {
+   "time": "O(n)",
+   "space": "O(n)",
+   "rationale": "The while loop looks nested, but each day is pushed once and popped at most once, so at most 2n steps in total.",
+   "distractors": [
+    {
+     "time": "O(n²)",
+     "space": "O(n)"
+    },
+    {
+     "time": "O(n log n)",
+     "space": "O(1)"
+    },
+    {
+     "time": "O(n)",
+     "space": "O(1)"
+    }
+   ]
+  },
+  "takeaway": "“Next greater element”: a stack of unanswered indexes, popped when something larger arrives.",
+  "tests": {
+   "spec": {
+    "kind": "function",
+    "method": "dailyTemperatures",
+    "paramNames": [
+     "temperatures"
+    ]
+   },
+   "visible": [
+    {
+     "name": "Example 1",
+     "args": [
+      [
+       70,
+       68,
+       65,
+       72,
+       71
+      ]
+     ],
+     "expected": [
+      3,
+      2,
+      1,
+      0,
+      0
+     ]
+    },
+    {
+     "name": "Example 2",
+     "args": [
+      [
+       50,
+       50,
+       60
+      ]
+     ],
+     "expected": [
+      2,
+      1,
+      0
+     ]
+    },
+    {
+     "name": "Example 3",
+     "args": [
+      [
+       90,
+       80,
+       70
+      ]
+     ],
+     "expected": [
+      0,
+      0,
+      0
+     ]
+    }
+   ],
+   "hidden": [
+    {
+     "name": "one day",
+     "hidden": true,
+     "args": [
+      [
+       55
+      ]
+     ],
+     "expected": [
+      0
+     ]
+    },
+    {
+     "name": "warming",
+     "hidden": true,
+     "args": [
+      [
+       30,
+       40,
+       50
+      ]
+     ],
+     "expected": [
+      1,
+      1,
+      0
+     ]
+    },
+    {
+     "name": "all equal",
+     "hidden": true,
+     "args": [
+      [
+       60,
+       60,
+       60
+      ]
+     ],
+     "expected": [
+      0,
+      0,
+      0
+     ]
+    },
+    {
+     "name": "zigzag",
+     "hidden": true,
+     "args": [
+      [
+       70,
+       60,
+       75,
+       55,
+       80
+      ]
+     ],
+     "expected": [
+      2,
+      1,
+      2,
+      1,
+      0
+     ]
+    },
+    {
+     "name": "warm at the end",
+     "hidden": true,
+     "args": [
+      [
+       40,
+       39,
+       38,
+       100
+      ]
+     ],
+     "expected": [
+      3,
+      2,
+      1,
+      0
+     ]
+    },
+    {
+     "name": "mixed",
+     "hidden": true,
+     "args": [
+      [
+       73,
+       74,
+       75,
+       71,
+       69,
+       72,
+       76,
+       73
+      ]
+     ],
+     "expected": [
+      1,
+      1,
+      4,
+      2,
+      1,
+      1,
+      0,
+      0
+     ]
+    },
+    {
+     "name": "large, never warmer",
+     "hidden": true,
+     "argsExpr": "[[100] * 50000]",
+     "expectedHash": "bb4324d55927f5455143f8d7bffbade5718e8db2e2064a880e8d23d110eec7a7",
+     "expectedPreview": "[0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, … (150000 characters)"
+    }
+   ]
+  }
+ },
+ {
+  "day": 25,
+  "id": 853,
+  "slug": "car-fleet",
+  "title": "Car Fleet",
+  "difficulty": "Medium",
+  "category": "Stack",
+  "leetcodeURL": "https://leetcode.com/problems/car-fleet/",
+  "premium": false,
+  "prerequisites": [
+   "739"
+  ],
+  "estimatedMinutes": 35,
+  "pythonConcepts": {
+   "badge": "zip() & reverse=True",
+   "toolOfTheDay": "`zip(a, b)` pairs items from two lists: `zip([1, 2], [5, 6])` gives (1, 5), (2, 6). `sorted(pairs, reverse=True)` sorts from largest to smallest. Tuples are compared by their first element, then by their second.",
+   "warmupCode": "cars = sorted(zip([4, 9, 1], [2, 3, 5]), reverse=True)\nprint(cars)\nfor pos, speed in cars:\n    print(pos, speed)\n",
+   "expectedWarmupOutput": "[(9, 3), (4, 2), (1, 5)]\n9 3\n4 2\n1 5\n",
+   "cStyleComparison": "`zip` exists in Swift too. `sorted(reverse=True)` is `.sorted(by: >)`, and Python can compare tuples of any length."
+  },
+  "statement": {
+   "description": "Cars drive along a one-lane road toward mile `target`. Car i starts at `position[i]` with speed `speed[i]`. A car cannot overtake: when it catches a slower one, both continue together at the slower speed as one *fleet*. Meeting exactly at the target also counts. Return how many fleets arrive.",
+   "constraints": [
+    "1 ≤ n ≤ 100,000",
+    "All starting positions are different",
+    "Speeds are positive"
+   ],
+   "examples": [
+    {
+     "input": "target = 12, position = [10, 8, 0, 5, 3], speed = [2, 4, 1, 1, 3]",
+     "output": "3",
+     "explanation": "10 and 8 meet at 12. 5 and 3 meet at 6. 0 arrives alone."
+    },
+    {
+     "input": "target = 10, position = [3], speed = [3]",
+     "output": "1",
+     "explanation": "One car, one fleet."
+    },
+    {
+     "input": "target = 100, position = [0, 2, 4], speed = [4, 2, 1]",
+     "output": "1",
+     "explanation": "Everyone ends up behind the slow car in front."
+    }
+   ],
+   "edgeCaseQuiz": {
+    "question": "Two cars reach the target at exactly the same moment. How many fleets is that?",
+    "choices": [
+     "1",
+     "0",
+     "2"
+    ],
+    "answer": 0,
+    "rationale": "Catching up at the finish line still counts as one fleet, so compare with > rather than ≥."
+   }
+  },
+  "visualizer": {
+   "title": "Arrival times from front to back",
+   "frames": [
+    {
+     "caption": "Sort the cars so that the one closest to the target comes first.",
+     "panels": [
+      {
+       "type": "array",
+       "title": "cars (position, speed)",
+       "values": [
+        "10, v2",
+        "8, v4",
+        "5, v1",
+        "3, v3",
+        "0, v1"
+       ]
+      },
+      {
+       "type": "vars",
+       "title": "Variables",
+       "entries": [
+        {
+         "key": "target",
+         "value": "12"
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "caption": "The car at 10 needs 1 h alone. That is slower than the 0 h of the fleet ahead, so it never catches up and leads a new fleet.",
+     "panels": [
+      {
+       "type": "array",
+       "title": "cars (position, speed)",
+       "values": [
+        "10, v2",
+        "8, v4",
+        "5, v1",
+        "3, v3",
+        "0, v1"
+       ],
+       "active": [
+        0
+       ],
+       "pointers": [
+        {
+         "name": "i",
+         "index": 0
+        }
+       ]
+      },
+      {
+       "type": "array",
+       "title": "arrival time",
+       "values": [
+        "1 h"
+       ]
+      },
+      {
+       "type": "vars",
+       "title": "Variables",
+       "entries": [
+        {
+         "key": "slowest",
+         "value": "1"
+        },
+        {
+         "key": "fleets",
+         "value": "1"
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "caption": "The car at 8 needs 1 h alone. That is not slower than the 1 h of the fleet ahead, so it catches up and merges.",
+     "panels": [
+      {
+       "type": "array",
+       "title": "cars (position, speed)",
+       "values": [
+        "10, v2",
+        "8, v4",
+        "5, v1",
+        "3, v3",
+        "0, v1"
+       ],
+       "active": [
+        1
+       ],
+       "done": [
+        0
+       ],
+       "pointers": [
+        {
+         "name": "i",
+         "index": 1
+        }
+       ]
+      },
+      {
+       "type": "array",
+       "title": "arrival time",
+       "values": [
+        "1 h",
+        "1 h"
+       ]
+      },
+      {
+       "type": "vars",
+       "title": "Variables",
+       "entries": [
+        {
+         "key": "slowest",
+         "value": "1"
+        },
+        {
+         "key": "fleets",
+         "value": "1"
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "caption": "The car at 5 needs 7 h alone. That is slower than the 1 h of the fleet ahead, so it never catches up and leads a new fleet.",
+     "panels": [
+      {
+       "type": "array",
+       "title": "cars (position, speed)",
+       "values": [
+        "10, v2",
+        "8, v4",
+        "5, v1",
+        "3, v3",
+        "0, v1"
+       ],
+       "active": [
+        2
+       ],
+       "done": [
+        0,
+        1
+       ],
+       "pointers": [
+        {
+         "name": "i",
+         "index": 2
+        }
+       ]
+      },
+      {
+       "type": "array",
+       "title": "arrival time",
+       "values": [
+        "1 h",
+        "1 h",
+        "7 h"
+       ]
+      },
+      {
+       "type": "vars",
+       "title": "Variables",
+       "entries": [
+        {
+         "key": "slowest",
+         "value": "7"
+        },
+        {
+         "key": "fleets",
+         "value": "2"
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "caption": "The car at 3 needs 3 h alone. That is not slower than the 7 h of the fleet ahead, so it catches up and merges.",
+     "panels": [
+      {
+       "type": "array",
+       "title": "cars (position, speed)",
+       "values": [
+        "10, v2",
+        "8, v4",
+        "5, v1",
+        "3, v3",
+        "0, v1"
+       ],
+       "active": [
+        3
+       ],
+       "done": [
+        0,
+        1,
+        2
+       ],
+       "pointers": [
+        {
+         "name": "i",
+         "index": 3
+        }
+       ]
+      },
+      {
+       "type": "array",
+       "title": "arrival time",
+       "values": [
+        "1 h",
+        "1 h",
+        "7 h",
+        "3 h"
+       ]
+      },
+      {
+       "type": "vars",
+       "title": "Variables",
+       "entries": [
+        {
+         "key": "slowest",
+         "value": "7"
+        },
+        {
+         "key": "fleets",
+         "value": "2"
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "caption": "The car at 0 needs 12 h alone. That is slower than the 7 h of the fleet ahead, so it never catches up and leads a new fleet.",
+     "panels": [
+      {
+       "type": "array",
+       "title": "cars (position, speed)",
+       "values": [
+        "10, v2",
+        "8, v4",
+        "5, v1",
+        "3, v3",
+        "0, v1"
+       ],
+       "active": [
+        4
+       ],
+       "done": [
+        0,
+        1,
+        2,
+        3
+       ],
+       "pointers": [
+        {
+         "name": "i",
+         "index": 4
+        }
+       ]
+      },
+      {
+       "type": "array",
+       "title": "arrival time",
+       "values": [
+        "1 h",
+        "1 h",
+        "7 h",
+        "3 h",
+        "12 h"
+       ]
+      },
+      {
+       "type": "vars",
+       "title": "Variables",
+       "entries": [
+        {
+         "key": "slowest",
+         "value": "12"
+        },
+        {
+         "key": "fleets",
+         "value": "3"
+        }
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  "starterCode": {
+   "independent": "class Solution:\n    def carFleet(self, target: int, position: list[int], speed: list[int]) -> int:\n        pass\n",
+   "guided": "class Solution:\n    def carFleet(self, target: int, position: list[int], speed: list[int]) -> int:\n        fleets = 0\n        slowest = 0  # arrival time of the fleet directly ahead\n        for pos, spd in ____:  # (position, speed) pairs, closest to target first\n            time = ____  # hours needed if the road were empty\n            if ____:  # too slow to catch the fleet ahead?\n                fleets += 1\n                ____  # this car now leads the next fleet\n        return fleets\n",
+   "blanks": [
+    {
+     "answer": "sorted(zip(position, speed), reverse=True)",
+     "nudge": "(position, speed) pairs, closest to target first"
+    },
+    {
+     "answer": "(target - pos) / spd",
+     "nudge": "hours needed if the road were empty"
+    },
+    {
+     "answer": "time > slowest",
+     "nudge": "too slow to catch the fleet ahead?"
+    },
+    {
+     "answer": "slowest = time",
+     "nudge": "this car now leads the next fleet"
+    }
+   ]
+  },
+  "hints": [
+   "Ignore collisions for a moment. If a car drove alone, how long would it need? When does it catch the car ahead?",
+   "Handle cars from the one closest to the target backwards. A car whose lone travel time is not longer than that of the fleet ahead will join it. Otherwise it starts a new fleet.",
+   "```\nfleets = 0, slowest = 0\nfor each (pos, spd), closest to the target first:\n    time = (target - pos) / spd\n    if time > slowest:\n        fleets += 1\n        slowest = time\nreturn fleets\n```\nUse `sorted(zip(position, speed), reverse=True)`.",
+   "Read the comments from top to bottom. Then close this hint and write it again from memory.\n\n```python\nclass Solution:\n    def carFleet(self, target: int, position: list[int], speed: list[int]) -> int:\n        fleets = 0\n        slowest = 0  # arrival time of the fleet directly ahead\n        for pos, spd in sorted(zip(position, speed), reverse=True):\n            time = (target - pos) / spd  # / keeps the fraction\n            if time > slowest:\n                fleets += 1\n                slowest = time\n        return fleets\n```"
+  ],
+  "solutions": {
+   "bruteForce": "class Solution:\n    def carFleet(self, target: int, position: list[int], speed: list[int]) -> int:\n        n = len(position)\n        leaders = 0\n        for i in range(n):\n            mine = (target - position[i]) / speed[i]\n            blocked = False\n            for j in range(n):\n                if position[j] > position[i] and (target - position[j]) / speed[j] >= mine:\n                    blocked = True\n            if not blocked:\n                leaders += 1\n        return leaders\n",
+   "bruteForceNote": "Compares every car with every other car ahead of it.",
+   "optimal": "class Solution:\n    def carFleet(self, target: int, position: list[int], speed: list[int]) -> int:\n        fleets = 0\n        slowest = 0  # arrival time of the fleet directly ahead\n        for pos, spd in sorted(zip(position, speed), reverse=True):\n            time = (target - pos) / spd  # / keeps the fraction\n            if time > slowest:\n                fleets += 1\n                slowest = time\n        return fleets\n",
+   "comparison": "This is a stack problem in which only the top matters, so a single variable replaces the stack. `zip` keeps each speed attached to its position during sorting."
+  },
+  "complexity": {
+   "time": "O(n log n)",
+   "space": "O(n)",
+   "rationale": "Sorting dominates. The sweep afterwards is linear. The sorted list of pairs takes O(n) memory.",
+   "distractors": [
+    {
+     "time": "O(n)",
+     "space": "O(1)"
+    },
+    {
+     "time": "O(n²)",
+     "space": "O(1)"
+    },
+    {
+     "time": "O(n log n)",
+     "space": "O(1)"
+    }
+   ]
+  },
+  "takeaway": "Things that catch up and merge: sort by position, sweep from the front, compare arrival times.",
+  "tests": {
+   "spec": {
+    "kind": "function",
+    "method": "carFleet",
+    "paramNames": [
+     "target",
+     "position",
+     "speed"
+    ]
+   },
+   "visible": [
+    {
+     "name": "Example 1",
+     "args": [
+      12,
+      [
+       10,
+       8,
+       0,
+       5,
+       3
+      ],
+      [
+       2,
+       4,
+       1,
+       1,
+       3
+      ]
+     ],
+     "expected": 3
+    },
+    {
+     "name": "Example 2",
+     "args": [
+      10,
+      [
+       3
+      ],
+      [
+       3
+      ]
+     ],
+     "expected": 1
+    },
+    {
+     "name": "Example 3",
+     "args": [
+      100,
+      [
+       0,
+       2,
+       4
+      ],
+      [
+       4,
+       2,
+       1
+      ]
+     ],
+     "expected": 1
+    }
+   ],
+   "hidden": [
+    {
+     "name": "meet at the line",
+     "hidden": true,
+     "args": [
+      10,
+      [
+       6,
+       8
+      ],
+      [
+       2,
+       1
+      ]
+     ],
+     "expected": 1
+    },
+    {
+     "name": "never meet",
+     "hidden": true,
+     "args": [
+      10,
+      [
+       0,
+       5
+      ],
+      [
+       1,
+       5
+      ]
+     ],
+     "expected": 2
+    },
+    {
+     "name": "equal speeds",
+     "hidden": true,
+     "args": [
+      20,
+      [
+       1,
+       2,
+       3
+      ],
+      [
+       2,
+       2,
+       2
+      ]
+     ],
+     "expected": 3
+    },
+    {
+     "name": "unsorted input",
+     "hidden": true,
+     "args": [
+      10,
+      [
+       2,
+       6,
+       4
+      ],
+      [
+       3,
+       1,
+       1
+      ]
+     ],
+     "expected": 2
+    },
+    {
+     "name": "fraction matters",
+     "hidden": true,
+     "args": [
+      10,
+      [
+       0,
+       1
+      ],
+      [
+       10,
+       9
+      ]
+     ],
+     "expected": 1
+    },
+    {
+     "name": "large input",
+     "hidden": true,
+     "argsExpr": "[1000000, list(range(5000)), [random.randint(1, 1000) for _ in range(5000)]]",
+     "expected": 9
+    }
+   ]
+  }
+ },
+ {
+  "day": 26,
+  "id": 22,
+  "slug": "generate-parentheses",
+  "title": "Generate Parentheses",
+  "difficulty": "Medium",
+  "category": "Stack",
+  "leetcodeURL": "https://leetcode.com/problems/generate-parentheses/",
+  "premium": false,
+  "prerequisites": [
+   "20",
+   "Primer 9: Recursion"
+  ],
+  "estimatedMinutes": 35,
+  "pythonConcepts": {
+   "badge": "nested functions",
+   "toolOfTheDay": "A function can be defined inside another one and use its variables. It is a convenient way to write a recursive helper without passing everything along. Reading or calling `.append` on an outer list works directly. Only *assigning* a new value needs `nonlocal`.",
+   "warmupCode": "def outer():\n    found = []\n    def visit(text):\n        if len(text) == 2:\n            found.append(text)\n            return\n        visit(text + \"a\")\n        visit(text + \"b\")\n    visit(\"\")\n    return found\nprint(outer())\n",
+   "expectedWarmupOutput": "['aa', 'ab', 'ba', 'bb']\n",
+   "cStyleComparison": "Like a nested `func` that captures variables. Python needs `nonlocal x` before assigning to an outer variable; Swift does not."
+  },
+  "statement": {
+   "description": "Given a number `n`, return all strings made of `n` pairs of round brackets that are correctly balanced, in any order.",
+   "constraints": [
+    "1 ≤ n ≤ 8"
+   ],
+   "examples": [
+    {
+     "input": "n = 2",
+     "output": "['(())', '()()']",
+     "explanation": "The only two arrangements of two pairs."
+    },
+    {
+     "input": "n = 1",
+     "output": "['()']",
+     "explanation": "One pair has one arrangement."
+    }
+   ],
+   "edgeCaseQuiz": {
+    "question": "While building a string, when may you add a `)`?",
+    "choices": [
+     "Whenever ) is still available",
+     "Only after all ( are placed",
+     "Only when fewer ) than ( have been used"
+    ],
+    "answer": 2,
+    "rationale": "A closer needs an opener that is still unmatched. Otherwise a prefix like `)` could never be repaired."
+   }
+  },
+  "visualizer": {
+   "title": "Two choices, with rules",
+   "frames": [
+    {
+     "caption": "Start with an empty text. Each level of the tree adds one bracket.",
+     "panels": [
+      {
+       "type": "tree",
+       "title": "choices",
+       "nodes": [
+        {
+         "id": 0,
+         "label": "start",
+         "x": 0.5,
+         "y": 0.0
+        }
+       ],
+       "active": [
+        0
+       ]
+      },
+      {
+       "type": "vars",
+       "title": "Variables",
+       "entries": [
+        {
+         "key": "n",
+         "value": "2"
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "caption": "At “empty”: 0 of 2 openers used, so ( is allowed.",
+     "panels": [
+      {
+       "type": "tree",
+       "title": "choices",
+       "nodes": [
+        {
+         "id": 0,
+         "label": "start",
+         "x": 0.0,
+         "y": 0.0
+        },
+        {
+         "id": 1,
+         "label": "(",
+         "x": 0.0,
+         "y": 1.0
+        }
+       ],
+       "edges": [
+        {
+         "from": 0,
+         "to": 1
+        }
+       ],
+       "active": [
+        1
+       ],
+       "done": [
+        0
+       ]
+      },
+      {
+       "type": "callStack",
+       "title": "text at each depth",
+       "values": [
+        "“”",
+        "“(”"
+       ]
+      },
+      {
+       "type": "array",
+       "title": "result",
+       "values": []
+      }
+     ]
+    },
+    {
+     "caption": "At “(”: 1 of 2 openers used, so ( is allowed.",
+     "panels": [
+      {
+       "type": "tree",
+       "title": "choices",
+       "nodes": [
+        {
+         "id": 0,
+         "label": "start",
+         "x": 0.0,
+         "y": 0.0
+        },
+        {
+         "id": 1,
+         "label": "(",
+         "x": 0.0,
+         "y": 0.5
+        },
+        {
+         "id": 2,
+         "label": "((",
+         "x": 0.0,
+         "y": 1.0
+        }
+       ],
+       "edges": [
+        {
+         "from": 0,
+         "to": 1
+        },
+        {
+         "from": 1,
+         "to": 2
+        }
+       ],
+       "active": [
+        2
+       ],
+       "done": [
+        0,
+        1
+       ]
+      },
+      {
+       "type": "callStack",
+       "title": "text at each depth",
+       "values": [
+        "“”",
+        "“(”",
+        "“((”"
+       ]
+      },
+      {
+       "type": "array",
+       "title": "result",
+       "values": []
+      }
+     ]
+    },
+    {
+     "caption": "At “((”: 0 closed is fewer than 2 opened, so ) is allowed.",
+     "panels": [
+      {
+       "type": "tree",
+       "title": "choices",
+       "nodes": [
+        {
+         "id": 0,
+         "label": "start",
+         "x": 0.0,
+         "y": 0.0
+        },
+        {
+         "id": 1,
+         "label": "(",
+         "x": 0.0,
+         "y": 0.3333
+        },
+        {
+         "id": 2,
+         "label": "((",
+         "x": 0.0,
+         "y": 0.6667
+        },
+        {
+         "id": 3,
+         "label": "(()",
+         "x": 0.0,
+         "y": 1.0
+        }
+       ],
+       "edges": [
+        {
+         "from": 0,
+         "to": 1
+        },
+        {
+         "from": 1,
+         "to": 2
+        },
+        {
+         "from": 2,
+         "to": 3
+        }
+       ],
+       "active": [
+        3
+       ],
+       "done": [
+        0,
+        1,
+        2
+       ]
+      },
+      {
+       "type": "callStack",
+       "title": "text at each depth",
+       "values": [
+        "“”",
+        "“(”",
+        "“((”",
+        "“(()”"
+       ]
+      },
+      {
+       "type": "array",
+       "title": "result",
+       "values": []
+      }
+     ]
+    },
+    {
+     "caption": "At “(()”: 1 closed is fewer than 2 opened, so ) is allowed.",
+     "panels": [
+      {
+       "type": "tree",
+       "title": "choices",
+       "nodes": [
+        {
+         "id": 0,
+         "label": "start",
+         "x": 0.0,
+         "y": 0.0
+        },
+        {
+         "id": 1,
+         "label": "(",
+         "x": 0.0,
+         "y": 0.25
+        },
+        {
+         "id": 2,
+         "label": "((",
+         "x": 0.0,
+         "y": 0.5
+        },
+        {
+         "id": 3,
+         "label": "(()",
+         "x": 0.0,
+         "y": 0.75
+        },
+        {
+         "id": 4,
+         "label": "(())",
+         "x": 0.0,
+         "y": 1.0
+        }
+       ],
+       "edges": [
+        {
+         "from": 0,
+         "to": 1
+        },
+        {
+         "from": 1,
+         "to": 2
+        },
+        {
+         "from": 2,
+         "to": 3
+        },
+        {
+         "from": 3,
+         "to": 4
+        }
+       ],
+       "active": [
+        4
+       ],
+       "done": [
+        0,
+        1,
+        2,
+        3
+       ]
+      },
+      {
+       "type": "callStack",
+       "title": "text at each depth",
+       "values": [
+        "“”",
+        "“(”",
+        "“((”",
+        "“(()”",
+        "“(())”"
+       ]
+      },
+      {
+       "type": "array",
+       "title": "result",
+       "values": []
+      }
+     ]
+    },
+    {
+     "caption": "“(())” has 4 characters, so it is complete. Save it and go back to the last open choice.",
+     "panels": [
+      {
+       "type": "tree",
+       "title": "choices",
+       "nodes": [
+        {
+         "id": 0,
+         "label": "start",
+         "x": 0.0,
+         "y": 0.0
+        },
+        {
+         "id": 1,
+         "label": "(",
+         "x": 0.0,
+         "y": 0.25
+        },
+        {
+         "id": 2,
+         "label": "((",
+         "x": 0.0,
+         "y": 0.5
+        },
+        {
+         "id": 3,
+         "label": "(()",
+         "x": 0.0,
+         "y": 0.75
+        },
+        {
+         "id": 4,
+         "label": "(())",
+         "x": 0.0,
+         "y": 1.0
+        }
+       ],
+       "edges": [
+        {
+         "from": 0,
+         "to": 1
+        },
+        {
+         "from": 1,
+         "to": 2
+        },
+        {
+         "from": 2,
+         "to": 3
+        },
+        {
+         "from": 3,
+         "to": 4
+        }
+       ],
+       "active": [
+        4
+       ],
+       "done": [
+        0,
+        1,
+        2,
+        3
+       ]
+      },
+      {
+       "type": "callStack",
+       "title": "text at each depth",
+       "values": [
+        "“”",
+        "“(”",
+        "“((”",
+        "“(()”",
+        "“(())”"
+       ]
+      },
+      {
+       "type": "array",
+       "title": "result",
+       "values": [
+        "(())"
+       ],
+       "active": [
+        0
+       ]
+      }
+     ]
+    },
+    {
+     "caption": "At “(”: 0 closed is fewer than 1 opened, so ) is allowed.",
+     "panels": [
+      {
+       "type": "tree",
+       "title": "choices",
+       "nodes": [
+        {
+         "id": 0,
+         "label": "start",
+         "x": 0.5,
+         "y": 0.0
+        },
+        {
+         "id": 1,
+         "label": "(",
+         "x": 0.5,
+         "y": 0.25
+        },
+        {
+         "id": 2,
+         "label": "((",
+         "x": 0.0,
+         "y": 0.5
+        },
+        {
+         "id": 3,
+         "label": "(()",
+         "x": 0.0,
+         "y": 0.75
+        },
+        {
+         "id": 4,
+         "label": "(())",
+         "x": 0.0,
+         "y": 1.0
+        },
+        {
+         "id": 5,
+         "label": "()",
+         "x": 1.0,
+         "y": 0.5
+        }
+       ],
+       "edges": [
+        {
+         "from": 0,
+         "to": 1
+        },
+        {
+         "from": 1,
+         "to": 2
+        },
+        {
+         "from": 2,
+         "to": 3
+        },
+        {
+         "from": 3,
+         "to": 4
+        },
+        {
+         "from": 1,
+         "to": 5
+        }
+       ],
+       "active": [
+        5
+       ],
+       "done": [
+        0,
+        1
+       ]
+      },
+      {
+       "type": "callStack",
+       "title": "text at each depth",
+       "values": [
+        "“”",
+        "“(”",
+        "“()”"
+       ]
+      },
+      {
+       "type": "array",
+       "title": "result",
+       "values": [
+        "(())"
+       ]
+      }
+     ]
+    },
+    {
+     "caption": "At “()”: 1 of 2 openers used, so ( is allowed.",
+     "panels": [
+      {
+       "type": "tree",
+       "title": "choices",
+       "nodes": [
+        {
+         "id": 0,
+         "label": "start",
+         "x": 0.5,
+         "y": 0.0
+        },
+        {
+         "id": 1,
+         "label": "(",
+         "x": 0.5,
+         "y": 0.25
+        },
+        {
+         "id": 2,
+         "label": "((",
+         "x": 0.0,
+         "y": 0.5
+        },
+        {
+         "id": 3,
+         "label": "(()",
+         "x": 0.0,
+         "y": 0.75
+        },
+        {
+         "id": 4,
+         "label": "(())",
+         "x": 0.0,
+         "y": 1.0
+        },
+        {
+         "id": 5,
+         "label": "()",
+         "x": 1.0,
+         "y": 0.5
+        },
+        {
+         "id": 6,
+         "label": "()(",
+         "x": 1.0,
+         "y": 0.75
+        }
+       ],
+       "edges": [
+        {
+         "from": 0,
+         "to": 1
+        },
+        {
+         "from": 1,
+         "to": 2
+        },
+        {
+         "from": 2,
+         "to": 3
+        },
+        {
+         "from": 3,
+         "to": 4
+        },
+        {
+         "from": 1,
+         "to": 5
+        },
+        {
+         "from": 5,
+         "to": 6
+        }
+       ],
+       "active": [
+        6
+       ],
+       "done": [
+        0,
+        1,
+        5
+       ]
+      },
+      {
+       "type": "callStack",
+       "title": "text at each depth",
+       "values": [
+        "“”",
+        "“(”",
+        "“()”",
+        "“()(”"
+       ]
+      },
+      {
+       "type": "array",
+       "title": "result",
+       "values": [
+        "(())"
+       ]
+      }
+     ]
+    },
+    {
+     "caption": "At “()(”: 1 closed is fewer than 2 opened, so ) is allowed.",
+     "panels": [
+      {
+       "type": "tree",
+       "title": "choices",
+       "nodes": [
+        {
+         "id": 0,
+         "label": "start",
+         "x": 0.5,
+         "y": 0.0
+        },
+        {
+         "id": 1,
+         "label": "(",
+         "x": 0.5,
+         "y": 0.25
+        },
+        {
+         "id": 2,
+         "label": "((",
+         "x": 0.0,
+         "y": 0.5
+        },
+        {
+         "id": 3,
+         "label": "(()",
+         "x": 0.0,
+         "y": 0.75
+        },
+        {
+         "id": 4,
+         "label": "(())",
+         "x": 0.0,
+         "y": 1.0
+        },
+        {
+         "id": 5,
+         "label": "()",
+         "x": 1.0,
+         "y": 0.5
+        },
+        {
+         "id": 6,
+         "label": "()(",
+         "x": 1.0,
+         "y": 0.75
+        },
+        {
+         "id": 7,
+         "label": "()()",
+         "x": 1.0,
+         "y": 1.0
+        }
+       ],
+       "edges": [
+        {
+         "from": 0,
+         "to": 1
+        },
+        {
+         "from": 1,
+         "to": 2
+        },
+        {
+         "from": 2,
+         "to": 3
+        },
+        {
+         "from": 3,
+         "to": 4
+        },
+        {
+         "from": 1,
+         "to": 5
+        },
+        {
+         "from": 5,
+         "to": 6
+        },
+        {
+         "from": 6,
+         "to": 7
+        }
+       ],
+       "active": [
+        7
+       ],
+       "done": [
+        0,
+        1,
+        5,
+        6
+       ]
+      },
+      {
+       "type": "callStack",
+       "title": "text at each depth",
+       "values": [
+        "“”",
+        "“(”",
+        "“()”",
+        "“()(”",
+        "“()()”"
+       ]
+      },
+      {
+       "type": "array",
+       "title": "result",
+       "values": [
+        "(())"
+       ]
+      }
+     ]
+    },
+    {
+     "caption": "“()()” has 4 characters, so it is complete. Save it and go back to the last open choice.",
+     "panels": [
+      {
+       "type": "tree",
+       "title": "choices",
+       "nodes": [
+        {
+         "id": 0,
+         "label": "start",
+         "x": 0.5,
+         "y": 0.0
+        },
+        {
+         "id": 1,
+         "label": "(",
+         "x": 0.5,
+         "y": 0.25
+        },
+        {
+         "id": 2,
+         "label": "((",
+         "x": 0.0,
+         "y": 0.5
+        },
+        {
+         "id": 3,
+         "label": "(()",
+         "x": 0.0,
+         "y": 0.75
+        },
+        {
+         "id": 4,
+         "label": "(())",
+         "x": 0.0,
+         "y": 1.0
+        },
+        {
+         "id": 5,
+         "label": "()",
+         "x": 1.0,
+         "y": 0.5
+        },
+        {
+         "id": 6,
+         "label": "()(",
+         "x": 1.0,
+         "y": 0.75
+        },
+        {
+         "id": 7,
+         "label": "()()",
+         "x": 1.0,
+         "y": 1.0
+        }
+       ],
+       "edges": [
+        {
+         "from": 0,
+         "to": 1
+        },
+        {
+         "from": 1,
+         "to": 2
+        },
+        {
+         "from": 2,
+         "to": 3
+        },
+        {
+         "from": 3,
+         "to": 4
+        },
+        {
+         "from": 1,
+         "to": 5
+        },
+        {
+         "from": 5,
+         "to": 6
+        },
+        {
+         "from": 6,
+         "to": 7
+        }
+       ],
+       "active": [
+        7
+       ],
+       "done": [
+        0,
+        1,
+        5,
+        6
+       ]
+      },
+      {
+       "type": "callStack",
+       "title": "text at each depth",
+       "values": [
+        "“”",
+        "“(”",
+        "“()”",
+        "“()(”",
+        "“()()”"
+       ]
+      },
+      {
+       "type": "array",
+       "title": "result",
+       "values": [
+        "(())",
+        "()()"
+       ],
+       "active": [
+        1
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  "starterCode": {
+   "independent": "class Solution:\n    def generateParenthesis(self, n: int) -> list[str]:\n        pass\n",
+   "guided": "class Solution:\n    def generateParenthesis(self, n: int) -> list[str]:\n        result = []\n\n        def build(text, opened, closed):  # can use n and result from outside\n            if ____:  # are all brackets placed?\n                result.append(text)\n                return\n            if ____:  # is another ( allowed?\n                build(____)  # the arguments after adding (\n            if ____:  # is there an opener to close?\n                build(text + \")\", opened, closed + 1)\n\n        ____  # start with nothing placed\n        return result\n",
+   "blanks": [
+    {
+     "answer": "len(text) == 2 * n",
+     "nudge": "are all brackets placed?"
+    },
+    {
+     "answer": "opened < n",
+     "nudge": "is another ( allowed?"
+    },
+    {
+     "answer": "text + \"(\", opened + 1, closed",
+     "nudge": "the arguments after adding ("
+    },
+    {
+     "answer": "closed < opened",
+     "nudge": "is there an opener to close?"
+    },
+    {
+     "answer": "build(\"\", 0, 0)",
+     "nudge": "start with nothing placed"
+    }
+   ]
+  },
+  "hints": [
+   "Build the string one bracket at a time. At each point there are at most two choices, and you can tell immediately if one is hopeless.",
+   "Recurse with the text so far and the number of openers and closers used. Add ( while fewer than n are used. Add ) while closers < openers.",
+   "```\nbuild(text, opened, closed):\n    if the text has 2 * n characters: save it, return\n    if opened < n:      build(text + \"(\", opened + 1, closed)\n    if closed < opened: build(text + \")\", opened, closed + 1)\n```\nWrite `build` as a nested function that appends to a `result` list.",
+   "Read the comments from top to bottom. Then close this hint and write it again from memory.\n\n```python\nclass Solution:\n    def generateParenthesis(self, n: int) -> list[str]:\n        result = []\n\n        def build(text, opened, closed):  # can use n and result from outside\n            if len(text) == 2 * n:\n                result.append(text)\n                return\n            if opened < n:\n                build(text + \"(\", opened + 1, closed)\n            if closed < opened:\n                build(text + \")\", opened, closed + 1)\n\n        build(\"\", 0, 0)\n        return result\n```"
+  ],
+  "solutions": {
+   "bruteForce": "from itertools import product\n\n\nclass Solution:\n    def generateParenthesis(self, n: int) -> list[str]:\n        def balanced(text):\n            depth = 0\n            for ch in text:\n                depth += 1 if ch == \"(\" else -1\n                if depth < 0:\n                    return False\n            return depth == 0\n\n        return [\"\".join(p) for p in product(\"()\", repeat=2 * n) if balanced(p)]\n",
+   "bruteForceNote": "Creates all 2^(2n) strings and throws most of them away.",
+   "optimal": "class Solution:\n    def generateParenthesis(self, n: int) -> list[str]:\n        result = []\n\n        def build(text, opened, closed):  # can use n and result from outside\n            if len(text) == 2 * n:\n                result.append(text)\n                return\n            if opened < n:\n                build(text + \"(\", opened + 1, closed)\n            if closed < opened:\n                build(text + \")\", opened, closed + 1)\n\n        build(\"\", 0, 0)\n        return result\n",
+   "comparison": "`text + \"(\"` creates a *new* string, so each branch has its own copy and nothing needs to be undone. With a list you would have to pop after each call, which is the backtracking pattern you meet later."
+  },
+  "complexity": {
+   "time": "O(4ⁿ / √n)",
+   "space": "O(n)",
+   "rationale": "The number of balanced strings is the Catalan number, roughly 4ⁿ / (n√n), and each has 2n characters. The recursion is at most 2n deep, not counting the output.",
+   "distractors": [
+    {
+     "time": "O(n²)",
+     "space": "O(n)"
+    },
+    {
+     "time": "O(2ⁿ)",
+     "space": "O(1)"
+    },
+    {
+     "time": "O(n!)",
+     "space": "O(n)"
+    }
+   ]
+  },
+  "takeaway": "Generating valid combinations: only take a step that can still lead to a valid result.",
+  "tests": {
+   "spec": {
+    "kind": "function",
+    "method": "generateParenthesis",
+    "paramNames": [
+     "n"
+    ],
+    "compare": "unordered"
+   },
+   "visible": [
+    {
+     "name": "Example 1",
+     "args": [
+      2
+     ],
+     "expected": [
+      "(())",
+      "()()"
+     ]
+    },
+    {
+     "name": "Example 2",
+     "args": [
+      1
+     ],
+     "expected": [
+      "()"
+     ]
+    }
+   ],
+   "hidden": [
+    {
+     "name": "n = 3",
+     "hidden": true,
+     "args": [
+      3
+     ],
+     "expected": [
+      "((()))",
+      "(()())",
+      "(())()",
+      "()(())",
+      "()()()"
+     ]
+    },
+    {
+     "name": "n = 4",
+     "hidden": true,
+     "args": [
+      4
+     ],
+     "expected": [
+      "(((())))",
+      "((()()))",
+      "((())())",
+      "((()))()",
+      "(()(()))",
+      "(()()())",
+      "(()())()",
+      "(())(())",
+      "(())()()",
+      "()((()))",
+      "()(()())",
+      "()(())()",
+      "()()(())",
+      "()()()()"
+     ]
+    },
+    {
+     "name": "n = 5",
+     "hidden": true,
+     "args": [
+      5
+     ],
+     "expected": [
+      "((((()))))",
+      "(((()())))",
+      "(((())()))",
+      "(((()))())",
+      "(((())))()",
+      "((()(())))",
+      "((()()()))",
+      "((()())())",
+      "((()()))()",
+      "((())(()))",
+      "((())()())",
+      "((())())()",
+      "((()))(())",
+      "((()))()()",
+      "(()((())))",
+      "(()(()()))",
+      "(()(())())",
+      "(()(()))()",
+      "(()()(()))",
+      "(()()()())",
+      "(()()())()",
+      "(()())(())",
+      "(()())()()",
+      "(())((()))",
+      "(())(()())",
+      "(())(())()",
+      "(())()(())",
+      "(())()()()",
+      "()(((())))",
+      "()((()()))",
+      "()((())())",
+      "()((()))()",
+      "()(()(()))",
+      "()(()()())",
+      "()(()())()",
+      "()(())(())",
+      "()(())()()",
+      "()()((()))",
+      "()()(()())",
+      "()()(())()",
+      "()()()(())",
+      "()()()()()"
+     ]
+    },
+    {
+     "name": "n = 6",
+     "hidden": true,
+     "args": [
+      6
+     ],
+     "expectedHash": "19df41452ec7ec0d566a72a97063fe6c221fcfe4e8fcdc02a0ae0f382222a5b3",
+     "expectedPreview": "['(((((())))))', '((((()()))))', '((((())())))', '((((()))()))', '((((())))())', '((((()))))()', '(((()(()))))', '(((()()())))', '(((()())()))', '(((()()))())', '(((()())))()', '(((())(())))', '(((())()()))', '(((())())())', '(((())()))()', '(((()))(()))', '(((()))()())', '(((()))())()', '(((())))(( … (2112 characters)"
+    },
+    {
+     "name": "n = 8",
+     "hidden": true,
+     "args": [
+      8
+     ],
+     "expectedHash": "0e43de1eef342f152c6e6e93529ba977fb7afd8059c47f26d7d681c2a4efd5c7",
+     "expectedPreview": "['(((((((())))))))', '((((((()()))))))', '((((((())())))))', '((((((()))()))))', '((((((())))())))', '((((((()))))()))', '((((((())))))())', '((((((()))))))()', '(((((()(()))))))', '(((((()()())))))', '(((((()())()))))', '(((((()()))())))', '(((((()())))()))', '(((((()()))))())', '(((((()())))))()', … (28600 characters)"
+    }
+   ]
+  }
+ },
+ {
+  "day": 27,
+  "id": 84,
+  "slug": "largest-rectangle-in-histogram",
+  "title": "Largest Rectangle in Histogram",
+  "difficulty": "Hard",
+  "category": "Stack",
+  "leetcodeURL": "https://leetcode.com/problems/largest-rectangle-in-histogram/",
+  "premium": false,
+  "prerequisites": [
+   "739"
+  ],
+  "estimatedMinutes": 50,
+  "pythonConcepts": {
+   "badge": "enumerate(x + [0])",
+   "toolOfTheDay": "`heights + [0]` creates a *new* list with one extra item. The original stays unchanged. Such an artificial last item is called a sentinel, and it saves you from writing a second clean-up loop.",
+   "warmupCode": "h = [3, 5]\nfor i, x in enumerate(h + [0]):\n    print(i, x)\nprint(h)\n",
+   "expectedWarmupOutput": "0 3\n1 5\n2 0\n[3, 5]\n",
+   "cStyleComparison": "`h + [0]` works the same way in Swift."
+  },
+  "statement": {
+   "description": "`heights` describes bars that stand side by side, each one unit wide. Return the area of the largest rectangle that fits inside the outline of the bars.",
+   "constraints": [
+    "1 ≤ len(heights) ≤ 100,000",
+    "0 ≤ heights[i] ≤ 10,000"
+   ],
+   "examples": [
+    {
+     "input": "heights = [2, 1, 5, 6, 2, 3]",
+     "output": "10",
+     "explanation": "Bars 5 and 6 allow a rectangle 2 wide and 5 high."
+    },
+    {
+     "input": "heights = [2, 2, 2]",
+     "output": "6",
+     "explanation": "All three bars together."
+    },
+    {
+     "input": "heights = [4]",
+     "output": "4",
+     "explanation": "A single bar."
+    }
+   ],
+   "edgeCaseQuiz": {
+    "question": "What is the answer for `[2, 2, 2]`?",
+    "choices": [
+     "6",
+     "2",
+     "4"
+    ],
+    "answer": 0,
+    "rationale": "A rectangle can span bars of equal height: 3 wide × 2 high."
+   }
+  },
+  "visualizer": {
+   "title": "A lower bar closes the taller ones",
+   "frames": [
+    {
+     "caption": "The stack holds bars that can still stretch to the right, as (start, height). A final 0 will close everything.",
+     "panels": [
+      {
+       "type": "array",
+       "title": "heights + [0]",
+       "values": [
+        "2",
+        "1",
+        "5",
+        "6",
+        "2",
+        "0"
+       ]
+      },
+      {
+       "type": "stack",
+       "title": "stack",
+       "values": []
+      },
+      {
+       "type": "vars",
+       "title": "Variables",
+       "entries": [
+        {
+         "key": "best",
+         "value": "0"
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "caption": "Push height 2 with start 0.",
+     "panels": [
+      {
+       "type": "array",
+       "title": "heights + [0]",
+       "values": [
+        "2",
+        "1",
+        "5",
+        "6",
+        "2",
+        "0"
+       ],
+       "active": [
+        0
+       ],
+       "pointers": [
+        {
+         "name": "i",
+         "index": 0
+        }
+       ]
+      },
+      {
+       "type": "stack",
+       "title": "stack",
+       "values": [
+        "(0, 2)"
+       ],
+       "active": [
+        0
+       ]
+      },
+      {
+       "type": "vars",
+       "title": "Variables",
+       "entries": [
+        {
+         "key": "best",
+         "value": "0"
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "caption": "Height 1 stops the bar of height 2. It reached from index 0 to 0: 2 × 1 = 2.",
+     "panels": [
+      {
+       "type": "array",
+       "title": "heights + [0]",
+       "values": [
+        "2",
+        "1",
+        "5",
+        "6",
+        "2",
+        "0"
+       ],
+       "window": [
+        0,
+        0
+       ],
+       "active": [
+        1
+       ],
+       "pointers": [
+        {
+         "name": "i",
+         "index": 1
+        }
+       ]
+      },
+      {
+       "type": "stack",
+       "title": "stack",
+       "values": []
+      },
+      {
+       "type": "vars",
+       "title": "Variables",
+       "entries": [
+        {
+         "key": "area",
+         "value": "2"
+        },
+        {
+         "key": "best",
+         "value": "2"
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "caption": "Push height 1 with start 0. It stretches back over the taller bars just removed.",
+     "panels": [
+      {
+       "type": "array",
+       "title": "heights + [0]",
+       "values": [
+        "2",
+        "1",
+        "5",
+        "6",
+        "2",
+        "0"
+       ],
+       "active": [
+        1
+       ],
+       "pointers": [
+        {
+         "name": "start",
+         "index": 0
+        },
+        {
+         "name": "i",
+         "index": 1
+        }
+       ]
+      },
+      {
+       "type": "stack",
+       "title": "stack",
+       "values": [
+        "(0, 1)"
+       ],
+       "active": [
+        0
+       ]
+      },
+      {
+       "type": "vars",
+       "title": "Variables",
+       "entries": [
+        {
+         "key": "best",
+         "value": "2"
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "caption": "Push height 5 with start 2.",
+     "panels": [
+      {
+       "type": "array",
+       "title": "heights + [0]",
+       "values": [
+        "2",
+        "1",
+        "5",
+        "6",
+        "2",
+        "0"
+       ],
+       "active": [
+        2
+       ],
+       "pointers": [
+        {
+         "name": "i",
+         "index": 2
+        }
+       ]
+      },
+      {
+       "type": "stack",
+       "title": "stack",
+       "values": [
+        "(0, 1)",
+        "(2, 5)"
+       ],
+       "active": [
+        1
+       ]
+      },
+      {
+       "type": "vars",
+       "title": "Variables",
+       "entries": [
+        {
+         "key": "best",
+         "value": "2"
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "caption": "Push height 6 with start 3.",
+     "panels": [
+      {
+       "type": "array",
+       "title": "heights + [0]",
+       "values": [
+        "2",
+        "1",
+        "5",
+        "6",
+        "2",
+        "0"
+       ],
+       "active": [
+        3
+       ],
+       "pointers": [
+        {
+         "name": "i",
+         "index": 3
+        }
+       ]
+      },
+      {
+       "type": "stack",
+       "title": "stack",
+       "values": [
+        "(0, 1)",
+        "(2, 5)",
+        "(3, 6)"
+       ],
+       "active": [
+        2
+       ]
+      },
+      {
+       "type": "vars",
+       "title": "Variables",
+       "entries": [
+        {
+         "key": "best",
+         "value": "2"
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "caption": "Height 2 stops the bar of height 6. It reached from index 3 to 3: 6 × 1 = 6.",
+     "panels": [
+      {
+       "type": "array",
+       "title": "heights + [0]",
+       "values": [
+        "2",
+        "1",
+        "5",
+        "6",
+        "2",
+        "0"
+       ],
+       "window": [
+        3,
+        3
+       ],
+       "active": [
+        4
+       ],
+       "pointers": [
+        {
+         "name": "i",
+         "index": 4
+        }
+       ]
+      },
+      {
+       "type": "stack",
+       "title": "stack",
+       "values": [
+        "(0, 1)",
+        "(2, 5)"
+       ]
+      },
+      {
+       "type": "vars",
+       "title": "Variables",
+       "entries": [
+        {
+         "key": "area",
+         "value": "6"
+        },
+        {
+         "key": "best",
+         "value": "6"
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "caption": "Height 2 stops the bar of height 5. It reached from index 2 to 3: 5 × 2 = 10.",
+     "panels": [
+      {
+       "type": "array",
+       "title": "heights + [0]",
+       "values": [
+        "2",
+        "1",
+        "5",
+        "6",
+        "2",
+        "0"
+       ],
+       "window": [
+        2,
+        3
+       ],
+       "active": [
+        4
+       ],
+       "pointers": [
+        {
+         "name": "i",
+         "index": 4
+        }
+       ]
+      },
+      {
+       "type": "stack",
+       "title": "stack",
+       "values": [
+        "(0, 1)"
+       ]
+      },
+      {
+       "type": "vars",
+       "title": "Variables",
+       "entries": [
+        {
+         "key": "area",
+         "value": "10"
+        },
+        {
+         "key": "best",
+         "value": "10"
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "caption": "Push height 2 with start 2. It stretches back over the taller bars just removed.",
+     "panels": [
+      {
+       "type": "array",
+       "title": "heights + [0]",
+       "values": [
+        "2",
+        "1",
+        "5",
+        "6",
+        "2",
+        "0"
+       ],
+       "active": [
+        4
+       ],
+       "pointers": [
+        {
+         "name": "start",
+         "index": 2
+        },
+        {
+         "name": "i",
+         "index": 4
+        }
+       ]
+      },
+      {
+       "type": "stack",
+       "title": "stack",
+       "values": [
+        "(0, 1)",
+        "(2, 2)"
+       ],
+       "active": [
+        1
+       ]
+      },
+      {
+       "type": "vars",
+       "title": "Variables",
+       "entries": [
+        {
+         "key": "best",
+         "value": "10"
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "caption": "Height 0 stops the bar of height 2. It reached from index 2 to 4: 2 × 3 = 6.",
+     "panels": [
+      {
+       "type": "array",
+       "title": "heights + [0]",
+       "values": [
+        "2",
+        "1",
+        "5",
+        "6",
+        "2",
+        "0"
+       ],
+       "window": [
+        2,
+        4
+       ],
+       "active": [
+        5
+       ],
+       "pointers": [
+        {
+         "name": "i",
+         "index": 5
+        }
+       ]
+      },
+      {
+       "type": "stack",
+       "title": "stack",
+       "values": [
+        "(0, 1)"
+       ]
+      },
+      {
+       "type": "vars",
+       "title": "Variables",
+       "entries": [
+        {
+         "key": "area",
+         "value": "6"
+        },
+        {
+         "key": "best",
+         "value": "10"
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "caption": "Height 0 stops the bar of height 1. It reached from index 0 to 4: 1 × 5 = 5.",
+     "panels": [
+      {
+       "type": "array",
+       "title": "heights + [0]",
+       "values": [
+        "2",
+        "1",
+        "5",
+        "6",
+        "2",
+        "0"
+       ],
+       "window": [
+        0,
+        4
+       ],
+       "active": [
+        5
+       ],
+       "pointers": [
+        {
+         "name": "i",
+         "index": 5
+        }
+       ]
+      },
+      {
+       "type": "stack",
+       "title": "stack",
+       "values": []
+      },
+      {
+       "type": "vars",
+       "title": "Variables",
+       "entries": [
+        {
+         "key": "area",
+         "value": "5"
+        },
+        {
+         "key": "best",
+         "value": "10"
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "caption": "Push height 0 with start 0. It stretches back over the taller bars just removed.",
+     "panels": [
+      {
+       "type": "array",
+       "title": "heights + [0]",
+       "values": [
+        "2",
+        "1",
+        "5",
+        "6",
+        "2",
+        "0"
+       ],
+       "active": [
+        5
+       ],
+       "pointers": [
+        {
+         "name": "start",
+         "index": 0
+        },
+        {
+         "name": "i",
+         "index": 5
+        }
+       ]
+      },
+      {
+       "type": "stack",
+       "title": "stack",
+       "values": [
+        "(0, 0)"
+       ],
+       "active": [
+        0
+       ]
+      },
+      {
+       "type": "vars",
+       "title": "Variables",
+       "entries": [
+        {
+         "key": "best",
+         "value": "10"
+        }
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  "starterCode": {
+   "independent": "class Solution:\n    def largestRectangleArea(self, heights: list[int]) -> int:\n        pass\n",
+   "guided": "class Solution:\n    def largestRectangleArea(self, heights: list[int]) -> int:\n        best = 0\n        stack = []  # (leftmost index this height reaches, height), heights increasing\n        for i, h in enumerate(____):  # add a final bar of height 0\n            start = i\n            while stack and ____:  # is the bar on top taller than h?\n                start, top = ____  # unpack its start and height\n                best = max(best, ____)  # height times width\n            stack.append(____)  # h stretches back over the bars it removed\n        return best\n",
+   "blanks": [
+    {
+     "answer": "heights + [0]",
+     "nudge": "add a final bar of height 0"
+    },
+    {
+     "answer": "stack[-1][1] > h",
+     "nudge": "is the bar on top taller than h?"
+    },
+    {
+     "answer": "stack.pop()",
+     "nudge": "unpack its start and height"
+    },
+    {
+     "answer": "top * (i - start)",
+     "nudge": "height times width"
+    },
+    {
+     "answer": "(start, h)",
+     "nudge": "h stretches back over the bars it removed"
+    }
+   ]
+  },
+  "hints": [
+   "The largest rectangle is exactly as tall as one of its bars. For each bar, how far can it stretch before hitting something shorter?",
+   "Keep a stack of bars with increasing heights. When a shorter bar arrives, the taller ones on the stack cannot stretch further, so compute their areas as you pop them.",
+   "```\nstack of (start index, height); best = 0\nfor i, h in enumerate(heights + [0]):\n    start = i\n    while the top is taller than h:\n        start, top = pop\n        best = max(best, top * (i - start))\n    push (start, h)\n```\nThe new bar inherits `start` from the last popped bar, because everything it popped was taller.",
+   "Read the comments from top to bottom. Then close this hint and write it again from memory.\n\n```python\nclass Solution:\n    def largestRectangleArea(self, heights: list[int]) -> int:\n        best = 0\n        stack = []  # (leftmost index this height reaches, height), heights increasing\n        for i, h in enumerate(heights + [0]):  # forces every bar off the stack\n            start = i\n            while stack and stack[-1][1] > h:\n                start, top = stack.pop()\n                best = max(best, top * (i - start))\n            stack.append((start, h))\n        return best\n```"
+  ],
+  "solutions": {
+   "bruteForce": "class Solution:\n    def largestRectangleArea(self, heights: list[int]) -> int:\n        best = 0\n        for i in range(len(heights)):\n            lowest = heights[i]\n            for j in range(i, len(heights)):\n                lowest = min(lowest, heights[j])\n                best = max(best, lowest * (j - i + 1))\n        return best\n",
+   "bruteForceNote": "Tries every range of bars.",
+   "optimal": "class Solution:\n    def largestRectangleArea(self, heights: list[int]) -> int:\n        best = 0\n        stack = []  # (leftmost index this height reaches, height), heights increasing\n        for i, h in enumerate(heights + [0]):  # forces every bar off the stack\n            start = i\n            while stack and stack[-1][1] > h:\n                start, top = stack.pop()\n                best = max(best, top * (i - start))\n            stack.append((start, h))\n        return best\n",
+   "comparison": "The sentinel 0 replaces a second loop for the bars left over at the end. `start, top = stack.pop()` unpacks the tuple into named parts."
+  },
+  "complexity": {
+   "time": "O(n)",
+   "space": "O(n)",
+   "rationale": "Every bar is pushed once and popped once. In a rising staircase all bars wait on the stack.",
+   "distractors": [
+    {
+     "time": "O(n²)",
+     "space": "O(1)"
+    },
+    {
+     "time": "O(n log n)",
+     "space": "O(n)"
+    },
+    {
+     "time": "O(n)",
+     "space": "O(1)"
+    }
+   ]
+  },
+  "takeaway": "Largest rectangle: when a lower bar arrives, the taller bars have found their right edge. Pop and measure.",
+  "tests": {
+   "spec": {
+    "kind": "function",
+    "method": "largestRectangleArea",
+    "paramNames": [
+     "heights"
+    ]
+   },
+   "visible": [
+    {
+     "name": "Example 1",
+     "args": [
+      [
+       2,
+       1,
+       5,
+       6,
+       2,
+       3
+      ]
+     ],
+     "expected": 10
+    },
+    {
+     "name": "Example 2",
+     "args": [
+      [
+       2,
+       2,
+       2
+      ]
+     ],
+     "expected": 6
+    },
+    {
+     "name": "Example 3",
+     "args": [
+      [
+       4
+      ]
+     ],
+     "expected": 4
+    }
+   ],
+   "hidden": [
+    {
+     "name": "zero height",
+     "hidden": true,
+     "args": [
+      [
+       0
+      ]
+     ],
+     "expected": 0
+    },
+    {
+     "name": "gap of zero",
+     "hidden": true,
+     "args": [
+      [
+       3,
+       0,
+       3
+      ]
+     ],
+     "expected": 3
+    },
+    {
+     "name": "increasing",
+     "hidden": true,
+     "args": [
+      [
+       1,
+       2,
+       3,
+       4,
+       5
+      ]
+     ],
+     "expected": 9
+    },
+    {
+     "name": "decreasing",
+     "hidden": true,
+     "args": [
+      [
+       5,
+       4,
+       3,
+       2,
+       1
+      ]
+     ],
+     "expected": 9
+    },
+    {
+     "name": "valley",
+     "hidden": true,
+     "args": [
+      [
+       4,
+       1,
+       4
+      ]
+     ],
+     "expected": 4
+    },
+    {
+     "name": "wide and low",
+     "hidden": true,
+     "args": [
+      [
+       1,
+       1,
+       1,
+       1,
+       3
+      ]
+     ],
+     "expected": 5
+    },
+    {
+     "name": "large input",
+     "hidden": true,
+     "argsExpr": "[list(range(1, 20001))]",
+     "expected": 100010000
+    }
+   ]
+  }
+ }
+]

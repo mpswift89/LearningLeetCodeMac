@@ -1,0 +1,5792 @@
+[
+ {
+  "day": 136,
+  "id": 66,
+  "slug": "plus-one",
+  "title": "Plus One",
+  "difficulty": "Easy",
+  "category": "Math & Geometry",
+  "leetcodeURL": "https://leetcode.com/problems/plus-one/",
+  "premium": false,
+  "prerequisites": [
+   "Primer 7: Loops"
+  ],
+  "estimatedMinutes": 15,
+  "pythonConcepts": {
+   "badge": "reversed ranges",
+   "toolOfTheDay": "`range(len(a) - 1, -1, -1)` runs through all indexes from the last to 0. The second argument is -1, because the end is not included. `[1] + a` creates a new list with a 1 in front.",
+   "warmupCode": "a = [7, 8, 9]\nprint(list(range(len(a) - 1, -1, -1)))\nprint(list(reversed(a)), [1] + a)\n",
+   "expectedWarmupOutput": "[2, 1, 0]\n[9, 8, 7] [1, 7, 8, 9]\n",
+   "cStyleComparison": "`a.indices.reversed()` in Swift."
+  },
+  "statement": {
+   "description": "`digits` contains the digits of a whole number, the most significant one first. Add 1 and return the digits of the result.",
+   "constraints": [
+    "1 ≤ len(digits) ≤ 100",
+    "No leading zeros, except for the number 0"
+   ],
+   "examples": [
+    {
+     "input": "digits = [1, 2, 3]",
+     "output": "[1, 2, 4]",
+     "explanation": "123 + 1."
+    },
+    {
+     "input": "digits = [1, 9]",
+     "output": "[2, 0]",
+     "explanation": "One carry."
+    },
+    {
+     "input": "digits = [9]",
+     "output": "[1, 0]",
+     "explanation": "One digit more."
+    }
+   ],
+   "edgeCaseQuiz": {
+    "question": "What is the result for `[9, 9]`?",
+    "choices": [
+     "[0, 0]",
+     "[9, 10]",
+     "[1, 0, 0]"
+    ],
+    "answer": 2,
+    "rationale": "99 + 1 = 100: the result gets one digit longer."
+   }
+  },
+  "visualizer": {
+   "title": "The carry moves left",
+   "frames": [
+    {
+     "caption": "Begin with the last digit.",
+     "panels": [
+      {
+       "type": "array",
+       "title": "digits",
+       "values": [
+        "3",
+        "9",
+        "9"
+       ],
+       "pointers": [
+        {
+         "name": "i",
+         "index": 2
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "caption": "9 + 1 = 10: write 0 and carry the 1 to index 1.",
+     "panels": [
+      {
+       "type": "array",
+       "title": "digits",
+       "values": [
+        "3",
+        "9",
+        "0"
+       ],
+       "active": [
+        2
+       ],
+       "pointers": [
+        {
+         "name": "i",
+         "index": 1
+        }
+       ]
+      },
+      {
+       "type": "vars",
+       "title": "Variables",
+       "entries": [
+        {
+         "key": "carry",
+         "value": "1"
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "caption": "9 + 1 = 10: write 0 and carry the 1 to index 0.",
+     "panels": [
+      {
+       "type": "array",
+       "title": "digits",
+       "values": [
+        "3",
+        "0",
+        "0"
+       ],
+       "active": [
+        1
+       ],
+       "pointers": [
+        {
+         "name": "i",
+         "index": 0
+        }
+       ]
+      },
+      {
+       "type": "vars",
+       "title": "Variables",
+       "entries": [
+        {
+         "key": "carry",
+         "value": "1"
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "caption": "3 is less than 9. Increase it and return, since there is no further carry.",
+     "panels": [
+      {
+       "type": "array",
+       "title": "digits",
+       "values": [
+        "4",
+        "0",
+        "0"
+       ],
+       "active": [
+        0
+       ],
+       "done": [
+        1,
+        2
+       ]
+      }
+     ]
+    },
+    {
+     "caption": "If all digits had been 9, a 1 would be placed in front: [1] + digits.",
+     "panels": [
+      {
+       "type": "array",
+       "title": "999 + 1",
+       "values": [
+        "1",
+        "0",
+        "0",
+        "0"
+       ],
+       "active": [
+        0
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  "starterCode": {
+   "independent": "class Solution:\n    def plusOne(self, digits: list[int]) -> list[int]:\n        pass\n",
+   "guided": "class Solution:\n    def plusOne(self, digits: list[int]) -> list[int]:\n        for i in range(____):  # from the last index down to 0\n            if ____:  # is there no carry?\n                digits[i] += 1\n                return ____  # finished, nothing else changes\n            digits[i] = ____  # 9 + 1 gives 0 and a carry\n        return ____  # all digits were 9\n",
+   "blanks": [
+    {
+     "answer": "len(digits) - 1, -1, -1",
+     "nudge": "from the last index down to 0"
+    },
+    {
+     "answer": "digits[i] < 9",
+     "nudge": "is there no carry?"
+    },
+    {
+     "answer": "digits",
+     "nudge": "finished, nothing else changes"
+    },
+    {
+     "answer": "0",
+     "nudge": "9 + 1 gives 0 and a carry"
+    },
+    {
+     "answer": "[1] + digits",
+     "nudge": "all digits were 9"
+    }
+   ]
+  },
+  "hints": [
+   "How do you add 1 on paper? When do you have to go on to the next digit?",
+   "From the right: a digit below 9 is increased and you are finished. A 9 becomes 0 and the carry moves on. If all were 9, a 1 is missing in front.",
+   "```\nfor i from the last to the first:\n    if digits[i] < 9: digits[i] += 1; return digits\n    digits[i] = 0\nreturn [1] + digits\n```",
+   "Read the comments from top to bottom. Then close this hint and write it again from memory.\n\n```python\nclass Solution:\n    def plusOne(self, digits: list[int]) -> list[int]:\n        for i in range(len(digits) - 1, -1, -1):\n            if digits[i] < 9:\n                digits[i] += 1\n                return digits\n            digits[i] = 0\n        return [1] + digits\n```"
+  ],
+  "solutions": {
+   "bruteForce": "class Solution:\n    def plusOne(self, digits: list[int]) -> list[int]:\n        number = int(\"\".join(map(str, digits))) + 1\n        return [int(ch) for ch in str(number)]\n",
+   "bruteForceNote": "Python integers have no limit, so converting works. In most other languages 100 digits would overflow, and the point of the exercise is the carry.",
+   "optimal": "class Solution:\n    def plusOne(self, digits: list[int]) -> list[int]:\n        for i in range(len(digits) - 1, -1, -1):\n            if digits[i] < 9:\n                digits[i] += 1\n                return digits\n            digits[i] = 0\n        return [1] + digits\n",
+   "comparison": "The early `return` replaces a carry variable. Only if all digits were 9 does the loop run to the end."
+  },
+  "complexity": {
+   "time": "O(n)",
+   "space": "O(1)",
+   "rationale": "At worst each digit is visited once. Only for all nines a new list is created.",
+   "distractors": [
+    {
+     "time": "O(1)",
+     "space": "O(n)"
+    },
+    {
+     "time": "O(n²)",
+     "space": "O(1)"
+    },
+    {
+     "time": "O(log n)",
+     "space": "O(log n)"
+    }
+   ]
+  },
+  "takeaway": "Adding with a carry: from the right, stop at the first digit that is not 9.",
+  "tests": {
+   "spec": {
+    "kind": "function",
+    "method": "plusOne",
+    "paramNames": [
+     "digits"
+    ]
+   },
+   "visible": [
+    {
+     "name": "Example 1",
+     "args": [
+      [
+       1,
+       2,
+       3
+      ]
+     ],
+     "expected": [
+      1,
+      2,
+      4
+     ]
+    },
+    {
+     "name": "Example 2",
+     "args": [
+      [
+       1,
+       9
+      ]
+     ],
+     "expected": [
+      2,
+      0
+     ]
+    },
+    {
+     "name": "Example 3",
+     "args": [
+      [
+       9
+      ]
+     ],
+     "expected": [
+      1,
+      0
+     ]
+    }
+   ],
+   "hidden": [
+    {
+     "name": "zero",
+     "hidden": true,
+     "args": [
+      [
+       0
+      ]
+     ],
+     "expected": [
+      1
+     ]
+    },
+    {
+     "name": "all nines",
+     "hidden": true,
+     "args": [
+      [
+       9,
+       9,
+       9
+      ]
+     ],
+     "expected": [
+      1,
+      0,
+      0,
+      0
+     ]
+    },
+    {
+     "name": "nine in the middle",
+     "hidden": true,
+     "args": [
+      [
+       1,
+       9,
+       1
+      ]
+     ],
+     "expected": [
+      1,
+      9,
+      2
+     ]
+    },
+    {
+     "name": "several carries",
+     "hidden": true,
+     "args": [
+      [
+       4,
+       9,
+       9
+      ]
+     ],
+     "expected": [
+      5,
+      0,
+      0
+     ]
+    },
+    {
+     "name": "100 digits",
+     "hidden": true,
+     "args": [
+      [
+       9,
+       9,
+       9,
+       9,
+       9,
+       9,
+       9,
+       9,
+       9,
+       9,
+       9,
+       9,
+       9,
+       9,
+       9,
+       9,
+       9,
+       9,
+       9,
+       9,
+       9,
+       9,
+       9,
+       9,
+       9,
+       9,
+       9,
+       9,
+       9,
+       9,
+       9,
+       9,
+       9,
+       9,
+       9,
+       9,
+       9,
+       9,
+       9,
+       9,
+       9,
+       9,
+       9,
+       9,
+       9,
+       9,
+       9,
+       9,
+       9,
+       9,
+       9,
+       9,
+       9,
+       9,
+       9,
+       9,
+       9,
+       9,
+       9,
+       9,
+       9,
+       9,
+       9,
+       9,
+       9,
+       9,
+       9,
+       9,
+       9,
+       9,
+       9,
+       9,
+       9,
+       9,
+       9,
+       9,
+       9,
+       9,
+       9,
+       9,
+       9,
+       9,
+       9,
+       9,
+       9,
+       9,
+       9,
+       9,
+       9,
+       9,
+       9,
+       9,
+       9,
+       9,
+       9,
+       9,
+       9,
+       9,
+       9,
+       9
+      ]
+     ],
+     "expected": [
+      1,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0
+     ]
+    }
+   ]
+  }
+ },
+ {
+  "day": 137,
+  "id": 202,
+  "slug": "happy-number",
+  "title": "Happy Number",
+  "difficulty": "Easy",
+  "category": "Math & Geometry",
+  "leetcodeURL": "https://leetcode.com/problems/happy-number/",
+  "premium": false,
+  "prerequisites": [
+   "141",
+   "217"
+  ],
+  "estimatedMinutes": 20,
+  "pythonConcepts": {
+   "badge": "divmod()",
+   "toolOfTheDay": "`divmod(n, 10)` returns quotient and remainder in one go: `n, digit = divmod(n, 10)` removes the last digit from n and gives it to you.",
+   "warmupCode": "n = 472\nwhile n:\n    n, digit = divmod(n, 10)\n    print(n, digit)\n",
+   "expectedWarmupOutput": "47 2\n4 7\n0 4\n",
+   "cStyleComparison": "`n.quotientAndRemainder(dividingBy: 10)` in Swift."
+  },
+  "statement": {
+   "description": "Replace a number by the sum of the squares of its digits, again and again. If you arrive at 1, the number is happy. Unhappy numbers run in a circle forever. Return whether `n` is happy.",
+   "constraints": [
+    "1 ≤ n ≤ 2³¹ - 1"
+   ],
+   "examples": [
+    {
+     "input": "n = 19",
+     "output": "True",
+     "explanation": "19 → 82 → 68 → 100 → 1."
+    },
+    {
+     "input": "n = 2",
+     "output": "False",
+     "explanation": "Runs in a circle."
+    },
+    {
+     "input": "n = 1",
+     "output": "True",
+     "explanation": "Already there."
+    }
+   ],
+   "edgeCaseQuiz": {
+    "question": "Can the sequence grow without limit?",
+    "choices": [
+     "No, large numbers quickly become smaller",
+     "Yes, if it contains a 9",
+     "Yes, for unhappy numbers"
+    ],
+    "answer": 0,
+    "rationale": "Even ten nines give only 10 · 81 = 810. So the values must repeat at some point."
+   }
+  },
+  "visualizer": {
+   "title": "Arriving at 1 or going round",
+   "frames": [
+    {
+     "caption": "Begin with 19 and square its digits.",
+     "panels": [
+      {
+       "type": "array",
+       "title": "sequence",
+       "values": [
+        "19"
+       ],
+       "active": [
+        0
+       ]
+      },
+      {
+       "type": "set",
+       "title": "seen",
+       "entries": []
+      }
+     ]
+    },
+    {
+     "caption": "Square the digits of 19 and add them: 1² + 9² = 82.",
+     "panels": [
+      {
+       "type": "array",
+       "title": "sequence",
+       "values": [
+        "19",
+        "82"
+       ],
+       "active": [
+        1
+       ]
+      },
+      {
+       "type": "set",
+       "title": "seen",
+       "entries": [
+        {
+         "key": "19"
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "caption": "Square the digits of 82 and add them: 8² + 2² = 68.",
+     "panels": [
+      {
+       "type": "array",
+       "title": "sequence",
+       "values": [
+        "19",
+        "82",
+        "68"
+       ],
+       "active": [
+        2
+       ]
+      },
+      {
+       "type": "set",
+       "title": "seen",
+       "entries": [
+        {
+         "key": "19"
+        },
+        {
+         "key": "82"
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "caption": "Square the digits of 68 and add them: 6² + 8² = 100.",
+     "panels": [
+      {
+       "type": "array",
+       "title": "sequence",
+       "values": [
+        "19",
+        "82",
+        "68",
+        "100"
+       ],
+       "active": [
+        3
+       ]
+      },
+      {
+       "type": "set",
+       "title": "seen",
+       "entries": [
+        {
+         "key": "19"
+        },
+        {
+         "key": "82"
+        },
+        {
+         "key": "68"
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "caption": "Square the digits of 100 and add them: 1² + 0² + 0² = 1.",
+     "panels": [
+      {
+       "type": "array",
+       "title": "sequence",
+       "values": [
+        "19",
+        "82",
+        "68",
+        "100",
+        "1"
+       ],
+       "active": [
+        4
+       ]
+      },
+      {
+       "type": "set",
+       "title": "seen",
+       "entries": [
+        {
+         "key": "19"
+        },
+        {
+         "key": "82"
+        },
+        {
+         "key": "68"
+        },
+        {
+         "key": "100"
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "caption": "1 is reached: 19 is happy.",
+     "panels": [
+      {
+       "type": "array",
+       "title": "sequence",
+       "values": [
+        "19",
+        "82",
+        "68",
+        "100",
+        "1"
+       ],
+       "active": [
+        4
+       ]
+      },
+      {
+       "type": "set",
+       "title": "seen",
+       "entries": [
+        {
+         "key": "19"
+        },
+        {
+         "key": "82"
+        },
+        {
+         "key": "68"
+        },
+        {
+         "key": "100"
+        }
+       ],
+       "activeKey": "1"
+      }
+     ]
+    },
+    {
+     "caption": "Begin with 20 and square its digits.",
+     "panels": [
+      {
+       "type": "array",
+       "title": "sequence",
+       "values": [
+        "20"
+       ],
+       "active": [
+        0
+       ]
+      },
+      {
+       "type": "set",
+       "title": "seen",
+       "entries": []
+      }
+     ]
+    },
+    {
+     "caption": "Square the digits of 20 and add them: 2² + 0² = 4.",
+     "panels": [
+      {
+       "type": "array",
+       "title": "sequence",
+       "values": [
+        "20",
+        "4"
+       ],
+       "active": [
+        1
+       ]
+      },
+      {
+       "type": "set",
+       "title": "seen",
+       "entries": [
+        {
+         "key": "20"
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "caption": "Square the digits of 4 and add them: 4² = 16.",
+     "panels": [
+      {
+       "type": "array",
+       "title": "sequence",
+       "values": [
+        "20",
+        "4",
+        "16"
+       ],
+       "active": [
+        2
+       ]
+      },
+      {
+       "type": "set",
+       "title": "seen",
+       "entries": [
+        {
+         "key": "20"
+        },
+        {
+         "key": "4"
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "caption": "Square the digits of 16 and add them: 1² + 6² = 37.",
+     "panels": [
+      {
+       "type": "array",
+       "title": "sequence",
+       "values": [
+        "20",
+        "4",
+        "16",
+        "37"
+       ],
+       "active": [
+        3
+       ]
+      },
+      {
+       "type": "set",
+       "title": "seen",
+       "entries": [
+        {
+         "key": "20"
+        },
+        {
+         "key": "4"
+        },
+        {
+         "key": "16"
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "caption": "Square the digits of 37 and add them: 3² + 7² = 58.",
+     "panels": [
+      {
+       "type": "array",
+       "title": "sequence",
+       "values": [
+        "20",
+        "4",
+        "16",
+        "37",
+        "58"
+       ],
+       "active": [
+        4
+       ]
+      },
+      {
+       "type": "set",
+       "title": "seen",
+       "entries": [
+        {
+         "key": "20"
+        },
+        {
+         "key": "4"
+        },
+        {
+         "key": "16"
+        },
+        {
+         "key": "37"
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "caption": "Square the digits of 58 and add them: 5² + 8² = 89.",
+     "panels": [
+      {
+       "type": "array",
+       "title": "sequence",
+       "values": [
+        "20",
+        "4",
+        "16",
+        "37",
+        "58",
+        "89"
+       ],
+       "active": [
+        5
+       ]
+      },
+      {
+       "type": "set",
+       "title": "seen",
+       "entries": [
+        {
+         "key": "20"
+        },
+        {
+         "key": "4"
+        },
+        {
+         "key": "16"
+        },
+        {
+         "key": "37"
+        },
+        {
+         "key": "58"
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "caption": "Square the digits of 89 and add them: 8² + 9² = 145.",
+     "panels": [
+      {
+       "type": "array",
+       "title": "sequence",
+       "values": [
+        "20",
+        "4",
+        "16",
+        "37",
+        "58",
+        "89",
+        "145"
+       ],
+       "active": [
+        6
+       ]
+      },
+      {
+       "type": "set",
+       "title": "seen",
+       "entries": [
+        {
+         "key": "20"
+        },
+        {
+         "key": "4"
+        },
+        {
+         "key": "16"
+        },
+        {
+         "key": "37"
+        },
+        {
+         "key": "58"
+        },
+        {
+         "key": "89"
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "caption": "Square the digits of 145 and add them: 1² + 4² + 5² = 42.",
+     "panels": [
+      {
+       "type": "array",
+       "title": "sequence",
+       "values": [
+        "20",
+        "4",
+        "16",
+        "37",
+        "58",
+        "89",
+        "145",
+        "42"
+       ],
+       "active": [
+        7
+       ]
+      },
+      {
+       "type": "set",
+       "title": "seen",
+       "entries": [
+        {
+         "key": "20"
+        },
+        {
+         "key": "4"
+        },
+        {
+         "key": "16"
+        },
+        {
+         "key": "37"
+        },
+        {
+         "key": "58"
+        },
+        {
+         "key": "89"
+        },
+        {
+         "key": "145"
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "caption": "Square the digits of 42 and add them: 4² + 2² = 20.",
+     "panels": [
+      {
+       "type": "array",
+       "title": "sequence",
+       "values": [
+        "20",
+        "4",
+        "16",
+        "37",
+        "58",
+        "89",
+        "145",
+        "42",
+        "20"
+       ],
+       "active": [
+        8
+       ]
+      },
+      {
+       "type": "set",
+       "title": "seen",
+       "entries": [
+        {
+         "key": "20"
+        },
+        {
+         "key": "4"
+        },
+        {
+         "key": "16"
+        },
+        {
+         "key": "37"
+        },
+        {
+         "key": "58"
+        },
+        {
+         "key": "89"
+        },
+        {
+         "key": "145"
+        },
+        {
+         "key": "42"
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "caption": "20 was seen before. From here everything repeats, so 20 is not happy.",
+     "panels": [
+      {
+       "type": "array",
+       "title": "sequence",
+       "values": [
+        "20",
+        "4",
+        "16",
+        "37",
+        "58",
+        "89",
+        "145",
+        "42",
+        "20"
+       ],
+       "active": [
+        0,
+        8
+       ]
+      },
+      {
+       "type": "set",
+       "title": "seen",
+       "entries": [
+        {
+         "key": "20"
+        },
+        {
+         "key": "4"
+        },
+        {
+         "key": "16"
+        },
+        {
+         "key": "37"
+        },
+        {
+         "key": "58"
+        },
+        {
+         "key": "89"
+        },
+        {
+         "key": "145"
+        },
+        {
+         "key": "42"
+        }
+       ],
+       "activeKey": "20"
+      }
+     ]
+    }
+   ]
+  },
+  "starterCode": {
+   "independent": "class Solution:\n    def isHappy(self, n: int) -> bool:\n        pass\n",
+   "guided": "class Solution:\n    def isHappy(self, n: int) -> bool:\n        def next_number(n):\n            total = 0\n            while ____:  # are there digits left?\n                n, digit = ____  # split off the last digit\n                total += ____  # the square of the digit\n            return total\n\n        seen = set()\n        while n != 1 and ____:  # is this value new?\n            ____  # remember it\n            n = next_number(n)\n        return ____  # goal, or a circle?\n",
+   "blanks": [
+    {
+     "answer": "n",
+     "nudge": "are there digits left?"
+    },
+    {
+     "answer": "divmod(n, 10)",
+     "nudge": "split off the last digit"
+    },
+    {
+     "answer": "digit * digit",
+     "nudge": "the square of the digit"
+    },
+    {
+     "answer": "n not in seen",
+     "nudge": "is this value new?"
+    },
+    {
+     "answer": "seen.add(n)",
+     "nudge": "remember it"
+    },
+    {
+     "answer": "n == 1",
+     "nudge": "goal, or a circle?"
+    }
+   ]
+  },
+  "hints": [
+   "If the sequence never reaches 1, what must happen sooner or later?",
+   "A value repeats. Remember all values seen, or use slow and fast pointers as in Linked List Cycle.",
+   "```\nseen = empty set\nwhile n != 1 and n not in seen:\n    add n to seen\n    n = sum of the squares of its digits\nreturn n == 1\n```",
+   "Read the comments from top to bottom. Then close this hint and write it again from memory.\n\n```python\nclass Solution:\n    def isHappy(self, n: int) -> bool:\n        def next_number(n):\n            total = 0\n            while n:\n                n, digit = divmod(n, 10)\n                total += digit * digit\n            return total\n\n        seen = set()\n        while n != 1 and n not in seen:\n            seen.add(n)\n            n = next_number(n)\n        return n == 1\n```"
+  ],
+  "solutions": {
+   "bruteForce": "class Solution:\n    def isHappy(self, n: int) -> bool:\n        for _ in range(1000):\n            n = sum(int(ch) ** 2 for ch in str(n))\n        return n == 1\n",
+   "bruteForceNote": "Simply calculates 1,000 steps and looks at the result. It works, because 1 stays 1, but it gives no reason why 1,000 are enough.",
+   "optimal": "class Solution:\n    def isHappy(self, n: int) -> bool:\n        def next_number(n):\n            total = 0\n            while n:\n                n, digit = divmod(n, 10)\n                total += digit * digit\n            return total\n\n        seen = set()\n        while n != 1 and n not in seen:\n            seen.add(n)\n            n = next_number(n)\n        return n == 1\n",
+   "comparison": "Shorter: `sum(int(ch) ** 2 for ch in str(n))`. `divmod` avoids the detour through text and works the same way in every language."
+  },
+  "complexity": {
+   "time": "O(log n)",
+   "space": "O(log n)",
+   "rationale": "The first step looks at log n digits. After that the values are small, and at most a few dozen different ones follow.",
+   "distractors": [
+    {
+     "time": "O(n)",
+     "space": "O(n)"
+    },
+    {
+     "time": "O(√n)",
+     "space": "O(1)"
+    },
+    {
+     "time": "O(n log n)",
+     "space": "O(1)"
+    }
+   ]
+  },
+  "takeaway": "Repeated calculation: it either arrives or runs in a circle; a set detects the repetition.",
+  "tests": {
+   "spec": {
+    "kind": "function",
+    "method": "isHappy",
+    "paramNames": [
+     "n"
+    ]
+   },
+   "visible": [
+    {
+     "name": "Example 1",
+     "args": [
+      19
+     ],
+     "expected": true
+    },
+    {
+     "name": "Example 2",
+     "args": [
+      2
+     ],
+     "expected": false
+    },
+    {
+     "name": "Example 3",
+     "args": [
+      1
+     ],
+     "expected": true
+    }
+   ],
+   "hidden": [
+    {
+     "name": "seven",
+     "hidden": true,
+     "args": [
+      7
+     ],
+     "expected": true
+    },
+    {
+     "name": "four, inside the circle",
+     "hidden": true,
+     "args": [
+      4
+     ],
+     "expected": false
+    },
+    {
+     "name": "ten",
+     "hidden": true,
+     "args": [
+      10
+     ],
+     "expected": true
+    },
+    {
+     "name": "large and happy",
+     "hidden": true,
+     "args": [
+      1111111
+     ],
+     "expected": true
+    },
+    {
+     "name": "large number",
+     "hidden": true,
+     "args": [
+      2147483647
+     ],
+     "expected": false
+    },
+    {
+     "name": "116",
+     "hidden": true,
+     "args": [
+      116
+     ],
+     "expected": false
+    }
+   ]
+  }
+ },
+ {
+  "day": 138,
+  "id": 48,
+  "slug": "rotate-image",
+  "title": "Rotate Image",
+  "difficulty": "Medium",
+  "category": "Math & Geometry",
+  "leetcodeURL": "https://leetcode.com/problems/rotate-image/",
+  "premium": false,
+  "prerequisites": [
+   "36"
+  ],
+  "estimatedMinutes": 30,
+  "pythonConcepts": {
+   "badge": "zip(*matrix)",
+   "toolOfTheDay": "`zip(*matrix)` swaps rows and columns: the star passes each row as a separate argument. `matrix[:] = ...` replaces the *contents* of the list, while `matrix = ...` would only give the name a new list.",
+   "warmupCode": "m = [[1, 2], [3, 4]]\nprint([list(col) for col in zip(*m)])\nprint([list(col) for col in zip(*m[::-1])])\n",
+   "expectedWarmupOutput": "[[1, 3], [2, 4]]\n[[3, 1], [4, 2]]\n",
+   "cStyleComparison": "Swift has no short form for transposing; two loops are needed."
+  },
+  "statement": {
+   "description": "Rotate the square `matrix` clockwise by 90 degrees. Change the given matrix itself, without creating a second one.",
+   "constraints": [
+    "1 ≤ n ≤ 20"
+   ],
+   "examples": [
+    {
+     "input": "matrix = [[1, 2, 3], [4, 5, 6], [7, 8, 9]]",
+     "output": "[[7, 4, 1], [8, 5, 2], [9, 6, 3]]",
+     "explanation": "The first row becomes the last column."
+    },
+    {
+     "input": "matrix = [[1]]",
+     "output": "[[1]]",
+     "explanation": "One cell."
+    }
+   ],
+   "edgeCaseQuiz": {
+    "question": "Where does the number from the top left corner go?",
+    "choices": [
+     "To the top right",
+     "To the bottom left",
+     "It stays"
+    ],
+    "answer": 0,
+    "rationale": "Clockwise the top row becomes the right column."
+   }
+  },
+  "visualizer": {
+   "title": "Two reflections make one rotation",
+   "frames": [
+    {
+     "caption": "Step 1: reflect along the diagonal from top left to bottom right.",
+     "panels": [
+      {
+       "type": "grid",
+       "title": "matrix",
+       "rows": [
+        [
+         "1",
+         "2",
+         "3"
+        ],
+        [
+         "4",
+         "5",
+         "6"
+        ],
+        [
+         "7",
+         "8",
+         "9"
+        ]
+       ],
+       "depCells": [
+        [
+         0,
+         0
+        ],
+        [
+         1,
+         1
+        ],
+        [
+         2,
+         2
+        ]
+       ]
+      }
+     ]
+    },
+    {
+     "caption": "Swap (0, 1) and (1, 0).",
+     "panels": [
+      {
+       "type": "grid",
+       "title": "matrix",
+       "rows": [
+        [
+         "1",
+         "4",
+         "3"
+        ],
+        [
+         "2",
+         "5",
+         "6"
+        ],
+        [
+         "7",
+         "8",
+         "9"
+        ]
+       ],
+       "activeCells": [
+        [
+         0,
+         1
+        ],
+        [
+         1,
+         0
+        ]
+       ],
+       "depCells": [
+        [
+         0,
+         0
+        ],
+        [
+         1,
+         1
+        ],
+        [
+         2,
+         2
+        ]
+       ]
+      }
+     ]
+    },
+    {
+     "caption": "Swap (0, 2) and (2, 0).",
+     "panels": [
+      {
+       "type": "grid",
+       "title": "matrix",
+       "rows": [
+        [
+         "1",
+         "4",
+         "7"
+        ],
+        [
+         "2",
+         "5",
+         "6"
+        ],
+        [
+         "3",
+         "8",
+         "9"
+        ]
+       ],
+       "activeCells": [
+        [
+         0,
+         2
+        ],
+        [
+         2,
+         0
+        ]
+       ],
+       "depCells": [
+        [
+         0,
+         0
+        ],
+        [
+         1,
+         1
+        ],
+        [
+         2,
+         2
+        ]
+       ]
+      }
+     ]
+    },
+    {
+     "caption": "Swap (1, 2) and (2, 1).",
+     "panels": [
+      {
+       "type": "grid",
+       "title": "matrix",
+       "rows": [
+        [
+         "1",
+         "4",
+         "7"
+        ],
+        [
+         "2",
+         "5",
+         "8"
+        ],
+        [
+         "3",
+         "6",
+         "9"
+        ]
+       ],
+       "activeCells": [
+        [
+         1,
+         2
+        ],
+        [
+         2,
+         1
+        ]
+       ],
+       "depCells": [
+        [
+         0,
+         0
+        ],
+        [
+         1,
+         1
+        ],
+        [
+         2,
+         2
+        ]
+       ]
+      }
+     ]
+    },
+    {
+     "caption": "Rows and columns are swapped. Step 2: reverse each row.",
+     "panels": [
+      {
+       "type": "grid",
+       "title": "matrix",
+       "rows": [
+        [
+         "1",
+         "4",
+         "7"
+        ],
+        [
+         "2",
+         "5",
+         "8"
+        ],
+        [
+         "3",
+         "6",
+         "9"
+        ]
+       ]
+      }
+     ]
+    },
+    {
+     "caption": "Reverse row 0: left and right are swapped.",
+     "panels": [
+      {
+       "type": "grid",
+       "title": "matrix",
+       "rows": [
+        [
+         "7",
+         "4",
+         "1"
+        ],
+        [
+         "2",
+         "5",
+         "8"
+        ],
+        [
+         "3",
+         "6",
+         "9"
+        ]
+       ],
+       "activeCells": [
+        [
+         0,
+         0
+        ],
+        [
+         0,
+         1
+        ],
+        [
+         0,
+         2
+        ]
+       ]
+      }
+     ]
+    },
+    {
+     "caption": "Reverse row 1: left and right are swapped.",
+     "panels": [
+      {
+       "type": "grid",
+       "title": "matrix",
+       "rows": [
+        [
+         "7",
+         "4",
+         "1"
+        ],
+        [
+         "8",
+         "5",
+         "2"
+        ],
+        [
+         "3",
+         "6",
+         "9"
+        ]
+       ],
+       "activeCells": [
+        [
+         1,
+         0
+        ],
+        [
+         1,
+         1
+        ],
+        [
+         1,
+         2
+        ]
+       ],
+       "doneCells": [
+        [
+         0,
+         0
+        ],
+        [
+         0,
+         1
+        ],
+        [
+         0,
+         2
+        ]
+       ]
+      }
+     ]
+    },
+    {
+     "caption": "Reverse row 2: left and right are swapped.",
+     "panels": [
+      {
+       "type": "grid",
+       "title": "matrix",
+       "rows": [
+        [
+         "7",
+         "4",
+         "1"
+        ],
+        [
+         "8",
+         "5",
+         "2"
+        ],
+        [
+         "9",
+         "6",
+         "3"
+        ]
+       ],
+       "activeCells": [
+        [
+         2,
+         0
+        ],
+        [
+         2,
+         1
+        ],
+        [
+         2,
+         2
+        ]
+       ],
+       "doneCells": [
+        [
+         0,
+         0
+        ],
+        [
+         0,
+         1
+        ],
+        [
+         0,
+         2
+        ],
+        [
+         1,
+         0
+        ],
+        [
+         1,
+         1
+        ],
+        [
+         1,
+         2
+        ]
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  "starterCode": {
+   "independent": "class Solution:\n    def rotate(self, matrix: list[list[int]]) -> None:\n        pass\n",
+   "guided": "class Solution:\n    def rotate(self, matrix: list[list[int]]) -> None:\n        n = len(matrix)\n        for r in range(n):\n            for c in range(____):  # only cells above the diagonal\n                matrix[r][c], matrix[c][r] = ____  # swap the two mirror cells\n        for row in ____:  # every row\n            ____  # reflect left and right in place\n",
+   "blanks": [
+    {
+     "answer": "r + 1, n",
+     "nudge": "only cells above the diagonal"
+    },
+    {
+     "answer": "matrix[c][r], matrix[r][c]",
+     "nudge": "swap the two mirror cells"
+    },
+    {
+     "answer": "matrix",
+     "nudge": "every row"
+    },
+    {
+     "answer": "row.reverse()",
+     "nudge": "reflect left and right in place"
+    }
+   ]
+  },
+  "hints": [
+   "Rotating is hard to do in one go. Can you combine it from two simple reflections?",
+   "First swap rows and columns (reflect along the diagonal). Then reverse each row.",
+   "```\nfor r in range(n):\n    for c from r + 1 to n - 1:            # only above the diagonal\n        swap matrix[r][c] and matrix[c][r]\nreverse every row\n```\nIf c started at 0, everything would be swapped twice.",
+   "Read the comments from top to bottom. Then close this hint and write it again from memory.\n\n```python\nclass Solution:\n    def rotate(self, matrix: list[list[int]]) -> None:\n        n = len(matrix)\n        for r in range(n):\n            for c in range(r + 1, n):\n                matrix[r][c], matrix[c][r] = matrix[c][r], matrix[r][c]\n        for row in matrix:\n            row.reverse()\n```"
+  ],
+  "solutions": {
+   "bruteForce": "class Solution:\n    def rotate(self, matrix: list[list[int]]) -> None:\n        matrix[:] = [list(column) for column in zip(*matrix[::-1])]\n",
+   "bruteForceNote": "Fast to write and good to know, but it needs a second matrix: O(n²) space.",
+   "optimal": "class Solution:\n    def rotate(self, matrix: list[list[int]]) -> None:\n        n = len(matrix)\n        for r in range(n):\n            for c in range(r + 1, n):\n                matrix[r][c], matrix[c][r] = matrix[c][r], matrix[r][c]\n        for row in matrix:\n            row.reverse()\n",
+   "comparison": "`row.reverse()` changes the row in place, whereas `row[::-1]` would create a new one without changing the matrix. For a rotation to the left, reverse the *columns* after transposing."
+  },
+  "complexity": {
+   "time": "O(n²)",
+   "space": "O(1)",
+   "rationale": "Every cell is moved at most twice.",
+   "distractors": [
+    {
+     "time": "O(n)",
+     "space": "O(1)"
+    },
+    {
+     "time": "O(n²)",
+     "space": "O(n²)"
+    },
+    {
+     "time": "O(n² log n)",
+     "space": "O(1)"
+    }
+   ]
+  },
+  "takeaway": "Rotate by 90° clockwise: transpose, then reverse each row.",
+  "tests": {
+   "spec": {
+    "kind": "function",
+    "method": "rotate",
+    "paramNames": [
+     "matrix"
+    ],
+    "params": [
+     "json"
+    ],
+    "returns": "arg0"
+   },
+   "visible": [
+    {
+     "name": "Example 1",
+     "args": [
+      [
+       [
+        1,
+        2,
+        3
+       ],
+       [
+        4,
+        5,
+        6
+       ],
+       [
+        7,
+        8,
+        9
+       ]
+      ]
+     ],
+     "expected": [
+      [
+       7,
+       4,
+       1
+      ],
+      [
+       8,
+       5,
+       2
+      ],
+      [
+       9,
+       6,
+       3
+      ]
+     ]
+    },
+    {
+     "name": "Example 2",
+     "args": [
+      [
+       [
+        1
+       ]
+      ]
+     ],
+     "expected": [
+      [
+       1
+      ]
+     ]
+    }
+   ],
+   "hidden": [
+    {
+     "name": "2 × 2",
+     "hidden": true,
+     "args": [
+      [
+       [
+        1,
+        2
+       ],
+       [
+        3,
+        4
+       ]
+      ]
+     ],
+     "expected": [
+      [
+       3,
+       1
+      ],
+      [
+       4,
+       2
+      ]
+     ]
+    },
+    {
+     "name": "4 × 4",
+     "hidden": true,
+     "args": [
+      [
+       [
+        5,
+        1,
+        9,
+        11
+       ],
+       [
+        2,
+        4,
+        8,
+        10
+       ],
+       [
+        13,
+        3,
+        6,
+        7
+       ],
+       [
+        15,
+        14,
+        12,
+        16
+       ]
+      ]
+     ],
+     "expected": [
+      [
+       15,
+       13,
+       2,
+       5
+      ],
+      [
+       14,
+       3,
+       4,
+       1
+      ],
+      [
+       12,
+       6,
+       8,
+       9
+      ],
+      [
+       16,
+       7,
+       10,
+       11
+      ]
+     ]
+    },
+    {
+     "name": "negatives",
+     "hidden": true,
+     "args": [
+      [
+       [
+        -1,
+        0
+       ],
+       [
+        0,
+        1
+       ]
+      ]
+     ],
+     "expected": [
+      [
+       0,
+       -1
+      ],
+      [
+       1,
+       0
+      ]
+     ]
+    },
+    {
+     "name": "5 × 5",
+     "hidden": true,
+     "argsExpr": "[[[r * 5 + c for c in range(5)] for r in range(5)]]",
+     "expected": [
+      [
+       20,
+       15,
+       10,
+       5,
+       0
+      ],
+      [
+       21,
+       16,
+       11,
+       6,
+       1
+      ],
+      [
+       22,
+       17,
+       12,
+       7,
+       2
+      ],
+      [
+       23,
+       18,
+       13,
+       8,
+       3
+      ],
+      [
+       24,
+       19,
+       14,
+       9,
+       4
+      ]
+     ]
+    },
+    {
+     "name": "20 × 20",
+     "hidden": true,
+     "argsExpr": "[[[r * 20 + c for c in range(20)] for r in range(20)]]",
+     "expectedHash": "e722ddd888151d5fed0c7bc6dede958e313f3c24079cd3c3d2f94826a438df8c",
+     "expectedPreview": "[[380, 360, 340, 320, 300, 280, 260, 240, 220, 200, 180, 160, 140, 120, 100, 80, 60, 40, 20, 0], [381, 361, 341, 321, 301, 281, 261, 241, 221, 201, 181, 161, 141, 121, 101, 81, 61, 41, 21, 1], [382, 362, 342, 322, 302, 282, 262, 242, 222, 202, 182, 162, 142, 122, 102, 82, 62, 42, 22, 2], [383, 363,  … (1930 characters)"
+    }
+   ]
+  }
+ },
+ {
+  "day": 139,
+  "id": 54,
+  "slug": "spiral-matrix",
+  "title": "Spiral Matrix",
+  "difficulty": "Medium",
+  "category": "Math & Geometry",
+  "leetcodeURL": "https://leetcode.com/problems/spiral-matrix/",
+  "premium": false,
+  "prerequisites": [
+   "48"
+  ],
+  "estimatedMinutes": 30,
+  "pythonConcepts": {
+   "badge": "shrinking borders",
+   "toolOfTheDay": "`matrix.pop(0)` removes the first row and returns it. `result += row` appends all items, while `result.append(row)` would add the list as a single item.",
+   "warmupCode": "result = [1]\nresult += [2, 3]\nresult.append([4])\nprint(result)\nprint(list(range(3, 0, -1)))\n",
+   "expectedWarmupOutput": "[1, 2, 3, [4]]\n[3, 2, 1]\n",
+   "cStyleComparison": "`result += row` works the same way in Swift."
+  },
+  "statement": {
+   "description": "Return all numbers of `matrix` in spiral order: along the top row to the right, down the right side, back along the bottom, up the left side, and so on inwards.",
+   "constraints": [
+    "1 ≤ rows, columns ≤ 10",
+    "The matrix need not be square"
+   ],
+   "examples": [
+    {
+     "input": "matrix = [[1, 2, 3], [4, 5, 6], [7, 8, 9]]",
+     "output": "[1, 2, 3, 6, 9, 8, 7, 4, 5]",
+     "explanation": "The 5 comes last."
+    },
+    {
+     "input": "matrix = [[1, 2, 3, 4], [5, 6, 7, 8], [9, 10, 11, 12]]",
+     "output": "[1, 2, 3, 4, 8, 12, 11, 10, 9, 5, 6, 7]",
+     "explanation": "A row remains in the middle."
+    },
+    {
+     "input": "matrix = [[7]]",
+     "output": "[7]",
+     "explanation": "One number."
+    }
+   ],
+   "edgeCaseQuiz": {
+    "question": "What is the spiral order of [[1, 2], [3, 4]]?",
+    "choices": [
+     "1, 3, 4, 2",
+     "1, 2, 3, 4",
+     "1, 2, 4, 3"
+    ],
+    "answer": 2,
+    "rationale": "To the right, down, then back to the left."
+   }
+  },
+  "visualizer": {
+   "title": "Four borders move inwards",
+   "frames": [
+    {
+     "caption": "Four borders enclose what has not been read yet.",
+     "panels": [
+      {
+       "type": "grid",
+       "title": "matrix",
+       "rows": [
+        [
+         "1",
+         "2",
+         "3",
+         "4"
+        ],
+        [
+         "5",
+         "6",
+         "7",
+         "8"
+        ],
+        [
+         "9",
+         "10",
+         "11",
+         "12"
+        ]
+       ]
+      },
+      {
+       "type": "vars",
+       "title": "Variables",
+       "entries": [
+        {
+         "key": "top",
+         "value": "0"
+        },
+        {
+         "key": "bottom",
+         "value": "2"
+        },
+        {
+         "key": "left",
+         "value": "0"
+        },
+        {
+         "key": "right",
+         "value": "3"
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "caption": "Top row to the right. Then the upper border moves down.",
+     "panels": [
+      {
+       "type": "grid",
+       "title": "matrix",
+       "rows": [
+        [
+         "1",
+         "2",
+         "3",
+         "4"
+        ],
+        [
+         "5",
+         "6",
+         "7",
+         "8"
+        ],
+        [
+         "9",
+         "10",
+         "11",
+         "12"
+        ]
+       ],
+       "activeCells": [
+        [
+         0,
+         0
+        ],
+        [
+         0,
+         1
+        ],
+        [
+         0,
+         2
+        ],
+        [
+         0,
+         3
+        ]
+       ]
+      },
+      {
+       "type": "array",
+       "title": "result",
+       "values": [
+        "1",
+        "2",
+        "3",
+        "4"
+       ],
+       "active": [
+        0,
+        1,
+        2,
+        3
+       ]
+      },
+      {
+       "type": "vars",
+       "title": "Variables",
+       "entries": [
+        {
+         "key": "top",
+         "value": "1"
+        },
+        {
+         "key": "bottom",
+         "value": "2"
+        },
+        {
+         "key": "left",
+         "value": "0"
+        },
+        {
+         "key": "right",
+         "value": "3"
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "caption": "Right column downwards. Then the right border moves to the left.",
+     "panels": [
+      {
+       "type": "grid",
+       "title": "matrix",
+       "rows": [
+        [
+         "1",
+         "2",
+         "3",
+         "4"
+        ],
+        [
+         "5",
+         "6",
+         "7",
+         "8"
+        ],
+        [
+         "9",
+         "10",
+         "11",
+         "12"
+        ]
+       ],
+       "activeCells": [
+        [
+         1,
+         3
+        ],
+        [
+         2,
+         3
+        ]
+       ],
+       "doneCells": [
+        [
+         0,
+         0
+        ],
+        [
+         0,
+         1
+        ],
+        [
+         0,
+         2
+        ],
+        [
+         0,
+         3
+        ]
+       ]
+      },
+      {
+       "type": "array",
+       "title": "result",
+       "values": [
+        "1",
+        "2",
+        "3",
+        "4",
+        "8",
+        "12"
+       ],
+       "active": [
+        4,
+        5
+       ]
+      },
+      {
+       "type": "vars",
+       "title": "Variables",
+       "entries": [
+        {
+         "key": "top",
+         "value": "1"
+        },
+        {
+         "key": "bottom",
+         "value": "2"
+        },
+        {
+         "key": "left",
+         "value": "0"
+        },
+        {
+         "key": "right",
+         "value": "2"
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "caption": "A row is left, so read the bottom row backwards.",
+     "panels": [
+      {
+       "type": "grid",
+       "title": "matrix",
+       "rows": [
+        [
+         "1",
+         "2",
+         "3",
+         "4"
+        ],
+        [
+         "5",
+         "6",
+         "7",
+         "8"
+        ],
+        [
+         "9",
+         "10",
+         "11",
+         "12"
+        ]
+       ],
+       "activeCells": [
+        [
+         2,
+         0
+        ],
+        [
+         2,
+         1
+        ],
+        [
+         2,
+         2
+        ]
+       ],
+       "doneCells": [
+        [
+         0,
+         0
+        ],
+        [
+         0,
+         1
+        ],
+        [
+         0,
+         2
+        ],
+        [
+         0,
+         3
+        ],
+        [
+         1,
+         3
+        ],
+        [
+         2,
+         3
+        ]
+       ]
+      },
+      {
+       "type": "array",
+       "title": "result",
+       "values": [
+        "1",
+        "2",
+        "3",
+        "4",
+        "8",
+        "12",
+        "11",
+        "10",
+        "9"
+       ],
+       "active": [
+        6,
+        7,
+        8
+       ]
+      },
+      {
+       "type": "vars",
+       "title": "Variables",
+       "entries": [
+        {
+         "key": "top",
+         "value": "1"
+        },
+        {
+         "key": "bottom",
+         "value": "1"
+        },
+        {
+         "key": "left",
+         "value": "0"
+        },
+        {
+         "key": "right",
+         "value": "2"
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "caption": "A column is left, so read the left column upwards.",
+     "panels": [
+      {
+       "type": "grid",
+       "title": "matrix",
+       "rows": [
+        [
+         "1",
+         "2",
+         "3",
+         "4"
+        ],
+        [
+         "5",
+         "6",
+         "7",
+         "8"
+        ],
+        [
+         "9",
+         "10",
+         "11",
+         "12"
+        ]
+       ],
+       "activeCells": [
+        [
+         1,
+         0
+        ]
+       ],
+       "doneCells": [
+        [
+         0,
+         0
+        ],
+        [
+         0,
+         1
+        ],
+        [
+         0,
+         2
+        ],
+        [
+         0,
+         3
+        ],
+        [
+         1,
+         3
+        ],
+        [
+         2,
+         0
+        ],
+        [
+         2,
+         1
+        ],
+        [
+         2,
+         2
+        ],
+        [
+         2,
+         3
+        ]
+       ]
+      },
+      {
+       "type": "array",
+       "title": "result",
+       "values": [
+        "1",
+        "2",
+        "3",
+        "4",
+        "8",
+        "12",
+        "11",
+        "10",
+        "9",
+        "5"
+       ],
+       "active": [
+        9
+       ]
+      },
+      {
+       "type": "vars",
+       "title": "Variables",
+       "entries": [
+        {
+         "key": "top",
+         "value": "1"
+        },
+        {
+         "key": "bottom",
+         "value": "1"
+        },
+        {
+         "key": "left",
+         "value": "1"
+        },
+        {
+         "key": "right",
+         "value": "2"
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "caption": "Top row to the right. Then the upper border moves down.",
+     "panels": [
+      {
+       "type": "grid",
+       "title": "matrix",
+       "rows": [
+        [
+         "1",
+         "2",
+         "3",
+         "4"
+        ],
+        [
+         "5",
+         "6",
+         "7",
+         "8"
+        ],
+        [
+         "9",
+         "10",
+         "11",
+         "12"
+        ]
+       ],
+       "activeCells": [
+        [
+         1,
+         1
+        ],
+        [
+         1,
+         2
+        ]
+       ],
+       "doneCells": [
+        [
+         0,
+         0
+        ],
+        [
+         0,
+         1
+        ],
+        [
+         0,
+         2
+        ],
+        [
+         0,
+         3
+        ],
+        [
+         1,
+         0
+        ],
+        [
+         1,
+         3
+        ],
+        [
+         2,
+         0
+        ],
+        [
+         2,
+         1
+        ],
+        [
+         2,
+         2
+        ],
+        [
+         2,
+         3
+        ]
+       ]
+      },
+      {
+       "type": "array",
+       "title": "result",
+       "values": [
+        "1",
+        "2",
+        "3",
+        "4",
+        "8",
+        "12",
+        "11",
+        "10",
+        "9",
+        "5",
+        "6",
+        "7"
+       ],
+       "active": [
+        10,
+        11
+       ]
+      },
+      {
+       "type": "vars",
+       "title": "Variables",
+       "entries": [
+        {
+         "key": "top",
+         "value": "2"
+        },
+        {
+         "key": "bottom",
+         "value": "1"
+        },
+        {
+         "key": "left",
+         "value": "1"
+        },
+        {
+         "key": "right",
+         "value": "2"
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "caption": "The borders have crossed: everything has been read.",
+     "panels": [
+      {
+       "type": "grid",
+       "title": "matrix",
+       "rows": [
+        [
+         "1",
+         "2",
+         "3",
+         "4"
+        ],
+        [
+         "5",
+         "6",
+         "7",
+         "8"
+        ],
+        [
+         "9",
+         "10",
+         "11",
+         "12"
+        ]
+       ],
+       "doneCells": [
+        [
+         0,
+         0
+        ],
+        [
+         0,
+         1
+        ],
+        [
+         0,
+         2
+        ],
+        [
+         0,
+         3
+        ],
+        [
+         1,
+         0
+        ],
+        [
+         1,
+         1
+        ],
+        [
+         1,
+         2
+        ],
+        [
+         1,
+         3
+        ],
+        [
+         2,
+         0
+        ],
+        [
+         2,
+         1
+        ],
+        [
+         2,
+         2
+        ],
+        [
+         2,
+         3
+        ]
+       ]
+      },
+      {
+       "type": "array",
+       "title": "result",
+       "values": [
+        "1",
+        "2",
+        "3",
+        "4",
+        "8",
+        "12",
+        "11",
+        "10",
+        "9",
+        "5",
+        "6",
+        "7"
+       ],
+       "done": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  "starterCode": {
+   "independent": "class Solution:\n    def spiralOrder(self, matrix: list[list[int]]) -> list[int]:\n        pass\n",
+   "guided": "class Solution:\n    def spiralOrder(self, matrix: list[list[int]]) -> list[int]:\n        top, bottom = 0, len(matrix) - 1\n        left, right = 0, len(matrix[0]) - 1\n        result = []\n        while ____:  # is anything left?\n            for c in range(left, right + 1):\n                result.append(matrix[top][c])\n            ____  # the top row is finished\n            for r in range(top, bottom + 1):\n                result.append(____)  # the right column\n            right -= 1\n            if ____:  # is there still a row for the way back?\n                for c in range(____):  # from right to left\n                    result.append(matrix[bottom][c])\n                bottom -= 1\n            if left <= right:\n                for r in range(____):  # from bottom to top\n                    result.append(matrix[r][left])\n                left += 1\n        return result\n",
+   "blanks": [
+    {
+     "answer": "top <= bottom and left <= right",
+     "nudge": "is anything left?"
+    },
+    {
+     "answer": "top += 1",
+     "nudge": "the top row is finished"
+    },
+    {
+     "answer": "matrix[r][right]",
+     "nudge": "the right column"
+    },
+    {
+     "answer": "top <= bottom",
+     "nudge": "is there still a row for the way back?"
+    },
+    {
+     "answer": "right, left - 1, -1",
+     "nudge": "from right to left"
+    },
+    {
+     "answer": "bottom, top - 1, -1",
+     "nudge": "from bottom to top"
+    }
+   ]
+  },
+  "hints": [
+   "After the top row has been read, it is no longer needed. What does the remaining part look like?",
+   "Keep four borders: top, bottom, left, right. After each side move the matching border inwards. Before the way back, check whether a row or a column is left at all.",
+   "```\nwhile top <= bottom and left <= right:\n    top row, left to right;      top += 1\n    right column, downwards;     right -= 1\n    if top <= bottom: bottom row, right to left;  bottom -= 1\n    if left <= right: left column, upwards;       left += 1\n```",
+   "Read the comments from top to bottom. Then close this hint and write it again from memory.\n\n```python\nclass Solution:\n    def spiralOrder(self, matrix: list[list[int]]) -> list[int]:\n        top, bottom = 0, len(matrix) - 1\n        left, right = 0, len(matrix[0]) - 1\n        result = []\n        while top <= bottom and left <= right:\n            for c in range(left, right + 1):\n                result.append(matrix[top][c])\n            top += 1\n            for r in range(top, bottom + 1):\n                result.append(matrix[r][right])\n            right -= 1\n            if top <= bottom:\n                for c in range(right, left - 1, -1):\n                    result.append(matrix[bottom][c])\n                bottom -= 1\n            if left <= right:\n                for r in range(bottom, top - 1, -1):\n                    result.append(matrix[r][left])\n                left += 1\n        return result\n```"
+  ],
+  "solutions": {
+   "bruteForce": "class Solution:\n    def spiralOrder(self, matrix: list[list[int]]) -> list[int]:\n        result = []\n        while matrix:\n            result += matrix[0]\n            matrix = [list(row) for row in zip(*matrix[1:])][::-1]\n        return result\n",
+   "bruteForceNote": "Reads the top row and rotates the rest to the left. Elegant, but every rotation copies the remaining matrix.",
+   "optimal": "class Solution:\n    def spiralOrder(self, matrix: list[list[int]]) -> list[int]:\n        top, bottom = 0, len(matrix) - 1\n        left, right = 0, len(matrix[0]) - 1\n        result = []\n        while top <= bottom and left <= right:\n            for c in range(left, right + 1):\n                result.append(matrix[top][c])\n            top += 1\n            for r in range(top, bottom + 1):\n                result.append(matrix[r][right])\n            right -= 1\n            if top <= bottom:\n                for c in range(right, left - 1, -1):\n                    result.append(matrix[bottom][c])\n                bottom -= 1\n            if left <= right:\n                for r in range(bottom, top - 1, -1):\n                    result.append(matrix[r][left])\n                left += 1\n        return result\n",
+   "comparison": "The two `if`s are the usual source of errors: without them a single remaining row or column would be read twice."
+  },
+  "complexity": {
+   "time": "O(m · n)",
+   "space": "O(1)",
+   "rationale": "Each number is read exactly once. The result itself is not counted.",
+   "distractors": [
+    {
+     "time": "O(m + n)",
+     "space": "O(1)"
+    },
+    {
+     "time": "O((m · n)²)",
+     "space": "O(1)"
+    },
+    {
+     "time": "O(m · n · log n)",
+     "space": "O(m · n)"
+    }
+   ]
+  },
+  "takeaway": "Spiral: four borders that move inwards, and a check before each way back.",
+  "tests": {
+   "spec": {
+    "kind": "function",
+    "method": "spiralOrder",
+    "paramNames": [
+     "matrix"
+    ]
+   },
+   "visible": [
+    {
+     "name": "Example 1",
+     "args": [
+      [
+       [
+        1,
+        2,
+        3
+       ],
+       [
+        4,
+        5,
+        6
+       ],
+       [
+        7,
+        8,
+        9
+       ]
+      ]
+     ],
+     "expected": [
+      1,
+      2,
+      3,
+      6,
+      9,
+      8,
+      7,
+      4,
+      5
+     ]
+    },
+    {
+     "name": "Example 2",
+     "args": [
+      [
+       [
+        1,
+        2,
+        3,
+        4
+       ],
+       [
+        5,
+        6,
+        7,
+        8
+       ],
+       [
+        9,
+        10,
+        11,
+        12
+       ]
+      ]
+     ],
+     "expected": [
+      1,
+      2,
+      3,
+      4,
+      8,
+      12,
+      11,
+      10,
+      9,
+      5,
+      6,
+      7
+     ]
+    },
+    {
+     "name": "Example 3",
+     "args": [
+      [
+       [
+        7
+       ]
+      ]
+     ],
+     "expected": [
+      7
+     ]
+    }
+   ],
+   "hidden": [
+    {
+     "name": "one row",
+     "hidden": true,
+     "args": [
+      [
+       [
+        1,
+        2,
+        3
+       ]
+      ]
+     ],
+     "expected": [
+      1,
+      2,
+      3
+     ]
+    },
+    {
+     "name": "one column",
+     "hidden": true,
+     "args": [
+      [
+       [
+        1
+       ],
+       [
+        2
+       ],
+       [
+        3
+       ]
+      ]
+     ],
+     "expected": [
+      1,
+      2,
+      3
+     ]
+    },
+    {
+     "name": "2 × 2",
+     "hidden": true,
+     "args": [
+      [
+       [
+        1,
+        2
+       ],
+       [
+        3,
+        4
+       ]
+      ]
+     ],
+     "expected": [
+      1,
+      2,
+      4,
+      3
+     ]
+    },
+    {
+     "name": "3 × 2",
+     "hidden": true,
+     "args": [
+      [
+       [
+        1,
+        2
+       ],
+       [
+        3,
+        4
+       ],
+       [
+        5,
+        6
+       ]
+      ]
+     ],
+     "expected": [
+      1,
+      2,
+      4,
+      6,
+      5,
+      3
+     ]
+    },
+    {
+     "name": "2 × 4",
+     "hidden": true,
+     "args": [
+      [
+       [
+        1,
+        2,
+        3,
+        4
+       ],
+       [
+        5,
+        6,
+        7,
+        8
+       ]
+      ]
+     ],
+     "expected": [
+      1,
+      2,
+      3,
+      4,
+      8,
+      7,
+      6,
+      5
+     ]
+    },
+    {
+     "name": "10 × 10",
+     "hidden": true,
+     "argsExpr": "[[[r * 10 + c for c in range(10)] for r in range(10)]]",
+     "expected": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9,
+      19,
+      29,
+      39,
+      49,
+      59,
+      69,
+      79,
+      89,
+      99,
+      98,
+      97,
+      96,
+      95,
+      94,
+      93,
+      92,
+      91,
+      90,
+      80,
+      70,
+      60,
+      50,
+      40,
+      30,
+      20,
+      10,
+      11,
+      12,
+      13,
+      14,
+      15,
+      16,
+      17,
+      18,
+      28,
+      38,
+      48,
+      58,
+      68,
+      78,
+      88,
+      87,
+      86,
+      85,
+      84,
+      83,
+      82,
+      81,
+      71,
+      61,
+      51,
+      41,
+      31,
+      21,
+      22,
+      23,
+      24,
+      25,
+      26,
+      27,
+      37,
+      47,
+      57,
+      67,
+      77,
+      76,
+      75,
+      74,
+      73,
+      72,
+      62,
+      52,
+      42,
+      32,
+      33,
+      34,
+      35,
+      36,
+      46,
+      56,
+      66,
+      65,
+      64,
+      63,
+      53,
+      43,
+      44,
+      45,
+      55,
+      54
+     ]
+    }
+   ]
+  }
+ },
+ {
+  "day": 140,
+  "id": 73,
+  "slug": "set-matrix-zeroes",
+  "title": "Set Matrix Zeroes",
+  "difficulty": "Medium",
+  "category": "Math & Geometry",
+  "leetcodeURL": "https://leetcode.com/problems/set-matrix-zeroes/",
+  "premium": false,
+  "prerequisites": [
+   "36",
+   "48"
+  ],
+  "estimatedMinutes": 30,
+  "pythonConcepts": {
+   "badge": "first row as storage",
+   "toolOfTheDay": "`any(x == 0 for x in row)` or shorter `0 in row` tests a row; `any(row[0] == 0 for row in matrix)` tests a column. Do this test *before* changing anything.",
+   "warmupCode": "m = [[1, 0], [3, 4]]\nprint(0 in m[0], any(row[0] == 0 for row in m))\n",
+   "expectedWarmupOutput": "True False\n",
+   "cStyleComparison": "`m[0].contains(0)` and `m.contains { $0[0] == 0 }` in Swift."
+  },
+  "statement": {
+   "description": "If a cell of `matrix` contains 0, its entire row and its entire column are to become 0. Only zeros from the original matrix count. Change the matrix in place.",
+   "constraints": [
+    "1 ≤ rows, columns ≤ 200"
+   ],
+   "examples": [
+    {
+     "input": "matrix = [[1, 1, 1], [1, 0, 1], [1, 1, 1]]",
+     "output": "[[1, 0, 1], [0, 0, 0], [1, 0, 1]]",
+     "explanation": "A cross of zeros."
+    },
+    {
+     "input": "matrix = [[0, 1, 2], [3, 4, 5]]",
+     "output": "[[0, 0, 0], [0, 4, 5]]",
+     "explanation": "Zero in the corner."
+    },
+    {
+     "input": "matrix = [[1]]",
+     "output": "[[1]]",
+     "explanation": "Nothing to do."
+    }
+   ],
+   "edgeCaseQuiz": {
+    "question": "Why must you not simply write zeros as soon as you find one?",
+    "choices": [
+     "It would be too slow",
+     "The new zeros would trigger further rows and columns",
+     "Python does not allow it"
+    ],
+    "answer": 1,
+    "rationale": "In the end the whole matrix could be 0."
+   }
+  },
+  "visualizer": {
+   "title": "Notes at the edge",
+   "frames": [
+    {
+     "caption": "The first row and column will serve as notes. They contain no zero themselves, so remember False for both.",
+     "panels": [
+      {
+       "type": "grid",
+       "title": "matrix",
+       "rows": [
+        [
+         "1",
+         "2",
+         "3",
+         "4"
+        ],
+        [
+         "5",
+         "0",
+         "7",
+         "8"
+        ],
+        [
+         "9",
+         "10",
+         "11",
+         "0"
+        ]
+       ],
+       "depCells": [
+        [
+         0,
+         0
+        ],
+        [
+         0,
+         1
+        ],
+        [
+         0,
+         2
+        ],
+        [
+         0,
+         3
+        ],
+        [
+         1,
+         0
+        ],
+        [
+         2,
+         0
+        ]
+       ]
+      },
+      {
+       "type": "vars",
+       "title": "Variables",
+       "entries": [
+        {
+         "key": "first_row",
+         "value": "False"
+        },
+        {
+         "key": "first_col",
+         "value": "False"
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "caption": "Zero at (1, 1): write a 0 at the start of row 1 and at the top of column 1.",
+     "panels": [
+      {
+       "type": "grid",
+       "title": "matrix",
+       "rows": [
+        [
+         "1",
+         "0",
+         "3",
+         "4"
+        ],
+        [
+         "0",
+         "0",
+         "7",
+         "8"
+        ],
+        [
+         "9",
+         "10",
+         "11",
+         "0"
+        ]
+       ],
+       "activeCells": [
+        [
+         1,
+         1
+        ]
+       ],
+       "depCells": [
+        [
+         0,
+         1
+        ],
+        [
+         1,
+         0
+        ]
+       ]
+      }
+     ]
+    },
+    {
+     "caption": "Zero at (2, 3): write a 0 at the start of row 2 and at the top of column 3.",
+     "panels": [
+      {
+       "type": "grid",
+       "title": "matrix",
+       "rows": [
+        [
+         "1",
+         "0",
+         "3",
+         "0"
+        ],
+        [
+         "0",
+         "0",
+         "7",
+         "8"
+        ],
+        [
+         "0",
+         "10",
+         "11",
+         "0"
+        ]
+       ],
+       "activeCells": [
+        [
+         2,
+         3
+        ]
+       ],
+       "depCells": [
+        [
+         0,
+         3
+        ],
+        [
+         2,
+         0
+        ]
+       ]
+      }
+     ]
+    },
+    {
+     "caption": "Row 1 has a note at its start, so clear the rest of the row.",
+     "panels": [
+      {
+       "type": "grid",
+       "title": "matrix",
+       "rows": [
+        [
+         "1",
+         "0",
+         "3",
+         "0"
+        ],
+        [
+         "0",
+         "0",
+         "0",
+         "0"
+        ],
+        [
+         "0",
+         "10",
+         "11",
+         "0"
+        ]
+       ],
+       "activeCells": [
+        [
+         1,
+         1
+        ],
+        [
+         1,
+         2
+        ],
+        [
+         1,
+         3
+        ]
+       ],
+       "depCells": [
+        [
+         0,
+         0
+        ],
+        [
+         0,
+         1
+        ],
+        [
+         0,
+         2
+        ],
+        [
+         0,
+         3
+        ],
+        [
+         1,
+         0
+        ],
+        [
+         2,
+         0
+        ]
+       ]
+      }
+     ]
+    },
+    {
+     "caption": "Row 2 has a note at its start, so clear the rest of the row.",
+     "panels": [
+      {
+       "type": "grid",
+       "title": "matrix",
+       "rows": [
+        [
+         "1",
+         "0",
+         "3",
+         "0"
+        ],
+        [
+         "0",
+         "0",
+         "0",
+         "0"
+        ],
+        [
+         "0",
+         "0",
+         "0",
+         "0"
+        ]
+       ],
+       "activeCells": [
+        [
+         2,
+         1
+        ],
+        [
+         2,
+         2
+        ],
+        [
+         2,
+         3
+        ]
+       ],
+       "depCells": [
+        [
+         0,
+         0
+        ],
+        [
+         0,
+         1
+        ],
+        [
+         0,
+         2
+        ],
+        [
+         0,
+         3
+        ],
+        [
+         1,
+         0
+        ],
+        [
+         2,
+         0
+        ]
+       ]
+      }
+     ]
+    },
+    {
+     "caption": "The first row and column stay as they are, because they had no zero originally. Their notes are correct results at the same time.",
+     "panels": [
+      {
+       "type": "grid",
+       "title": "matrix",
+       "rows": [
+        [
+         "1",
+         "0",
+         "3",
+         "0"
+        ],
+        [
+         "0",
+         "0",
+         "0",
+         "0"
+        ],
+        [
+         "0",
+         "0",
+         "0",
+         "0"
+        ]
+       ],
+       "doneCells": [
+        [
+         0,
+         1
+        ],
+        [
+         0,
+         3
+        ],
+        [
+         1,
+         0
+        ],
+        [
+         1,
+         1
+        ],
+        [
+         1,
+         2
+        ],
+        [
+         1,
+         3
+        ],
+        [
+         2,
+         0
+        ],
+        [
+         2,
+         1
+        ],
+        [
+         2,
+         2
+        ],
+        [
+         2,
+         3
+        ]
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  "starterCode": {
+   "independent": "class Solution:\n    def setZeroes(self, matrix: list[list[int]]) -> None:\n        pass\n",
+   "guided": "class Solution:\n    def setZeroes(self, matrix: list[list[int]]) -> None:\n        rows, cols = len(matrix), len(matrix[0])\n        first_row = ____  # does the first row itself contain a zero?\n        first_col = ____  # does the first column contain one?\n        for r in range(1, rows):\n            for c in range(1, cols):\n                if matrix[r][c] == 0:\n                    matrix[r][0] = ____  # note it for the row and the column\n        for r in range(1, rows):\n            for c in range(1, cols):\n                if ____:  # is there a note?\n                    matrix[r][c] = 0\n        if first_row:\n            matrix[0] = ____  # clear the first row last\n        if first_col:\n            for row in matrix:\n                ____  # clear the first column last\n",
+   "blanks": [
+    {
+     "answer": "0 in matrix[0]",
+     "nudge": "does the first row itself contain a zero?"
+    },
+    {
+     "answer": "any(row[0] == 0 for row in matrix)",
+     "nudge": "does the first column contain one?"
+    },
+    {
+     "answer": "matrix[0][c] = 0",
+     "nudge": "note it for the row and the column"
+    },
+    {
+     "answer": "matrix[r][0] == 0 or matrix[0][c] == 0",
+     "nudge": "is there a note?"
+    },
+    {
+     "answer": "[0] * cols",
+     "nudge": "clear the first row last"
+    },
+    {
+     "answer": "row[0] = 0",
+     "nudge": "clear the first column last"
+    }
+   ]
+  },
+  "hints": [
+   "You need to remember which rows and columns contain a zero. Where in the matrix itself is there space for that?",
+   "Use the first row and the first column as notes: a 0 there means “clear this column / row”. Whether they themselves contained a zero must be noted separately beforehand.",
+   "```\nfirst_row = 0 in the first row; first_col = 0 in the first column\nfor all other cells with 0: write 0 at the start of the row and the column\nfor all other cells: if either note is 0, set the cell to 0\nif first_row: clear the first row\nif first_col: clear the first column\n```",
+   "Read the comments from top to bottom. Then close this hint and write it again from memory.\n\n```python\nclass Solution:\n    def setZeroes(self, matrix: list[list[int]]) -> None:\n        rows, cols = len(matrix), len(matrix[0])\n        first_row = 0 in matrix[0]\n        first_col = any(row[0] == 0 for row in matrix)\n        for r in range(1, rows):\n            for c in range(1, cols):\n                if matrix[r][c] == 0:\n                    matrix[r][0] = matrix[0][c] = 0\n        for r in range(1, rows):\n            for c in range(1, cols):\n                if matrix[r][0] == 0 or matrix[0][c] == 0:\n                    matrix[r][c] = 0\n        if first_row:\n            matrix[0] = [0] * cols\n        if first_col:\n            for row in matrix:\n                row[0] = 0\n```"
+  ],
+  "solutions": {
+   "bruteForce": "class Solution:\n    def setZeroes(self, matrix: list[list[int]]) -> None:\n        rows = {r for r, row in enumerate(matrix) if 0 in row}\n        cols = {c for row in matrix for c, x in enumerate(row) if x == 0}\n        for r in range(len(matrix)):\n            for c in range(len(matrix[0])):\n                if r in rows or c in cols:\n                    matrix[r][c] = 0\n",
+   "bruteForceNote": "Just as fast, with two sets: O(m + n) space. In practice this is the better, clearer version.",
+   "optimal": "class Solution:\n    def setZeroes(self, matrix: list[list[int]]) -> None:\n        rows, cols = len(matrix), len(matrix[0])\n        first_row = 0 in matrix[0]\n        first_col = any(row[0] == 0 for row in matrix)\n        for r in range(1, rows):\n            for c in range(1, cols):\n                if matrix[r][c] == 0:\n                    matrix[r][0] = matrix[0][c] = 0\n        for r in range(1, rows):\n            for c in range(1, cols):\n                if matrix[r][0] == 0 or matrix[0][c] == 0:\n                    matrix[r][c] = 0\n        if first_row:\n            matrix[0] = [0] * cols\n        if first_col:\n            for row in matrix:\n                row[0] = 0\n",
+   "comparison": "`a = b = 0` assigns the same value to both. The first row and column are cleared at the very end, because they hold the notes until then."
+  },
+  "complexity": {
+   "time": "O(m · n)",
+   "space": "O(1)",
+   "rationale": "Two passes over the matrix and two extra variables.",
+   "distractors": [
+    {
+     "time": "O(m · n · (m + n))",
+     "space": "O(1)"
+    },
+    {
+     "time": "O(m + n)",
+     "space": "O(m + n)"
+    },
+    {
+     "time": "O(m · n)",
+     "space": "O(m · n)"
+    }
+   ]
+  },
+  "takeaway": "Marking rows and columns without extra space: use the first row and column as notes.",
+  "tests": {
+   "spec": {
+    "kind": "function",
+    "method": "setZeroes",
+    "paramNames": [
+     "matrix"
+    ],
+    "params": [
+     "json"
+    ],
+    "returns": "arg0"
+   },
+   "visible": [
+    {
+     "name": "Example 1",
+     "args": [
+      [
+       [
+        1,
+        1,
+        1
+       ],
+       [
+        1,
+        0,
+        1
+       ],
+       [
+        1,
+        1,
+        1
+       ]
+      ]
+     ],
+     "expected": [
+      [
+       1,
+       0,
+       1
+      ],
+      [
+       0,
+       0,
+       0
+      ],
+      [
+       1,
+       0,
+       1
+      ]
+     ]
+    },
+    {
+     "name": "Example 2",
+     "args": [
+      [
+       [
+        0,
+        1,
+        2
+       ],
+       [
+        3,
+        4,
+        5
+       ]
+      ]
+     ],
+     "expected": [
+      [
+       0,
+       0,
+       0
+      ],
+      [
+       0,
+       4,
+       5
+      ]
+     ]
+    },
+    {
+     "name": "Example 3",
+     "args": [
+      [
+       [
+        1
+       ]
+      ]
+     ],
+     "expected": [
+      [
+       1
+      ]
+     ]
+    }
+   ],
+   "hidden": [
+    {
+     "name": "one row",
+     "hidden": true,
+     "args": [
+      [
+       [
+        1,
+        0,
+        3
+       ]
+      ]
+     ],
+     "expected": [
+      [
+       0,
+       0,
+       0
+      ]
+     ]
+    },
+    {
+     "name": "one column",
+     "hidden": true,
+     "args": [
+      [
+       [
+        1
+       ],
+       [
+        0
+       ],
+       [
+        3
+       ]
+      ]
+     ],
+     "expected": [
+      [
+       0
+      ],
+      [
+       0
+      ],
+      [
+       0
+      ]
+     ]
+    },
+    {
+     "name": "zero only in the first row",
+     "hidden": true,
+     "args": [
+      [
+       [
+        1,
+        0
+       ],
+       [
+        3,
+        4
+       ]
+      ]
+     ],
+     "expected": [
+      [
+       0,
+       0
+      ],
+      [
+       3,
+       0
+      ]
+     ]
+    },
+    {
+     "name": "zero only in the first column",
+     "hidden": true,
+     "args": [
+      [
+       [
+        1,
+        2
+       ],
+       [
+        0,
+        4
+       ]
+      ]
+     ],
+     "expected": [
+      [
+       0,
+       2
+      ],
+      [
+       0,
+       0
+      ]
+     ]
+    },
+    {
+     "name": "no zero",
+     "hidden": true,
+     "args": [
+      [
+       [
+        1,
+        2
+       ],
+       [
+        3,
+        4
+       ]
+      ]
+     ],
+     "expected": [
+      [
+       1,
+       2
+      ],
+      [
+       3,
+       4
+      ]
+     ]
+    },
+    {
+     "name": "several",
+     "hidden": true,
+     "args": [
+      [
+       [
+        0,
+        1,
+        2,
+        0
+       ],
+       [
+        3,
+        4,
+        5,
+        2
+       ],
+       [
+        1,
+        3,
+        1,
+        5
+       ]
+      ]
+     ],
+     "expected": [
+      [
+       0,
+       0,
+       0,
+       0
+      ],
+      [
+       0,
+       4,
+       5,
+       0
+      ],
+      [
+       0,
+       3,
+       1,
+       0
+      ]
+     ]
+    },
+    {
+     "name": "larger",
+     "hidden": true,
+     "argsExpr": "[[[0 if random.random() < 0.01 else 7 for _ in range(60)] for _ in range(60)]]",
+     "expectedHash": "b2bcab7a8509147efb9140be3b340caaf287714d972ed52090f4a86f649044df",
+     "expectedPreview": "[[0, 7, 0, 0, 0, 7, 7, 7, 0, 7, 7, 7, 0, 7, 7, 7, 7, 0, 0, 7, 7, 7, 0, 0, 7, 7, 7, 7, 0, 0, 0, 7, 0, 0, 7, 7, 0, 7, 0, 0, 0, 0, 7, 7, 0, 0, 0, 7, 0, 7, 7, 0, 7, 7, 0, 0, 7, 7, 7, 7], [0, 7, 0, 0, 0, 7, 7, 7, 0, 7, 7, 7, 0, 7, 7, 7, 7, 0, 0, 7, 7, 7, 0, 0, 7, 7, 7, 7, 0, 0, 0, 7, 0, 0, 7, 7, 0, 7, 0, … (10920 characters)"
+    }
+   ]
+  }
+ },
+ {
+  "day": 141,
+  "id": 50,
+  "slug": "powx-n",
+  "title": "Pow(x, n)",
+  "difficulty": "Medium",
+  "category": "Math & Geometry",
+  "leetcodeURL": "https://leetcode.com/problems/powx-n/",
+  "premium": false,
+  "prerequisites": [
+   "704",
+   "Primer 9: Recursion"
+  ],
+  "estimatedMinutes": 30,
+  "pythonConcepts": {
+   "badge": "** and //",
+   "toolOfTheDay": "`x ** n` raises to a power in Python. `n // 2` halves and rounds down, and `n % 2` tells whether n is odd. For negative numbers `//` also rounds *down*: `-7 // 2` is -4.",
+   "warmupCode": "print(2 ** 10, 2 ** -1)\nprint(7 // 2, -7 // 2, 7 % 2)\n",
+   "expectedWarmupOutput": "1024 0.5\n3 -4 1\n",
+   "cStyleComparison": "`pow(x, Double(n))` in Swift. There -7 / 2 is -3, because Swift rounds towards zero."
+  },
+  "statement": {
+   "description": "Calculate `x` to the power of `n` without using `**` or `pow`. n is an integer and may be negative; then the result is 1 / x to the power of -n.",
+   "constraints": [
+    "-100 < x < 100",
+    "-2³¹ ≤ n ≤ 2³¹ - 1",
+    "x is not 0 if n is not positive"
+   ],
+   "examples": [
+    {
+     "input": "x = 2.0, n = 10",
+     "output": "1024.0",
+     "explanation": "2¹⁰."
+    },
+    {
+     "input": "x = 2.0, n = -2",
+     "output": "0.25",
+     "explanation": "1 / 4."
+    },
+    {
+     "input": "x = 5.0, n = 0",
+     "output": "1.0",
+     "explanation": "Exponent 0."
+    }
+   ],
+   "edgeCaseQuiz": {
+    "question": "What is x to the power of 0?",
+    "choices": [
+     "1",
+     "x",
+     "0"
+    ],
+    "answer": 0,
+    "rationale": "The empty product is 1."
+   }
+  },
+  "visualizer": {
+   "title": "Squaring instead of multiplying",
+   "frames": [
+    {
+     "caption": "13 is 1101 in binary, so 3¹³ = 3⁸ · 3⁴ · 3¹.",
+     "panels": [
+      {
+       "type": "bits",
+       "title": "exponent",
+       "rows": [
+        [
+         "n",
+         "1",
+         "1",
+         "0",
+         "1",
+         "13"
+        ]
+       ]
+      },
+      {
+       "type": "vars",
+       "title": "Variables",
+       "entries": [
+        {
+         "key": "x",
+         "value": "3"
+        },
+        {
+         "key": "n",
+         "value": "13"
+        },
+        {
+         "key": "result",
+         "value": "1"
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "caption": "n = 13 is odd: multiply the result by 3^1. Then square x and halve n.",
+     "panels": [
+      {
+       "type": "bits",
+       "title": "exponent",
+       "rows": [
+        [
+         "n",
+         "1",
+         "1",
+         "0",
+         "1",
+         "13"
+        ]
+       ],
+       "active": [
+        0
+       ]
+      },
+      {
+       "type": "vars",
+       "title": "Variables",
+       "entries": [
+        {
+         "key": "x",
+         "value": "3"
+        },
+        {
+         "key": "power",
+         "value": "3^1"
+        },
+        {
+         "key": "n",
+         "value": "13"
+        },
+        {
+         "key": "result",
+         "value": "3"
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "caption": "n = 6 is even: this square is not needed. Then square x and halve n.",
+     "panels": [
+      {
+       "type": "bits",
+       "title": "exponent",
+       "rows": [
+        [
+         "n",
+         "0",
+         "1",
+         "1",
+         "0",
+         "6"
+        ]
+       ],
+       "active": [
+        0
+       ]
+      },
+      {
+       "type": "vars",
+       "title": "Variables",
+       "entries": [
+        {
+         "key": "x",
+         "value": "9"
+        },
+        {
+         "key": "power",
+         "value": "3^2"
+        },
+        {
+         "key": "n",
+         "value": "6"
+        },
+        {
+         "key": "result",
+         "value": "3"
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "caption": "n = 3 is odd: multiply the result by 3^4. Then square x and halve n.",
+     "panels": [
+      {
+       "type": "bits",
+       "title": "exponent",
+       "rows": [
+        [
+         "n",
+         "0",
+         "0",
+         "1",
+         "1",
+         "3"
+        ]
+       ],
+       "active": [
+        0
+       ]
+      },
+      {
+       "type": "vars",
+       "title": "Variables",
+       "entries": [
+        {
+         "key": "x",
+         "value": "81"
+        },
+        {
+         "key": "power",
+         "value": "3^4"
+        },
+        {
+         "key": "n",
+         "value": "3"
+        },
+        {
+         "key": "result",
+         "value": "243"
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "caption": "n = 1 is odd: multiply the result by 3^8. Then square x and halve n.",
+     "panels": [
+      {
+       "type": "bits",
+       "title": "exponent",
+       "rows": [
+        [
+         "n",
+         "0",
+         "0",
+         "0",
+         "1",
+         "1"
+        ]
+       ],
+       "active": [
+        0
+       ]
+      },
+      {
+       "type": "vars",
+       "title": "Variables",
+       "entries": [
+        {
+         "key": "x",
+         "value": "6561"
+        },
+        {
+         "key": "power",
+         "value": "3^8"
+        },
+        {
+         "key": "n",
+         "value": "1"
+        },
+        {
+         "key": "result",
+         "value": "1594323"
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "caption": "Four steps instead of thirteen multiplications: 1594323.",
+     "panels": [
+      {
+       "type": "vars",
+       "title": "Variables",
+       "entries": [
+        {
+         "key": "result",
+         "value": "1594323"
+        }
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  "starterCode": {
+   "independent": "class Solution:\n    def myPow(self, x: float, n: int) -> float:\n        pass\n",
+   "guided": "class Solution:\n    def myPow(self, x: float, n: int) -> float:\n        if n < 0:\n            x, n = ____  # the reciprocal with a positive exponent\n        result = ____  # the neutral element of multiplication\n        while n:\n            if ____:  # is the current bit set?\n                ____  # this square belongs to the result\n            x *= ____  # the next square\n            n ____ 2  # integer division in place\n        return result\n",
+   "blanks": [
+    {
+     "answer": "1 / x, -n",
+     "nudge": "the reciprocal with a positive exponent"
+    },
+    {
+     "answer": "1.0",
+     "nudge": "the neutral element of multiplication"
+    },
+    {
+     "answer": "n % 2 == 1",
+     "nudge": "is the current bit set?"
+    },
+    {
+     "answer": "result *= x",
+     "nudge": "this square belongs to the result"
+    },
+    {
+     "answer": "x",
+     "nudge": "the next square"
+    },
+    {
+     "answer": "//=",
+     "nudge": "integer division in place"
+    }
+   ]
+  },
+  "hints": [
+   "If you already know x⁸, how many multiplications do you need for x¹⁶?",
+   "Squaring doubles the exponent. x¹³ = x⁸ · x⁴ · x¹: multiply exactly those squares whose bit in n is 1.",
+   "```\nif n < 0: x = 1 / x; n = -n\nresult = 1\nwhile n > 0:\n    if n is odd: result *= x\n    x *= x\n    n //= 2\nreturn result\n```",
+   "Read the comments from top to bottom. Then close this hint and write it again from memory.\n\n```python\nclass Solution:\n    def myPow(self, x: float, n: int) -> float:\n        if n < 0:\n            x, n = 1 / x, -n\n        result = 1.0\n        while n:\n            if n % 2 == 1:\n                result *= x\n            x *= x\n            n //= 2\n        return result\n```"
+  ],
+  "solutions": {
+   "bruteForce": "class Solution:\n    def myPow(self, x: float, n: int) -> float:\n        result = 1.0\n        for _ in range(abs(n)):\n            result *= x\n        return result if n >= 0 else 1 / result\n",
+   "bruteForceNote": "Multiplies n times. With n = 2 billion that takes minutes.",
+   "optimal": "class Solution:\n    def myPow(self, x: float, n: int) -> float:\n        if n < 0:\n            x, n = 1 / x, -n\n        result = 1.0\n        while n:\n            if n % 2 == 1:\n                result *= x\n            x *= x\n            n //= 2\n        return result\n",
+   "comparison": "Python integers never overflow, so `-n` is safe even for the smallest 32-bit number. In Java or C++ this very case is a trap."
+  },
+  "complexity": {
+   "time": "O(log n)",
+   "space": "O(1)",
+   "rationale": "n is halved in each step: about 31 steps for 2 billion.",
+   "distractors": [
+    {
+     "time": "O(n)",
+     "space": "O(1)"
+    },
+    {
+     "time": "O(√n)",
+     "space": "O(1)"
+    },
+    {
+     "time": "O(n log n)",
+     "space": "O(log n)"
+    }
+   ]
+  },
+  "takeaway": "Fast powers: square x and halve n; multiply whenever n is odd.",
+  "tests": {
+   "spec": {
+    "kind": "function",
+    "method": "myPow",
+    "paramNames": [
+     "x",
+     "n"
+    ],
+    "params": [
+     "json",
+     "json"
+    ],
+    "compare": "float"
+   },
+   "visible": [
+    {
+     "name": "Example 1",
+     "argsExpr": "[2.0, 10]",
+     "expected": 1024.0
+    },
+    {
+     "name": "Example 2",
+     "argsExpr": "[2.0, -2]",
+     "expected": 0.25
+    },
+    {
+     "name": "Example 3",
+     "argsExpr": "[5.0, 0]",
+     "expected": 1.0
+    }
+   ],
+   "hidden": [
+    {
+     "name": "odd exponent",
+     "hidden": true,
+     "argsExpr": "[3.0, 5]",
+     "expected": 243.0
+    },
+    {
+     "name": "exponent 1",
+     "hidden": true,
+     "args": [
+      2.1,
+      1
+     ],
+     "expected": 2.1
+    },
+    {
+     "name": "negative base",
+     "hidden": true,
+     "argsExpr": "[-2.0, 3]",
+     "expected": -8.0
+    },
+    {
+     "name": "negative base, even",
+     "hidden": true,
+     "argsExpr": "[-2.0, 4]",
+     "expected": 16.0
+    },
+    {
+     "name": "fraction",
+     "hidden": true,
+     "args": [
+      0.5,
+      3
+     ],
+     "expected": 0.125
+    },
+    {
+     "name": "minus one, large",
+     "hidden": true,
+     "argsExpr": "[-1.0, 2147483647]",
+     "expected": -1.0
+    },
+    {
+     "name": "one, very negative",
+     "hidden": true,
+     "argsExpr": "[1.0, -2147483648]",
+     "expected": 1.0
+    },
+    {
+     "name": "nearly one",
+     "hidden": true,
+     "args": [
+      1.0000001,
+      1000000
+     ],
+     "expected": 1.1051709126081526
+    }
+   ]
+  }
+ },
+ {
+  "day": 142,
+  "id": 43,
+  "slug": "multiply-strings",
+  "title": "Multiply Strings",
+  "difficulty": "Medium",
+  "category": "Math & Geometry",
+  "leetcodeURL": "https://leetcode.com/problems/multiply-strings/",
+  "premium": false,
+  "prerequisites": [
+   "66",
+   "Primer 2: Strings"
+  ],
+  "estimatedMinutes": 40,
+  "pythonConcepts": {
+   "badge": "ord() & digit arithmetic",
+   "toolOfTheDay": "`ord(\"7\") - ord(\"0\")` is 7: digits have consecutive character codes. `int(\"7\")` does the same thing for a single digit. `lstrip(\"0\")` removes zeros at the front.",
+   "warmupCode": "print(ord(\"7\") - ord(\"0\"))\nprint(\"\".join(map(str, [0, 4, 2])).lstrip(\"0\"))\nprint(\"000\".lstrip(\"0\") or \"0\")\n",
+   "expectedWarmupOutput": "7\n42\n0\n",
+   "cStyleComparison": "`Character(\"7\").wholeNumberValue` in Swift."
+  },
+  "statement": {
+   "description": "`num1` and `num2` are whole numbers given as text. Return their product as text. Do not convert the complete numbers with `int`; single digits are allowed.",
+   "constraints": [
+    "1 ≤ length ≤ 200",
+    "No leading zeros, except for \"0\""
+   ],
+   "examples": [
+    {
+     "input": "num1 = '2', num2 = '3'",
+     "output": "'6'",
+     "explanation": "One digit each."
+    },
+    {
+     "input": "num1 = '123', num2 = '456'",
+     "output": "'56088'",
+     "explanation": "Three digits each."
+    },
+    {
+     "input": "num1 = '0', num2 = '52'",
+     "output": "'0'",
+     "explanation": "No “00”."
+    }
+   ],
+   "edgeCaseQuiz": {
+    "question": "How many digits can the product of a 3-digit and a 2-digit number have at most?",
+    "choices": [
+     "4",
+     "6",
+     "5"
+    ],
+    "answer": 2,
+    "rationale": "999 · 99 = 98,901. The product has at most as many digits as both together."
+   }
+  },
+  "visualizer": {
+   "title": "Every product has its place",
+   "frames": [
+    {
+     "caption": "23 · 45 has at most 4 digits. The digits at i and j belong to places i + j and i + j + 1.",
+     "panels": [
+      {
+       "type": "array",
+       "title": "num1",
+       "values": [
+        "2",
+        "3"
+       ]
+      },
+      {
+       "type": "array",
+       "title": "num2",
+       "values": [
+        "4",
+        "5"
+       ]
+      },
+      {
+       "type": "array",
+       "title": "places",
+       "values": [
+        "0",
+        "0",
+        "0",
+        "0"
+       ]
+      }
+     ]
+    },
+    {
+     "caption": "3 · 5 = 15, plus 0 already there = 15. Write 5, carry 1 to the left.",
+     "panels": [
+      {
+       "type": "array",
+       "title": "num1",
+       "values": [
+        "2",
+        "3"
+       ],
+       "active": [
+        1
+       ],
+       "pointers": [
+        {
+         "name": "i",
+         "index": 1
+        }
+       ]
+      },
+      {
+       "type": "array",
+       "title": "num2",
+       "values": [
+        "4",
+        "5"
+       ],
+       "active": [
+        1
+       ],
+       "pointers": [
+        {
+         "name": "j",
+         "index": 1
+        }
+       ]
+      },
+      {
+       "type": "array",
+       "title": "places",
+       "values": [
+        "0",
+        "0",
+        "1",
+        "5"
+       ],
+       "active": [
+        2,
+        3
+       ]
+      }
+     ]
+    },
+    {
+     "caption": "3 · 4 = 12, plus 1 already there = 13. Write 3, carry 1 to the left.",
+     "panels": [
+      {
+       "type": "array",
+       "title": "num1",
+       "values": [
+        "2",
+        "3"
+       ],
+       "active": [
+        1
+       ],
+       "pointers": [
+        {
+         "name": "i",
+         "index": 1
+        }
+       ]
+      },
+      {
+       "type": "array",
+       "title": "num2",
+       "values": [
+        "4",
+        "5"
+       ],
+       "active": [
+        0
+       ],
+       "pointers": [
+        {
+         "name": "j",
+         "index": 0
+        }
+       ]
+      },
+      {
+       "type": "array",
+       "title": "places",
+       "values": [
+        "0",
+        "1",
+        "3",
+        "5"
+       ],
+       "active": [
+        1,
+        2
+       ]
+      }
+     ]
+    },
+    {
+     "caption": "2 · 5 = 10, plus 3 already there = 13. Write 3, carry 1 to the left.",
+     "panels": [
+      {
+       "type": "array",
+       "title": "num1",
+       "values": [
+        "2",
+        "3"
+       ],
+       "active": [
+        0
+       ],
+       "pointers": [
+        {
+         "name": "i",
+         "index": 0
+        }
+       ]
+      },
+      {
+       "type": "array",
+       "title": "num2",
+       "values": [
+        "4",
+        "5"
+       ],
+       "active": [
+        1
+       ],
+       "pointers": [
+        {
+         "name": "j",
+         "index": 1
+        }
+       ]
+      },
+      {
+       "type": "array",
+       "title": "places",
+       "values": [
+        "0",
+        "2",
+        "3",
+        "5"
+       ],
+       "active": [
+        1,
+        2
+       ]
+      }
+     ]
+    },
+    {
+     "caption": "2 · 4 = 8, plus 2 already there = 10. Write 0, carry 1 to the left.",
+     "panels": [
+      {
+       "type": "array",
+       "title": "num1",
+       "values": [
+        "2",
+        "3"
+       ],
+       "active": [
+        0
+       ],
+       "pointers": [
+        {
+         "name": "i",
+         "index": 0
+        }
+       ]
+      },
+      {
+       "type": "array",
+       "title": "num2",
+       "values": [
+        "4",
+        "5"
+       ],
+       "active": [
+        0
+       ],
+       "pointers": [
+        {
+         "name": "j",
+         "index": 0
+        }
+       ]
+      },
+      {
+       "type": "array",
+       "title": "places",
+       "values": [
+        "1",
+        "0",
+        "3",
+        "5"
+       ],
+       "active": [
+        0,
+        1
+       ]
+      }
+     ]
+    },
+    {
+     "caption": "Join the digits: 1035.",
+     "panels": [
+      {
+       "type": "array",
+       "title": "places",
+       "values": [
+        "1",
+        "0",
+        "3",
+        "5"
+       ],
+       "done": [
+        0,
+        1,
+        2,
+        3
+       ]
+      },
+      {
+       "type": "vars",
+       "title": "Variables",
+       "entries": [
+        {
+         "key": "result",
+         "value": "1035"
+        }
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  "starterCode": {
+   "independent": "class Solution:\n    def multiply(self, num1: str, num2: str) -> str:\n        pass\n",
+   "guided": "class Solution:\n    def multiply(self, num1: str, num2: str) -> str:\n        m, n = len(num1), len(num2)\n        places = ____  # room for the longest possible product\n        for i in range(m - 1, -1, -1):\n            for j in range(n - 1, -1, -1):\n                total = int(num1[i]) * int(num2[j]) + ____  # what is already there\n                places[i + j + 1] = ____  # the ones digit stays\n                places[i + j] += ____  # the carry goes one place to the left\n        return ____ or ____  # join and remove zeros in front / if everything was zero\n",
+   "blanks": [
+    {
+     "answer": "[0] * (m + n)",
+     "nudge": "room for the longest possible product"
+    },
+    {
+     "answer": "places[i + j + 1]",
+     "nudge": "what is already there"
+    },
+    {
+     "answer": "total % 10",
+     "nudge": "the ones digit stays"
+    },
+    {
+     "answer": "total // 10",
+     "nudge": "the carry goes one place to the left"
+    },
+    {
+     "answer": "\"\".join(map(str, places)).lstrip(\"0\")",
+     "nudge": "join and remove zeros in front"
+    },
+    {
+     "answer": "\"0\"",
+     "nudge": "if everything was zero"
+    }
+   ]
+  },
+  "hints": [
+   "Multiply 23 · 45 on paper. At which position does the product of the digits 2 and 4 end up?",
+   "The digits at i and j contribute to positions i + j (tens) and i + j + 1 (ones) of a result with m + n places. Add everything up there and pass on the carry.",
+   "```\nplaces = [0] * (m + n)\nfor i from right to left, for j from right to left:\n    total = digit i * digit j + places[i + j + 1]\n    places[i + j + 1] = total % 10\n    places[i + j] += total // 10\njoin the places, remove zeros at the front, \"0\" if nothing remains\n```",
+   "Read the comments from top to bottom. Then close this hint and write it again from memory.\n\n```python\nclass Solution:\n    def multiply(self, num1: str, num2: str) -> str:\n        m, n = len(num1), len(num2)\n        places = [0] * (m + n)\n        for i in range(m - 1, -1, -1):\n            for j in range(n - 1, -1, -1):\n                total = int(num1[i]) * int(num2[j]) + places[i + j + 1]\n                places[i + j + 1] = total % 10\n                places[i + j] += total // 10\n        return \"\".join(map(str, places)).lstrip(\"0\") or \"0\"\n```"
+  ],
+  "solutions": {
+   "bruteForce": "class Solution:\n    def multiply(self, num1: str, num2: str) -> str:\n        total = 0\n        for a in num1:\n            row = 0\n            for b in num2:\n                row = row * 10 + int(a) * int(b)\n            total = total * 10 + row\n        return str(total)\n",
+   "bruteForceNote": "Uses Python's unlimited integers for the sums. Nice, but it leaves the actual work to the language.",
+   "optimal": "class Solution:\n    def multiply(self, num1: str, num2: str) -> str:\n        m, n = len(num1), len(num2)\n        places = [0] * (m + n)\n        for i in range(m - 1, -1, -1):\n            for j in range(n - 1, -1, -1):\n                total = int(num1[i]) * int(num2[j]) + places[i + j + 1]\n                places[i + j + 1] = total % 10\n                places[i + j] += total // 10\n        return \"\".join(map(str, places)).lstrip(\"0\") or \"0\"\n",
+   "comparison": "`text or \"0\"` returns \"0\" if the text is empty. This works because an empty string counts as False."
+  },
+  "complexity": {
+   "time": "O(m · n)",
+   "space": "O(m + n)",
+   "rationale": "Every digit is multiplied by every digit of the other number.",
+   "distractors": [
+    {
+     "time": "O(m + n)",
+     "space": "O(1)"
+    },
+    {
+     "time": "O((m + n)²)",
+     "space": "O(m · n)"
+    },
+    {
+     "time": "O(10^(m+n))",
+     "space": "O(1)"
+    }
+   ]
+  },
+  "takeaway": "Long multiplication: digit i times digit j belongs to places i + j and i + j + 1.",
+  "tests": {
+   "spec": {
+    "kind": "function",
+    "method": "multiply",
+    "paramNames": [
+     "num1",
+     "num2"
+    ]
+   },
+   "visible": [
+    {
+     "name": "Example 1",
+     "args": [
+      "2",
+      "3"
+     ],
+     "expected": "6"
+    },
+    {
+     "name": "Example 2",
+     "args": [
+      "123",
+      "456"
+     ],
+     "expected": "56088"
+    },
+    {
+     "name": "Example 3",
+     "args": [
+      "0",
+      "52"
+     ],
+     "expected": "0"
+    }
+   ],
+   "hidden": [
+    {
+     "name": "both zero",
+     "hidden": true,
+     "args": [
+      "0",
+      "0"
+     ],
+     "expected": "0"
+    },
+    {
+     "name": "carries everywhere",
+     "hidden": true,
+     "args": [
+      "999",
+      "999"
+     ],
+     "expected": "998001"
+    },
+    {
+     "name": "different lengths",
+     "hidden": true,
+     "args": [
+      "9",
+      "123456789"
+     ],
+     "expected": "1111111101"
+    },
+    {
+     "name": "zeros inside",
+     "hidden": true,
+     "args": [
+      "1001",
+      "2002"
+     ],
+     "expected": "2004002"
+    },
+    {
+     "name": "powers of ten",
+     "hidden": true,
+     "args": [
+      "100",
+      "1000"
+     ],
+     "expected": "100000"
+    },
+    {
+     "name": "200 digits",
+     "hidden": true,
+     "args": [
+      "99999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999",
+      "88888888888888888888888888888888888888888888888888888888888888888888888888888888888888888888888888888888888888888888888888888888888888888888888888888888888888888888888888888888888888888888888888888888"
+     ],
+     "expected": "8888888888888888888888888888888888888888888888888888888888888888888888888888888888888888888888888888888888888888888888888888888888888888888888888888888888888888888888888888888888888888888888888888888711111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111112"
+    }
+   ]
+  }
+ },
+ {
+  "day": 143,
+  "id": 2013,
+  "slug": "detect-squares",
+  "title": "Detect Squares",
+  "difficulty": "Medium",
+  "category": "Math & Geometry",
+  "leetcodeURL": "https://leetcode.com/problems/detect-squares/",
+  "premium": false,
+  "prerequisites": [
+   "49",
+   "355"
+  ],
+  "estimatedMinutes": 35,
+  "pythonConcepts": {
+   "badge": "Counter with tuple keys",
+   "toolOfTheDay": "Points as tuples can be keys: `Counter()[(x, y)]`. Attention: *reading* a missing key from a Counter gives 0 and creates no entry, whereas a defaultdict would create one.",
+   "warmupCode": "from collections import Counter\npoints = Counter()\npoints[(3, 4)] += 1\npoints[(3, 4)] += 1\nprint(points[(3, 4)], points[(0, 0)], len(points))\n",
+   "expectedWarmupOutput": "2 0 1\n",
+   "cStyleComparison": "Tuples are not Hashable in Swift; you would define a struct."
+  },
+  "statement": {
+   "description": "Build a class `DetectSquares`. `add(point)` stores a point `[x, y]`; the same point may be added several times. `count(point)` returns in how many ways three stored points together with `point` form a square with sides parallel to the axes and an area greater than 0.",
+   "constraints": [
+    "0 ≤ x, y ≤ 1,000",
+    "Up to 3,000 calls"
+   ],
+   "examples": [
+    {
+     "input": "DetectSquares()\nadd([3, 10])\nadd([11, 2])\nadd([3, 2])\ncount([11, 10])\ncount([14, 8])\nadd([11, 2])\ncount([11, 10])",
+     "output": "[None, None, None, None, 1, 0, None, 2]",
+     "explanation": "The copy of (11, 2) doubles the result."
+    },
+    {
+     "input": "DetectSquares()\ncount([1, 1])",
+     "output": "[None, 0]",
+     "explanation": "No points."
+    }
+   ],
+   "edgeCaseQuiz": {
+    "question": "A corner of the square was added twice. How often does the square count?",
+    "choices": [
+     "Not at all",
+     "Twice",
+     "Once"
+    ],
+    "answer": 1,
+    "rationale": "Each copy of the point gives a different selection."
+   }
+  },
+  "visualizer": {
+   "title": "The diagonal determines the square",
+   "frames": [
+    {
+     "caption": "Four points are stored. count((2, 0)) looks for squares with the question mark as a corner.",
+     "panels": [
+      {
+       "type": "grid",
+       "title": "points (x to the right, y upwards)",
+       "rows": [
+        [
+         "",
+         "",
+         "",
+         ""
+        ],
+        [
+         "1",
+         "",
+         "1",
+         ""
+        ],
+        [
+         "",
+         "",
+         "",
+         "1"
+        ],
+        [
+         "1",
+         "",
+         "?",
+         ""
+        ]
+       ],
+       "activeCells": [
+        [
+         3,
+         2
+        ]
+       ],
+       "rowLabels": [
+        "3",
+        "2",
+        "1",
+        "0"
+       ],
+       "colLabels": [
+        "0",
+        "1",
+        "2",
+        "3"
+       ]
+      }
+     ]
+    },
+    {
+     "caption": "(0, 0) has the same y, so the distance in y is 0. It cannot lie diagonally opposite.",
+     "panels": [
+      {
+       "type": "grid",
+       "title": "points (x to the right, y upwards)",
+       "rows": [
+        [
+         "",
+         "",
+         "",
+         ""
+        ],
+        [
+         "1",
+         "",
+         "1",
+         ""
+        ],
+        [
+         "",
+         "",
+         "",
+         "1"
+        ],
+        [
+         "1",
+         "",
+         "?",
+         ""
+        ]
+       ],
+       "activeCells": [
+        [
+         3,
+         0
+        ]
+       ],
+       "depCells": [
+        [
+         3,
+         2
+        ]
+       ],
+       "rowLabels": [
+        "3",
+        "2",
+        "1",
+        "0"
+       ],
+       "colLabels": [
+        "0",
+        "1",
+        "2",
+        "3"
+       ]
+      },
+      {
+       "type": "vars",
+       "title": "Variables",
+       "entries": [
+        {
+         "key": "dx",
+         "value": "2"
+        },
+        {
+         "key": "dy",
+         "value": "0"
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "caption": "(2, 2) has the same x, so it is not diagonal either.",
+     "panels": [
+      {
+       "type": "grid",
+       "title": "points (x to the right, y upwards)",
+       "rows": [
+        [
+         "",
+         "",
+         "",
+         ""
+        ],
+        [
+         "1",
+         "",
+         "1",
+         ""
+        ],
+        [
+         "",
+         "",
+         "",
+         "1"
+        ],
+        [
+         "1",
+         "",
+         "?",
+         ""
+        ]
+       ],
+       "activeCells": [
+        [
+         1,
+         2
+        ]
+       ],
+       "depCells": [
+        [
+         3,
+         2
+        ]
+       ],
+       "rowLabels": [
+        "3",
+        "2",
+        "1",
+        "0"
+       ],
+       "colLabels": [
+        "0",
+        "1",
+        "2",
+        "3"
+       ]
+      },
+      {
+       "type": "vars",
+       "title": "Variables",
+       "entries": [
+        {
+         "key": "dx",
+         "value": "0"
+        },
+        {
+         "key": "dy",
+         "value": "2"
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "caption": "(0, 2) is 2 away in both directions. The other corners must be (0, 0) and (2, 2), and both exist: 1 · 1 · 1 = 1.",
+     "panels": [
+      {
+       "type": "grid",
+       "title": "points (x to the right, y upwards)",
+       "rows": [
+        [
+         "",
+         "",
+         "",
+         ""
+        ],
+        [
+         "1",
+         "",
+         "1",
+         ""
+        ],
+        [
+         "",
+         "",
+         "",
+         "1"
+        ],
+        [
+         "1",
+         "",
+         "?",
+         ""
+        ]
+       ],
+       "activeCells": [
+        [
+         1,
+         0
+        ]
+       ],
+       "depCells": [
+        [
+         1,
+         2
+        ],
+        [
+         3,
+         0
+        ],
+        [
+         3,
+         2
+        ]
+       ],
+       "rowLabels": [
+        "3",
+        "2",
+        "1",
+        "0"
+       ],
+       "colLabels": [
+        "0",
+        "1",
+        "2",
+        "3"
+       ]
+      },
+      {
+       "type": "vars",
+       "title": "Variables",
+       "entries": [
+        {
+         "key": "dx",
+         "value": "2"
+        },
+        {
+         "key": "dy",
+         "value": "2"
+        },
+        {
+         "key": "total",
+         "value": "1"
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "caption": "(3, 1) is 1 away in both directions, but (3, 0) and (2, 1) are missing: 1 · 0 · 0 = 0.",
+     "panels": [
+      {
+       "type": "grid",
+       "title": "points (x to the right, y upwards)",
+       "rows": [
+        [
+         "",
+         "",
+         "",
+         ""
+        ],
+        [
+         "1",
+         "",
+         "1",
+         ""
+        ],
+        [
+         "",
+         "",
+         "",
+         "1"
+        ],
+        [
+         "1",
+         "",
+         "?",
+         ""
+        ]
+       ],
+       "activeCells": [
+        [
+         2,
+         3
+        ]
+       ],
+       "depCells": [
+        [
+         2,
+         2
+        ],
+        [
+         3,
+         2
+        ],
+        [
+         3,
+         3
+        ]
+       ],
+       "rowLabels": [
+        "3",
+        "2",
+        "1",
+        "0"
+       ],
+       "colLabels": [
+        "0",
+        "1",
+        "2",
+        "3"
+       ]
+      },
+      {
+       "type": "vars",
+       "title": "Variables",
+       "entries": [
+        {
+         "key": "dx",
+         "value": "1"
+        },
+        {
+         "key": "dy",
+         "value": "1"
+        },
+        {
+         "key": "total",
+         "value": "1"
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "caption": "There is one square.",
+     "panels": [
+      {
+       "type": "grid",
+       "title": "points (x to the right, y upwards)",
+       "rows": [
+        [
+         "",
+         "",
+         "",
+         ""
+        ],
+        [
+         "1",
+         "",
+         "1",
+         ""
+        ],
+        [
+         "",
+         "",
+         "",
+         "1"
+        ],
+        [
+         "1",
+         "",
+         "?",
+         ""
+        ]
+       ],
+       "doneCells": [
+        [
+         1,
+         0
+        ],
+        [
+         1,
+         2
+        ],
+        [
+         3,
+         0
+        ],
+        [
+         3,
+         2
+        ]
+       ],
+       "rowLabels": [
+        "3",
+        "2",
+        "1",
+        "0"
+       ],
+       "colLabels": [
+        "0",
+        "1",
+        "2",
+        "3"
+       ]
+      },
+      {
+       "type": "vars",
+       "title": "Variables",
+       "entries": [
+        {
+         "key": "result",
+         "value": "1"
+        }
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  "starterCode": {
+   "independent": "class DetectSquares:\n    def __init__(self):\n        pass\n\n    def add(self, point: list[int]) -> None:\n        pass\n\n    def count(self, point: list[int]) -> int:\n        pass\n",
+   "guided": "from collections import Counter\n\n\nclass DetectSquares:\n    def __init__(self):\n        self.points = ____  # (x, y) -> how often\n\n    def add(self, point: list[int]) -> None:\n        self.points[____] += 1  # lists cannot be keys\n\n    def count(self, point: list[int]) -> int:\n        px, py = point\n        total = 0\n        for (x, y), n in self.points.items():\n            if x != px and ____:  # does it lie on a diagonal?\n                total += ____ * self.points[(x, py)] * ____  # copies of the opposite corner / the fourth corner\n        return total\n",
+   "blanks": [
+    {
+     "answer": "Counter()",
+     "nudge": "(x, y) -> how often"
+    },
+    {
+     "answer": "tuple(point)",
+     "nudge": "lists cannot be keys"
+    },
+    {
+     "answer": "abs(x - px) == abs(y - py)",
+     "nudge": "does it lie on a diagonal?"
+    },
+    {
+     "answer": "n",
+     "nudge": "copies of the opposite corner"
+    },
+    {
+     "answer": "self.points[(px, y)]",
+     "nudge": "the fourth corner"
+    }
+   ]
+  },
+  "hints": [
+   "If you know two opposite corners of such a square, what about the other two?",
+   "They are determined. So for each stored point that could lie diagonally opposite (equal distance in x and y, not 0), multiply the numbers of the other two corners.",
+   "```\nadd: count[(x, y)] += 1\ncount(px, py):\n    total = 0\n    for (x, y), n in all different points:\n        if |x - px| == |y - py| and x != px:\n            total += n * count[(x, py)] * count[(px, y)]\n    return total\n```",
+   "Read the comments from top to bottom. Then close this hint and write it again from memory.\n\n```python\nfrom collections import Counter\n\n\nclass DetectSquares:\n    def __init__(self):\n        self.points = Counter()\n\n    def add(self, point: list[int]) -> None:\n        self.points[tuple(point)] += 1\n\n    def count(self, point: list[int]) -> int:\n        px, py = point\n        total = 0\n        for (x, y), n in self.points.items():\n            if x != px and abs(x - px) == abs(y - py):\n                total += n * self.points[(x, py)] * self.points[(px, y)]\n        return total\n```"
+  ],
+  "solutions": {
+   "bruteForce": "class DetectSquares:\n    def __init__(self):\n        self.points = []\n\n    def add(self, point: list[int]) -> None:\n        self.points.append(tuple(point))\n\n    def count(self, point: list[int]) -> int:\n        px, py = point\n        return sum(self.points.count((px, y)) * self.points.count((x, py))\n                   for x, y in self.points if x != px and abs(x - px) == abs(y - py))\n",
+   "bruteForceNote": "`list.count` searches the complete list for each corner: O(n²) per call.",
+   "optimal": "from collections import Counter\n\n\nclass DetectSquares:\n    def __init__(self):\n        self.points = Counter()\n\n    def add(self, point: list[int]) -> None:\n        self.points[tuple(point)] += 1\n\n    def count(self, point: list[int]) -> int:\n        px, py = point\n        total = 0\n        for (x, y), n in self.points.items():\n            if x != px and abs(x - px) == abs(y - py):\n                total += n * self.points[(x, py)] * self.points[(px, y)]\n        return total\n",
+   "comparison": "If a corner is missing, its number is 0 and the product becomes 0. No `if` is necessary. A defaultdict would raise an error here, because reading would change it during the loop."
+  },
+  "complexity": {
+   "time": "O(n) per count",
+   "space": "O(n)",
+   "rationale": "n is the number of different points. `add` costs O(1).",
+   "distractors": [
+    {
+     "time": "O(1) per count",
+     "space": "O(n)"
+    },
+    {
+     "time": "O(n³) per count",
+     "space": "O(1)"
+    },
+    {
+     "time": "O(log n) per count",
+     "space": "O(n)"
+    }
+   ]
+  },
+  "takeaway": "Count axis-parallel squares: choose the diagonal corner and multiply the counts of the other two.",
+  "tests": {
+   "spec": {
+    "kind": "design",
+    "className": "DetectSquares"
+   },
+   "visible": [
+    {
+     "name": "Example 1",
+     "args": [
+      [
+       "DetectSquares",
+       "add",
+       "add",
+       "add",
+       "count",
+       "count",
+       "add",
+       "count"
+      ],
+      [
+       [],
+       [
+        [
+         3,
+         10
+        ]
+       ],
+       [
+        [
+         11,
+         2
+        ]
+       ],
+       [
+        [
+         3,
+         2
+        ]
+       ],
+       [
+        [
+         11,
+         10
+        ]
+       ],
+       [
+        [
+         14,
+         8
+        ]
+       ],
+       [
+        [
+         11,
+         2
+        ]
+       ],
+       [
+        [
+         11,
+         10
+        ]
+       ]
+      ]
+     ],
+     "expected": [
+      null,
+      null,
+      null,
+      null,
+      1,
+      0,
+      null,
+      2
+     ]
+    },
+    {
+     "name": "Example 2",
+     "args": [
+      [
+       "DetectSquares",
+       "count"
+      ],
+      [
+       [],
+       [
+        [
+         1,
+         1
+        ]
+       ]
+      ]
+     ],
+     "expected": [
+      null,
+      0
+     ]
+    }
+   ],
+   "hidden": [
+    {
+     "name": "only the same point",
+     "hidden": true,
+     "args": [
+      [
+       "DetectSquares",
+       "add",
+       "add",
+       "add",
+       "count"
+      ],
+      [
+       [],
+       [
+        [
+         1,
+         1
+        ]
+       ],
+       [
+        [
+         1,
+         1
+        ]
+       ],
+       [
+        [
+         1,
+         1
+        ]
+       ],
+       [
+        [
+         1,
+         1
+        ]
+       ]
+      ]
+     ],
+     "expected": [
+      null,
+      null,
+      null,
+      null,
+      0
+     ]
+    },
+    {
+     "name": "two squares",
+     "hidden": true,
+     "args": [
+      [
+       "DetectSquares",
+       "add",
+       "add",
+       "add",
+       "add",
+       "add",
+       "add",
+       "count"
+      ],
+      [
+       [],
+       [
+        [
+         0,
+         1
+        ]
+       ],
+       [
+        [
+         1,
+         0
+        ]
+       ],
+       [
+        [
+         1,
+         1
+        ]
+       ],
+       [
+        [
+         0,
+         -1
+        ]
+       ],
+       [
+        [
+         -1,
+         0
+        ]
+       ],
+       [
+        [
+         -1,
+         -1
+        ]
+       ],
+       [
+        [
+         0,
+         0
+        ]
+       ]
+      ]
+     ],
+     "expected": [
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      2
+     ]
+    },
+    {
+     "name": "rectangle is not a square",
+     "hidden": true,
+     "args": [
+      [
+       "DetectSquares",
+       "add",
+       "add",
+       "add",
+       "count"
+      ],
+      [
+       [],
+       [
+        [
+         0,
+         2
+        ]
+       ],
+       [
+        [
+         1,
+         0
+        ]
+       ],
+       [
+        [
+         1,
+         2
+        ]
+       ],
+       [
+        [
+         0,
+         0
+        ]
+       ]
+      ]
+     ],
+     "expected": [
+      null,
+      null,
+      null,
+      null,
+      0
+     ]
+    },
+    {
+     "name": "copies multiply",
+     "hidden": true,
+     "args": [
+      [
+       "DetectSquares",
+       "add",
+       "add",
+       "add",
+       "add",
+       "add",
+       "count"
+      ],
+      [
+       [],
+       [
+        [
+         0,
+         1
+        ]
+       ],
+       [
+        [
+         0,
+         1
+        ]
+       ],
+       [
+        [
+         1,
+         0
+        ]
+       ],
+       [
+        [
+         1,
+         0
+        ]
+       ],
+       [
+        [
+         1,
+         1
+        ]
+       ],
+       [
+        [
+         0,
+         0
+        ]
+       ]
+      ]
+     ],
+     "expected": [
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      4
+     ]
+    },
+    {
+     "name": "many calls",
+     "hidden": true,
+     "argsExpr": "(lambda ps: [['DetectSquares'] + ['add'] * 800 + ['count'] * 200, [[]] + [[p] for p in ps]])([[random.randint(0, 25), random.randint(0, 25)] for _ in range(1000)])",
+     "expectedHash": "19d95c7c27c4d4595e340a7d553a2a1e2ae644f439b6723c61193272f4d1b4e3",
+     "expectedPreview": "[None, None, None, None, None, None, None, None, None, None, None, None, None, None, None, None, None, None, None, None, None, None, None, None, None, None, None, None, None, None, None, None, None, None, None, None, None, None, None, None, None, None, None, None, None, None, None, None, None, None, … (5612 characters)"
+    }
+   ]
+  }
+ }
+]

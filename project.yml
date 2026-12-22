@@ -1,0 +1,60 @@
+name: Py150
+options:
+  bundleIdPrefix: com.miguelmercado
+  deploymentTarget: { macOS: "14.0" }
+  createIntermediateGroups: true
+settings:
+  base:
+    SWIFT_VERSION: "5.0"
+    MARKETING_VERSION: "1.0"
+    CURRENT_PROJECT_VERSION: "1"
+    ENABLE_HARDENED_RUNTIME: YES
+    CODE_SIGN_STYLE: Manual
+    CODE_SIGN_IDENTITY: "-"
+    DEAD_CODE_STRIPPING: YES
+packages:
+  Py150Core: { path: Packages/Py150Core }
+targets:
+  Py150:
+    type: application
+    platform: macOS
+    sources:
+      - path: App
+      - { path: Resources/Curriculum, type: folder, buildPhase: resources }
+      - { path: Resources/Primer, type: folder, buildPhase: resources }
+      - { path: Resources/Reference, type: folder, buildPhase: resources }
+      - { path: Resources/Python, type: folder, buildPhase: resources }
+    dependencies: [{ package: Py150Core }]
+    info:
+      path: App/Info.plist
+      properties:
+        CFBundleDisplayName: Py150
+        CFBundleShortVersionString: $(MARKETING_VERSION)
+        CFBundleVersion: $(CURRENT_PROJECT_VERSION)
+        LSApplicationCategoryType: public.app-category.education
+        LSMinimumSystemVersion: $(MACOSX_DEPLOYMENT_TARGET)
+        NSAppTransportSecurity: { NSAllowsLocalNetworking: true }
+    settings:
+      base:
+        PRODUCT_BUNDLE_IDENTIFIER: com.miguelmercado.py150
+        ASSETCATALOG_COMPILER_APPICON_NAME: AppIcon
+        ASSETCATALOG_COMPILER_GLOBAL_ACCENT_COLOR_NAME: AccentColor
+        ENABLE_APP_SANDBOX: NO
+  Py150Tests:
+    type: bundle.unit-test
+    platform: macOS
+    sources: [AppTests]
+    dependencies: [{ target: Py150 }]
+    settings:
+      base:
+        GENERATE_INFOPLIST_FILE: YES
+        PRODUCT_BUNDLE_IDENTIFIER: com.miguelmercado.py150.tests
+schemes:
+  Py150:
+    build: { targets: { Py150: all, Py150Tests: [test] } }
+    run: { config: Debug }
+    test:
+      config: Debug
+      targets:
+        - { name: Py150Tests, parallelizable: false }
+        - { package: Py150Core/Py150CoreTests, parallelizable: true }

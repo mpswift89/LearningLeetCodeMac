@@ -1,0 +1,8849 @@
+[
+ {
+  "day": 35,
+  "id": 206,
+  "slug": "reverse-linked-list",
+  "title": "Reverse Linked List",
+  "difficulty": "Easy",
+  "category": "Linked List",
+  "leetcodeURL": "https://leetcode.com/problems/reverse-linked-list/",
+  "premium": false,
+  "prerequisites": [
+   "Primer 9: ListNode"
+  ],
+  "estimatedMinutes": 25,
+  "pythonConcepts": {
+   "badge": "None & is",
+   "toolOfTheDay": "`None` means \"no value\". Compare with `is None` or `is not None`. A node object is truthy, so `while node:` runs until the end of the list. A variable holding a node is a *reference*: `curr = head` does not copy anything.",
+   "warmupCode": "a = ListNode(1, ListNode(2))\nnode = a\nwhile node:\n    print(node.val)\n    node = node.next\nprint(node is None, a.val)\n",
+   "expectedWarmupOutput": "1\n2\nTrue 1\n",
+   "cStyleComparison": "`None` is `nil`. There are no optionals: using `.next` on None fails at run time with AttributeError, not at compile time."
+  },
+  "statement": {
+   "description": "`head` is the first node of a singly linked list. Reverse the direction of the list and return the new first node.",
+   "constraints": [
+    "0 to 5,000 nodes",
+    "The list may be empty"
+   ],
+   "examples": [
+    {
+     "input": "head = [1, 2, 3, 4]",
+     "output": "[4, 3, 2, 1]",
+     "explanation": "All arrows are turned around."
+    },
+    {
+     "input": "head = [7]",
+     "output": "[7]",
+     "explanation": "One node stays the same."
+    },
+    {
+     "input": "head = []",
+     "output": "[]",
+     "explanation": "An empty list stays empty."
+    }
+   ],
+   "edgeCaseQuiz": {
+    "question": "What do you return for an empty list?",
+    "choices": [
+     "An empty Python list []",
+     "It raises AttributeError",
+     "None"
+    ],
+    "answer": 2,
+    "rationale": "`head` is None, the loop never runs, and the starting value of `prev`, None, is returned."
+   }
+  },
+  "visualizer": {
+   "title": "Turning one arrow at a time",
+   "frames": [
+    {
+     "caption": "curr starts at the head. prev is None because nothing is reversed yet.",
+     "panels": [
+      {
+       "type": "linkedList",
+       "title": "list",
+       "nodes": [
+        {
+         "id": 0,
+         "label": "1"
+        },
+        {
+         "id": 1,
+         "label": "2"
+        },
+        {
+         "id": 2,
+         "label": "3"
+        }
+       ],
+       "edges": [
+        {
+         "from": 0,
+         "to": 1
+        },
+        {
+         "from": 1,
+         "to": 2
+        }
+       ],
+       "pointers": [
+        {
+         "name": "curr",
+         "index": 0
+        }
+       ]
+      },
+      {
+       "type": "vars",
+       "title": "Variables",
+       "entries": [
+        {
+         "key": "prev",
+         "value": "None"
+        },
+        {
+         "key": "curr",
+         "value": "1"
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "caption": "Save the node after 1 in nxt (2). Without this the rest of the list would be lost.",
+     "panels": [
+      {
+       "type": "linkedList",
+       "title": "list",
+       "nodes": [
+        {
+         "id": 0,
+         "label": "1"
+        },
+        {
+         "id": 1,
+         "label": "2"
+        },
+        {
+         "id": 2,
+         "label": "3"
+        }
+       ],
+       "edges": [
+        {
+         "from": 0,
+         "to": 1
+        },
+        {
+         "from": 1,
+         "to": 2
+        }
+       ],
+       "active": [
+        0
+       ],
+       "pointers": [
+        {
+         "name": "curr",
+         "index": 0
+        },
+        {
+         "name": "nxt",
+         "index": 1
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "caption": "Point 1 back to None.",
+     "panels": [
+      {
+       "type": "linkedList",
+       "title": "list",
+       "nodes": [
+        {
+         "id": 0,
+         "label": "1"
+        },
+        {
+         "id": 1,
+         "label": "2"
+        },
+        {
+         "id": 2,
+         "label": "3"
+        }
+       ],
+       "edges": [
+        {
+         "from": 1,
+         "to": 2
+        }
+       ],
+       "active": [
+        0
+       ],
+       "pointers": [
+        {
+         "name": "curr",
+         "index": 0
+        },
+        {
+         "name": "nxt",
+         "index": 1
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "caption": "Save the node after 2 in nxt (3). Without this the rest of the list would be lost.",
+     "panels": [
+      {
+       "type": "linkedList",
+       "title": "list",
+       "nodes": [
+        {
+         "id": 0,
+         "label": "1"
+        },
+        {
+         "id": 1,
+         "label": "2"
+        },
+        {
+         "id": 2,
+         "label": "3"
+        }
+       ],
+       "edges": [
+        {
+         "from": 1,
+         "to": 2
+        }
+       ],
+       "active": [
+        1
+       ],
+       "done": [
+        0
+       ],
+       "pointers": [
+        {
+         "name": "prev",
+         "index": 0
+        },
+        {
+         "name": "curr",
+         "index": 1
+        },
+        {
+         "name": "nxt",
+         "index": 2
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "caption": "Point 2 back to 1.",
+     "panels": [
+      {
+       "type": "linkedList",
+       "title": "list",
+       "nodes": [
+        {
+         "id": 0,
+         "label": "1"
+        },
+        {
+         "id": 1,
+         "label": "2"
+        },
+        {
+         "id": 2,
+         "label": "3"
+        }
+       ],
+       "edges": [
+        {
+         "from": 1,
+         "to": 0,
+         "style": "active"
+        }
+       ],
+       "active": [
+        1
+       ],
+       "done": [
+        0
+       ],
+       "pointers": [
+        {
+         "name": "prev",
+         "index": 0
+        },
+        {
+         "name": "curr",
+         "index": 1
+        },
+        {
+         "name": "nxt",
+         "index": 2
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "caption": "Save the node after 3 in nxt (None). Without this the rest of the list would be lost.",
+     "panels": [
+      {
+       "type": "linkedList",
+       "title": "list",
+       "nodes": [
+        {
+         "id": 0,
+         "label": "1"
+        },
+        {
+         "id": 1,
+         "label": "2"
+        },
+        {
+         "id": 2,
+         "label": "3"
+        }
+       ],
+       "edges": [
+        {
+         "from": 1,
+         "to": 0
+        }
+       ],
+       "active": [
+        2
+       ],
+       "done": [
+        0,
+        1
+       ],
+       "pointers": [
+        {
+         "name": "prev",
+         "index": 1
+        },
+        {
+         "name": "curr",
+         "index": 2
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "caption": "Point 3 back to 2.",
+     "panels": [
+      {
+       "type": "linkedList",
+       "title": "list",
+       "nodes": [
+        {
+         "id": 0,
+         "label": "1"
+        },
+        {
+         "id": 1,
+         "label": "2"
+        },
+        {
+         "id": 2,
+         "label": "3"
+        }
+       ],
+       "edges": [
+        {
+         "from": 1,
+         "to": 0
+        },
+        {
+         "from": 2,
+         "to": 1,
+         "style": "active"
+        }
+       ],
+       "active": [
+        2
+       ],
+       "done": [
+        0,
+        1
+       ],
+       "pointers": [
+        {
+         "name": "prev",
+         "index": 1
+        },
+        {
+         "name": "curr",
+         "index": 2
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "caption": "curr is None, so every arrow is turned. prev is the new head.",
+     "panels": [
+      {
+       "type": "linkedList",
+       "title": "list",
+       "nodes": [
+        {
+         "id": 0,
+         "label": "1"
+        },
+        {
+         "id": 1,
+         "label": "2"
+        },
+        {
+         "id": 2,
+         "label": "3"
+        }
+       ],
+       "edges": [
+        {
+         "from": 1,
+         "to": 0
+        },
+        {
+         "from": 2,
+         "to": 1
+        }
+       ],
+       "done": [
+        0,
+        1,
+        2
+       ],
+       "pointers": [
+        {
+         "name": "prev",
+         "index": 2
+        }
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  "starterCode": {
+   "independent": "# Provided for you:\n# class ListNode:\n#     def __init__(self, val=0, next=None):\n#         self.val, self.next = val, next\n\nclass Solution:\n    def reverseList(self, head: Optional[ListNode]) -> Optional[ListNode]:\n        pass\n",
+   "guided": "class Solution:\n    def reverseList(self, head: Optional[ListNode]) -> Optional[ListNode]:\n        prev = None  # head of the reversed part\n        curr = head\n        while ____:  # is there a node left to handle?\n            nxt = ____  # save the rest of the list\n            curr.next = ____  # point back to the reversed part\n            prev = ____  # this node now heads the reversed part\n            curr = ____  # move on to the saved node\n        return prev  # curr is None, prev is the old last node\n",
+   "blanks": [
+    {
+     "answer": "curr",
+     "nudge": "is there a node left to handle?"
+    },
+    {
+     "answer": "curr.next",
+     "nudge": "save the rest of the list"
+    },
+    {
+     "answer": "prev",
+     "nudge": "point back to the reversed part"
+    },
+    {
+     "answer": "curr",
+     "nudge": "this node now heads the reversed part"
+    },
+    {
+     "answer": "nxt",
+     "nudge": "move on to the saved node"
+    }
+   ]
+  },
+  "hints": [
+   "Every node has one arrow. Turn each arrow around, one at a time. What do you lose the moment you do that?",
+   "Walk through the list with two references: `prev` for the part already reversed and `curr` for the node being handled. Save the next node before changing the arrow.",
+   "```\nprev = None, curr = head\nwhile curr:\n    nxt = curr.next      # save the rest\n    curr.next = prev     # turn the arrow\n    prev = curr          # both step forward\n    curr = nxt\nreturn prev\n```\nAt the end `curr` is None and `prev` is the new head.",
+   "Read the comments from top to bottom. Then close this hint and write it again from memory.\n\n```python\nclass Solution:\n    def reverseList(self, head: Optional[ListNode]) -> Optional[ListNode]:\n        prev = None  # head of the reversed part\n        curr = head\n        while curr:  # a node is truthy, None is falsy\n            nxt = curr.next  # not \"next\": that is a built-in function\n            curr.next = prev\n            prev = curr\n            curr = nxt\n        return prev  # curr is None, prev is the old last node\n```"
+  ],
+  "solutions": {
+   "bruteForce": "class Solution:\n    def reverseList(self, head: Optional[ListNode]) -> Optional[ListNode]:\n        values = []\n        while head:\n            values.append(head.val)\n            head = head.next\n        new_head = None\n        for value in values:\n            new_head = ListNode(value, new_head)\n        return new_head\n",
+   "bruteForceNote": "Builds a second list: O(n) extra memory.",
+   "optimal": "class Solution:\n    def reverseList(self, head: Optional[ListNode]) -> Optional[ListNode]:\n        prev = None  # head of the reversed part\n        curr = head\n        while curr:  # a node is truthy, None is falsy\n            nxt = curr.next  # not \"next\": that is a built-in function\n            curr.next = prev\n            prev = curr\n            curr = nxt\n        return prev  # curr is None, prev is the old last node\n",
+   "comparison": "The loop body can be one line: `curr.next, prev, curr = prev, curr, curr.next`. The right side is evaluated completely before anything is assigned. The four-line version is easier to debug."
+  },
+  "complexity": {
+   "time": "O(n)",
+   "space": "O(1)",
+   "rationale": "Every node is visited once and only three references are kept.",
+   "distractors": [
+    {
+     "time": "O(n)",
+     "space": "O(n)"
+    },
+    {
+     "time": "O(n²)",
+     "space": "O(1)"
+    },
+    {
+     "time": "O(log n)",
+     "space": "O(1)"
+    }
+   ]
+  },
+  "takeaway": "Reversing a linked list: save next, turn the arrow, step forward.",
+  "tests": {
+   "spec": {
+    "kind": "function",
+    "method": "reverseList",
+    "paramNames": [
+     "head"
+    ],
+    "params": [
+     "list"
+    ],
+    "returns": "list"
+   },
+   "visible": [
+    {
+     "name": "Example 1",
+     "args": [
+      [
+       1,
+       2,
+       3,
+       4
+      ]
+     ],
+     "expected": [
+      4,
+      3,
+      2,
+      1
+     ]
+    },
+    {
+     "name": "Example 2",
+     "args": [
+      [
+       7
+      ]
+     ],
+     "expected": [
+      7
+     ]
+    },
+    {
+     "name": "Example 3",
+     "args": [
+      []
+     ],
+     "expected": []
+    }
+   ],
+   "hidden": [
+    {
+     "name": "two nodes",
+     "hidden": true,
+     "args": [
+      [
+       1,
+       2
+      ]
+     ],
+     "expected": [
+      2,
+      1
+     ]
+    },
+    {
+     "name": "equal values",
+     "hidden": true,
+     "args": [
+      [
+       5,
+       5,
+       5
+      ]
+     ],
+     "expected": [
+      5,
+      5,
+      5
+     ]
+    },
+    {
+     "name": "negatives",
+     "hidden": true,
+     "args": [
+      [
+       -1,
+       0,
+       1
+      ]
+     ],
+     "expected": [
+      1,
+      0,
+      -1
+     ]
+    },
+    {
+     "name": "palindrome",
+     "hidden": true,
+     "args": [
+      [
+       1,
+       2,
+       1
+      ]
+     ],
+     "expected": [
+      1,
+      2,
+      1
+     ]
+    },
+    {
+     "name": "large input",
+     "hidden": true,
+     "argsExpr": "[list(range(5000))]",
+     "expectedHash": "972987f251e4a6861af9842fdfa2e6768232d5a419954b004f72ec954d3f4eb5",
+     "expectedPreview": "[4999, 4998, 4997, 4996, 4995, 4994, 4993, 4992, 4991, 4990, 4989, 4988, 4987, 4986, 4985, 4984, 4983, 4982, 4981, 4980, 4979, 4978, 4977, 4976, 4975, 4974, 4973, 4972, 4971, 4970, 4969, 4968, 4967, 4966, 4965, 4964, 4963, 4962, 4961, 4960, 4959, 4958, 4957, 4956, 4955, 4954, 4953, 4952, 4951, 4950, … (28890 characters)"
+    }
+   ]
+  }
+ },
+ {
+  "day": 36,
+  "id": 21,
+  "slug": "merge-two-sorted-lists",
+  "title": "Merge Two Sorted Lists",
+  "difficulty": "Easy",
+  "category": "Linked List",
+  "leetcodeURL": "https://leetcode.com/problems/merge-two-sorted-lists/",
+  "premium": false,
+  "prerequisites": [
+   "206"
+  ],
+  "estimatedMinutes": 25,
+  "pythonConcepts": {
+   "badge": "dummy node",
+   "toolOfTheDay": "When the first node of a result is not known yet, start with a throwaway node: `dummy = ListNode()`. Attach everything behind it and return `dummy.next`. `x or y` returns x if it is truthy, otherwise y. That is a short way of saying \"whichever list is left\".",
+   "warmupCode": "dummy = tail = ListNode()\nfor n in [4, 6]:\n    tail.next = ListNode(n)\n    tail = tail.next\nprint(dummy.next.val, dummy.next.next.val)\nprint(None or 5, 3 or 5)\n",
+   "expectedWarmupOutput": "4 6\n5 3\n",
+   "cStyleComparison": "`a or b` is like `a ?? b`, except that Python also skips 0, \"\" and empty containers."
+  },
+  "statement": {
+   "description": "You get the heads of two linked lists that are each sorted in increasing order. Join their nodes into one sorted list and return its head.",
+   "constraints": [
+    "0 to 50 nodes per list",
+    "Values may repeat"
+   ],
+   "examples": [
+    {
+     "input": "list1 = [1, 4, 6], list2 = [2, 3]",
+     "output": "[1, 2, 3, 4, 6]",
+     "explanation": "The rest, 4 → 6, is attached in one step."
+    },
+    {
+     "input": "list1 = [], list2 = [5]",
+     "output": "[5]",
+     "explanation": "Only one list has nodes."
+    },
+    {
+     "input": "list1 = [], list2 = []",
+     "output": "[]",
+     "explanation": "Nothing to merge."
+    }
+   ],
+   "edgeCaseQuiz": {
+    "question": "One list is empty and the other is 1 → 2. What happens?",
+    "choices": [
+     "It needs a special case at the start",
+     "The result is empty",
+     "The loop is skipped and the second list is attached whole"
+    ],
+    "answer": 2,
+    "rationale": "`tail.next = a or b` attaches whichever list still has nodes, including the case where one was empty from the start."
+   }
+  },
+  "visualizer": {
+   "title": "Always take the smaller front node",
+   "frames": [
+    {
+     "caption": "The result grows behind a dummy node, so the first real node needs no special treatment.",
+     "panels": [
+      {
+       "type": "linkedList",
+       "title": "list1",
+       "nodes": [
+        {
+         "id": 0,
+         "label": "1"
+        },
+        {
+         "id": 1,
+         "label": "4"
+        },
+        {
+         "id": 2,
+         "label": "6"
+        }
+       ],
+       "edges": [
+        {
+         "from": 0,
+         "to": 1
+        },
+        {
+         "from": 1,
+         "to": 2
+        }
+       ],
+       "pointers": [
+        {
+         "name": "list1",
+         "index": 0
+        }
+       ]
+      },
+      {
+       "type": "linkedList",
+       "title": "list2",
+       "nodes": [
+        {
+         "id": 0,
+         "label": "2"
+        },
+        {
+         "id": 1,
+         "label": "3"
+        }
+       ],
+       "edges": [
+        {
+         "from": 0,
+         "to": 1
+        }
+       ],
+       "pointers": [
+        {
+         "name": "list2",
+         "index": 0
+        }
+       ]
+      },
+      {
+       "type": "linkedList",
+       "title": "result",
+       "nodes": [
+        {
+         "id": 0,
+         "label": "dummy"
+        }
+       ],
+       "pointers": [
+        {
+         "name": "tail",
+         "index": 0
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "caption": "1 ≤ 2, so attach 1 and advance list1.",
+     "panels": [
+      {
+       "type": "linkedList",
+       "title": "list1",
+       "nodes": [
+        {
+         "id": 0,
+         "label": "1"
+        },
+        {
+         "id": 1,
+         "label": "4"
+        },
+        {
+         "id": 2,
+         "label": "6"
+        }
+       ],
+       "edges": [
+        {
+         "from": 0,
+         "to": 1
+        },
+        {
+         "from": 1,
+         "to": 2
+        }
+       ],
+       "done": [
+        0
+       ],
+       "pointers": [
+        {
+         "name": "list1",
+         "index": 1
+        }
+       ]
+      },
+      {
+       "type": "linkedList",
+       "title": "list2",
+       "nodes": [
+        {
+         "id": 0,
+         "label": "2"
+        },
+        {
+         "id": 1,
+         "label": "3"
+        }
+       ],
+       "edges": [
+        {
+         "from": 0,
+         "to": 1
+        }
+       ],
+       "pointers": [
+        {
+         "name": "list2",
+         "index": 0
+        }
+       ]
+      },
+      {
+       "type": "linkedList",
+       "title": "result",
+       "nodes": [
+        {
+         "id": 0,
+         "label": "dummy"
+        },
+        {
+         "id": 1,
+         "label": "1"
+        }
+       ],
+       "edges": [
+        {
+         "from": 0,
+         "to": 1
+        }
+       ],
+       "active": [
+        1
+       ],
+       "pointers": [
+        {
+         "name": "tail",
+         "index": 1
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "caption": "2 < 4, so attach 2 and advance list2.",
+     "panels": [
+      {
+       "type": "linkedList",
+       "title": "list1",
+       "nodes": [
+        {
+         "id": 0,
+         "label": "1"
+        },
+        {
+         "id": 1,
+         "label": "4"
+        },
+        {
+         "id": 2,
+         "label": "6"
+        }
+       ],
+       "edges": [
+        {
+         "from": 0,
+         "to": 1
+        },
+        {
+         "from": 1,
+         "to": 2
+        }
+       ],
+       "done": [
+        0
+       ],
+       "pointers": [
+        {
+         "name": "list1",
+         "index": 1
+        }
+       ]
+      },
+      {
+       "type": "linkedList",
+       "title": "list2",
+       "nodes": [
+        {
+         "id": 0,
+         "label": "2"
+        },
+        {
+         "id": 1,
+         "label": "3"
+        }
+       ],
+       "edges": [
+        {
+         "from": 0,
+         "to": 1
+        }
+       ],
+       "done": [
+        0
+       ],
+       "pointers": [
+        {
+         "name": "list2",
+         "index": 1
+        }
+       ]
+      },
+      {
+       "type": "linkedList",
+       "title": "result",
+       "nodes": [
+        {
+         "id": 0,
+         "label": "dummy"
+        },
+        {
+         "id": 1,
+         "label": "1"
+        },
+        {
+         "id": 2,
+         "label": "2"
+        }
+       ],
+       "edges": [
+        {
+         "from": 0,
+         "to": 1
+        },
+        {
+         "from": 1,
+         "to": 2
+        }
+       ],
+       "active": [
+        2
+       ],
+       "pointers": [
+        {
+         "name": "tail",
+         "index": 2
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "caption": "3 < 4, so attach 3 and advance list2.",
+     "panels": [
+      {
+       "type": "linkedList",
+       "title": "list1",
+       "nodes": [
+        {
+         "id": 0,
+         "label": "1"
+        },
+        {
+         "id": 1,
+         "label": "4"
+        },
+        {
+         "id": 2,
+         "label": "6"
+        }
+       ],
+       "edges": [
+        {
+         "from": 0,
+         "to": 1
+        },
+        {
+         "from": 1,
+         "to": 2
+        }
+       ],
+       "done": [
+        0
+       ],
+       "pointers": [
+        {
+         "name": "list1",
+         "index": 1
+        }
+       ]
+      },
+      {
+       "type": "linkedList",
+       "title": "list2",
+       "nodes": [
+        {
+         "id": 0,
+         "label": "2"
+        },
+        {
+         "id": 1,
+         "label": "3"
+        }
+       ],
+       "edges": [
+        {
+         "from": 0,
+         "to": 1
+        }
+       ],
+       "done": [
+        0,
+        1
+       ]
+      },
+      {
+       "type": "linkedList",
+       "title": "result",
+       "nodes": [
+        {
+         "id": 0,
+         "label": "dummy"
+        },
+        {
+         "id": 1,
+         "label": "1"
+        },
+        {
+         "id": 2,
+         "label": "2"
+        },
+        {
+         "id": 3,
+         "label": "3"
+        }
+       ],
+       "edges": [
+        {
+         "from": 0,
+         "to": 1
+        },
+        {
+         "from": 1,
+         "to": 2
+        },
+        {
+         "from": 2,
+         "to": 3
+        }
+       ],
+       "active": [
+        3
+       ],
+       "pointers": [
+        {
+         "name": "tail",
+         "index": 3
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "caption": "list2 is empty. The rest of list1 is already sorted, so attach it with a single arrow.",
+     "panels": [
+      {
+       "type": "linkedList",
+       "title": "list1",
+       "nodes": [
+        {
+         "id": 0,
+         "label": "1"
+        },
+        {
+         "id": 1,
+         "label": "4"
+        },
+        {
+         "id": 2,
+         "label": "6"
+        }
+       ],
+       "edges": [
+        {
+         "from": 0,
+         "to": 1
+        },
+        {
+         "from": 1,
+         "to": 2
+        }
+       ],
+       "done": [
+        0,
+        1,
+        2
+       ]
+      },
+      {
+       "type": "linkedList",
+       "title": "list2",
+       "nodes": [
+        {
+         "id": 0,
+         "label": "2"
+        },
+        {
+         "id": 1,
+         "label": "3"
+        }
+       ],
+       "edges": [
+        {
+         "from": 0,
+         "to": 1
+        }
+       ],
+       "done": [
+        0,
+        1
+       ]
+      },
+      {
+       "type": "linkedList",
+       "title": "result",
+       "nodes": [
+        {
+         "id": 0,
+         "label": "dummy"
+        },
+        {
+         "id": 1,
+         "label": "1"
+        },
+        {
+         "id": 2,
+         "label": "2"
+        },
+        {
+         "id": 3,
+         "label": "3"
+        },
+        {
+         "id": 4,
+         "label": "4"
+        },
+        {
+         "id": 5,
+         "label": "6"
+        }
+       ],
+       "edges": [
+        {
+         "from": 0,
+         "to": 1
+        },
+        {
+         "from": 1,
+         "to": 2
+        },
+        {
+         "from": 2,
+         "to": 3
+        },
+        {
+         "from": 3,
+         "to": 4
+        },
+        {
+         "from": 4,
+         "to": 5
+        }
+       ],
+       "done": [
+        1,
+        2,
+        3,
+        4,
+        5
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  "starterCode": {
+   "independent": "# Provided for you:\n# class ListNode:\n#     def __init__(self, val=0, next=None):\n#         self.val, self.next = val, next\n\nclass Solution:\n    def mergeTwoLists(self, list1: Optional[ListNode], list2: Optional[ListNode]) -> Optional[ListNode]:\n        pass\n",
+   "guided": "class Solution:\n    def mergeTwoLists(self, list1: Optional[ListNode], list2: Optional[ListNode]) -> Optional[ListNode]:\n        dummy = tail = ____  # a throwaway first node\n        while ____:  # do both lists still have nodes?\n            if list1.val <= list2.val:\n                tail.next = list1\n                list1 = ____  # advance the list we took from\n            else:\n                tail.next = list2\n                list2 = list2.next\n            tail = ____  # step onto the node just attached\n        tail.next = ____  # attach the list that is not empty\n        return ____  # skip the throwaway node\n",
+   "blanks": [
+    {
+     "answer": "ListNode()",
+     "nudge": "a throwaway first node"
+    },
+    {
+     "answer": "list1 and list2",
+     "nudge": "do both lists still have nodes?"
+    },
+    {
+     "answer": "list1.next",
+     "nudge": "advance the list we took from"
+    },
+    {
+     "answer": "tail.next",
+     "nudge": "step onto the node just attached"
+    },
+    {
+     "answer": "list1 or list2",
+     "nudge": "attach the list that is not empty"
+    },
+    {
+     "answer": "dummy.next",
+     "nudge": "skip the throwaway node"
+    }
+   ]
+  },
+  "hints": [
+   "Only the two front nodes can be the smallest. Take the smaller one and repeat.",
+   "Build the result behind a dummy node. Keep a reference `tail` to its last node. When one list runs out, attach the rest of the other one.",
+   "```\ndummy = tail = new node\nwhile both lists have nodes:\n    attach the node with the smaller value to tail\n    advance that list\n    advance tail\nattach whatever is left\nreturn dummy.next\n```\n`tail.next = list1 or list2` handles the rest.",
+   "Read the comments from top to bottom. Then close this hint and write it again from memory.\n\n```python\nclass Solution:\n    def mergeTwoLists(self, list1: Optional[ListNode], list2: Optional[ListNode]) -> Optional[ListNode]:\n        dummy = tail = ListNode()  # both names refer to the same node\n        while list1 and list2:\n            if list1.val <= list2.val:\n                tail.next = list1\n                list1 = list1.next\n            else:\n                tail.next = list2\n                list2 = list2.next\n            tail = tail.next\n        tail.next = list1 or list2\n        return dummy.next\n```"
+  ],
+  "solutions": {
+   "bruteForce": "class Solution:\n    def mergeTwoLists(self, list1: Optional[ListNode], list2: Optional[ListNode]) -> Optional[ListNode]:\n        values = []\n        for node in (list1, list2):\n            while node:\n                values.append(node.val)\n                node = node.next\n        head = None\n        for value in sorted(values, reverse=True):\n            head = ListNode(value, head)\n        return head\n",
+   "bruteForceNote": "Collects and sorts all values, ignoring that both lists are already in order.",
+   "optimal": "class Solution:\n    def mergeTwoLists(self, list1: Optional[ListNode], list2: Optional[ListNode]) -> Optional[ListNode]:\n        dummy = tail = ListNode()  # both names refer to the same node\n        while list1 and list2:\n            if list1.val <= list2.val:\n                tail.next = list1\n                list1 = list1.next\n            else:\n                tail.next = list2\n                list2 = list2.next\n            tail = tail.next\n        tail.next = list1 or list2\n        return dummy.next\n",
+   "comparison": "The dummy node removes the question \"is this the first node?\". No node is copied: only arrows change."
+  },
+  "complexity": {
+   "time": "O(n + m)",
+   "space": "O(1)",
+   "rationale": "Each step attaches one node. Existing nodes are reused.",
+   "distractors": [
+    {
+     "time": "O(n · m)",
+     "space": "O(1)"
+    },
+    {
+     "time": "O((n + m) log(n + m))",
+     "space": "O(n + m)"
+    },
+    {
+     "time": "O(n + m)",
+     "space": "O(n + m)"
+    }
+   ]
+  },
+  "takeaway": "Building a list whose head is unknown: start from a dummy node and return dummy.next.",
+  "tests": {
+   "spec": {
+    "kind": "function",
+    "method": "mergeTwoLists",
+    "paramNames": [
+     "list1",
+     "list2"
+    ],
+    "params": [
+     "list",
+     "list"
+    ],
+    "returns": "list"
+   },
+   "visible": [
+    {
+     "name": "Example 1",
+     "args": [
+      [
+       1,
+       4,
+       6
+      ],
+      [
+       2,
+       3
+      ]
+     ],
+     "expected": [
+      1,
+      2,
+      3,
+      4,
+      6
+     ]
+    },
+    {
+     "name": "Example 2",
+     "args": [
+      [],
+      [
+       5
+      ]
+     ],
+     "expected": [
+      5
+     ]
+    },
+    {
+     "name": "Example 3",
+     "args": [
+      [],
+      []
+     ],
+     "expected": []
+    }
+   ],
+   "hidden": [
+    {
+     "name": "equal values",
+     "hidden": true,
+     "args": [
+      [
+       1,
+       1
+      ],
+      [
+       1,
+       1
+      ]
+     ],
+     "expected": [
+      1,
+      1,
+      1,
+      1
+     ]
+    },
+    {
+     "name": "no overlap",
+     "hidden": true,
+     "args": [
+      [
+       5,
+       6
+      ],
+      [
+       1,
+       2
+      ]
+     ],
+     "expected": [
+      1,
+      2,
+      5,
+      6
+     ]
+    },
+    {
+     "name": "one node each",
+     "hidden": true,
+     "args": [
+      [
+       2
+      ],
+      [
+       1
+      ]
+     ],
+     "expected": [
+      1,
+      2
+     ]
+    },
+    {
+     "name": "negatives",
+     "hidden": true,
+     "args": [
+      [
+       -5,
+       0
+      ],
+      [
+       -3,
+       7
+      ]
+     ],
+     "expected": [
+      -5,
+      -3,
+      0,
+      7
+     ]
+    },
+    {
+     "name": "very different lengths",
+     "hidden": true,
+     "args": [
+      [
+       10
+      ],
+      [
+       1,
+       2,
+       3,
+       11,
+       12
+      ]
+     ],
+     "expected": [
+      1,
+      2,
+      3,
+      10,
+      11,
+      12
+     ]
+    },
+    {
+     "name": "second empty",
+     "hidden": true,
+     "args": [
+      [
+       1,
+       2
+      ],
+      []
+     ],
+     "expected": [
+      1,
+      2
+     ]
+    },
+    {
+     "name": "longer lists",
+     "hidden": true,
+     "argsExpr": "[list(range(0, 100, 2)), list(range(1, 100, 2))]",
+     "expected": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9,
+      10,
+      11,
+      12,
+      13,
+      14,
+      15,
+      16,
+      17,
+      18,
+      19,
+      20,
+      21,
+      22,
+      23,
+      24,
+      25,
+      26,
+      27,
+      28,
+      29,
+      30,
+      31,
+      32,
+      33,
+      34,
+      35,
+      36,
+      37,
+      38,
+      39,
+      40,
+      41,
+      42,
+      43,
+      44,
+      45,
+      46,
+      47,
+      48,
+      49,
+      50,
+      51,
+      52,
+      53,
+      54,
+      55,
+      56,
+      57,
+      58,
+      59,
+      60,
+      61,
+      62,
+      63,
+      64,
+      65,
+      66,
+      67,
+      68,
+      69,
+      70,
+      71,
+      72,
+      73,
+      74,
+      75,
+      76,
+      77,
+      78,
+      79,
+      80,
+      81,
+      82,
+      83,
+      84,
+      85,
+      86,
+      87,
+      88,
+      89,
+      90,
+      91,
+      92,
+      93,
+      94,
+      95,
+      96,
+      97,
+      98,
+      99
+     ]
+    }
+   ]
+  }
+ },
+ {
+  "day": 37,
+  "id": 141,
+  "slug": "linked-list-cycle",
+  "title": "Linked List Cycle",
+  "difficulty": "Easy",
+  "category": "Linked List",
+  "leetcodeURL": "https://leetcode.com/problems/linked-list-cycle/",
+  "premium": false,
+  "prerequisites": [
+   "206",
+   "217"
+  ],
+  "estimatedMinutes": 20,
+  "pythonConcepts": {
+   "badge": "is vs ==",
+   "toolOfTheDay": "`a is b` asks whether two names refer to the *same object*. `a == b` asks whether the values are equal. For nodes you want `is`, because two different nodes may hold the same value.",
+   "warmupCode": "x = ListNode(5)\ny = ListNode(5)\nz = x\nprint(x is y, x is z)\nprint([1] == [1], [1] is [1])\n",
+   "expectedWarmupOutput": "False True\nTrue False\n",
+   "cStyleComparison": "`is` in Python corresponds to `===` in Swift. Swift's `is` checks types; Python uses `isinstance(x, T)` for that."
+  },
+  "statement": {
+   "description": "Following `next` from `head` may lead back to a node you already visited. Return `True` if the list contains such a loop. Try to use constant memory.",
+   "constraints": [
+    "0 to 10,000 nodes",
+    "In the examples, `pos` tells where the last node points (-1 for no loop). Your function only receives `head`"
+   ],
+   "examples": [
+    {
+     "input": "head = [[3, 8, 5, 1], 1]",
+     "output": "True",
+     "explanation": "The last node points back to index 1."
+    },
+    {
+     "input": "head = [[1, 2], -1]",
+     "output": "False",
+     "explanation": "The list ends."
+    },
+    {
+     "input": "head = [[1], 0]",
+     "output": "True",
+     "explanation": "A node pointing to itself."
+    }
+   ],
+   "edgeCaseQuiz": {
+    "question": "Why is it wrong to report a loop when a *value* appears twice?",
+    "choices": [
+     "Values are never repeated",
+     "Different nodes can hold equal values",
+     "Reading values is too slow"
+    ],
+    "answer": 1,
+    "rationale": "1 → 1 → None has no loop. Only meeting the same node object again proves one."
+   }
+  },
+  "visualizer": {
+   "title": "A slow and a fast runner",
+   "frames": [
+    {
+     "caption": "Both start at the head. The last node points back to 8, but we do not know that yet.",
+     "panels": [
+      {
+       "type": "linkedList",
+       "title": "list",
+       "nodes": [
+        {
+         "id": 0,
+         "label": "3"
+        },
+        {
+         "id": 1,
+         "label": "8"
+        },
+        {
+         "id": 2,
+         "label": "5"
+        },
+        {
+         "id": 3,
+         "label": "1"
+        }
+       ],
+       "edges": [
+        {
+         "from": 0,
+         "to": 1
+        },
+        {
+         "from": 1,
+         "to": 2
+        },
+        {
+         "from": 2,
+         "to": 3
+        },
+        {
+         "from": 3,
+         "to": 1
+        }
+       ],
+       "pointers": [
+        {
+         "name": "slow",
+         "index": 0
+        },
+        {
+         "name": "fast",
+         "index": 0
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "caption": "slow moves one step to 8, fast moves two steps to 5. They are on different nodes, so continue.",
+     "panels": [
+      {
+       "type": "linkedList",
+       "title": "list",
+       "nodes": [
+        {
+         "id": 0,
+         "label": "3"
+        },
+        {
+         "id": 1,
+         "label": "8"
+        },
+        {
+         "id": 2,
+         "label": "5"
+        },
+        {
+         "id": 3,
+         "label": "1"
+        }
+       ],
+       "edges": [
+        {
+         "from": 0,
+         "to": 1
+        },
+        {
+         "from": 1,
+         "to": 2
+        },
+        {
+         "from": 2,
+         "to": 3
+        },
+        {
+         "from": 3,
+         "to": 1
+        }
+       ],
+       "active": [
+        1,
+        2
+       ],
+       "pointers": [
+        {
+         "name": "slow",
+         "index": 1
+        },
+        {
+         "name": "fast",
+         "index": 2
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "caption": "slow moves one step to 5, fast moves two steps to 8. They are on different nodes, so continue.",
+     "panels": [
+      {
+       "type": "linkedList",
+       "title": "list",
+       "nodes": [
+        {
+         "id": 0,
+         "label": "3"
+        },
+        {
+         "id": 1,
+         "label": "8"
+        },
+        {
+         "id": 2,
+         "label": "5"
+        },
+        {
+         "id": 3,
+         "label": "1"
+        }
+       ],
+       "edges": [
+        {
+         "from": 0,
+         "to": 1
+        },
+        {
+         "from": 1,
+         "to": 2
+        },
+        {
+         "from": 2,
+         "to": 3
+        },
+        {
+         "from": 3,
+         "to": 1
+        }
+       ],
+       "active": [
+        1,
+        2
+       ],
+       "pointers": [
+        {
+         "name": "slow",
+         "index": 2
+        },
+        {
+         "name": "fast",
+         "index": 1
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "caption": "slow and fast are on the same node (1). That is only possible in a loop, so return True.",
+     "panels": [
+      {
+       "type": "linkedList",
+       "title": "list",
+       "nodes": [
+        {
+         "id": 0,
+         "label": "3"
+        },
+        {
+         "id": 1,
+         "label": "8"
+        },
+        {
+         "id": 2,
+         "label": "5"
+        },
+        {
+         "id": 3,
+         "label": "1"
+        }
+       ],
+       "edges": [
+        {
+         "from": 0,
+         "to": 1
+        },
+        {
+         "from": 1,
+         "to": 2
+        },
+        {
+         "from": 2,
+         "to": 3
+        },
+        {
+         "from": 3,
+         "to": 1
+        }
+       ],
+       "active": [
+        3
+       ],
+       "pointers": [
+        {
+         "name": "slow",
+         "index": 3
+        },
+        {
+         "name": "fast",
+         "index": 3
+        }
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  "starterCode": {
+   "independent": "# Provided for you:\n# class ListNode:\n#     def __init__(self, val=0, next=None):\n#         self.val, self.next = val, next\n\nclass Solution:\n    def hasCycle(self, head: Optional[ListNode]) -> bool:\n        pass\n",
+   "guided": "class Solution:\n    def hasCycle(self, head: Optional[ListNode]) -> bool:\n        slow = fast = head\n        while ____:  # can fast still jump two nodes?\n            slow = ____  # one step\n            fast = ____  # two steps\n            if ____:  # are they on the same node?\n                return True\n        return False  # fast fell off the end\n",
+   "blanks": [
+    {
+     "answer": "fast and fast.next",
+     "nudge": "can fast still jump two nodes?"
+    },
+    {
+     "answer": "slow.next",
+     "nudge": "one step"
+    },
+    {
+     "answer": "fast.next.next",
+     "nudge": "two steps"
+    },
+    {
+     "answer": "slow is fast",
+     "nudge": "are they on the same node?"
+    }
+   ]
+  },
+  "hints": [
+   "Two runners start together on a track, one twice as fast. What happens if the track is a circle? What if it ends?",
+   "Move `slow` by one node and `fast` by two. If fast reaches the end there is no loop. If they meet on the same node there is one.",
+   "```\nslow = fast = head\nwhile fast and fast.next:\n    slow = slow.next\n    fast = fast.next.next\n    if slow is fast: return True\nreturn False\n```\nBoth checks in the loop condition are needed because fast jumps two nodes.",
+   "Read the comments from top to bottom. Then close this hint and write it again from memory.\n\n```python\nclass Solution:\n    def hasCycle(self, head: Optional[ListNode]) -> bool:\n        slow = fast = head\n        while fast and fast.next:\n            slow = slow.next\n            fast = fast.next.next\n            if slow is fast:  # identity, not equal values\n                return True\n        return False  # fast fell off the end\n```"
+  ],
+  "solutions": {
+   "bruteForce": "class Solution:\n    def hasCycle(self, head: Optional[ListNode]) -> bool:\n        seen = set()\n        while head:\n            if head in seen:\n                return True\n            seen.add(head)\n            head = head.next\n        return False\n",
+   "bruteForceNote": "A set of visited nodes is also O(n) time, but it needs O(n) memory.",
+   "optimal": "class Solution:\n    def hasCycle(self, head: Optional[ListNode]) -> bool:\n        slow = fast = head\n        while fast and fast.next:\n            slow = slow.next\n            fast = fast.next.next\n            if slow is fast:  # identity, not equal values\n                return True\n        return False  # fast fell off the end\n",
+   "comparison": "Inside a loop the gap between the runners shrinks by one per step, so they cannot jump past each other. This is Floyd's algorithm."
+  },
+  "complexity": {
+   "time": "O(n)",
+   "space": "O(1)",
+   "rationale": "Without a loop, fast ends after n / 2 steps. With one, the runners meet within one round.",
+   "distractors": [
+    {
+     "time": "O(n)",
+     "space": "O(n)"
+    },
+    {
+     "time": "O(n²)",
+     "space": "O(1)"
+    },
+    {
+     "time": "O(log n)",
+     "space": "O(1)"
+    }
+   ]
+  },
+  "takeaway": "Loop detection with constant memory: a slow and a fast pointer meet exactly when there is a cycle.",
+  "tests": {
+   "spec": {
+    "kind": "function",
+    "method": "hasCycle",
+    "paramNames": [
+     "head"
+    ],
+    "params": [
+     "cycleList"
+    ]
+   },
+   "visible": [
+    {
+     "name": "Example 1",
+     "args": [
+      [
+       [
+        3,
+        8,
+        5,
+        1
+       ],
+       1
+      ]
+     ],
+     "expected": true
+    },
+    {
+     "name": "Example 2",
+     "args": [
+      [
+       [
+        1,
+        2
+       ],
+       -1
+      ]
+     ],
+     "expected": false
+    },
+    {
+     "name": "Example 3",
+     "args": [
+      [
+       [
+        1
+       ],
+       0
+      ]
+     ],
+     "expected": true
+    }
+   ],
+   "hidden": [
+    {
+     "name": "empty",
+     "hidden": true,
+     "args": [
+      [
+       [],
+       -1
+      ]
+     ],
+     "expected": false
+    },
+    {
+     "name": "single, no loop",
+     "hidden": true,
+     "args": [
+      [
+       [
+        1
+       ],
+       -1
+      ]
+     ],
+     "expected": false
+    },
+    {
+     "name": "equal values, no loop",
+     "hidden": true,
+     "args": [
+      [
+       [
+        4,
+        4,
+        4,
+        4
+       ],
+       -1
+      ]
+     ],
+     "expected": false
+    },
+    {
+     "name": "two-node loop",
+     "hidden": true,
+     "args": [
+      [
+       [
+        1,
+        2
+       ],
+       0
+      ]
+     ],
+     "expected": true
+    },
+    {
+     "name": "loop at the last node",
+     "hidden": true,
+     "args": [
+      [
+       [
+        1,
+        2,
+        3
+       ],
+       2
+      ]
+     ],
+     "expected": true
+    },
+    {
+     "name": "long, no loop",
+     "hidden": true,
+     "argsExpr": "[[list(range(10000)), -1]]",
+     "expected": false
+    },
+    {
+     "name": "long loop",
+     "hidden": true,
+     "argsExpr": "[[list(range(10000)), 0]]",
+     "expected": true
+    }
+   ]
+  }
+ },
+ {
+  "day": 38,
+  "id": 19,
+  "slug": "remove-nth-node-from-end-of-list",
+  "title": "Remove Nth Node From End of List",
+  "difficulty": "Medium",
+  "category": "Linked List",
+  "leetcodeURL": "https://leetcode.com/problems/remove-nth-node-from-end-of-list/",
+  "premium": false,
+  "prerequisites": [
+   "21",
+   "141"
+  ],
+  "estimatedMinutes": 30,
+  "pythonConcepts": {
+   "badge": "for _ in range(n)",
+   "toolOfTheDay": "To simply repeat something n times, write `for _ in range(n):`. The underscore is an ordinary variable name that tells the reader \"this value is not used\".",
+   "warmupCode": "node = ListNode(1, ListNode(2, ListNode(3)))\nfor _ in range(2):\n    node = node.next\nprint(node.val)\n",
+   "expectedWarmupOutput": "3\n",
+   "cStyleComparison": "Same as `for _ in 0..<n`."
+  },
+  "statement": {
+   "description": "Remove the n-th node counted from the *end* of a linked list, and return the head. Try to do it in a single pass.",
+   "constraints": [
+    "1 to 30 nodes",
+    "1 ≤ n ≤ length of the list"
+   ],
+   "examples": [
+    {
+     "input": "head = [1, 2, 3, 4, 5], n = 2",
+     "output": "[1, 2, 3, 5]",
+     "explanation": "The second node from the end is 4."
+    },
+    {
+     "input": "head = [9], n = 1",
+     "output": "[]",
+     "explanation": "Removing the only node."
+    },
+    {
+     "input": "head = [1, 2, 3], n = 3",
+     "output": "[2, 3]",
+     "explanation": "The head is removed."
+    }
+   ],
+   "edgeCaseQuiz": {
+    "question": "The list has 3 nodes and n = 3. Which node disappears?",
+    "choices": [
+     "The last one",
+     "The first one, so the head changes",
+     "None"
+    ],
+    "answer": 1,
+    "rationale": "The third node from the end is the head. A dummy node in front makes this an ordinary case."
+   }
+  },
+  "visualizer": {
+   "title": "Two pointers with a fixed gap",
+   "frames": [
+    {
+     "caption": "Start both pointers at a dummy node. We want to remove node number 2 from the end.",
+     "panels": [
+      {
+       "type": "linkedList",
+       "title": "list",
+       "nodes": [
+        {
+         "id": 0,
+         "label": "dummy"
+        },
+        {
+         "id": 1,
+         "label": "1"
+        },
+        {
+         "id": 2,
+         "label": "2"
+        },
+        {
+         "id": 3,
+         "label": "3"
+        },
+        {
+         "id": 4,
+         "label": "4"
+        },
+        {
+         "id": 5,
+         "label": "5"
+        }
+       ],
+       "edges": [
+        {
+         "from": 0,
+         "to": 1
+        },
+        {
+         "from": 1,
+         "to": 2
+        },
+        {
+         "from": 2,
+         "to": 3
+        },
+        {
+         "from": 3,
+         "to": 4
+        },
+        {
+         "from": 4,
+         "to": 5
+        }
+       ],
+       "pointers": [
+        {
+         "name": "slow",
+         "index": 0
+        },
+        {
+         "name": "fast",
+         "index": 0
+        }
+       ]
+      },
+      {
+       "type": "vars",
+       "title": "Variables",
+       "entries": [
+        {
+         "key": "n",
+         "value": "2"
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "caption": "Send fast ahead: gap 1 of 2.",
+     "panels": [
+      {
+       "type": "linkedList",
+       "title": "list",
+       "nodes": [
+        {
+         "id": 0,
+         "label": "dummy"
+        },
+        {
+         "id": 1,
+         "label": "1"
+        },
+        {
+         "id": 2,
+         "label": "2"
+        },
+        {
+         "id": 3,
+         "label": "3"
+        },
+        {
+         "id": 4,
+         "label": "4"
+        },
+        {
+         "id": 5,
+         "label": "5"
+        }
+       ],
+       "edges": [
+        {
+         "from": 0,
+         "to": 1
+        },
+        {
+         "from": 1,
+         "to": 2
+        },
+        {
+         "from": 2,
+         "to": 3
+        },
+        {
+         "from": 3,
+         "to": 4
+        },
+        {
+         "from": 4,
+         "to": 5
+        }
+       ],
+       "pointers": [
+        {
+         "name": "slow",
+         "index": 0
+        },
+        {
+         "name": "fast",
+         "index": 1
+        }
+       ]
+      },
+      {
+       "type": "vars",
+       "title": "Variables",
+       "entries": [
+        {
+         "key": "n",
+         "value": "2"
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "caption": "Send fast ahead: gap 2 of 2.",
+     "panels": [
+      {
+       "type": "linkedList",
+       "title": "list",
+       "nodes": [
+        {
+         "id": 0,
+         "label": "dummy"
+        },
+        {
+         "id": 1,
+         "label": "1"
+        },
+        {
+         "id": 2,
+         "label": "2"
+        },
+        {
+         "id": 3,
+         "label": "3"
+        },
+        {
+         "id": 4,
+         "label": "4"
+        },
+        {
+         "id": 5,
+         "label": "5"
+        }
+       ],
+       "edges": [
+        {
+         "from": 0,
+         "to": 1
+        },
+        {
+         "from": 1,
+         "to": 2
+        },
+        {
+         "from": 2,
+         "to": 3
+        },
+        {
+         "from": 3,
+         "to": 4
+        },
+        {
+         "from": 4,
+         "to": 5
+        }
+       ],
+       "pointers": [
+        {
+         "name": "slow",
+         "index": 0
+        },
+        {
+         "name": "fast",
+         "index": 2
+        }
+       ]
+      },
+      {
+       "type": "vars",
+       "title": "Variables",
+       "entries": [
+        {
+         "key": "n",
+         "value": "2"
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "caption": "Move both. The gap stays the same.",
+     "panels": [
+      {
+       "type": "linkedList",
+       "title": "list",
+       "nodes": [
+        {
+         "id": 0,
+         "label": "dummy"
+        },
+        {
+         "id": 1,
+         "label": "1"
+        },
+        {
+         "id": 2,
+         "label": "2"
+        },
+        {
+         "id": 3,
+         "label": "3"
+        },
+        {
+         "id": 4,
+         "label": "4"
+        },
+        {
+         "id": 5,
+         "label": "5"
+        }
+       ],
+       "edges": [
+        {
+         "from": 0,
+         "to": 1
+        },
+        {
+         "from": 1,
+         "to": 2
+        },
+        {
+         "from": 2,
+         "to": 3
+        },
+        {
+         "from": 3,
+         "to": 4
+        },
+        {
+         "from": 4,
+         "to": 5
+        }
+       ],
+       "pointers": [
+        {
+         "name": "slow",
+         "index": 1
+        },
+        {
+         "name": "fast",
+         "index": 3
+        }
+       ]
+      },
+      {
+       "type": "vars",
+       "title": "Variables",
+       "entries": [
+        {
+         "key": "n",
+         "value": "2"
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "caption": "Move both. The gap stays the same.",
+     "panels": [
+      {
+       "type": "linkedList",
+       "title": "list",
+       "nodes": [
+        {
+         "id": 0,
+         "label": "dummy"
+        },
+        {
+         "id": 1,
+         "label": "1"
+        },
+        {
+         "id": 2,
+         "label": "2"
+        },
+        {
+         "id": 3,
+         "label": "3"
+        },
+        {
+         "id": 4,
+         "label": "4"
+        },
+        {
+         "id": 5,
+         "label": "5"
+        }
+       ],
+       "edges": [
+        {
+         "from": 0,
+         "to": 1
+        },
+        {
+         "from": 1,
+         "to": 2
+        },
+        {
+         "from": 2,
+         "to": 3
+        },
+        {
+         "from": 3,
+         "to": 4
+        },
+        {
+         "from": 4,
+         "to": 5
+        }
+       ],
+       "pointers": [
+        {
+         "name": "slow",
+         "index": 2
+        },
+        {
+         "name": "fast",
+         "index": 4
+        }
+       ]
+      },
+      {
+       "type": "vars",
+       "title": "Variables",
+       "entries": [
+        {
+         "key": "n",
+         "value": "2"
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "caption": "Move both. The gap stays the same, and fast is now on the last node.",
+     "panels": [
+      {
+       "type": "linkedList",
+       "title": "list",
+       "nodes": [
+        {
+         "id": 0,
+         "label": "dummy"
+        },
+        {
+         "id": 1,
+         "label": "1"
+        },
+        {
+         "id": 2,
+         "label": "2"
+        },
+        {
+         "id": 3,
+         "label": "3"
+        },
+        {
+         "id": 4,
+         "label": "4"
+        },
+        {
+         "id": 5,
+         "label": "5"
+        }
+       ],
+       "edges": [
+        {
+         "from": 0,
+         "to": 1
+        },
+        {
+         "from": 1,
+         "to": 2
+        },
+        {
+         "from": 2,
+         "to": 3
+        },
+        {
+         "from": 3,
+         "to": 4
+        },
+        {
+         "from": 4,
+         "to": 5
+        }
+       ],
+       "pointers": [
+        {
+         "name": "slow",
+         "index": 3
+        },
+        {
+         "name": "fast",
+         "index": 5
+        }
+       ]
+      },
+      {
+       "type": "vars",
+       "title": "Variables",
+       "entries": [
+        {
+         "key": "n",
+         "value": "2"
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "caption": "slow stands just before 4. Point it past that node, which drops out of the list.",
+     "panels": [
+      {
+       "type": "linkedList",
+       "title": "list",
+       "nodes": [
+        {
+         "id": 0,
+         "label": "dummy"
+        },
+        {
+         "id": 1,
+         "label": "1"
+        },
+        {
+         "id": 2,
+         "label": "2"
+        },
+        {
+         "id": 3,
+         "label": "3"
+        },
+        {
+         "id": 4,
+         "label": "4"
+        },
+        {
+         "id": 5,
+         "label": "5"
+        }
+       ],
+       "edges": [
+        {
+         "from": 0,
+         "to": 1
+        },
+        {
+         "from": 1,
+         "to": 2
+        },
+        {
+         "from": 2,
+         "to": 3
+        },
+        {
+         "from": 3,
+         "to": 5,
+         "style": "active"
+        },
+        {
+         "from": 4,
+         "to": 5
+        }
+       ],
+       "active": [
+        3
+       ],
+       "pointers": [
+        {
+         "name": "slow",
+         "index": 3
+        },
+        {
+         "name": "fast",
+         "index": 5
+        }
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  "starterCode": {
+   "independent": "# Provided for you:\n# class ListNode:\n#     def __init__(self, val=0, next=None):\n#         self.val, self.next = val, next\n\nclass Solution:\n    def removeNthFromEnd(self, head: Optional[ListNode], n: int) -> Optional[ListNode]:\n        pass\n",
+   "guided": "class Solution:\n    def removeNthFromEnd(self, head: Optional[ListNode], n: int) -> Optional[ListNode]:\n        dummy = ____  # a node placed before the head\n        slow = fast = dummy\n        for _ in range(n):\n            fast = ____  # build a gap of n nodes\n        while ____:  # is fast not yet at the last node?\n            slow = slow.next\n            fast = fast.next\n        slow.next = ____  # skip over the unwanted node\n        return dummy.next\n",
+   "blanks": [
+    {
+     "answer": "ListNode(0, head)",
+     "nudge": "a node placed before the head"
+    },
+    {
+     "answer": "fast.next",
+     "nudge": "build a gap of n nodes"
+    },
+    {
+     "answer": "fast.next",
+     "nudge": "is fast not yet at the last node?"
+    },
+    {
+     "answer": "slow.next.next",
+     "nudge": "skip over the unwanted node"
+    }
+   ]
+  },
+  "hints": [
+   "You cannot count from the end, but you can carry a ruler: two pointers with a fixed distance.",
+   "Send `fast` n nodes ahead. Then move both until fast is at the last node. `slow` is now just before the node to remove. Start both at a dummy node before the head.",
+   "```\ndummy = node before head\nslow = fast = dummy\nrepeat n times: fast = fast.next\nwhile fast.next: move both one step\nslow.next = slow.next.next\nreturn dummy.next\n```\n`ListNode(0, head)` creates the dummy.",
+   "Read the comments from top to bottom. Then close this hint and write it again from memory.\n\n```python\nclass Solution:\n    def removeNthFromEnd(self, head: Optional[ListNode], n: int) -> Optional[ListNode]:\n        dummy = ListNode(0, head)  # makes removing the head ordinary\n        slow = fast = dummy\n        for _ in range(n):\n            fast = fast.next\n        while fast.next:\n            slow = slow.next\n            fast = fast.next\n        slow.next = slow.next.next\n        return dummy.next\n```"
+  ],
+  "solutions": {
+   "bruteForce": "class Solution:\n    def removeNthFromEnd(self, head: Optional[ListNode], n: int) -> Optional[ListNode]:\n        values = []\n        while head:\n            values.append(head.val)\n            head = head.next\n        del values[len(values) - n]\n        for value in reversed(values):\n            head = ListNode(value, head)\n        return head\n",
+   "bruteForceNote": "Copies the list into Python's list and builds it again.",
+   "optimal": "class Solution:\n    def removeNthFromEnd(self, head: Optional[ListNode], n: int) -> Optional[ListNode]:\n        dummy = ListNode(0, head)  # makes removing the head ordinary\n        slow = fast = dummy\n        for _ in range(n):\n            fast = fast.next\n        while fast.next:\n            slow = slow.next\n            fast = fast.next\n        slow.next = slow.next.next\n        return dummy.next\n",
+   "comparison": "The two-pass version (count, then walk length - n steps) has the same complexity. The gap technique also works when you can read the data only once."
+  },
+  "complexity": {
+   "time": "O(n)",
+   "space": "O(1)",
+   "rationale": "fast walks through the list once, slow through part of it.",
+   "distractors": [
+    {
+     "time": "O(n)",
+     "space": "O(n)"
+    },
+    {
+     "time": "O(n²)",
+     "space": "O(1)"
+    },
+    {
+     "time": "O(log n)",
+     "space": "O(1)"
+    }
+   ]
+  },
+  "takeaway": "Position counted from the end: two pointers with a fixed gap, starting at a dummy.",
+  "tests": {
+   "spec": {
+    "kind": "function",
+    "method": "removeNthFromEnd",
+    "paramNames": [
+     "head",
+     "n"
+    ],
+    "params": [
+     "list",
+     "json"
+    ],
+    "returns": "list"
+   },
+   "visible": [
+    {
+     "name": "Example 1",
+     "args": [
+      [
+       1,
+       2,
+       3,
+       4,
+       5
+      ],
+      2
+     ],
+     "expected": [
+      1,
+      2,
+      3,
+      5
+     ]
+    },
+    {
+     "name": "Example 2",
+     "args": [
+      [
+       9
+      ],
+      1
+     ],
+     "expected": []
+    },
+    {
+     "name": "Example 3",
+     "args": [
+      [
+       1,
+       2,
+       3
+      ],
+      3
+     ],
+     "expected": [
+      2,
+      3
+     ]
+    }
+   ],
+   "hidden": [
+    {
+     "name": "last of two",
+     "hidden": true,
+     "args": [
+      [
+       1,
+       2
+      ],
+      1
+     ],
+     "expected": [
+      1
+     ]
+    },
+    {
+     "name": "first of two",
+     "hidden": true,
+     "args": [
+      [
+       1,
+       2
+      ],
+      2
+     ],
+     "expected": [
+      2
+     ]
+    },
+    {
+     "name": "last of many",
+     "hidden": true,
+     "args": [
+      [
+       1,
+       2,
+       3,
+       4
+      ],
+      1
+     ],
+     "expected": [
+      1,
+      2,
+      3
+     ]
+    },
+    {
+     "name": "equal values",
+     "hidden": true,
+     "args": [
+      [
+       7,
+       7,
+       7
+      ],
+      2
+     ],
+     "expected": [
+      7,
+      7
+     ]
+    },
+    {
+     "name": "longest list, head",
+     "hidden": true,
+     "argsExpr": "[list(range(30)), 30]",
+     "expected": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9,
+      10,
+      11,
+      12,
+      13,
+      14,
+      15,
+      16,
+      17,
+      18,
+      19,
+      20,
+      21,
+      22,
+      23,
+      24,
+      25,
+      26,
+      27,
+      28,
+      29
+     ]
+    },
+    {
+     "name": "longest list, middle",
+     "hidden": true,
+     "argsExpr": "[list(range(30)), 15]",
+     "expected": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9,
+      10,
+      11,
+      12,
+      13,
+      14,
+      16,
+      17,
+      18,
+      19,
+      20,
+      21,
+      22,
+      23,
+      24,
+      25,
+      26,
+      27,
+      28,
+      29
+     ]
+    }
+   ]
+  }
+ },
+ {
+  "day": 39,
+  "id": 143,
+  "slug": "reorder-list",
+  "title": "Reorder List",
+  "difficulty": "Medium",
+  "category": "Linked List",
+  "leetcodeURL": "https://leetcode.com/problems/reorder-list/",
+  "premium": false,
+  "prerequisites": [
+   "206",
+   "21",
+   "141"
+  ],
+  "estimatedMinutes": 40,
+  "pythonConcepts": {
+   "badge": "tuple assignment",
+   "toolOfTheDay": "`a, b = b, a` swaps without a temporary variable, because the right side is evaluated before anything is assigned. With nodes the order of the *targets* matters: they are assigned from left to right.",
+   "warmupCode": "a, b = 1, 2\na, b = b, a\nprint(a, b)\nfirst = ListNode(1, ListNode(2))\nrest, first.next = first.next, None\nprint(rest.val, first.next)\n",
+   "expectedWarmupOutput": "2 1\n2 None\n",
+   "cStyleComparison": "Swift tuples allow `(a, b) = (b, a)` too."
+  },
+  "statement": {
+   "description": "Rearrange a linked list so that nodes are taken alternately from the front and from the back: 1st, last, 2nd, second to last, and so on. Change the list in place and return nothing.",
+   "constraints": [
+    "1 to 50,000 nodes",
+    "Move nodes, do not just change their values"
+   ],
+   "examples": [
+    {
+     "input": "head = [1, 2, 3, 4]",
+     "output": "[1, 4, 2, 3]",
+     "explanation": "First, last, second, third."
+    },
+    {
+     "input": "head = [1, 2, 3, 4, 5]",
+     "output": "[1, 5, 2, 4, 3]",
+     "explanation": "The middle node ends up last."
+    },
+    {
+     "input": "head = [1]",
+     "output": "[1]",
+     "explanation": "Nothing to do."
+    }
+   ],
+   "edgeCaseQuiz": {
+    "question": "What does 1 → 2 → 3 become?",
+    "choices": [
+     "3 → 1 → 2",
+     "3 → 2 → 1",
+     "1 → 3 → 2"
+    ],
+    "answer": 2,
+    "rationale": "First, last, then what is left in the middle."
+   }
+  },
+  "visualizer": {
+   "title": "Split, reverse, weave",
+   "frames": [
+    {
+     "caption": "Step 1: find the middle. slow moves one node, fast moves two.",
+     "panels": [
+      {
+       "type": "linkedList",
+       "title": "list",
+       "nodes": [
+        {
+         "id": 0,
+         "label": "1"
+        },
+        {
+         "id": 1,
+         "label": "2"
+        },
+        {
+         "id": 2,
+         "label": "3"
+        },
+        {
+         "id": 3,
+         "label": "4"
+        },
+        {
+         "id": 4,
+         "label": "5"
+        }
+       ],
+       "edges": [
+        {
+         "from": 0,
+         "to": 1
+        },
+        {
+         "from": 1,
+         "to": 2
+        },
+        {
+         "from": 2,
+         "to": 3
+        },
+        {
+         "from": 3,
+         "to": 4
+        }
+       ],
+       "pointers": [
+        {
+         "name": "slow",
+         "index": 0
+        },
+        {
+         "name": "fast",
+         "index": 1
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "caption": "Move slow by one and fast by two.",
+     "panels": [
+      {
+       "type": "linkedList",
+       "title": "list",
+       "nodes": [
+        {
+         "id": 0,
+         "label": "1"
+        },
+        {
+         "id": 1,
+         "label": "2"
+        },
+        {
+         "id": 2,
+         "label": "3"
+        },
+        {
+         "id": 3,
+         "label": "4"
+        },
+        {
+         "id": 4,
+         "label": "5"
+        }
+       ],
+       "edges": [
+        {
+         "from": 0,
+         "to": 1
+        },
+        {
+         "from": 1,
+         "to": 2
+        },
+        {
+         "from": 2,
+         "to": 3
+        },
+        {
+         "from": 3,
+         "to": 4
+        }
+       ],
+       "pointers": [
+        {
+         "name": "slow",
+         "index": 1
+        },
+        {
+         "name": "fast",
+         "index": 3
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "caption": "Move slow by one and fast by two.",
+     "panels": [
+      {
+       "type": "linkedList",
+       "title": "list",
+       "nodes": [
+        {
+         "id": 0,
+         "label": "1"
+        },
+        {
+         "id": 1,
+         "label": "2"
+        },
+        {
+         "id": 2,
+         "label": "3"
+        },
+        {
+         "id": 3,
+         "label": "4"
+        },
+        {
+         "id": 4,
+         "label": "5"
+        }
+       ],
+       "edges": [
+        {
+         "from": 0,
+         "to": 1
+        },
+        {
+         "from": 1,
+         "to": 2
+        },
+        {
+         "from": 2,
+         "to": 3
+        },
+        {
+         "from": 3,
+         "to": 4
+        }
+       ],
+       "pointers": [
+        {
+         "name": "slow",
+         "index": 2
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "caption": "fast cannot go on, so slow marks the end of the first half. Cut here.",
+     "panels": [
+      {
+       "type": "linkedList",
+       "title": "list",
+       "nodes": [
+        {
+         "id": 0,
+         "label": "1"
+        },
+        {
+         "id": 1,
+         "label": "2"
+        },
+        {
+         "id": 2,
+         "label": "3"
+        },
+        {
+         "id": 3,
+         "label": "4"
+        },
+        {
+         "id": 4,
+         "label": "5"
+        }
+       ],
+       "edges": [
+        {
+         "from": 0,
+         "to": 1
+        },
+        {
+         "from": 1,
+         "to": 2
+        },
+        {
+         "from": 3,
+         "to": 4
+        }
+       ],
+       "active": [
+        2
+       ],
+       "pointers": [
+        {
+         "name": "slow",
+         "index": 2
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "caption": "Step 2: reverse the second half. 4 → 5 becomes 5 → 4.",
+     "panels": [
+      {
+       "type": "linkedList",
+       "title": "list",
+       "nodes": [
+        {
+         "id": 0,
+         "label": "1"
+        },
+        {
+         "id": 1,
+         "label": "2"
+        },
+        {
+         "id": 2,
+         "label": "3"
+        },
+        {
+         "id": 3,
+         "label": "4"
+        },
+        {
+         "id": 4,
+         "label": "5"
+        }
+       ],
+       "edges": [
+        {
+         "from": 0,
+         "to": 1
+        },
+        {
+         "from": 1,
+         "to": 2
+        },
+        {
+         "from": 4,
+         "to": 3,
+         "style": "active"
+        }
+       ],
+       "active": [
+        3,
+        4
+       ],
+       "pointers": [
+        {
+         "name": "first",
+         "index": 0
+        },
+        {
+         "name": "second",
+         "index": 4
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "caption": "Step 3: weave. 1 points to 5, and 5 points to 2.",
+     "panels": [
+      {
+       "type": "linkedList",
+       "title": "list",
+       "nodes": [
+        {
+         "id": 0,
+         "label": "1"
+        },
+        {
+         "id": 1,
+         "label": "2"
+        },
+        {
+         "id": 2,
+         "label": "3"
+        },
+        {
+         "id": 3,
+         "label": "4"
+        },
+        {
+         "id": 4,
+         "label": "5"
+        }
+       ],
+       "edges": [
+        {
+         "from": 0,
+         "to": 4,
+         "style": "active"
+        },
+        {
+         "from": 4,
+         "to": 1,
+         "style": "active"
+        },
+        {
+         "from": 1,
+         "to": 2
+        }
+       ],
+       "active": [
+        0,
+        4
+       ],
+       "done": [
+        0,
+        4
+       ],
+       "pointers": [
+        {
+         "name": "first",
+         "index": 1
+        },
+        {
+         "name": "second",
+         "index": 3
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "caption": "2 points to 4, and 4 points to 3. The second half is used up.",
+     "panels": [
+      {
+       "type": "linkedList",
+       "title": "list",
+       "nodes": [
+        {
+         "id": 0,
+         "label": "1"
+        },
+        {
+         "id": 1,
+         "label": "2"
+        },
+        {
+         "id": 2,
+         "label": "3"
+        },
+        {
+         "id": 3,
+         "label": "4"
+        },
+        {
+         "id": 4,
+         "label": "5"
+        }
+       ],
+       "edges": [
+        {
+         "from": 0,
+         "to": 4
+        },
+        {
+         "from": 4,
+         "to": 1
+        },
+        {
+         "from": 1,
+         "to": 3,
+         "style": "active"
+        },
+        {
+         "from": 3,
+         "to": 2,
+         "style": "active"
+        }
+       ],
+       "active": [
+        1,
+        3
+       ],
+       "done": [
+        0,
+        1,
+        3,
+        4
+       ]
+      }
+     ]
+    },
+    {
+     "caption": "Following the arrows gives 1, 5, 2, 4, 3.",
+     "panels": [
+      {
+       "type": "linkedList",
+       "title": "result",
+       "nodes": [
+        {
+         "id": 0,
+         "label": "1"
+        },
+        {
+         "id": 1,
+         "label": "5"
+        },
+        {
+         "id": 2,
+         "label": "2"
+        },
+        {
+         "id": 3,
+         "label": "4"
+        },
+        {
+         "id": 4,
+         "label": "3"
+        }
+       ],
+       "edges": [
+        {
+         "from": 0,
+         "to": 1
+        },
+        {
+         "from": 1,
+         "to": 2
+        },
+        {
+         "from": 2,
+         "to": 3
+        },
+        {
+         "from": 3,
+         "to": 4
+        }
+       ],
+       "done": [
+        0,
+        1,
+        2,
+        3,
+        4
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  "starterCode": {
+   "independent": "# Provided for you:\n# class ListNode:\n#     def __init__(self, val=0, next=None):\n#         self.val, self.next = val, next\n\nclass Solution:\n    def reorderList(self, head: Optional[ListNode]) -> None:\n        pass\n",
+   "guided": "class Solution:\n    def reorderList(self, head: Optional[ListNode]) -> None:\n        # 1. find the end of the first half\n        slow, fast = head, head.next\n        while fast and fast.next:\n            slow, fast = ____  # one step and two steps\n        # 2. cut the list and reverse the second half\n        curr, slow.next = ____  # take the second half and end the first\n        prev = None\n        while curr:\n            nxt = curr.next\n            curr.next = ____  # turn the arrow around\n            prev, curr = curr, nxt\n        # 3. weave the halves together\n        first, second = head, ____  # head of the reversed half\n        while second:  # the second half is never longer\n            next_first, next_second = first.next, second.next\n            first.next = ____  # front node points to the back node\n            second.next = ____  # back node points to the next front node\n            first, second = next_first, next_second\n",
+   "blanks": [
+    {
+     "answer": "slow.next, fast.next.next",
+     "nudge": "one step and two steps"
+    },
+    {
+     "answer": "slow.next, None",
+     "nudge": "take the second half and end the first"
+    },
+    {
+     "answer": "prev",
+     "nudge": "turn the arrow around"
+    },
+    {
+     "answer": "prev",
+     "nudge": "head of the reversed half"
+    },
+    {
+     "answer": "second",
+     "nudge": "front node points to the back node"
+    },
+    {
+     "answer": "next_first",
+     "nudge": "back node points to the next front node"
+    }
+   ]
+  },
+  "hints": [
+   "You cannot walk backwards in a singly linked list. But you know how to make its second half run backwards.",
+   "Three steps you have already practised: find the middle with slow and fast, reverse the second half, then weave both halves together.",
+   "```\n1. slow/fast: slow ends at the end of the first half\n2. second = slow.next; slow.next = None; reverse second\n3. while second has nodes:\n       save both next references\n       first.next = second; second.next = saved first\n       advance both\n```\nStart `fast` at `head.next` so that slow stops at the end of the first half.",
+   "Read the comments from top to bottom. Then close this hint and write it again from memory.\n\n```python\nclass Solution:\n    def reorderList(self, head: Optional[ListNode]) -> None:\n        # 1. find the end of the first half\n        slow, fast = head, head.next\n        while fast and fast.next:\n            slow, fast = slow.next, fast.next.next\n        # 2. cut the list and reverse the second half\n        curr, slow.next = slow.next, None\n        prev = None\n        while curr:\n            nxt = curr.next\n            curr.next = prev\n            prev, curr = curr, nxt\n        # 3. weave the halves together\n        first, second = head, prev\n        while second:  # the second half is never longer\n            next_first, next_second = first.next, second.next\n            first.next = second\n            second.next = next_first\n            first, second = next_first, next_second\n```"
+  ],
+  "solutions": {
+   "bruteForce": "class Solution:\n    def reorderList(self, head: Optional[ListNode]) -> None:\n        nodes = []\n        node = head\n        while node:\n            nodes.append(node)\n            node = node.next\n        i, j = 0, len(nodes) - 1\n        while i < j:\n            nodes[i].next = nodes[j]\n            i += 1\n            nodes[j].next = nodes[i]\n            j -= 1\n        nodes[i].next = None\n",
+   "bruteForceNote": "Storing all nodes in a Python list is easy to write and O(n) in time, but needs O(n) memory.",
+   "optimal": "class Solution:\n    def reorderList(self, head: Optional[ListNode]) -> None:\n        # 1. find the end of the first half\n        slow, fast = head, head.next\n        while fast and fast.next:\n            slow, fast = slow.next, fast.next.next\n        # 2. cut the list and reverse the second half\n        curr, slow.next = slow.next, None\n        prev = None\n        while curr:\n            nxt = curr.next\n            curr.next = prev\n            prev, curr = curr, nxt\n        # 3. weave the halves together\n        first, second = head, prev\n        while second:  # the second half is never longer\n            next_first, next_second = first.next, second.next\n            first.next = second\n            second.next = next_first\n            first, second = next_first, next_second\n",
+   "comparison": "Large linked list problems are usually small ones in a row. The comments name the three parts; at work you would make them separate functions."
+  },
+  "complexity": {
+   "time": "O(n)",
+   "space": "O(1)",
+   "rationale": "Three linear passes over at most n nodes, using a few references.",
+   "distractors": [
+    {
+     "time": "O(n²)",
+     "space": "O(1)"
+    },
+    {
+     "time": "O(n)",
+     "space": "O(n)"
+    },
+    {
+     "time": "O(n log n)",
+     "space": "O(1)"
+    }
+   ]
+  },
+  "takeaway": "Need the back of a singly linked list? Find the middle, reverse the second half, then merge.",
+  "tests": {
+   "spec": {
+    "kind": "function",
+    "method": "reorderList",
+    "paramNames": [
+     "head"
+    ],
+    "params": [
+     "list"
+    ],
+    "returns": "arg0"
+   },
+   "visible": [
+    {
+     "name": "Example 1",
+     "args": [
+      [
+       1,
+       2,
+       3,
+       4
+      ]
+     ],
+     "expected": [
+      1,
+      4,
+      2,
+      3
+     ]
+    },
+    {
+     "name": "Example 2",
+     "args": [
+      [
+       1,
+       2,
+       3,
+       4,
+       5
+      ]
+     ],
+     "expected": [
+      1,
+      5,
+      2,
+      4,
+      3
+     ]
+    },
+    {
+     "name": "Example 3",
+     "args": [
+      [
+       1
+      ]
+     ],
+     "expected": [
+      1
+     ]
+    }
+   ],
+   "hidden": [
+    {
+     "name": "two nodes",
+     "hidden": true,
+     "args": [
+      [
+       1,
+       2
+      ]
+     ],
+     "expected": [
+      1,
+      2
+     ]
+    },
+    {
+     "name": "three nodes",
+     "hidden": true,
+     "args": [
+      [
+       1,
+       2,
+       3
+      ]
+     ],
+     "expected": [
+      1,
+      3,
+      2
+     ]
+    },
+    {
+     "name": "equal values",
+     "hidden": true,
+     "args": [
+      [
+       2,
+       2,
+       2,
+       2
+      ]
+     ],
+     "expected": [
+      2,
+      2,
+      2,
+      2
+     ]
+    },
+    {
+     "name": "six nodes",
+     "hidden": true,
+     "args": [
+      [
+       1,
+       2,
+       3,
+       4,
+       5,
+       6
+      ]
+     ],
+     "expected": [
+      1,
+      6,
+      2,
+      5,
+      3,
+      4
+     ]
+    },
+    {
+     "name": "large even",
+     "hidden": true,
+     "argsExpr": "[list(range(20000))]",
+     "expectedHash": "b31cb7ba36025422609a0efb05b325ebde61d97000195f4f260845bad253ef17",
+     "expectedPreview": "[0, 19999, 1, 19998, 2, 19997, 3, 19996, 4, 19995, 5, 19994, 6, 19993, 7, 19992, 8, 19991, 9, 19990, 10, 19989, 11, 19988, 12, 19987, 13, 19986, 14, 19985, 15, 19984, 16, 19983, 17, 19982, 18, 19981, 19, 19980, 20, 19979, 21, 19978, 22, 19977, 23, 19976, 24, 19975, 25, 19974, 26, 19973, 27, 19972, 2 … (128890 characters)"
+    },
+    {
+     "name": "large odd",
+     "hidden": true,
+     "argsExpr": "[list(range(19999))]",
+     "expectedHash": "b0bcd6592d605a35ba04f655ab13d24269d736d5edc0d19510ec65f5612ce4d1",
+     "expectedPreview": "[0, 19998, 1, 19997, 2, 19996, 3, 19995, 4, 19994, 5, 19993, 6, 19992, 7, 19991, 8, 19990, 9, 19989, 10, 19988, 11, 19987, 12, 19986, 13, 19985, 14, 19984, 15, 19983, 16, 19982, 17, 19981, 18, 19980, 19, 19979, 20, 19978, 21, 19977, 22, 19976, 23, 19975, 24, 19974, 25, 19973, 26, 19972, 27, 19971, 2 … (128883 characters)"
+    }
+   ]
+  }
+ },
+ {
+  "day": 40,
+  "id": 2,
+  "slug": "add-two-numbers",
+  "title": "Add Two Numbers",
+  "difficulty": "Medium",
+  "category": "Linked List",
+  "leetcodeURL": "https://leetcode.com/problems/add-two-numbers/",
+  "premium": false,
+  "prerequisites": [
+   "21"
+  ],
+  "estimatedMinutes": 30,
+  "pythonConcepts": {
+   "badge": "carry with divmod",
+   "toolOfTheDay": "`divmod(total, 10)` splits a number into tens and ones in one step: `carry, digit = divmod(17, 10)` gives 1 and 7. `while a or b or carry:` keeps going as long as *any* of the three is truthy.",
+   "warmupCode": "carry, digit = divmod(17, 10)\nprint(carry, digit)\nprint(bool(None or 0), bool(None or 1))\n",
+   "expectedWarmupOutput": "1 7\nFalse True\n",
+   "cStyleComparison": "Swift conditions need real Bools, so this would be `a != nil || b != nil || carry > 0`."
+  },
+  "statement": {
+   "description": "Two non-negative numbers are stored as linked lists, one digit per node, with the *ones digit first*. So 342 is 2 → 4 → 3. Return their sum in the same format.",
+   "constraints": [
+    "1 to 100 nodes per list",
+    "No leading zeros, except for the number 0"
+   ],
+   "examples": [
+    {
+     "input": "l1 = [2, 4, 3], l2 = [5, 6, 4]",
+     "output": "[7, 0, 8]",
+     "explanation": "342 + 465 = 807."
+    },
+    {
+     "input": "l1 = [5], l2 = [5]",
+     "output": "[0, 1]",
+     "explanation": "The carry creates a new node."
+    },
+    {
+     "input": "l1 = [0], l2 = [0]",
+     "output": "[0]",
+     "explanation": "0 + 0 = 0."
+    }
+   ],
+   "edgeCaseQuiz": {
+    "question": "What is 5 plus 5 in this format?",
+    "choices": [
+     "1 → 0",
+     "10",
+     "0 → 1"
+    ],
+    "answer": 2,
+    "rationale": "5 + 5 = 10: the ones digit 0 comes first, then a new node for the carry."
+   }
+  },
+  "visualizer": {
+   "title": "Adding from the ones digit",
+   "frames": [
+    {
+     "caption": "The ones digits come first, so we can add from left to right.",
+     "panels": [
+      {
+       "type": "linkedList",
+       "title": "l1 (942)",
+       "nodes": [
+        {
+         "id": 0,
+         "label": "2"
+        },
+        {
+         "id": 1,
+         "label": "4"
+        },
+        {
+         "id": 2,
+         "label": "9"
+        }
+       ],
+       "edges": [
+        {
+         "from": 0,
+         "to": 1
+        },
+        {
+         "from": 1,
+         "to": 2
+        }
+       ],
+       "pointers": [
+        {
+         "name": "l1",
+         "index": 0
+        }
+       ]
+      },
+      {
+       "type": "linkedList",
+       "title": "l2 (65)",
+       "nodes": [
+        {
+         "id": 0,
+         "label": "5"
+        },
+        {
+         "id": 1,
+         "label": "6"
+        }
+       ],
+       "edges": [
+        {
+         "from": 0,
+         "to": 1
+        }
+       ],
+       "pointers": [
+        {
+         "name": "l2",
+         "index": 0
+        }
+       ]
+      },
+      {
+       "type": "vars",
+       "title": "Variables",
+       "entries": [
+        {
+         "key": "carry",
+         "value": "0"
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "caption": "2 + 5 + carry 0 = 7. Write 7 and carry 0.",
+     "panels": [
+      {
+       "type": "linkedList",
+       "title": "l1 (942)",
+       "nodes": [
+        {
+         "id": 0,
+         "label": "2"
+        },
+        {
+         "id": 1,
+         "label": "4"
+        },
+        {
+         "id": 2,
+         "label": "9"
+        }
+       ],
+       "edges": [
+        {
+         "from": 0,
+         "to": 1
+        },
+        {
+         "from": 1,
+         "to": 2
+        }
+       ],
+       "active": [
+        0
+       ],
+       "pointers": [
+        {
+         "name": "l1",
+         "index": 0
+        }
+       ]
+      },
+      {
+       "type": "linkedList",
+       "title": "l2 (65)",
+       "nodes": [
+        {
+         "id": 0,
+         "label": "5"
+        },
+        {
+         "id": 1,
+         "label": "6"
+        }
+       ],
+       "edges": [
+        {
+         "from": 0,
+         "to": 1
+        }
+       ],
+       "active": [
+        0
+       ],
+       "pointers": [
+        {
+         "name": "l2",
+         "index": 0
+        }
+       ]
+      },
+      {
+       "type": "linkedList",
+       "title": "result",
+       "nodes": [
+        {
+         "id": 0,
+         "label": "7"
+        }
+       ],
+       "active": [
+        0
+       ]
+      },
+      {
+       "type": "vars",
+       "title": "Variables",
+       "entries": [
+        {
+         "key": "carry",
+         "value": "0"
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "caption": "4 + 6 + carry 0 = 10. Write 0 and carry 1.",
+     "panels": [
+      {
+       "type": "linkedList",
+       "title": "l1 (942)",
+       "nodes": [
+        {
+         "id": 0,
+         "label": "2"
+        },
+        {
+         "id": 1,
+         "label": "4"
+        },
+        {
+         "id": 2,
+         "label": "9"
+        }
+       ],
+       "edges": [
+        {
+         "from": 0,
+         "to": 1
+        },
+        {
+         "from": 1,
+         "to": 2
+        }
+       ],
+       "active": [
+        1
+       ],
+       "pointers": [
+        {
+         "name": "l1",
+         "index": 1
+        }
+       ]
+      },
+      {
+       "type": "linkedList",
+       "title": "l2 (65)",
+       "nodes": [
+        {
+         "id": 0,
+         "label": "5"
+        },
+        {
+         "id": 1,
+         "label": "6"
+        }
+       ],
+       "edges": [
+        {
+         "from": 0,
+         "to": 1
+        }
+       ],
+       "active": [
+        1
+       ],
+       "pointers": [
+        {
+         "name": "l2",
+         "index": 1
+        }
+       ]
+      },
+      {
+       "type": "linkedList",
+       "title": "result",
+       "nodes": [
+        {
+         "id": 0,
+         "label": "7"
+        },
+        {
+         "id": 1,
+         "label": "0"
+        }
+       ],
+       "edges": [
+        {
+         "from": 0,
+         "to": 1
+        }
+       ],
+       "active": [
+        1
+       ]
+      },
+      {
+       "type": "vars",
+       "title": "Variables",
+       "entries": [
+        {
+         "key": "carry",
+         "value": "1"
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "caption": "l2 has ended and counts as 0: 9 + carry 1 = 10. Write 0, carry 1.",
+     "panels": [
+      {
+       "type": "linkedList",
+       "title": "l1 (942)",
+       "nodes": [
+        {
+         "id": 0,
+         "label": "2"
+        },
+        {
+         "id": 1,
+         "label": "4"
+        },
+        {
+         "id": 2,
+         "label": "9"
+        }
+       ],
+       "edges": [
+        {
+         "from": 0,
+         "to": 1
+        },
+        {
+         "from": 1,
+         "to": 2
+        }
+       ],
+       "active": [
+        2
+       ],
+       "pointers": [
+        {
+         "name": "l1",
+         "index": 2
+        }
+       ]
+      },
+      {
+       "type": "linkedList",
+       "title": "l2 (65)",
+       "nodes": [
+        {
+         "id": 0,
+         "label": "5"
+        },
+        {
+         "id": 1,
+         "label": "6"
+        }
+       ],
+       "edges": [
+        {
+         "from": 0,
+         "to": 1
+        }
+       ]
+      },
+      {
+       "type": "linkedList",
+       "title": "result",
+       "nodes": [
+        {
+         "id": 0,
+         "label": "7"
+        },
+        {
+         "id": 1,
+         "label": "0"
+        },
+        {
+         "id": 2,
+         "label": "0"
+        }
+       ],
+       "edges": [
+        {
+         "from": 0,
+         "to": 1
+        },
+        {
+         "from": 1,
+         "to": 2
+        }
+       ],
+       "active": [
+        2
+       ]
+      },
+      {
+       "type": "vars",
+       "title": "Variables",
+       "entries": [
+        {
+         "key": "carry",
+         "value": "1"
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "caption": "Both lists have ended, but the carry 1 still needs a node.",
+     "panels": [
+      {
+       "type": "linkedList",
+       "title": "l1 (942)",
+       "nodes": [
+        {
+         "id": 0,
+         "label": "2"
+        },
+        {
+         "id": 1,
+         "label": "4"
+        },
+        {
+         "id": 2,
+         "label": "9"
+        }
+       ],
+       "edges": [
+        {
+         "from": 0,
+         "to": 1
+        },
+        {
+         "from": 1,
+         "to": 2
+        }
+       ]
+      },
+      {
+       "type": "linkedList",
+       "title": "l2 (65)",
+       "nodes": [
+        {
+         "id": 0,
+         "label": "5"
+        },
+        {
+         "id": 1,
+         "label": "6"
+        }
+       ],
+       "edges": [
+        {
+         "from": 0,
+         "to": 1
+        }
+       ]
+      },
+      {
+       "type": "linkedList",
+       "title": "result",
+       "nodes": [
+        {
+         "id": 0,
+         "label": "7"
+        },
+        {
+         "id": 1,
+         "label": "0"
+        },
+        {
+         "id": 2,
+         "label": "0"
+        },
+        {
+         "id": 3,
+         "label": "1"
+        }
+       ],
+       "edges": [
+        {
+         "from": 0,
+         "to": 1
+        },
+        {
+         "from": 1,
+         "to": 2
+        },
+        {
+         "from": 2,
+         "to": 3
+        }
+       ],
+       "active": [
+        3
+       ]
+      },
+      {
+       "type": "vars",
+       "title": "Variables",
+       "entries": [
+        {
+         "key": "carry",
+         "value": "0"
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "caption": "The result reads 7 → 0 → 0 → 1, which is 1007 = 942 + 65.",
+     "panels": [
+      {
+       "type": "linkedList",
+       "title": "result",
+       "nodes": [
+        {
+         "id": 0,
+         "label": "7"
+        },
+        {
+         "id": 1,
+         "label": "0"
+        },
+        {
+         "id": 2,
+         "label": "0"
+        },
+        {
+         "id": 3,
+         "label": "1"
+        }
+       ],
+       "edges": [
+        {
+         "from": 0,
+         "to": 1
+        },
+        {
+         "from": 1,
+         "to": 2
+        },
+        {
+         "from": 2,
+         "to": 3
+        }
+       ],
+       "done": [
+        0,
+        1,
+        2,
+        3
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  "starterCode": {
+   "independent": "# Provided for you:\n# class ListNode:\n#     def __init__(self, val=0, next=None):\n#         self.val, self.next = val, next\n\nclass Solution:\n    def addTwoNumbers(self, l1: Optional[ListNode], l2: Optional[ListNode]) -> Optional[ListNode]:\n        pass\n",
+   "guided": "class Solution:\n    def addTwoNumbers(self, l1: Optional[ListNode], l2: Optional[ListNode]) -> Optional[ListNode]:\n        dummy = tail = ListNode()\n        carry = 0\n        while ____:  # is there a digit or a carry left?\n            total = ____  # start with what was carried over\n            if l1:\n                total += l1.val\n                l1 = l1.next\n            if l2:\n                total += l2.val\n                l2 = ____  # advance the second list\n            carry, digit = ____  # split into tens and ones\n            tail.next = ____  # a new node for this digit\n            tail = tail.next\n        return dummy.next\n",
+   "blanks": [
+    {
+     "answer": "l1 or l2 or carry",
+     "nudge": "is there a digit or a carry left?"
+    },
+    {
+     "answer": "carry",
+     "nudge": "start with what was carried over"
+    },
+    {
+     "answer": "l2.next",
+     "nudge": "advance the second list"
+    },
+    {
+     "answer": "divmod(total, 10)",
+     "nudge": "split into tens and ones"
+    },
+    {
+     "answer": "ListNode(digit)",
+     "nudge": "a new node for this digit"
+    }
+   ]
+  },
+  "hints": [
+   "Add as you learned at school, starting with the ones. The lists are already in the right order for that.",
+   "Go through both lists together and carry the tens over. Treat a missing node as 0. Do not forget a carry that is left at the end.",
+   "```\ndummy = tail = new node; carry = 0\nwhile l1 or l2 or carry:\n    total = carry\n    if l1: add its value, advance\n    if l2: add its value, advance\n    carry, digit = divmod(total, 10)\n    attach a node with digit\nreturn dummy.next\n```",
+   "Read the comments from top to bottom. Then close this hint and write it again from memory.\n\n```python\nclass Solution:\n    def addTwoNumbers(self, l1: Optional[ListNode], l2: Optional[ListNode]) -> Optional[ListNode]:\n        dummy = tail = ListNode()\n        carry = 0\n        while l1 or l2 or carry:\n            total = carry\n            if l1:\n                total += l1.val\n                l1 = l1.next\n            if l2:\n                total += l2.val\n                l2 = l2.next\n            carry, digit = divmod(total, 10)\n            tail.next = ListNode(digit)\n            tail = tail.next\n        return dummy.next\n```"
+  ],
+  "solutions": {
+   "bruteForce": "class Solution:\n    def addTwoNumbers(self, l1: Optional[ListNode], l2: Optional[ListNode]) -> Optional[ListNode]:\n        def to_int(node):\n            digits = []\n            while node:\n                digits.append(str(node.val))\n                node = node.next\n            return int(\"\".join(reversed(digits)))\n\n        head = None\n        for ch in str(to_int(l1) + to_int(l2)):\n            head = ListNode(int(ch), head)\n        return head\n",
+   "bruteForceNote": "Works because Python integers have no size limit. In most languages 100 digits would overflow.",
+   "optimal": "class Solution:\n    def addTwoNumbers(self, l1: Optional[ListNode], l2: Optional[ListNode]) -> Optional[ListNode]:\n        dummy = tail = ListNode()\n        carry = 0\n        while l1 or l2 or carry:\n            total = carry\n            if l1:\n                total += l1.val\n                l1 = l1.next\n            if l2:\n                total += l2.val\n                l2 = l2.next\n            carry, digit = divmod(total, 10)\n            tail.next = ListNode(digit)\n            tail = tail.next\n        return dummy.next\n",
+   "comparison": "Putting `carry` into the loop condition removes the usual extra `if carry:` after the loop."
+  },
+  "complexity": {
+   "time": "O(max(n, m))",
+   "space": "O(max(n, m))",
+   "rationale": "One step per digit of the longer number. The result has at most one digit more.",
+   "distractors": [
+    {
+     "time": "O(n · m)",
+     "space": "O(1)"
+    },
+    {
+     "time": "O(max(n, m))",
+     "space": "O(1)"
+    },
+    {
+     "time": "O(n²)",
+     "space": "O(n)"
+    }
+   ]
+  },
+  "takeaway": "Digit-by-digit addition: loop while there are digits or a carry, and split with divmod.",
+  "tests": {
+   "spec": {
+    "kind": "function",
+    "method": "addTwoNumbers",
+    "paramNames": [
+     "l1",
+     "l2"
+    ],
+    "params": [
+     "list",
+     "list"
+    ],
+    "returns": "list"
+   },
+   "visible": [
+    {
+     "name": "Example 1",
+     "args": [
+      [
+       2,
+       4,
+       3
+      ],
+      [
+       5,
+       6,
+       4
+      ]
+     ],
+     "expected": [
+      7,
+      0,
+      8
+     ]
+    },
+    {
+     "name": "Example 2",
+     "args": [
+      [
+       5
+      ],
+      [
+       5
+      ]
+     ],
+     "expected": [
+      0,
+      1
+     ]
+    },
+    {
+     "name": "Example 3",
+     "args": [
+      [
+       0
+      ],
+      [
+       0
+      ]
+     ],
+     "expected": [
+      0
+     ]
+    }
+   ],
+   "hidden": [
+    {
+     "name": "different lengths",
+     "hidden": true,
+     "args": [
+      [
+       9,
+       9,
+       9,
+       9
+      ],
+      [
+       1
+      ]
+     ],
+     "expected": [
+      0,
+      0,
+      0,
+      0,
+      1
+     ]
+    },
+    {
+     "name": "zero plus number",
+     "hidden": true,
+     "args": [
+      [
+       0
+      ],
+      [
+       7,
+       3
+      ]
+     ],
+     "expected": [
+      7,
+      3
+     ]
+    },
+    {
+     "name": "no carry",
+     "hidden": true,
+     "args": [
+      [
+       1,
+       2
+      ],
+      [
+       3,
+       4
+      ]
+     ],
+     "expected": [
+      4,
+      6
+     ]
+    },
+    {
+     "name": "carry in the middle",
+     "hidden": true,
+     "args": [
+      [
+       5,
+       5
+      ],
+      [
+       5,
+       4
+      ]
+     ],
+     "expected": [
+      0,
+      0,
+      1
+     ]
+    },
+    {
+     "name": "carry chain",
+     "hidden": true,
+     "args": [
+      [
+       9,
+       9
+      ],
+      [
+       9,
+       9,
+       9
+      ]
+     ],
+     "expected": [
+      8,
+      9,
+      0,
+      1
+     ]
+    },
+    {
+     "name": "100 digits",
+     "hidden": true,
+     "argsExpr": "[[9] * 100, [1]]",
+     "expected": [
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      1
+     ]
+    }
+   ]
+  }
+ },
+ {
+  "day": 41,
+  "id": 138,
+  "slug": "copy-list-with-random-pointer",
+  "title": "Copy List with Random Pointer",
+  "difficulty": "Medium",
+  "category": "Linked List",
+  "leetcodeURL": "https://leetcode.com/problems/copy-list-with-random-pointer/",
+  "premium": false,
+  "prerequisites": [
+   "206",
+   "1"
+  ],
+  "estimatedMinutes": 35,
+  "pythonConcepts": {
+   "badge": "objects as dict keys",
+   "toolOfTheDay": "Objects of your own classes can be dict keys. By default they are compared by identity, so two nodes with equal values are different keys. `d.get(key)` returns None if the key is missing. That is helpful when the key itself may be None.",
+   "warmupCode": "a, b = ListNode(1), ListNode(1)\nnames = {a: \"first\", b: \"second\"}\nprint(names[a], names[b])\nprint(names.get(None))\n",
+   "expectedWarmupOutput": "first second\nNone\n",
+   "cStyleComparison": "In Swift a class must adopt Hashable first. In Python every object has a default identity-based hash."
+  },
+  "statement": {
+   "description": "Each node of a linked list has a `next` reference and a `random` reference, which may point to any node of the list or to None. Build a complete copy made only of new nodes, with the same structure, and return its head.",
+   "constraints": [
+    "0 to 1,000 nodes",
+    "Shown as pairs [value, index of the random node or None]",
+    "No reference in the copy may lead to an original node"
+   ],
+   "examples": [
+    {
+     "input": "head = [[7, None], [3, 0], [9, 1]]",
+     "output": "[[7, None], [3, 0], [9, 1]]",
+     "explanation": "3 points at random to 7, and 9 to 3."
+    },
+    {
+     "input": "head = [[1, 0]]",
+     "output": "[[1, 0]]",
+     "explanation": "A node pointing to itself."
+    },
+    {
+     "input": "head = []",
+     "output": "[]",
+     "explanation": "Empty list."
+    }
+   ],
+   "edgeCaseQuiz": {
+    "question": "While copying the first node, its random target may be a node you have not copied yet. What helps?",
+    "choices": [
+     "Pointing to the original for now",
+     "Ignoring random until the end and guessing",
+     "Creating all copies first and connecting them afterwards"
+    ],
+    "answer": 2,
+    "rationale": "Once every original has a copy, each connection is a simple lookup."
+   }
+  },
+  "visualizer": {
+   "title": "A dictionary from old to new",
+   "frames": [
+    {
+     "caption": "Dashed arrows are the random references. The copy may not use any of these nodes.",
+     "panels": [
+      {
+       "type": "linkedList",
+       "title": "original",
+       "nodes": [
+        {
+         "id": 0,
+         "label": "7"
+        },
+        {
+         "id": 1,
+         "label": "3"
+        },
+        {
+         "id": 2,
+         "label": "9"
+        }
+       ],
+       "edges": [
+        {
+         "from": 0,
+         "to": 1
+        },
+        {
+         "from": 1,
+         "to": 2
+        },
+        {
+         "from": 1,
+         "to": 0,
+         "style": "random"
+        },
+        {
+         "from": 2,
+         "to": 1,
+         "style": "random"
+        }
+       ]
+      },
+      {
+       "type": "map",
+       "title": "copies",
+       "entries": []
+      }
+     ]
+    },
+    {
+     "caption": "First pass: create a new node for 7 and remember which old node it belongs to.",
+     "panels": [
+      {
+       "type": "linkedList",
+       "title": "original",
+       "nodes": [
+        {
+         "id": 0,
+         "label": "7"
+        },
+        {
+         "id": 1,
+         "label": "3"
+        },
+        {
+         "id": 2,
+         "label": "9"
+        }
+       ],
+       "edges": [
+        {
+         "from": 0,
+         "to": 1
+        },
+        {
+         "from": 1,
+         "to": 2
+        },
+        {
+         "from": 1,
+         "to": 0,
+         "style": "random"
+        },
+        {
+         "from": 2,
+         "to": 1,
+         "style": "random"
+        }
+       ],
+       "active": [
+        0
+       ],
+       "pointers": [
+        {
+         "name": "node",
+         "index": 0
+        }
+       ]
+      },
+      {
+       "type": "linkedList",
+       "title": "copy",
+       "nodes": [
+        {
+         "id": 0,
+         "label": "7′"
+        }
+       ]
+      },
+      {
+       "type": "map",
+       "title": "copies",
+       "entries": [
+        {
+         "key": "old 7",
+         "value": "new 7"
+        }
+       ],
+       "activeKey": "old 7"
+      }
+     ]
+    },
+    {
+     "caption": "First pass: create a new node for 3 and remember which old node it belongs to.",
+     "panels": [
+      {
+       "type": "linkedList",
+       "title": "original",
+       "nodes": [
+        {
+         "id": 0,
+         "label": "7"
+        },
+        {
+         "id": 1,
+         "label": "3"
+        },
+        {
+         "id": 2,
+         "label": "9"
+        }
+       ],
+       "edges": [
+        {
+         "from": 0,
+         "to": 1
+        },
+        {
+         "from": 1,
+         "to": 2
+        },
+        {
+         "from": 1,
+         "to": 0,
+         "style": "random"
+        },
+        {
+         "from": 2,
+         "to": 1,
+         "style": "random"
+        }
+       ],
+       "active": [
+        1
+       ],
+       "pointers": [
+        {
+         "name": "node",
+         "index": 1
+        }
+       ]
+      },
+      {
+       "type": "linkedList",
+       "title": "copy",
+       "nodes": [
+        {
+         "id": 0,
+         "label": "7′"
+        },
+        {
+         "id": 1,
+         "label": "3′"
+        }
+       ]
+      },
+      {
+       "type": "map",
+       "title": "copies",
+       "entries": [
+        {
+         "key": "old 7",
+         "value": "new 7"
+        },
+        {
+         "key": "old 3",
+         "value": "new 3"
+        }
+       ],
+       "activeKey": "old 3"
+      }
+     ]
+    },
+    {
+     "caption": "First pass: create a new node for 9 and remember which old node it belongs to.",
+     "panels": [
+      {
+       "type": "linkedList",
+       "title": "original",
+       "nodes": [
+        {
+         "id": 0,
+         "label": "7"
+        },
+        {
+         "id": 1,
+         "label": "3"
+        },
+        {
+         "id": 2,
+         "label": "9"
+        }
+       ],
+       "edges": [
+        {
+         "from": 0,
+         "to": 1
+        },
+        {
+         "from": 1,
+         "to": 2
+        },
+        {
+         "from": 1,
+         "to": 0,
+         "style": "random"
+        },
+        {
+         "from": 2,
+         "to": 1,
+         "style": "random"
+        }
+       ],
+       "active": [
+        2
+       ],
+       "pointers": [
+        {
+         "name": "node",
+         "index": 2
+        }
+       ]
+      },
+      {
+       "type": "linkedList",
+       "title": "copy",
+       "nodes": [
+        {
+         "id": 0,
+         "label": "7′"
+        },
+        {
+         "id": 1,
+         "label": "3′"
+        },
+        {
+         "id": 2,
+         "label": "9′"
+        }
+       ]
+      },
+      {
+       "type": "map",
+       "title": "copies",
+       "entries": [
+        {
+         "key": "old 7",
+         "value": "new 7"
+        },
+        {
+         "key": "old 3",
+         "value": "new 3"
+        },
+        {
+         "key": "old 9",
+         "value": "new 9"
+        }
+       ],
+       "activeKey": "old 9"
+      }
+     ]
+    },
+    {
+     "caption": "Second pass: connect 7′. next is the copy of 3, random is the copy of None.",
+     "panels": [
+      {
+       "type": "linkedList",
+       "title": "original",
+       "nodes": [
+        {
+         "id": 0,
+         "label": "7"
+        },
+        {
+         "id": 1,
+         "label": "3"
+        },
+        {
+         "id": 2,
+         "label": "9"
+        }
+       ],
+       "edges": [
+        {
+         "from": 0,
+         "to": 1
+        },
+        {
+         "from": 1,
+         "to": 2
+        },
+        {
+         "from": 1,
+         "to": 0,
+         "style": "random"
+        },
+        {
+         "from": 2,
+         "to": 1,
+         "style": "random"
+        }
+       ],
+       "active": [
+        0
+       ],
+       "pointers": [
+        {
+         "name": "node",
+         "index": 0
+        }
+       ]
+      },
+      {
+       "type": "linkedList",
+       "title": "copy",
+       "nodes": [
+        {
+         "id": 0,
+         "label": "7′"
+        },
+        {
+         "id": 1,
+         "label": "3′"
+        },
+        {
+         "id": 2,
+         "label": "9′"
+        }
+       ],
+       "edges": [
+        {
+         "from": 0,
+         "to": 1
+        }
+       ],
+       "active": [
+        0
+       ]
+      },
+      {
+       "type": "map",
+       "title": "copies",
+       "entries": [
+        {
+         "key": "old 7",
+         "value": "new 7"
+        },
+        {
+         "key": "old 3",
+         "value": "new 3"
+        },
+        {
+         "key": "old 9",
+         "value": "new 9"
+        }
+       ],
+       "activeKey": "old 7"
+      }
+     ]
+    },
+    {
+     "caption": "Second pass: connect 3′. next is the copy of 9, random is the copy of 7.",
+     "panels": [
+      {
+       "type": "linkedList",
+       "title": "original",
+       "nodes": [
+        {
+         "id": 0,
+         "label": "7"
+        },
+        {
+         "id": 1,
+         "label": "3"
+        },
+        {
+         "id": 2,
+         "label": "9"
+        }
+       ],
+       "edges": [
+        {
+         "from": 0,
+         "to": 1
+        },
+        {
+         "from": 1,
+         "to": 2
+        },
+        {
+         "from": 1,
+         "to": 0,
+         "style": "random"
+        },
+        {
+         "from": 2,
+         "to": 1,
+         "style": "random"
+        }
+       ],
+       "active": [
+        1
+       ],
+       "pointers": [
+        {
+         "name": "node",
+         "index": 1
+        }
+       ]
+      },
+      {
+       "type": "linkedList",
+       "title": "copy",
+       "nodes": [
+        {
+         "id": 0,
+         "label": "7′"
+        },
+        {
+         "id": 1,
+         "label": "3′"
+        },
+        {
+         "id": 2,
+         "label": "9′"
+        }
+       ],
+       "edges": [
+        {
+         "from": 0,
+         "to": 1
+        },
+        {
+         "from": 1,
+         "to": 2
+        },
+        {
+         "from": 1,
+         "to": 0,
+         "style": "random"
+        }
+       ],
+       "active": [
+        1
+       ]
+      },
+      {
+       "type": "map",
+       "title": "copies",
+       "entries": [
+        {
+         "key": "old 7",
+         "value": "new 7"
+        },
+        {
+         "key": "old 3",
+         "value": "new 3"
+        },
+        {
+         "key": "old 9",
+         "value": "new 9"
+        }
+       ],
+       "activeKey": "old 3"
+      }
+     ]
+    },
+    {
+     "caption": "Second pass: connect 9′. next is the copy of None, random is the copy of 3.",
+     "panels": [
+      {
+       "type": "linkedList",
+       "title": "original",
+       "nodes": [
+        {
+         "id": 0,
+         "label": "7"
+        },
+        {
+         "id": 1,
+         "label": "3"
+        },
+        {
+         "id": 2,
+         "label": "9"
+        }
+       ],
+       "edges": [
+        {
+         "from": 0,
+         "to": 1
+        },
+        {
+         "from": 1,
+         "to": 2
+        },
+        {
+         "from": 1,
+         "to": 0,
+         "style": "random"
+        },
+        {
+         "from": 2,
+         "to": 1,
+         "style": "random"
+        }
+       ],
+       "active": [
+        2
+       ],
+       "pointers": [
+        {
+         "name": "node",
+         "index": 2
+        }
+       ]
+      },
+      {
+       "type": "linkedList",
+       "title": "copy",
+       "nodes": [
+        {
+         "id": 0,
+         "label": "7′"
+        },
+        {
+         "id": 1,
+         "label": "3′"
+        },
+        {
+         "id": 2,
+         "label": "9′"
+        }
+       ],
+       "edges": [
+        {
+         "from": 0,
+         "to": 1
+        },
+        {
+         "from": 1,
+         "to": 2
+        },
+        {
+         "from": 1,
+         "to": 0,
+         "style": "random"
+        },
+        {
+         "from": 2,
+         "to": 1,
+         "style": "random"
+        }
+       ],
+       "active": [
+        2
+       ]
+      },
+      {
+       "type": "map",
+       "title": "copies",
+       "entries": [
+        {
+         "key": "old 7",
+         "value": "new 7"
+        },
+        {
+         "key": "old 3",
+         "value": "new 3"
+        },
+        {
+         "key": "old 9",
+         "value": "new 9"
+        }
+       ],
+       "activeKey": "old 9"
+      }
+     ]
+    }
+   ]
+  },
+  "starterCode": {
+   "independent": "# Provided for you:\n# class Node:\n#     def __init__(self, x, next=None, random=None):\n#         self.val, self.next, self.random = x, next, random\n\nclass Solution:\n    def copyRandomList(self, head: 'Optional[Node]') -> 'Optional[Node]':\n        pass\n",
+   "guided": "class Solution:\n    def copyRandomList(self, head: \"Optional[Node]\") -> \"Optional[Node]\":\n        copies = {}  # old node -> new node\n        node = head\n        while node:\n            copies[node] = ____  # a new node with the same value\n            node = node.next\n        node = ____  # start again for the second pass\n        while node:\n            copy = copies[node]\n            copy.next = ____  # the copy of the next node, or None\n            copy.random = ____  # the copy of the random node, or None\n            node = node.next\n        return ____  # the copy of the first node\n",
+   "blanks": [
+    {
+     "answer": "Node(node.val)",
+     "nudge": "a new node with the same value"
+    },
+    {
+     "answer": "head",
+     "nudge": "start again for the second pass"
+    },
+    {
+     "answer": "copies.get(node.next)",
+     "nudge": "the copy of the next node, or None"
+    },
+    {
+     "answer": "copies.get(node.random)",
+     "nudge": "the copy of the random node, or None"
+    },
+    {
+     "answer": "copies.get(head)",
+     "nudge": "the copy of the first node"
+    }
+   ]
+  },
+  "hints": [
+   "The hard part is translating “points to that old node” into “points to the matching new node”. What structure translates one thing into another?",
+   "First pass: create a new node for each old one and store old → new in a dict. Second pass: set next and random of each copy by looking them up.",
+   "```\ncopies = {}\nfirst pass over the list: copies[node] = Node(node.val)\nsecond pass:\n    copies[node].next   = copy of node.next\n    copies[node].random = copy of node.random\nreturn the copy of head\n```\n`copies.get(None)` conveniently gives None.",
+   "Read the comments from top to bottom. Then close this hint and write it again from memory.\n\n```python\nclass Solution:\n    def copyRandomList(self, head: \"Optional[Node]\") -> \"Optional[Node]\":\n        copies = {}  # old node -> new node\n        node = head\n        while node:\n            copies[node] = Node(node.val)\n            node = node.next\n        node = head\n        while node:\n            copy = copies[node]\n            copy.next = copies.get(node.next)  # .get(None) is None\n            copy.random = copies.get(node.random)\n            node = node.next\n        return copies.get(head)\n```"
+  ],
+  "solutions": {
+   "bruteForce": "class Solution:\n    def copyRandomList(self, head: \"Optional[Node]\") -> \"Optional[Node]\":\n        old, node = [], head\n        while node:\n            old.append(node)\n            node = node.next\n        new = [Node(n.val) for n in old]\n        for i, n in enumerate(old):\n            if i + 1 < len(new):\n                new[i].next = new[i + 1]\n            for j, other in enumerate(old):\n                if n.random is other:\n                    new[i].random = new[j]\n        return new[0] if new else None\n",
+   "bruteForceNote": "Searches the whole list for the position of every random target.",
+   "optimal": "class Solution:\n    def copyRandomList(self, head: \"Optional[Node]\") -> \"Optional[Node]\":\n        copies = {}  # old node -> new node\n        node = head\n        while node:\n            copies[node] = Node(node.val)\n            node = node.next\n        node = head\n        while node:\n            copy = copies[node]\n            copy.next = copies.get(node.next)  # .get(None) is None\n            copy.random = copies.get(node.random)\n            node = node.next\n        return copies.get(head)\n",
+   "comparison": "`.get` removes four `if … is None` checks. An O(1)-memory version interleaves copies with originals, but the dict is what you should reach for first."
+  },
+  "complexity": {
+   "time": "O(n)",
+   "space": "O(n)",
+   "rationale": "Two passes with O(1) lookups. The dict holds one entry per node.",
+   "distractors": [
+    {
+     "time": "O(n²)",
+     "space": "O(1)"
+    },
+    {
+     "time": "O(n)",
+     "space": "O(1)"
+    },
+    {
+     "time": "O(n log n)",
+     "space": "O(n)"
+    }
+   ]
+  },
+  "takeaway": "Copying a structure with arbitrary links: map old → new in a dict, then connect by lookup.",
+  "tests": {
+   "spec": {
+    "kind": "function",
+    "method": "copyRandomList",
+    "paramNames": [
+     "head"
+    ],
+    "params": [
+     "randomList"
+    ],
+    "returns": "randomList"
+   },
+   "visible": [
+    {
+     "name": "Example 1",
+     "args": [
+      [
+       [
+        7,
+        null
+       ],
+       [
+        3,
+        0
+       ],
+       [
+        9,
+        1
+       ]
+      ]
+     ],
+     "expected": [
+      [
+       7,
+       null
+      ],
+      [
+       3,
+       0
+      ],
+      [
+       9,
+       1
+      ]
+     ]
+    },
+    {
+     "name": "Example 2",
+     "args": [
+      [
+       [
+        1,
+        0
+       ]
+      ]
+     ],
+     "expected": [
+      [
+       1,
+       0
+      ]
+     ]
+    },
+    {
+     "name": "Example 3",
+     "args": [
+      []
+     ],
+     "expected": []
+    }
+   ],
+   "hidden": [
+    {
+     "name": "no random links",
+     "hidden": true,
+     "args": [
+      [
+       [
+        1,
+        null
+       ],
+       [
+        2,
+        null
+       ]
+      ]
+     ],
+     "expected": [
+      [
+       1,
+       null
+      ],
+      [
+       2,
+       null
+      ]
+     ]
+    },
+    {
+     "name": "equal values",
+     "hidden": true,
+     "args": [
+      [
+       [
+        3,
+        1
+       ],
+       [
+        3,
+        0
+       ],
+       [
+        3,
+        null
+       ]
+      ]
+     ],
+     "expected": [
+      [
+       3,
+       1
+      ],
+      [
+       3,
+       0
+      ],
+      [
+       3,
+       null
+      ]
+     ]
+    },
+    {
+     "name": "forward links",
+     "hidden": true,
+     "args": [
+      [
+       [
+        1,
+        2
+       ],
+       [
+        2,
+        2
+       ],
+       [
+        3,
+        0
+       ]
+      ]
+     ],
+     "expected": [
+      [
+       1,
+       2
+      ],
+      [
+       2,
+       2
+      ],
+      [
+       3,
+       0
+      ]
+     ]
+    },
+    {
+     "name": "all to the last",
+     "hidden": true,
+     "args": [
+      [
+       [
+        1,
+        3
+       ],
+       [
+        2,
+        3
+       ],
+       [
+        3,
+        3
+       ],
+       [
+        4,
+        3
+       ]
+      ]
+     ],
+     "expected": [
+      [
+       1,
+       3
+      ],
+      [
+       2,
+       3
+      ],
+      [
+       3,
+       3
+      ],
+      [
+       4,
+       3
+      ]
+     ]
+    },
+    {
+     "name": "single without random",
+     "hidden": true,
+     "args": [
+      [
+       [
+        5,
+        null
+       ]
+      ]
+     ],
+     "expected": [
+      [
+       5,
+       null
+      ]
+     ]
+    },
+    {
+     "name": "large input",
+     "hidden": true,
+     "argsExpr": "[[[i, (i * 7) % 1000] for i in range(1000)]]",
+     "expectedHash": "3a557fb435eca7a288b3e1a4a280627c801608db1cafcb370ad33af26cc0ed87",
+     "expectedPreview": "[[0, 0], [1, 7], [2, 14], [3, 21], [4, 28], [5, 35], [6, 42], [7, 49], [8, 56], [9, 63], [10, 70], [11, 77], [12, 84], [13, 91], [14, 98], [15, 105], [16, 112], [17, 119], [18, 126], [19, 133], [20, 140], [21, 147], [22, 154], [23, 161], [24, 168], [25, 175], [26, 182], [27, 189], [28, 196], [29, 20 … (11780 characters)"
+    }
+   ]
+  }
+ },
+ {
+  "day": 42,
+  "id": 287,
+  "slug": "find-the-duplicate-number",
+  "title": "Find the Duplicate Number",
+  "difficulty": "Medium",
+  "category": "Linked List",
+  "leetcodeURL": "https://leetcode.com/problems/find-the-duplicate-number/",
+  "premium": false,
+  "prerequisites": [
+   "141"
+  ],
+  "estimatedMinutes": 40,
+  "pythonConcepts": {
+   "badge": "values as pointers",
+   "toolOfTheDay": "If a list of length n + 1 only contains values from 1 to n, every value is also a valid index. You can then *follow* it like a linked list: `i = nums[i]`.",
+   "warmupCode": "nums = [2, 3, 1, 3]\ni = 0\nfor _ in range(5):\n    i = nums[i]\n    print(i, end=\" \")\nprint()\n",
+   "expectedWarmupOutput": "2 1 3 3 3 \n",
+   "cStyleComparison": "Nothing new here for Swift. It is the same indexing, used as a jump."
+  },
+  "statement": {
+   "description": "`nums` has n + 1 numbers, each between 1 and n. Exactly one number appears more than once (possibly several times). Find it without changing the list and with constant extra memory.",
+   "constraints": [
+    "1 ≤ n ≤ 100,000",
+    "Do not modify nums",
+    "O(1) extra memory"
+   ],
+   "examples": [
+    {
+     "input": "nums = [1, 3, 4, 2, 2]",
+     "output": "2",
+     "explanation": "2 appears twice."
+    },
+    {
+     "input": "nums = [3, 1, 3, 4, 2]",
+     "output": "3",
+     "explanation": "3 appears twice."
+    },
+    {
+     "input": "nums = [2, 2, 2, 2]",
+     "output": "2",
+     "explanation": "It may appear more than twice."
+    }
+   ],
+   "edgeCaseQuiz": {
+    "question": "Why can index 0 never be part of a loop when you follow i → nums[i]?",
+    "choices": [
+     "nums[0] is always 1",
+     "No value is 0, so nothing points to it",
+     "Index 0 is always the duplicate"
+    ],
+    "answer": 1,
+    "rationale": "Values start at 1. Index 0 is therefore a safe starting point outside the loop."
+   }
+  },
+  "visualizer": {
+   "title": "Following values as jumps",
+   "frames": [
+    {
+     "caption": "Draw an arrow from each index to the index its value names. Indexes 3 and 4 both contain 2, so two arrows arrive at 2.",
+     "panels": [
+      {
+       "type": "array",
+       "title": "nums",
+       "values": [
+        "1",
+        "3",
+        "4",
+        "2",
+        "2"
+       ]
+      },
+      {
+       "type": "graph",
+       "title": "index → nums[index]",
+       "nodes": [
+        {
+         "id": 0,
+         "label": "0",
+         "x": 0.0,
+         "y": 1.0
+        },
+        {
+         "id": 1,
+         "label": "1",
+         "x": 0.2941,
+         "y": 1.0
+        },
+        {
+         "id": 2,
+         "label": "2",
+         "x": 0.6471,
+         "y": 1.0
+        },
+        {
+         "id": 3,
+         "label": "3",
+         "x": 0.4706,
+         "y": 0.0
+        },
+        {
+         "id": 4,
+         "label": "4",
+         "x": 1.0,
+         "y": 1.0
+        }
+       ],
+       "edges": [
+        {
+         "from": 0,
+         "to": 1
+        },
+        {
+         "from": 1,
+         "to": 3
+        },
+        {
+         "from": 2,
+         "to": 4
+        },
+        {
+         "from": 3,
+         "to": 2
+        },
+        {
+         "from": 4,
+         "to": 2
+        }
+       ],
+       "directed": true,
+       "active": [
+        2
+       ]
+      }
+     ]
+    },
+    {
+     "caption": "slow jumps once to 1, fast jumps twice to 3.",
+     "panels": [
+      {
+       "type": "array",
+       "title": "nums",
+       "values": [
+        "1",
+        "3",
+        "4",
+        "2",
+        "2"
+       ],
+       "active": [
+        1,
+        3
+       ],
+       "pointers": [
+        {
+         "name": "slow",
+         "index": 1
+        },
+        {
+         "name": "fast",
+         "index": 3
+        }
+       ]
+      },
+      {
+       "type": "graph",
+       "title": "index → nums[index]",
+       "nodes": [
+        {
+         "id": 0,
+         "label": "0",
+         "x": 0.0,
+         "y": 1.0
+        },
+        {
+         "id": 1,
+         "label": "1",
+         "x": 0.2941,
+         "y": 1.0,
+         "badge": "slow"
+        },
+        {
+         "id": 2,
+         "label": "2",
+         "x": 0.6471,
+         "y": 1.0
+        },
+        {
+         "id": 3,
+         "label": "3",
+         "x": 0.4706,
+         "y": 0.0,
+         "badge": "fast"
+        },
+        {
+         "id": 4,
+         "label": "4",
+         "x": 1.0,
+         "y": 1.0
+        }
+       ],
+       "edges": [
+        {
+         "from": 0,
+         "to": 1
+        },
+        {
+         "from": 1,
+         "to": 3
+        },
+        {
+         "from": 2,
+         "to": 4
+        },
+        {
+         "from": 3,
+         "to": 2
+        },
+        {
+         "from": 4,
+         "to": 2
+        }
+       ],
+       "directed": true,
+       "active": [
+        1,
+        3
+       ]
+      }
+     ]
+    },
+    {
+     "caption": "slow jumps once to 3, fast jumps twice to 4.",
+     "panels": [
+      {
+       "type": "array",
+       "title": "nums",
+       "values": [
+        "1",
+        "3",
+        "4",
+        "2",
+        "2"
+       ],
+       "active": [
+        3,
+        4
+       ],
+       "pointers": [
+        {
+         "name": "slow",
+         "index": 3
+        },
+        {
+         "name": "fast",
+         "index": 4
+        }
+       ]
+      },
+      {
+       "type": "graph",
+       "title": "index → nums[index]",
+       "nodes": [
+        {
+         "id": 0,
+         "label": "0",
+         "x": 0.0,
+         "y": 1.0
+        },
+        {
+         "id": 1,
+         "label": "1",
+         "x": 0.2941,
+         "y": 1.0
+        },
+        {
+         "id": 2,
+         "label": "2",
+         "x": 0.6471,
+         "y": 1.0
+        },
+        {
+         "id": 3,
+         "label": "3",
+         "x": 0.4706,
+         "y": 0.0,
+         "badge": "slow"
+        },
+        {
+         "id": 4,
+         "label": "4",
+         "x": 1.0,
+         "y": 1.0,
+         "badge": "fast"
+        }
+       ],
+       "edges": [
+        {
+         "from": 0,
+         "to": 1
+        },
+        {
+         "from": 1,
+         "to": 3
+        },
+        {
+         "from": 2,
+         "to": 4
+        },
+        {
+         "from": 3,
+         "to": 2
+        },
+        {
+         "from": 4,
+         "to": 2
+        }
+       ],
+       "directed": true,
+       "active": [
+        3,
+        4
+       ]
+      }
+     ]
+    },
+    {
+     "caption": "slow jumps once to 2, fast jumps twice to 4.",
+     "panels": [
+      {
+       "type": "array",
+       "title": "nums",
+       "values": [
+        "1",
+        "3",
+        "4",
+        "2",
+        "2"
+       ],
+       "active": [
+        2,
+        4
+       ],
+       "pointers": [
+        {
+         "name": "slow",
+         "index": 2
+        },
+        {
+         "name": "fast",
+         "index": 4
+        }
+       ]
+      },
+      {
+       "type": "graph",
+       "title": "index → nums[index]",
+       "nodes": [
+        {
+         "id": 0,
+         "label": "0",
+         "x": 0.0,
+         "y": 1.0
+        },
+        {
+         "id": 1,
+         "label": "1",
+         "x": 0.2941,
+         "y": 1.0
+        },
+        {
+         "id": 2,
+         "label": "2",
+         "x": 0.6471,
+         "y": 1.0,
+         "badge": "slow"
+        },
+        {
+         "id": 3,
+         "label": "3",
+         "x": 0.4706,
+         "y": 0.0
+        },
+        {
+         "id": 4,
+         "label": "4",
+         "x": 1.0,
+         "y": 1.0,
+         "badge": "fast"
+        }
+       ],
+       "edges": [
+        {
+         "from": 0,
+         "to": 1
+        },
+        {
+         "from": 1,
+         "to": 3
+        },
+        {
+         "from": 2,
+         "to": 4
+        },
+        {
+         "from": 3,
+         "to": 2
+        },
+        {
+         "from": 4,
+         "to": 2
+        }
+       ],
+       "directed": true,
+       "active": [
+        2,
+        4
+       ]
+      }
+     ]
+    },
+    {
+     "caption": "slow jumps once to 4, fast jumps twice to 4. They meet, so there is a cycle.",
+     "panels": [
+      {
+       "type": "array",
+       "title": "nums",
+       "values": [
+        "1",
+        "3",
+        "4",
+        "2",
+        "2"
+       ],
+       "active": [
+        4
+       ],
+       "pointers": [
+        {
+         "name": "slow",
+         "index": 4
+        },
+        {
+         "name": "fast",
+         "index": 4
+        }
+       ]
+      },
+      {
+       "type": "graph",
+       "title": "index → nums[index]",
+       "nodes": [
+        {
+         "id": 0,
+         "label": "0",
+         "x": 0.0,
+         "y": 1.0
+        },
+        {
+         "id": 1,
+         "label": "1",
+         "x": 0.2941,
+         "y": 1.0
+        },
+        {
+         "id": 2,
+         "label": "2",
+         "x": 0.6471,
+         "y": 1.0
+        },
+        {
+         "id": 3,
+         "label": "3",
+         "x": 0.4706,
+         "y": 0.0
+        },
+        {
+         "id": 4,
+         "label": "4",
+         "x": 1.0,
+         "y": 1.0,
+         "badge": "slow = fast"
+        }
+       ],
+       "edges": [
+        {
+         "from": 0,
+         "to": 1
+        },
+        {
+         "from": 1,
+         "to": 3
+        },
+        {
+         "from": 2,
+         "to": 4
+        },
+        {
+         "from": 3,
+         "to": 2
+        },
+        {
+         "from": 4,
+         "to": 2
+        }
+       ],
+       "directed": true,
+       "active": [
+        4
+       ]
+      }
+     ]
+    },
+    {
+     "caption": "Start a second walker at index 0. From now on both move one jump at a time.",
+     "panels": [
+      {
+       "type": "array",
+       "title": "nums",
+       "values": [
+        "1",
+        "3",
+        "4",
+        "2",
+        "2"
+       ],
+       "pointers": [
+        {
+         "name": "slow",
+         "index": 4
+        },
+        {
+         "name": "finder",
+         "index": 0
+        }
+       ]
+      },
+      {
+       "type": "graph",
+       "title": "index → nums[index]",
+       "nodes": [
+        {
+         "id": 0,
+         "label": "0",
+         "x": 0.0,
+         "y": 1.0,
+         "badge": "finder"
+        },
+        {
+         "id": 1,
+         "label": "1",
+         "x": 0.2941,
+         "y": 1.0
+        },
+        {
+         "id": 2,
+         "label": "2",
+         "x": 0.6471,
+         "y": 1.0
+        },
+        {
+         "id": 3,
+         "label": "3",
+         "x": 0.4706,
+         "y": 0.0
+        },
+        {
+         "id": 4,
+         "label": "4",
+         "x": 1.0,
+         "y": 1.0,
+         "badge": "slow"
+        }
+       ],
+       "edges": [
+        {
+         "from": 0,
+         "to": 1
+        },
+        {
+         "from": 1,
+         "to": 3
+        },
+        {
+         "from": 2,
+         "to": 4
+        },
+        {
+         "from": 3,
+         "to": 2
+        },
+        {
+         "from": 4,
+         "to": 2
+        }
+       ],
+       "directed": true,
+       "active": [
+        0,
+        4
+       ]
+      }
+     ]
+    },
+    {
+     "caption": "finder is at 1, slow is at 2.",
+     "panels": [
+      {
+       "type": "array",
+       "title": "nums",
+       "values": [
+        "1",
+        "3",
+        "4",
+        "2",
+        "2"
+       ],
+       "active": [
+        1,
+        2
+       ],
+       "pointers": [
+        {
+         "name": "slow",
+         "index": 2
+        },
+        {
+         "name": "finder",
+         "index": 1
+        }
+       ]
+      },
+      {
+       "type": "graph",
+       "title": "index → nums[index]",
+       "nodes": [
+        {
+         "id": 0,
+         "label": "0",
+         "x": 0.0,
+         "y": 1.0
+        },
+        {
+         "id": 1,
+         "label": "1",
+         "x": 0.2941,
+         "y": 1.0,
+         "badge": "finder"
+        },
+        {
+         "id": 2,
+         "label": "2",
+         "x": 0.6471,
+         "y": 1.0,
+         "badge": "slow"
+        },
+        {
+         "id": 3,
+         "label": "3",
+         "x": 0.4706,
+         "y": 0.0
+        },
+        {
+         "id": 4,
+         "label": "4",
+         "x": 1.0,
+         "y": 1.0
+        }
+       ],
+       "edges": [
+        {
+         "from": 0,
+         "to": 1
+        },
+        {
+         "from": 1,
+         "to": 3
+        },
+        {
+         "from": 2,
+         "to": 4
+        },
+        {
+         "from": 3,
+         "to": 2
+        },
+        {
+         "from": 4,
+         "to": 2
+        }
+       ],
+       "directed": true,
+       "active": [
+        1,
+        2
+       ]
+      }
+     ]
+    },
+    {
+     "caption": "finder is at 3, slow is at 4.",
+     "panels": [
+      {
+       "type": "array",
+       "title": "nums",
+       "values": [
+        "1",
+        "3",
+        "4",
+        "2",
+        "2"
+       ],
+       "active": [
+        3,
+        4
+       ],
+       "pointers": [
+        {
+         "name": "slow",
+         "index": 4
+        },
+        {
+         "name": "finder",
+         "index": 3
+        }
+       ]
+      },
+      {
+       "type": "graph",
+       "title": "index → nums[index]",
+       "nodes": [
+        {
+         "id": 0,
+         "label": "0",
+         "x": 0.0,
+         "y": 1.0
+        },
+        {
+         "id": 1,
+         "label": "1",
+         "x": 0.2941,
+         "y": 1.0
+        },
+        {
+         "id": 2,
+         "label": "2",
+         "x": 0.6471,
+         "y": 1.0
+        },
+        {
+         "id": 3,
+         "label": "3",
+         "x": 0.4706,
+         "y": 0.0,
+         "badge": "finder"
+        },
+        {
+         "id": 4,
+         "label": "4",
+         "x": 1.0,
+         "y": 1.0,
+         "badge": "slow"
+        }
+       ],
+       "edges": [
+        {
+         "from": 0,
+         "to": 1
+        },
+        {
+         "from": 1,
+         "to": 3
+        },
+        {
+         "from": 2,
+         "to": 4
+        },
+        {
+         "from": 3,
+         "to": 2
+        },
+        {
+         "from": 4,
+         "to": 2
+        }
+       ],
+       "directed": true,
+       "active": [
+        3,
+        4
+       ]
+      }
+     ]
+    },
+    {
+     "caption": "finder is at 2, slow is at 2. They meet at the entrance of the cycle, and that is the duplicate.",
+     "panels": [
+      {
+       "type": "array",
+       "title": "nums",
+       "values": [
+        "1",
+        "3",
+        "4",
+        "2",
+        "2"
+       ],
+       "active": [
+        2
+       ],
+       "pointers": [
+        {
+         "name": "slow",
+         "index": 2
+        },
+        {
+         "name": "finder",
+         "index": 2
+        }
+       ]
+      },
+      {
+       "type": "graph",
+       "title": "index → nums[index]",
+       "nodes": [
+        {
+         "id": 0,
+         "label": "0",
+         "x": 0.0,
+         "y": 1.0
+        },
+        {
+         "id": 1,
+         "label": "1",
+         "x": 0.2941,
+         "y": 1.0
+        },
+        {
+         "id": 2,
+         "label": "2",
+         "x": 0.6471,
+         "y": 1.0,
+         "badge": "slow = finder"
+        },
+        {
+         "id": 3,
+         "label": "3",
+         "x": 0.4706,
+         "y": 0.0
+        },
+        {
+         "id": 4,
+         "label": "4",
+         "x": 1.0,
+         "y": 1.0
+        }
+       ],
+       "edges": [
+        {
+         "from": 0,
+         "to": 1
+        },
+        {
+         "from": 1,
+         "to": 3
+        },
+        {
+         "from": 2,
+         "to": 4
+        },
+        {
+         "from": 3,
+         "to": 2
+        },
+        {
+         "from": 4,
+         "to": 2
+        }
+       ],
+       "directed": true,
+       "active": [
+        2
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  "starterCode": {
+   "independent": "class Solution:\n    def findDuplicate(self, nums: list[int]) -> int:\n        pass\n",
+   "guided": "class Solution:\n    def findDuplicate(self, nums: list[int]) -> int:\n        slow = fast = 0\n        while True:  # Python's replacement for do-while\n            slow = ____  # one jump\n            fast = ____  # two jumps\n            if slow == fast:\n                ____  # they met inside the cycle\n        finder = ____  # a second walker from the start\n        while finder != slow:\n            finder = nums[finder]\n            slow = ____  # both now move at the same speed\n        return slow  # they meet at the entrance of the cycle\n",
+   "blanks": [
+    {
+     "answer": "nums[slow]",
+     "nudge": "one jump"
+    },
+    {
+     "answer": "nums[nums[fast]]",
+     "nudge": "two jumps"
+    },
+    {
+     "answer": "break",
+     "nudge": "they met inside the cycle"
+    },
+    {
+     "answer": "0",
+     "nudge": "a second walker from the start"
+    },
+    {
+     "answer": "nums[slow]",
+     "nudge": "both now move at the same speed"
+    }
+   ]
+  },
+  "hints": [
+   "Sorting changes the list and a set needs memory. But read each value as “go to this index”, and the list becomes a path. What does a repeated value mean for that path?",
+   "Two positions with the same value lead to the same index, so the path contains a cycle and the duplicate is its entrance. First let slow and fast meet, then find the entrance.",
+   "```\nslow = fast = 0\nrepeat: slow = nums[slow]; fast = nums[nums[fast]]\n    until they are equal\nslow2 = 0\nwhile slow and slow2 differ: move both one step\nreturn slow\n```\nPython has no do-while. Use `while True:` with `break`.",
+   "Read the comments from top to bottom. Then close this hint and write it again from memory.\n\n```python\nclass Solution:\n    def findDuplicate(self, nums: list[int]) -> int:\n        slow = fast = 0\n        while True:  # Python's replacement for do-while\n            slow = nums[slow]\n            fast = nums[nums[fast]]\n            if slow == fast:\n                break\n        finder = 0\n        while finder != slow:\n            finder = nums[finder]\n            slow = nums[slow]\n        return slow  # they meet at the entrance of the cycle\n```"
+  ],
+  "solutions": {
+   "bruteForce": "class Solution:\n    def findDuplicate(self, nums: list[int]) -> int:\n        for i in range(len(nums)):\n            for j in range(i + 1, len(nums)):\n                if nums[i] == nums[j]:\n                    return nums[i]\n",
+   "bruteForceNote": "Meets the memory rule but needs O(n²) comparisons.",
+   "optimal": "class Solution:\n    def findDuplicate(self, nums: list[int]) -> int:\n        slow = fast = 0\n        while True:  # Python's replacement for do-while\n            slow = nums[slow]\n            fast = nums[nums[fast]]\n            if slow == fast:\n                break\n        finder = 0\n        while finder != slow:\n            finder = nums[finder]\n            slow = nums[slow]\n        return slow  # they meet at the entrance of the cycle\n",
+   "comparison": "Why the entrance? When they meet, fast has walked exactly one or more full cycles further than slow. So the distance from the start to the entrance equals the distance from the meeting point to the entrance, apart from full rounds."
+  },
+  "complexity": {
+   "time": "O(n)",
+   "space": "O(1)",
+   "rationale": "Both phases take at most a small multiple of n jumps.",
+   "distractors": [
+    {
+     "time": "O(n log n)",
+     "space": "O(1)"
+    },
+    {
+     "time": "O(n)",
+     "space": "O(n)"
+    },
+    {
+     "time": "O(n²)",
+     "space": "O(1)"
+    }
+   ]
+  },
+  "takeaway": "Values that are valid indexes form a linked list; a duplicate is the entrance of its cycle.",
+  "tests": {
+   "spec": {
+    "kind": "function",
+    "method": "findDuplicate",
+    "paramNames": [
+     "nums"
+    ]
+   },
+   "visible": [
+    {
+     "name": "Example 1",
+     "args": [
+      [
+       1,
+       3,
+       4,
+       2,
+       2
+      ]
+     ],
+     "expected": 2
+    },
+    {
+     "name": "Example 2",
+     "args": [
+      [
+       3,
+       1,
+       3,
+       4,
+       2
+      ]
+     ],
+     "expected": 3
+    },
+    {
+     "name": "Example 3",
+     "args": [
+      [
+       2,
+       2,
+       2,
+       2
+      ]
+     ],
+     "expected": 2
+    }
+   ],
+   "hidden": [
+    {
+     "name": "smallest case",
+     "hidden": true,
+     "args": [
+      [
+       1,
+       1
+      ]
+     ],
+     "expected": 1
+    },
+    {
+     "name": "duplicate at the ends",
+     "hidden": true,
+     "args": [
+      [
+       4,
+       1,
+       2,
+       3,
+       4
+      ]
+     ],
+     "expected": 4
+    },
+    {
+     "name": "three copies",
+     "hidden": true,
+     "args": [
+      [
+       1,
+       4,
+       4,
+       2,
+       4
+      ]
+     ],
+     "expected": 4
+    },
+    {
+     "name": "neighbours",
+     "hidden": true,
+     "args": [
+      [
+       1,
+       2,
+       3,
+       3
+      ]
+     ],
+     "expected": 3
+    },
+    {
+     "name": "n itself repeats",
+     "hidden": true,
+     "args": [
+      [
+       5,
+       1,
+       2,
+       3,
+       4,
+       5
+      ]
+     ],
+     "expected": 5
+    },
+    {
+     "name": "large input",
+     "hidden": true,
+     "argsExpr": "[list(range(1, 30001)) + [29999]]",
+     "expected": 29999
+    }
+   ]
+  }
+ },
+ {
+  "day": 43,
+  "id": 146,
+  "slug": "lru-cache",
+  "title": "LRU Cache",
+  "difficulty": "Medium",
+  "category": "Linked List",
+  "leetcodeURL": "https://leetcode.com/problems/lru-cache/",
+  "premium": false,
+  "prerequisites": [
+   "155",
+   "138"
+  ],
+  "estimatedMinutes": 50,
+  "pythonConcepts": {
+   "badge": "OrderedDict",
+   "toolOfTheDay": "`OrderedDict` is a dict that can also change the order of its keys: `move_to_end(key)` makes a key the newest, `popitem(last=False)` removes the oldest. Both are O(1). Internally it is a dict combined with a doubly linked list, which is exactly what this problem is about.",
+   "warmupCode": "from collections import OrderedDict\nd = OrderedDict(a=1, b=2, c=3)\nd.move_to_end(\"a\")\nprint(list(d))\nprint(d.popitem(last=False))\n",
+   "expectedWarmupOutput": "['b', 'c', 'a']\n('b', 2)\n",
+   "cStyleComparison": "Swift dictionaries have no order at all. Python's plain dict keeps insertion order, and OrderedDict adds reordering."
+  },
+  "statement": {
+   "description": "Build a class `LRUCache` that holds at most `capacity` entries. `get(key)` returns the value or -1. `put(key, value)` stores or replaces a value; if there are then too many entries, the one that has not been used for the longest time is removed. Both count as use, and both must be O(1).",
+   "constraints": [
+    "1 ≤ capacity ≤ 3,000",
+    "Up to 200,000 calls"
+   ],
+   "examples": [
+    {
+     "input": "LRUCache(2)\nput(1, 10)\nput(2, 20)\nget(1)\nput(3, 30)\nget(2)\nget(1)",
+     "output": "[None, None, None, 10, None, -1, 10]",
+     "explanation": "Key 2 is evicted because 1 was read more recently."
+    },
+    {
+     "input": "LRUCache(1)\nput(1, 1)\nput(2, 2)\nget(1)\nget(2)",
+     "output": "[None, None, None, -1, 2]",
+     "explanation": "With capacity 1 every new key evicts the old one."
+    }
+   ],
+   "edgeCaseQuiz": {
+    "question": "Capacity 2: put 1, put 2, get 1, put 3. Which key is removed?",
+    "choices": [
+     "1, because it was added first",
+     "None",
+     "2, because 1 was used more recently"
+    ],
+    "answer": 2,
+    "rationale": "get refreshes a key. This is the difference between least recently *used* and first in, first out."
+   }
+  },
+  "visualizer": {
+   "title": "Oldest on the left, newest on the right",
+   "frames": [
+    {
+     "caption": "Two entries are stored. The dict finds a node instantly, the list knows the order of use.",
+     "panels": [
+      {
+       "type": "linkedList",
+       "title": "order of use (oldest → newest)",
+       "nodes": [
+        {
+         "id": 0,
+         "label": "1:10"
+        },
+        {
+         "id": 1,
+         "label": "2:20"
+        }
+       ],
+       "edges": [
+        {
+         "from": 0,
+         "to": 1
+        }
+       ]
+      },
+      {
+       "type": "map",
+       "title": "nodes",
+       "entries": [
+        {
+         "key": "1",
+         "value": "entry 1"
+        },
+        {
+         "key": "2",
+         "value": "entry 2"
+        }
+       ]
+      },
+      {
+       "type": "vars",
+       "title": "Variables",
+       "entries": [
+        {
+         "key": "capacity",
+         "value": "2"
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "caption": "get(1): the dict leads straight to entry 1.",
+     "panels": [
+      {
+       "type": "linkedList",
+       "title": "order of use (oldest → newest)",
+       "nodes": [
+        {
+         "id": 0,
+         "label": "1:10"
+        },
+        {
+         "id": 1,
+         "label": "2:20"
+        }
+       ],
+       "edges": [
+        {
+         "from": 0,
+         "to": 1
+        }
+       ],
+       "active": [
+        0
+       ]
+      },
+      {
+       "type": "map",
+       "title": "nodes",
+       "entries": [
+        {
+         "key": "1",
+         "value": "entry 1"
+        },
+        {
+         "key": "2",
+         "value": "entry 2"
+        }
+       ],
+       "activeKey": "1"
+      },
+      {
+       "type": "vars",
+       "title": "Variables",
+       "entries": [
+        {
+         "key": "capacity",
+         "value": "2"
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "caption": "It was just used, so unlink it and insert it at the newest end. Only a few references change.",
+     "panels": [
+      {
+       "type": "linkedList",
+       "title": "order of use (oldest → newest)",
+       "nodes": [
+        {
+         "id": 0,
+         "label": "2:20"
+        },
+        {
+         "id": 1,
+         "label": "1:10"
+        }
+       ],
+       "edges": [
+        {
+         "from": 0,
+         "to": 1
+        }
+       ],
+       "active": [
+        1
+       ]
+      },
+      {
+       "type": "map",
+       "title": "nodes",
+       "entries": [
+        {
+         "key": "1",
+         "value": "entry 1"
+        },
+        {
+         "key": "2",
+         "value": "entry 2"
+        }
+       ],
+       "activeKey": "1"
+      },
+      {
+       "type": "vars",
+       "title": "Variables",
+       "entries": [
+        {
+         "key": "capacity",
+         "value": "2"
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "caption": "put(3, 30): add it as the newest entry. Now there are three entries, one too many.",
+     "panels": [
+      {
+       "type": "linkedList",
+       "title": "order of use (oldest → newest)",
+       "nodes": [
+        {
+         "id": 0,
+         "label": "2:20"
+        },
+        {
+         "id": 1,
+         "label": "1:10"
+        },
+        {
+         "id": 2,
+         "label": "3:30"
+        }
+       ],
+       "edges": [
+        {
+         "from": 0,
+         "to": 1
+        },
+        {
+         "from": 1,
+         "to": 2
+        }
+       ],
+       "active": [
+        2
+       ]
+      },
+      {
+       "type": "map",
+       "title": "nodes",
+       "entries": [
+        {
+         "key": "1",
+         "value": "entry 1"
+        },
+        {
+         "key": "2",
+         "value": "entry 2"
+        },
+        {
+         "key": "3",
+         "value": "entry 3"
+        }
+       ],
+       "activeKey": "3"
+      },
+      {
+       "type": "vars",
+       "title": "Variables",
+       "entries": [
+        {
+         "key": "capacity",
+         "value": "2"
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "caption": "The node at the oldest end is 2. It stores its own key, so we know which dict entry to delete.",
+     "panels": [
+      {
+       "type": "linkedList",
+       "title": "order of use (oldest → newest)",
+       "nodes": [
+        {
+         "id": 0,
+         "label": "2:20"
+        },
+        {
+         "id": 1,
+         "label": "1:10"
+        },
+        {
+         "id": 2,
+         "label": "3:30"
+        }
+       ],
+       "edges": [
+        {
+         "from": 0,
+         "to": 1
+        },
+        {
+         "from": 1,
+         "to": 2
+        }
+       ],
+       "active": [
+        0
+       ]
+      },
+      {
+       "type": "map",
+       "title": "nodes",
+       "entries": [
+        {
+         "key": "1",
+         "value": "entry 1"
+        },
+        {
+         "key": "2",
+         "value": "entry 2"
+        },
+        {
+         "key": "3",
+         "value": "entry 3"
+        }
+       ],
+       "activeKey": "2"
+      },
+      {
+       "type": "vars",
+       "title": "Variables",
+       "entries": [
+        {
+         "key": "capacity",
+         "value": "2"
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "caption": "Entry 2 is gone from both structures. get(2) would now return -1.",
+     "panels": [
+      {
+       "type": "linkedList",
+       "title": "order of use (oldest → newest)",
+       "nodes": [
+        {
+         "id": 0,
+         "label": "1:10"
+        },
+        {
+         "id": 1,
+         "label": "3:30"
+        }
+       ],
+       "edges": [
+        {
+         "from": 0,
+         "to": 1
+        }
+       ]
+      },
+      {
+       "type": "map",
+       "title": "nodes",
+       "entries": [
+        {
+         "key": "1",
+         "value": "entry 1"
+        },
+        {
+         "key": "3",
+         "value": "entry 3"
+        }
+       ]
+      },
+      {
+       "type": "vars",
+       "title": "Variables",
+       "entries": [
+        {
+         "key": "capacity",
+         "value": "2"
+        }
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  "starterCode": {
+   "independent": "class LRUCache:\n    def __init__(self, capacity: int):\n        pass\n\n    def get(self, key: int) -> int:\n        pass\n\n    def put(self, key: int, value: int) -> None:\n        pass\n",
+   "guided": "class Entry:\n    def __init__(self, key=0, value=0):\n        self.key, self.value = key, value\n        self.prev = self.next = None\n\n\nclass LRUCache:\n    def __init__(self, capacity: int):\n        self.capacity = capacity\n        self.nodes = {}  # key -> its Entry in the list\n        self.oldest, self.newest = Entry(), Entry()  # dummies at both ends\n        self.oldest.next, self.newest.prev = self.newest, self.oldest\n\n    def _unlink(self, node):\n        node.prev.next, node.next.prev = ____  # let the neighbours skip this node\n\n    def _append(self, node):  # insert just before the newest dummy\n        last = self.newest.prev\n        node.prev, node.next = ____  # its two neighbours\n        last.next = self.newest.prev = node\n\n    def get(self, key: int) -> int:\n        if key not in self.nodes:\n            return -1\n        node = self.nodes[key]\n        ____  # take it out of its old place\n        self._append(node)  # used just now, so it is the newest\n        return node.value\n\n    def put(self, key: int, value: int) -> None:\n        if key in self.nodes:\n            self._unlink(self.nodes[key])\n        node = self.nodes[key] = Entry(key, value)\n        ____  # a stored entry is the newest\n        if len(self.nodes) > self.capacity:\n            victim = ____  # the least recently used entry\n            self._unlink(victim)\n            del self.nodes[____]  # why does an entry store its key?\n",
+   "blanks": [
+    {
+     "answer": "node.next, node.prev",
+     "nudge": "let the neighbours skip this node"
+    },
+    {
+     "answer": "last, self.newest",
+     "nudge": "its two neighbours"
+    },
+    {
+     "answer": "self._unlink(node)",
+     "nudge": "take it out of its old place"
+    },
+    {
+     "answer": "self._append(node)",
+     "nudge": "a stored entry is the newest"
+    },
+    {
+     "answer": "self.oldest.next",
+     "nudge": "the least recently used entry"
+    },
+    {
+     "answer": "victim.key",
+     "nudge": "why does an entry store its key?"
+    }
+   ]
+  },
+  "hints": [
+   "You need two things at once: finding a key instantly, and knowing which key was used longest ago. One structure is good at the first, another at the second.",
+   "Combine a dict (key → node) with a doubly linked list ordered by use. A used node moves to the newest end. The node at the oldest end is the one to evict.",
+   "```\nget: if missing return -1; move the node to the newest end; return its value\nput: if the key exists, unlink the old node\n     insert a new node at the newest end\n     if over capacity: unlink the oldest node and delete its key\n```\nTwo dummy nodes at the ends mean that unlinking and inserting never meet None. Helpers: `_unlink(node)` and `_append(node)`.",
+   "Read the comments from top to bottom. Then close this hint and write it again from memory.\n\n```python\nclass Entry:\n    def __init__(self, key=0, value=0):\n        self.key, self.value = key, value\n        self.prev = self.next = None\n\n\nclass LRUCache:\n    def __init__(self, capacity: int):\n        self.capacity = capacity\n        self.nodes = {}  # key -> its Entry in the list\n        self.oldest, self.newest = Entry(), Entry()  # dummies at both ends\n        self.oldest.next, self.newest.prev = self.newest, self.oldest\n\n    def _unlink(self, node):\n        node.prev.next, node.next.prev = node.next, node.prev\n\n    def _append(self, node):  # insert just before the newest dummy\n        last = self.newest.prev\n        node.prev, node.next = last, self.newest\n        last.next = self.newest.prev = node\n\n    def get(self, key: int) -> int:\n        if key not in self.nodes:\n            return -1\n        node = self.nodes[key]\n        self._unlink(node)\n        self._append(node)  # used just now, so it is the newest\n        return node.value\n\n    def put(self, key: int, value: int) -> None:\n        if key in self.nodes:\n            self._unlink(self.nodes[key])\n        node = self.nodes[key] = Entry(key, value)\n        self._append(node)\n        if len(self.nodes) > self.capacity:\n            victim = self.oldest.next\n            self._unlink(victim)\n            del self.nodes[victim.key]  # del removes a dict entry\n```"
+  ],
+  "solutions": {
+   "bruteForce": "class LRUCache:\n    def __init__(self, capacity: int):\n        self.capacity = capacity\n        self.items = []\n\n    def get(self, key: int) -> int:\n        for i, (k, value) in enumerate(self.items):\n            if k == key:\n                self.items.append(self.items.pop(i))\n                return value\n        return -1\n\n    def put(self, key: int, value: int) -> None:\n        self.items = [item for item in self.items if item[0] != key]\n        self.items.append((key, value))\n        if len(self.items) > self.capacity:\n            self.items.pop(0)\n",
+   "bruteForceNote": "A single list in order of use: every call scans it.",
+   "optimal": "class Entry:\n    def __init__(self, key=0, value=0):\n        self.key, self.value = key, value\n        self.prev = self.next = None\n\n\nclass LRUCache:\n    def __init__(self, capacity: int):\n        self.capacity = capacity\n        self.nodes = {}  # key -> its Entry in the list\n        self.oldest, self.newest = Entry(), Entry()  # dummies at both ends\n        self.oldest.next, self.newest.prev = self.newest, self.oldest\n\n    def _unlink(self, node):\n        node.prev.next, node.next.prev = node.next, node.prev\n\n    def _append(self, node):  # insert just before the newest dummy\n        last = self.newest.prev\n        node.prev, node.next = last, self.newest\n        last.next = self.newest.prev = node\n\n    def get(self, key: int) -> int:\n        if key not in self.nodes:\n            return -1\n        node = self.nodes[key]\n        self._unlink(node)\n        self._append(node)  # used just now, so it is the newest\n        return node.value\n\n    def put(self, key: int, value: int) -> None:\n        if key in self.nodes:\n            self._unlink(self.nodes[key])\n        node = self.nodes[key] = Entry(key, value)\n        self._append(node)\n        if len(self.nodes) > self.capacity:\n            victim = self.oldest.next\n            self._unlink(victim)\n            del self.nodes[victim.key]  # del removes a dict entry\n",
+   "comparison": "With `OrderedDict` the whole class is about ten lines, and at work you would use that or `functools.lru_cache`. Interviewers usually want the linked list, because it shows why O(1) is possible."
+  },
+  "complexity": {
+   "time": "O(1) per call",
+   "space": "O(capacity)",
+   "rationale": "Every call does one dict lookup and changes a fixed number of references.",
+   "distractors": [
+    {
+     "time": "O(n) per call",
+     "space": "O(capacity)"
+    },
+    {
+     "time": "O(log n) per call",
+     "space": "O(capacity)"
+    },
+    {
+     "time": "O(1) per call",
+     "space": "O(1)"
+    }
+   ]
+  },
+  "takeaway": "Fast lookup plus order of use: a dict pointing into a doubly linked list.",
+  "tests": {
+   "spec": {
+    "kind": "design",
+    "className": "LRUCache"
+   },
+   "visible": [
+    {
+     "name": "Example 1",
+     "args": [
+      [
+       "LRUCache",
+       "put",
+       "put",
+       "get",
+       "put",
+       "get",
+       "get"
+      ],
+      [
+       [
+        2
+       ],
+       [
+        1,
+        10
+       ],
+       [
+        2,
+        20
+       ],
+       [
+        1
+       ],
+       [
+        3,
+        30
+       ],
+       [
+        2
+       ],
+       [
+        1
+       ]
+      ]
+     ],
+     "expected": [
+      null,
+      null,
+      null,
+      10,
+      null,
+      -1,
+      10
+     ]
+    },
+    {
+     "name": "Example 2",
+     "args": [
+      [
+       "LRUCache",
+       "put",
+       "put",
+       "get",
+       "get"
+      ],
+      [
+       [
+        1
+       ],
+       [
+        1,
+        1
+       ],
+       [
+        2,
+        2
+       ],
+       [
+        1
+       ],
+       [
+        2
+       ]
+      ]
+     ],
+     "expected": [
+      null,
+      null,
+      null,
+      -1,
+      2
+     ]
+    }
+   ],
+   "hidden": [
+    {
+     "name": "replace refreshes",
+     "hidden": true,
+     "args": [
+      [
+       "LRUCache",
+       "put",
+       "put",
+       "put",
+       "put",
+       "get",
+       "get",
+       "get"
+      ],
+      [
+       [
+        2
+       ],
+       [
+        1,
+        1
+       ],
+       [
+        2,
+        2
+       ],
+       [
+        1,
+        9
+       ],
+       [
+        3,
+        3
+       ],
+       [
+        1
+       ],
+       [
+        2
+       ],
+       [
+        3
+       ]
+      ]
+     ],
+     "expected": [
+      null,
+      null,
+      null,
+      null,
+      null,
+      9,
+      -1,
+      3
+     ]
+    },
+    {
+     "name": "missing key",
+     "hidden": true,
+     "args": [
+      [
+       "LRUCache",
+       "get"
+      ],
+      [
+       [
+        3
+       ],
+       [
+        5
+       ]
+      ]
+     ],
+     "expected": [
+      null,
+      -1
+     ]
+    },
+    {
+     "name": "replace at full capacity",
+     "hidden": true,
+     "args": [
+      [
+       "LRUCache",
+       "put",
+       "put",
+       "put",
+       "get",
+       "get"
+      ],
+      [
+       [
+        2
+       ],
+       [
+        1,
+        1
+       ],
+       [
+        2,
+        2
+       ],
+       [
+        2,
+        7
+       ],
+       [
+        1
+       ],
+       [
+        2
+       ]
+      ]
+     ],
+     "expected": [
+      null,
+      null,
+      null,
+      null,
+      1,
+      7
+     ]
+    },
+    {
+     "name": "failed get does not count",
+     "hidden": true,
+     "args": [
+      [
+       "LRUCache",
+       "put",
+       "put",
+       "get",
+       "put",
+       "get"
+      ],
+      [
+       [
+        2
+       ],
+       [
+        1,
+        1
+       ],
+       [
+        2,
+        2
+       ],
+       [
+        9
+       ],
+       [
+        3,
+        3
+       ],
+       [
+        1
+       ]
+      ]
+     ],
+     "expected": [
+      null,
+      null,
+      null,
+      -1,
+      null,
+      -1
+     ]
+    },
+    {
+     "name": "zero as value",
+     "hidden": true,
+     "args": [
+      [
+       "LRUCache",
+       "put",
+       "get"
+      ],
+      [
+       [
+        1
+       ],
+       [
+        0,
+        0
+       ],
+       [
+        0
+       ]
+      ]
+     ],
+     "expected": [
+      null,
+      null,
+      0
+     ]
+    },
+    {
+     "name": "many calls",
+     "hidden": true,
+     "argsExpr": "[['LRUCache'] + ['put'] * 10000 + ['get'] * 10000, [[3000]] + [[i, i] for i in range(10000)] + [[i] for i in range(10000)]]",
+     "expectedHash": "971952a1e76c7fa35c75a53eaeb94c9422c392675babd6c75e2804c253c1c33d",
+     "expectedPreview": "[None, None, None, None, None, None, None, None, None, None, None, None, None, None, None, None, None, None, None, None, None, None, None, None, None, None, None, None, None, None, None, None, None, None, None, None, None, None, None, None, None, None, None, None, None, None, None, None, None, None, … (106006 characters)"
+    }
+   ]
+  }
+ },
+ {
+  "day": 44,
+  "id": 23,
+  "slug": "merge-k-sorted-lists",
+  "title": "Merge k Sorted Lists",
+  "difficulty": "Hard",
+  "category": "Linked List",
+  "leetcodeURL": "https://leetcode.com/problems/merge-k-sorted-lists/",
+  "premium": false,
+  "prerequisites": [
+   "21"
+  ],
+  "estimatedMinutes": 45,
+  "pythonConcepts": {
+   "badge": "while len(x) > 1",
+   "toolOfTheDay": "A useful pattern for tournaments: combine items in pairs until one is left. `range(0, len(items), 2)` gives every second index. Remember that a loop variable does not change the list. Build a new list for the next round.",
+   "warmupCode": "items = [3, 9, 4, 1, 5]\nwhile len(items) > 1:\n    items = [max(items[i:i + 2]) for i in range(0, len(items), 2)]\n    print(items)\n",
+   "expectedWarmupOutput": "[9, 4, 5]\n[9, 5]\n[9]\n",
+   "cStyleComparison": "`stride(from: 0, to: n, by: 2)` in Swift. The slice `items[i:i + 2]` is allowed to be shorter at the end."
+  },
+  "statement": {
+   "description": "`lists` is a Python list of linked lists, each sorted in increasing order. Combine all of them into one sorted linked list and return its head.",
+   "constraints": [
+    "0 ≤ number of lists k ≤ 10,000",
+    "At most 10,000 nodes in total",
+    "Lists may be empty"
+   ],
+   "examples": [
+    {
+     "input": "lists = [[1, 5], [2, 4], [3]]",
+     "output": "[1, 2, 3, 4, 5]",
+     "explanation": "Three lists become one."
+    },
+    {
+     "input": "lists = []",
+     "output": "[]",
+     "explanation": "No lists."
+    },
+    {
+     "input": "lists = [[]]",
+     "output": "[]",
+     "explanation": "One list, but it is empty."
+    }
+   ],
+   "edgeCaseQuiz": {
+    "question": "What has to be returned for `lists = []`?",
+    "choices": [
+     "It raises IndexError",
+     "None",
+     "A node with the value 0"
+    ],
+    "answer": 1,
+    "rationale": "With no lists at all, `lists[0]` would fail, so this case needs its own check."
+   }
+  },
+  "visualizer": {
+   "title": "A tournament of merges",
+   "frames": [
+    {
+     "caption": "Four sorted lists. Merging them one after another would touch the first nodes again and again. Pair them up instead.",
+     "panels": [
+      {
+       "type": "linkedList",
+       "title": "list 0",
+       "nodes": [
+        {
+         "id": 0,
+         "label": "1"
+        },
+        {
+         "id": 1,
+         "label": "5"
+        }
+       ],
+       "edges": [
+        {
+         "from": 0,
+         "to": 1
+        }
+       ]
+      },
+      {
+       "type": "linkedList",
+       "title": "list 1",
+       "nodes": [
+        {
+         "id": 0,
+         "label": "2"
+        },
+        {
+         "id": 1,
+         "label": "4"
+        }
+       ],
+       "edges": [
+        {
+         "from": 0,
+         "to": 1
+        }
+       ]
+      },
+      {
+       "type": "linkedList",
+       "title": "list 2",
+       "nodes": [
+        {
+         "id": 0,
+         "label": "3"
+        }
+       ]
+      },
+      {
+       "type": "linkedList",
+       "title": "list 3",
+       "nodes": [
+        {
+         "id": 0,
+         "label": "0"
+        },
+        {
+         "id": 1,
+         "label": "6"
+        }
+       ],
+       "edges": [
+        {
+         "from": 0,
+         "to": 1
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "caption": "Round 1, first pair: merge list 0 and list 1.",
+     "panels": [
+      {
+       "type": "linkedList",
+       "title": "list 0",
+       "nodes": [
+        {
+         "id": 0,
+         "label": "1"
+        },
+        {
+         "id": 1,
+         "label": "5"
+        }
+       ],
+       "edges": [
+        {
+         "from": 0,
+         "to": 1
+        }
+       ],
+       "active": [
+        0,
+        1
+       ]
+      },
+      {
+       "type": "linkedList",
+       "title": "list 1",
+       "nodes": [
+        {
+         "id": 0,
+         "label": "2"
+        },
+        {
+         "id": 1,
+         "label": "4"
+        }
+       ],
+       "edges": [
+        {
+         "from": 0,
+         "to": 1
+        }
+       ],
+       "active": [
+        0,
+        1
+       ]
+      },
+      {
+       "type": "linkedList",
+       "title": "merged A",
+       "nodes": [
+        {
+         "id": 0,
+         "label": "1"
+        },
+        {
+         "id": 1,
+         "label": "2"
+        },
+        {
+         "id": 2,
+         "label": "4"
+        },
+        {
+         "id": 3,
+         "label": "5"
+        }
+       ],
+       "edges": [
+        {
+         "from": 0,
+         "to": 1
+        },
+        {
+         "from": 1,
+         "to": 2
+        },
+        {
+         "from": 2,
+         "to": 3
+        }
+       ],
+       "done": [
+        0,
+        1,
+        2,
+        3
+       ]
+      }
+     ]
+    },
+    {
+     "caption": "Round 1, second pair: merge list 2 and list 3.",
+     "panels": [
+      {
+       "type": "linkedList",
+       "title": "list 2",
+       "nodes": [
+        {
+         "id": 0,
+         "label": "3"
+        }
+       ],
+       "active": [
+        0
+       ]
+      },
+      {
+       "type": "linkedList",
+       "title": "list 3",
+       "nodes": [
+        {
+         "id": 0,
+         "label": "0"
+        },
+        {
+         "id": 1,
+         "label": "6"
+        }
+       ],
+       "edges": [
+        {
+         "from": 0,
+         "to": 1
+        }
+       ],
+       "active": [
+        0,
+        1
+       ]
+      },
+      {
+       "type": "linkedList",
+       "title": "merged B",
+       "nodes": [
+        {
+         "id": 0,
+         "label": "0"
+        },
+        {
+         "id": 1,
+         "label": "3"
+        },
+        {
+         "id": 2,
+         "label": "6"
+        }
+       ],
+       "edges": [
+        {
+         "from": 0,
+         "to": 1
+        },
+        {
+         "from": 1,
+         "to": 2
+        }
+       ],
+       "done": [
+        0,
+        1,
+        2
+       ]
+      }
+     ]
+    },
+    {
+     "caption": "Round 2: only two lists are left, so merge them.",
+     "panels": [
+      {
+       "type": "linkedList",
+       "title": "merged A",
+       "nodes": [
+        {
+         "id": 0,
+         "label": "1"
+        },
+        {
+         "id": 1,
+         "label": "2"
+        },
+        {
+         "id": 2,
+         "label": "4"
+        },
+        {
+         "id": 3,
+         "label": "5"
+        }
+       ],
+       "edges": [
+        {
+         "from": 0,
+         "to": 1
+        },
+        {
+         "from": 1,
+         "to": 2
+        },
+        {
+         "from": 2,
+         "to": 3
+        }
+       ],
+       "active": [
+        0,
+        1,
+        2,
+        3
+       ]
+      },
+      {
+       "type": "linkedList",
+       "title": "merged B",
+       "nodes": [
+        {
+         "id": 0,
+         "label": "0"
+        },
+        {
+         "id": 1,
+         "label": "3"
+        },
+        {
+         "id": 2,
+         "label": "6"
+        }
+       ],
+       "edges": [
+        {
+         "from": 0,
+         "to": 1
+        },
+        {
+         "from": 1,
+         "to": 2
+        }
+       ],
+       "active": [
+        0,
+        1,
+        2
+       ]
+      }
+     ]
+    },
+    {
+     "caption": "Done after 2 rounds. 4 lists need log₂ 4 = 2 rounds, and each node was moved twice.",
+     "panels": [
+      {
+       "type": "linkedList",
+       "title": "result",
+       "nodes": [
+        {
+         "id": 0,
+         "label": "0"
+        },
+        {
+         "id": 1,
+         "label": "1"
+        },
+        {
+         "id": 2,
+         "label": "2"
+        },
+        {
+         "id": 3,
+         "label": "3"
+        },
+        {
+         "id": 4,
+         "label": "4"
+        },
+        {
+         "id": 5,
+         "label": "5"
+        },
+        {
+         "id": 6,
+         "label": "6"
+        }
+       ],
+       "edges": [
+        {
+         "from": 0,
+         "to": 1
+        },
+        {
+         "from": 1,
+         "to": 2
+        },
+        {
+         "from": 2,
+         "to": 3
+        },
+        {
+         "from": 3,
+         "to": 4
+        },
+        {
+         "from": 4,
+         "to": 5
+        },
+        {
+         "from": 5,
+         "to": 6
+        }
+       ],
+       "done": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  "starterCode": {
+   "independent": "# Provided for you:\n# class ListNode:\n#     def __init__(self, val=0, next=None):\n#         self.val, self.next = val, next\n\nclass Solution:\n    def mergeKLists(self, lists: list[Optional[ListNode]]) -> Optional[ListNode]:\n        pass\n",
+   "guided": "class Solution:\n    def mergeKLists(self, lists: list[Optional[ListNode]]) -> Optional[ListNode]:\n        if ____:  # are there no lists at all?\n            return None\n        while ____:  # is there still something to merge?\n            merged = []\n            for i in ____:  # every second index\n                second = ____  # the partner, or None for an odd one out\n                merged.append(self._merge(lists[i], second))\n            lists = ____  # the winners play the next round\n        return lists[0]\n\n    def _merge(self, a, b):  # Problem 21\n        dummy = tail = ListNode()\n        while a and b:\n            if a.val <= b.val:\n                tail.next, a = a, a.next\n            else:\n                tail.next, b = b, b.next\n            tail = tail.next\n        tail.next = a or b\n        return dummy.next\n",
+   "blanks": [
+    {
+     "answer": "not lists",
+     "nudge": "are there no lists at all?"
+    },
+    {
+     "answer": "len(lists) > 1",
+     "nudge": "is there still something to merge?"
+    },
+    {
+     "answer": "range(0, len(lists), 2)",
+     "nudge": "every second index"
+    },
+    {
+     "answer": "lists[i + 1] if i + 1 < len(lists) else None",
+     "nudge": "the partner, or None for an odd one out"
+    },
+    {
+     "answer": "merged",
+     "nudge": "the winners play the next round"
+    }
+   ]
+  },
+  "hints": [
+   "You can already merge two sorted lists. In which order should you merge k of them so that no node is touched too often?",
+   "Merge in pairs, like a tournament: k lists become k / 2, then k / 4 … Each node takes part in only log k merges.",
+   "```\nif there are no lists: return None\nwhile more than one list is left:\n    merged = []\n    for every pair: merged.append(merge(first, second or None))\n    lists = merged\nreturn lists[0]\n```\nReuse the merge from Problem 21 as a helper method.",
+   "Read the comments from top to bottom. Then close this hint and write it again from memory.\n\n```python\nclass Solution:\n    def mergeKLists(self, lists: list[Optional[ListNode]]) -> Optional[ListNode]:\n        if not lists:\n            return None\n        while len(lists) > 1:\n            merged = []\n            for i in range(0, len(lists), 2):\n                second = lists[i + 1] if i + 1 < len(lists) else None\n                merged.append(self._merge(lists[i], second))\n            lists = merged\n        return lists[0]\n\n    def _merge(self, a, b):  # Problem 21\n        dummy = tail = ListNode()\n        while a and b:\n            if a.val <= b.val:\n                tail.next, a = a, a.next\n            else:\n                tail.next, b = b, b.next\n            tail = tail.next\n        tail.next = a or b\n        return dummy.next\n```"
+  ],
+  "solutions": {
+   "bruteForce": "class Solution:\n    def mergeKLists(self, lists: list[Optional[ListNode]]) -> Optional[ListNode]:\n        values = []\n        for node in lists:\n            while node:\n                values.append(node.val)\n                node = node.next\n        head = None\n        for value in sorted(values, reverse=True):\n            head = ListNode(value, head)\n        return head\n",
+   "bruteForceNote": "Collects and sorts all values. O(n log n) with O(n) memory, and it does not use the existing order.",
+   "optimal": "class Solution:\n    def mergeKLists(self, lists: list[Optional[ListNode]]) -> Optional[ListNode]:\n        if not lists:\n            return None\n        while len(lists) > 1:\n            merged = []\n            for i in range(0, len(lists), 2):\n                second = lists[i + 1] if i + 1 < len(lists) else None\n                merged.append(self._merge(lists[i], second))\n            lists = merged\n        return lists[0]\n\n    def _merge(self, a, b):  # Problem 21\n        dummy = tail = ListNode()\n        while a and b:\n            if a.val <= b.val:\n                tail.next, a = a, a.next\n            else:\n                tail.next, b = b, b.next\n            tail = tail.next\n        tail.next = a or b\n        return dummy.next\n",
+   "comparison": "A heap of the k front nodes gives the same complexity, and you will learn heaps soon. Then return to this problem: `heapq` needs a tie-breaker because nodes cannot be compared with `<`."
+  },
+  "complexity": {
+   "time": "O(n log k)",
+   "space": "O(k)",
+   "rationale": "There are about log k rounds and every round touches each of the n nodes once. The list of heads needs O(k).",
+   "distractors": [
+    {
+     "time": "O(n · k)",
+     "space": "O(1)"
+    },
+    {
+     "time": "O(n)",
+     "space": "O(k)"
+    },
+    {
+     "time": "O(k log n)",
+     "space": "O(1)"
+    }
+   ]
+  },
+  "takeaway": "Merging many sorted lists: pair them up like a tournament, giving log k rounds.",
+  "tests": {
+   "spec": {
+    "kind": "function",
+    "method": "mergeKLists",
+    "paramNames": [
+     "lists"
+    ],
+    "params": [
+     "lists"
+    ],
+    "returns": "list"
+   },
+   "visible": [
+    {
+     "name": "Example 1",
+     "args": [
+      [
+       [
+        1,
+        5
+       ],
+       [
+        2,
+        4
+       ],
+       [
+        3
+       ]
+      ]
+     ],
+     "expected": [
+      1,
+      2,
+      3,
+      4,
+      5
+     ]
+    },
+    {
+     "name": "Example 2",
+     "args": [
+      []
+     ],
+     "expected": []
+    },
+    {
+     "name": "Example 3",
+     "args": [
+      [
+       []
+      ]
+     ],
+     "expected": []
+    }
+   ],
+   "hidden": [
+    {
+     "name": "single list",
+     "hidden": true,
+     "args": [
+      [
+       [
+        1,
+        2,
+        3
+       ]
+      ]
+     ],
+     "expected": [
+      1,
+      2,
+      3
+     ]
+    },
+    {
+     "name": "some empty",
+     "hidden": true,
+     "args": [
+      [
+       [],
+       [
+        1
+       ],
+       [],
+       [
+        0,
+        2
+       ]
+      ]
+     ],
+     "expected": [
+      0,
+      1,
+      2
+     ]
+    },
+    {
+     "name": "equal values",
+     "hidden": true,
+     "args": [
+      [
+       [
+        1,
+        1
+       ],
+       [
+        1
+       ],
+       [
+        1,
+        1,
+        1
+       ]
+      ]
+     ],
+     "expected": [
+      1,
+      1,
+      1,
+      1,
+      1,
+      1
+     ]
+    },
+    {
+     "name": "negatives",
+     "hidden": true,
+     "args": [
+      [
+       [
+        -5,
+        3
+       ],
+       [
+        -7,
+        -6
+       ],
+       [
+        0
+       ]
+      ]
+     ],
+     "expected": [
+      -7,
+      -6,
+      -5,
+      0,
+      3
+     ]
+    },
+    {
+     "name": "five lists",
+     "hidden": true,
+     "args": [
+      [
+       [
+        5
+       ],
+       [
+        4
+       ],
+       [
+        3
+       ],
+       [
+        2
+       ],
+       [
+        1
+       ]
+      ]
+     ],
+     "expected": [
+      1,
+      2,
+      3,
+      4,
+      5
+     ]
+    },
+    {
+     "name": "large input",
+     "hidden": true,
+     "argsExpr": "[[[i, i + 5000] for i in range(5000)]]",
+     "expectedHash": "7d99a727ec84a6794eb1905bb9aa18ce6bfcef7a3b7cc203a68b281fb7f46e61",
+     "expectedPreview": "[0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 22, 23, 24, 25, 26, 27, 28, 29, 30, 31, 32, 33, 34, 35, 36, 37, 38, 39, 40, 41, 42, 43, 44, 45, 46, 47, 48, 49, 50, 51, 52, 53, 54, 55, 56, 57, 58, 59, 60, 61, 62, 63, 64, 65, 66, 67, 68, 69, 70, 71, 72, 73, 74, 75, 76, 7 … (58890 characters)"
+    }
+   ]
+  }
+ },
+ {
+  "day": 45,
+  "id": 25,
+  "slug": "reverse-nodes-in-k-group",
+  "title": "Reverse Nodes in k-Group",
+  "difficulty": "Hard",
+  "category": "Linked List",
+  "leetcodeURL": "https://leetcode.com/problems/reverse-nodes-in-k-group/",
+  "premium": false,
+  "prerequisites": [
+   "206",
+   "19"
+  ],
+  "estimatedMinutes": 50,
+  "pythonConcepts": {
+   "badge": "return in a loop",
+   "toolOfTheDay": "A `return` inside a loop leaves the whole function at once, no matter how deeply nested it is. That is often clearer than a flag variable. Methods can call other methods of the same object with `self.name(...)`.",
+   "warmupCode": "def third(node):\n    for _ in range(2):\n        node = node.next\n        if node is None:\n            return \"too short\"\n    return node.val\nprint(third(ListNode(1, ListNode(2, ListNode(3)))))\nprint(third(ListNode(1)))\n",
+   "expectedWarmupOutput": "3\ntoo short\n",
+   "cStyleComparison": "Nothing new here for Swift."
+  },
+  "statement": {
+   "description": "Take the list in groups of `k` nodes and reverse each group. If fewer than `k` nodes are left at the end, they keep their order. Return the new head. Only references may change, not values.",
+   "constraints": [
+    "1 ≤ k ≤ number of nodes ≤ 5,000",
+    "O(1) extra memory"
+   ],
+   "examples": [
+    {
+     "input": "head = [1, 2, 3, 4, 5], k = 2",
+     "output": "[2, 1, 4, 3, 5]",
+     "explanation": "5 has no partner and stays."
+    },
+    {
+     "input": "head = [1, 2, 3, 4, 5], k = 3",
+     "output": "[3, 2, 1, 4, 5]",
+     "explanation": "Only one complete group."
+    },
+    {
+     "input": "head = [1, 2], k = 2",
+     "output": "[2, 1]",
+     "explanation": "The whole list is one group."
+    }
+   ],
+   "edgeCaseQuiz": {
+    "question": "The list is 1 → 2 → 3 → 4 → 5 and k = 2. What happens to 5?",
+    "choices": [
+     "It is removed",
+     "It stays at the end",
+     "It moves to the front"
+    ],
+    "answer": 1,
+    "rationale": "A group with fewer than k nodes is left alone."
+   }
+  },
+  "visualizer": {
+   "title": "Reverse a group and reconnect it",
+   "frames": [
+    {
+     "caption": "k = 2. before marks the node in front of the current group.",
+     "panels": [
+      {
+       "type": "linkedList",
+       "title": "list",
+       "nodes": [
+        {
+         "id": 0,
+         "label": "dummy"
+        },
+        {
+         "id": 1,
+         "label": "1"
+        },
+        {
+         "id": 2,
+         "label": "2"
+        },
+        {
+         "id": 3,
+         "label": "3"
+        },
+        {
+         "id": 4,
+         "label": "4"
+        },
+        {
+         "id": 5,
+         "label": "5"
+        }
+       ],
+       "edges": [
+        {
+         "from": 0,
+         "to": 1
+        },
+        {
+         "from": 1,
+         "to": 2
+        },
+        {
+         "from": 2,
+         "to": 3
+        },
+        {
+         "from": 3,
+         "to": 4
+        },
+        {
+         "from": 4,
+         "to": 5
+        }
+       ],
+       "pointers": [
+        {
+         "name": "before",
+         "index": 0
+        }
+       ]
+      },
+      {
+       "type": "vars",
+       "title": "Variables",
+       "entries": [
+        {
+         "key": "k",
+         "value": "2"
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "caption": "Walk k = 2 steps to find the last node of the group. It exists, so this group will be reversed.",
+     "panels": [
+      {
+       "type": "linkedList",
+       "title": "list",
+       "nodes": [
+        {
+         "id": 0,
+         "label": "dummy"
+        },
+        {
+         "id": 1,
+         "label": "1"
+        },
+        {
+         "id": 2,
+         "label": "2"
+        },
+        {
+         "id": 3,
+         "label": "3"
+        },
+        {
+         "id": 4,
+         "label": "4"
+        },
+        {
+         "id": 5,
+         "label": "5"
+        }
+       ],
+       "edges": [
+        {
+         "from": 0,
+         "to": 1
+        },
+        {
+         "from": 1,
+         "to": 2
+        },
+        {
+         "from": 2,
+         "to": 3
+        },
+        {
+         "from": 3,
+         "to": 4
+        },
+        {
+         "from": 4,
+         "to": 5
+        }
+       ],
+       "active": [
+        1,
+        2
+       ],
+       "pointers": [
+        {
+         "name": "before",
+         "index": 0
+        },
+        {
+         "name": "kth",
+         "index": 2
+        },
+        {
+         "name": "after",
+         "index": 3
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "caption": "Reverse the group. 2 points to 1, and 1 points to the node behind the group.",
+     "panels": [
+      {
+       "type": "linkedList",
+       "title": "list",
+       "nodes": [
+        {
+         "id": 0,
+         "label": "dummy"
+        },
+        {
+         "id": 1,
+         "label": "1"
+        },
+        {
+         "id": 2,
+         "label": "2"
+        },
+        {
+         "id": 3,
+         "label": "3"
+        },
+        {
+         "id": 4,
+         "label": "4"
+        },
+        {
+         "id": 5,
+         "label": "5"
+        }
+       ],
+       "edges": [
+        {
+         "from": 0,
+         "to": 1
+        },
+        {
+         "from": 2,
+         "to": 1,
+         "style": "active"
+        },
+        {
+         "from": 1,
+         "to": 3,
+         "style": "active"
+        },
+        {
+         "from": 3,
+         "to": 4
+        },
+        {
+         "from": 4,
+         "to": 5
+        }
+       ],
+       "active": [
+        1,
+        2
+       ],
+       "pointers": [
+        {
+         "name": "before",
+         "index": 0
+        },
+        {
+         "name": "kth",
+         "index": 2
+        },
+        {
+         "name": "after",
+         "index": 3
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "caption": "Connect the front: dummy points to 2. before moves to 1, the end of the finished group.",
+     "panels": [
+      {
+       "type": "linkedList",
+       "title": "list",
+       "nodes": [
+        {
+         "id": 0,
+         "label": "dummy"
+        },
+        {
+         "id": 1,
+         "label": "2"
+        },
+        {
+         "id": 2,
+         "label": "1"
+        },
+        {
+         "id": 3,
+         "label": "3"
+        },
+        {
+         "id": 4,
+         "label": "4"
+        },
+        {
+         "id": 5,
+         "label": "5"
+        }
+       ],
+       "edges": [
+        {
+         "from": 0,
+         "to": 1
+        },
+        {
+         "from": 1,
+         "to": 2
+        },
+        {
+         "from": 2,
+         "to": 3
+        },
+        {
+         "from": 3,
+         "to": 4
+        },
+        {
+         "from": 4,
+         "to": 5
+        }
+       ],
+       "done": [
+        1,
+        2
+       ],
+       "pointers": [
+        {
+         "name": "before",
+         "index": 2
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "caption": "Next group: 3 and 4. The same steps again.",
+     "panels": [
+      {
+       "type": "linkedList",
+       "title": "list",
+       "nodes": [
+        {
+         "id": 0,
+         "label": "dummy"
+        },
+        {
+         "id": 1,
+         "label": "2"
+        },
+        {
+         "id": 2,
+         "label": "1"
+        },
+        {
+         "id": 3,
+         "label": "3"
+        },
+        {
+         "id": 4,
+         "label": "4"
+        },
+        {
+         "id": 5,
+         "label": "5"
+        }
+       ],
+       "edges": [
+        {
+         "from": 0,
+         "to": 1
+        },
+        {
+         "from": 1,
+         "to": 2
+        },
+        {
+         "from": 2,
+         "to": 3
+        },
+        {
+         "from": 3,
+         "to": 4
+        },
+        {
+         "from": 4,
+         "to": 5
+        }
+       ],
+       "active": [
+        3,
+        4
+       ],
+       "done": [
+        1,
+        2
+       ],
+       "pointers": [
+        {
+         "name": "before",
+         "index": 2
+        },
+        {
+         "name": "kth",
+         "index": 4
+        },
+        {
+         "name": "after",
+         "index": 5
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "caption": "The second group is reversed and connected.",
+     "panels": [
+      {
+       "type": "linkedList",
+       "title": "list",
+       "nodes": [
+        {
+         "id": 0,
+         "label": "dummy"
+        },
+        {
+         "id": 1,
+         "label": "2"
+        },
+        {
+         "id": 2,
+         "label": "1"
+        },
+        {
+         "id": 3,
+         "label": "4"
+        },
+        {
+         "id": 4,
+         "label": "3"
+        },
+        {
+         "id": 5,
+         "label": "5"
+        }
+       ],
+       "edges": [
+        {
+         "from": 0,
+         "to": 1
+        },
+        {
+         "from": 1,
+         "to": 2
+        },
+        {
+         "from": 2,
+         "to": 3
+        },
+        {
+         "from": 3,
+         "to": 4
+        },
+        {
+         "from": 4,
+         "to": 5
+        }
+       ],
+       "done": [
+        1,
+        2,
+        3,
+        4
+       ],
+       "pointers": [
+        {
+         "name": "before",
+         "index": 4
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "caption": "From here, k steps lead past the end. The remaining node 5 keeps its place, so return dummy.next.",
+     "panels": [
+      {
+       "type": "linkedList",
+       "title": "list",
+       "nodes": [
+        {
+         "id": 0,
+         "label": "dummy"
+        },
+        {
+         "id": 1,
+         "label": "2"
+        },
+        {
+         "id": 2,
+         "label": "1"
+        },
+        {
+         "id": 3,
+         "label": "4"
+        },
+        {
+         "id": 4,
+         "label": "3"
+        },
+        {
+         "id": 5,
+         "label": "5"
+        }
+       ],
+       "edges": [
+        {
+         "from": 0,
+         "to": 1
+        },
+        {
+         "from": 1,
+         "to": 2
+        },
+        {
+         "from": 2,
+         "to": 3
+        },
+        {
+         "from": 3,
+         "to": 4
+        },
+        {
+         "from": 4,
+         "to": 5
+        }
+       ],
+       "active": [
+        5
+       ],
+       "done": [
+        1,
+        2,
+        3,
+        4
+       ],
+       "pointers": [
+        {
+         "name": "before",
+         "index": 4
+        }
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  "starterCode": {
+   "independent": "# Provided for you:\n# class ListNode:\n#     def __init__(self, val=0, next=None):\n#         self.val, self.next = val, next\n\nclass Solution:\n    def reverseKGroup(self, head: Optional[ListNode], k: int) -> Optional[ListNode]:\n        pass\n",
+   "guided": "class Solution:\n    def reverseKGroup(self, head: Optional[ListNode], k: int) -> Optional[ListNode]:\n        dummy = ListNode(0, head)\n        before = dummy  # node just before the current group\n        while True:\n            kth = before\n            for _ in range(k):\n                kth = kth.next\n                if ____:  # is the group too short?\n                    return dummy.next  # leave the rest as it is\n            after = ____  # the first node behind the group\n            prev, curr = ____  # start so that the group's end points to after\n            while ____:  # are we still inside the group?\n                curr.next, prev, curr = prev, curr, curr.next  # one-line reversal step\n            first = before.next  # was first, is now last in the group\n            before.next = ____  # the k-th node now leads the group\n            before = ____  # the next group starts behind this node\n",
+   "blanks": [
+    {
+     "answer": "kth is None",
+     "nudge": "is the group too short?"
+    },
+    {
+     "answer": "kth.next",
+     "nudge": "the first node behind the group"
+    },
+    {
+     "answer": "after, before.next",
+     "nudge": "start so that the group's end points to after"
+    },
+    {
+     "answer": "curr is not after",
+     "nudge": "are we still inside the group?"
+    },
+    {
+     "answer": "kth",
+     "nudge": "the k-th node now leads the group"
+    },
+    {
+     "answer": "first",
+     "nudge": "the next group starts behind this node"
+    }
+   ]
+  },
+  "hints": [
+   "You can reverse a list. Here you reverse one piece at a time, and the challenge is connecting each piece with the part before and after it.",
+   "Keep a reference to the node before the group. Find the k-th node; if it does not exist you are done. Reverse the group, connect both ends, and continue behind it.",
+   "```\ndummy before head; before = dummy\nloop:\n    kth = the node k steps after before; if None: return dummy.next\n    after = kth.next\n    reverse the nodes from before.next to kth, with prev starting at after\n    first = before.next           # now the last node of the group\n    before.next = kth\n    before = first\n```\nStarting the reversal with `prev = after` connects the group's end automatically.",
+   "Read the comments from top to bottom. Then close this hint and write it again from memory.\n\n```python\nclass Solution:\n    def reverseKGroup(self, head: Optional[ListNode], k: int) -> Optional[ListNode]:\n        dummy = ListNode(0, head)\n        before = dummy  # node just before the current group\n        while True:\n            kth = before\n            for _ in range(k):\n                kth = kth.next\n                if kth is None:\n                    return dummy.next  # leave the rest as it is\n            after = kth.next\n            prev, curr = after, before.next\n            while curr is not after:\n                curr.next, prev, curr = prev, curr, curr.next  # one-line reversal step\n            first = before.next  # was first, is now last in the group\n            before.next = kth\n            before = first\n```"
+  ],
+  "solutions": {
+   "bruteForce": "class Solution:\n    def reverseKGroup(self, head: Optional[ListNode], k: int) -> Optional[ListNode]:\n        values = []\n        while head:\n            values.append(head.val)\n            head = head.next\n        for i in range(0, len(values) - k + 1, k):\n            values[i : i + k] = values[i : i + k][::-1]\n        for value in reversed(values):\n            head = ListNode(value, head)\n        return head\n",
+   "bruteForceNote": "Easy with Python slices, but it uses O(n) memory and creates new nodes.",
+   "optimal": "class Solution:\n    def reverseKGroup(self, head: Optional[ListNode], k: int) -> Optional[ListNode]:\n        dummy = ListNode(0, head)\n        before = dummy  # node just before the current group\n        while True:\n            kth = before\n            for _ in range(k):\n                kth = kth.next\n                if kth is None:\n                    return dummy.next  # leave the rest as it is\n            after = kth.next\n            prev, curr = after, before.next\n            while curr is not after:\n                curr.next, prev, curr = prev, curr, curr.next  # one-line reversal step\n            first = before.next  # was first, is now last in the group\n            before.next = kth\n            before = first\n",
+   "comparison": "In `curr.next, prev, curr = prev, curr, curr.next` the right side is read before anything changes. The target `curr` must come last, otherwise `curr.next` would refer to the wrong node."
+  },
+  "complexity": {
+   "time": "O(n)",
+   "space": "O(1)",
+   "rationale": "Each node is visited twice: once to find the k-th node, once to reverse.",
+   "distractors": [
+    {
+     "time": "O(n · k)",
+     "space": "O(1)"
+    },
+    {
+     "time": "O(n)",
+     "space": "O(n)"
+    },
+    {
+     "time": "O(n log k)",
+     "space": "O(1)"
+    }
+   ]
+  },
+  "takeaway": "Reversing part of a list: remember the node before and the node after, reverse, then reconnect both ends.",
+  "tests": {
+   "spec": {
+    "kind": "function",
+    "method": "reverseKGroup",
+    "paramNames": [
+     "head",
+     "k"
+    ],
+    "params": [
+     "list",
+     "json"
+    ],
+    "returns": "list"
+   },
+   "visible": [
+    {
+     "name": "Example 1",
+     "args": [
+      [
+       1,
+       2,
+       3,
+       4,
+       5
+      ],
+      2
+     ],
+     "expected": [
+      2,
+      1,
+      4,
+      3,
+      5
+     ]
+    },
+    {
+     "name": "Example 2",
+     "args": [
+      [
+       1,
+       2,
+       3,
+       4,
+       5
+      ],
+      3
+     ],
+     "expected": [
+      3,
+      2,
+      1,
+      4,
+      5
+     ]
+    },
+    {
+     "name": "Example 3",
+     "args": [
+      [
+       1,
+       2
+      ],
+      2
+     ],
+     "expected": [
+      2,
+      1
+     ]
+    }
+   ],
+   "hidden": [
+    {
+     "name": "k = 1 changes nothing",
+     "hidden": true,
+     "args": [
+      [
+       1,
+       2,
+       3
+      ],
+      1
+     ],
+     "expected": [
+      1,
+      2,
+      3
+     ]
+    },
+    {
+     "name": "single node",
+     "hidden": true,
+     "args": [
+      [
+       9
+      ],
+      1
+     ],
+     "expected": [
+      9
+     ]
+    },
+    {
+     "name": "k equals length",
+     "hidden": true,
+     "args": [
+      [
+       1,
+       2,
+       3,
+       4
+      ],
+      4
+     ],
+     "expected": [
+      4,
+      3,
+      2,
+      1
+     ]
+    },
+    {
+     "name": "exact multiple",
+     "hidden": true,
+     "args": [
+      [
+       1,
+       2,
+       3,
+       4,
+       5,
+       6
+      ],
+      3
+     ],
+     "expected": [
+      3,
+      2,
+      1,
+      6,
+      5,
+      4
+     ]
+    },
+    {
+     "name": "one short",
+     "hidden": true,
+     "args": [
+      [
+       1,
+       2,
+       3,
+       4,
+       5
+      ],
+      5
+     ],
+     "expected": [
+      5,
+      4,
+      3,
+      2,
+      1
+     ]
+    },
+    {
+     "name": "equal values",
+     "hidden": true,
+     "args": [
+      [
+       7,
+       7,
+       8,
+       8
+      ],
+      2
+     ],
+     "expected": [
+      7,
+      7,
+      8,
+      8
+     ]
+    },
+    {
+     "name": "large input",
+     "hidden": true,
+     "argsExpr": "[list(range(5000)), 7]",
+     "expectedHash": "b8239ddeab074d2f63175519ce833c0e03fec916d45c170858b2ab5c1e1513b6",
+     "expectedPreview": "[6, 5, 4, 3, 2, 1, 0, 13, 12, 11, 10, 9, 8, 7, 20, 19, 18, 17, 16, 15, 14, 27, 26, 25, 24, 23, 22, 21, 34, 33, 32, 31, 30, 29, 28, 41, 40, 39, 38, 37, 36, 35, 48, 47, 46, 45, 44, 43, 42, 55, 54, 53, 52, 51, 50, 49, 62, 61, 60, 59, 58, 57, 56, 69, 68, 67, 66, 65, 64, 63, 76, 75, 74, 73, 72, 71, 70, 8 … (28890 characters)"
+    }
+   ]
+  }
+ }
+]

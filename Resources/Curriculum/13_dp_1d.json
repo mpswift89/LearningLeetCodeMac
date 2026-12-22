@@ -1,0 +1,6092 @@
+[
+ {
+  "day": 99,
+  "id": 70,
+  "slug": "climbing-stairs",
+  "title": "Climbing Stairs",
+  "difficulty": "Easy",
+  "category": "1-D Dynamic Programming",
+  "leetcodeURL": "https://leetcode.com/problems/climbing-stairs/",
+  "premium": false,
+  "prerequisites": [
+   "104"
+  ],
+  "estimatedMinutes": 25,
+  "pythonConcepts": {
+   "badge": "tuple assignment",
+   "toolOfTheDay": "`a, b = b, a + b` calculates the right side completely before anything is assigned. This moves a window of two values forward without a helper variable.",
+   "warmupCode": "a, b = 1, 1\nfor _ in range(5):\n    a, b = b, a + b\n    print(a, end=\" \")\nprint()\n",
+   "expectedWarmupOutput": "1 2 3 5 8 \n",
+   "cStyleComparison": "Swift can do this with tuples too: `(a, b) = (b, a + b)`."
+  },
+  "statement": {
+   "description": "A staircase has `n` steps. You climb 1 or 2 steps at a time. Return in how many different ways you can reach the top.",
+   "constraints": [
+    "1 ≤ n ≤ 45"
+   ],
+   "examples": [
+    {
+     "input": "n = 3",
+     "output": "3",
+     "explanation": "1+1+1, 1+2, 2+1."
+    },
+    {
+     "input": "n = 1",
+     "output": "1",
+     "explanation": "One step."
+    },
+    {
+     "input": "n = 2",
+     "output": "2",
+     "explanation": "1+1 or 2."
+    }
+   ],
+   "edgeCaseQuiz": {
+    "question": "How many ways are there for n = 3?",
+    "choices": [
+     "4",
+     "2",
+     "3"
+    ],
+    "answer": 2,
+    "rationale": "1+1+1, 1+2 and 2+1."
+   }
+  },
+  "visualizer": {
+   "title": "Adding the last two",
+   "frames": [
+    {
+     "caption": "There is one way to stand at the bottom and one way to reach step 1.",
+     "panels": [
+      {
+       "type": "array",
+       "title": "ways per step",
+       "values": [
+        "1",
+        "1"
+       ],
+       "active": [
+        0,
+        1
+       ]
+      }
+     ]
+    },
+    {
+     "caption": "Step 2 is reached from step 1 (1 ways) or step 0 (1 ways): 2 in total.",
+     "panels": [
+      {
+       "type": "array",
+       "title": "ways per step",
+       "values": [
+        "1",
+        "1",
+        "2"
+       ],
+       "window": [
+        0,
+        1
+       ],
+       "active": [
+        2
+       ]
+      },
+      {
+       "type": "vars",
+       "title": "Variables",
+       "entries": [
+        {
+         "key": "before",
+         "value": "1"
+        },
+        {
+         "key": "here",
+         "value": "2"
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "caption": "Step 3 is reached from step 2 (2 ways) or step 1 (1 ways): 3 in total.",
+     "panels": [
+      {
+       "type": "array",
+       "title": "ways per step",
+       "values": [
+        "1",
+        "1",
+        "2",
+        "3"
+       ],
+       "window": [
+        1,
+        2
+       ],
+       "active": [
+        3
+       ]
+      },
+      {
+       "type": "vars",
+       "title": "Variables",
+       "entries": [
+        {
+         "key": "before",
+         "value": "2"
+        },
+        {
+         "key": "here",
+         "value": "3"
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "caption": "Step 4 is reached from step 3 (3 ways) or step 2 (2 ways): 5 in total.",
+     "panels": [
+      {
+       "type": "array",
+       "title": "ways per step",
+       "values": [
+        "1",
+        "1",
+        "2",
+        "3",
+        "5"
+       ],
+       "window": [
+        2,
+        3
+       ],
+       "active": [
+        4
+       ]
+      },
+      {
+       "type": "vars",
+       "title": "Variables",
+       "entries": [
+        {
+         "key": "before",
+         "value": "3"
+        },
+        {
+         "key": "here",
+         "value": "5"
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "caption": "Step 5 is reached from step 4 (5 ways) or step 3 (3 ways): 8 in total.",
+     "panels": [
+      {
+       "type": "array",
+       "title": "ways per step",
+       "values": [
+        "1",
+        "1",
+        "2",
+        "3",
+        "5",
+        "8"
+       ],
+       "window": [
+        3,
+        4
+       ],
+       "active": [
+        5
+       ]
+      },
+      {
+       "type": "vars",
+       "title": "Variables",
+       "entries": [
+        {
+         "key": "before",
+         "value": "5"
+        },
+        {
+         "key": "here",
+         "value": "8"
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "caption": "Step 6 is reached from step 5 (8 ways) or step 4 (5 ways): 13 in total.",
+     "panels": [
+      {
+       "type": "array",
+       "title": "ways per step",
+       "values": [
+        "1",
+        "1",
+        "2",
+        "3",
+        "5",
+        "8",
+        "13"
+       ],
+       "window": [
+        4,
+        5
+       ],
+       "active": [
+        6
+       ]
+      },
+      {
+       "type": "vars",
+       "title": "Variables",
+       "entries": [
+        {
+         "key": "before",
+         "value": "8"
+        },
+        {
+         "key": "here",
+         "value": "13"
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "caption": "Only the last two values are ever needed, so two variables are enough.",
+     "panels": [
+      {
+       "type": "array",
+       "title": "ways per step",
+       "values": [
+        "1",
+        "1",
+        "2",
+        "3",
+        "5",
+        "8",
+        "13"
+       ],
+       "done": [
+        6
+       ]
+      },
+      {
+       "type": "vars",
+       "title": "Variables",
+       "entries": [
+        {
+         "key": "result",
+         "value": "13"
+        }
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  "starterCode": {
+   "independent": "class Solution:\n    def climbStairs(self, n: int) -> int:\n        pass\n",
+   "guided": "class Solution:\n    def climbStairs(self, n: int) -> int:\n        before, here = ____  # one way each to reach step 0 and step 1\n        for _ in range(____):  # how many steps are left above step 1?\n            before, here = ____  # move up one step\n        return ____  # ways to reach the top\n",
+   "blanks": [
+    {
+     "answer": "1, 1",
+     "nudge": "one way each to reach step 0 and step 1"
+    },
+    {
+     "answer": "n - 1",
+     "nudge": "how many steps are left above step 1?"
+    },
+    {
+     "answer": "here, before + here",
+     "nudge": "move up one step"
+    },
+    {
+     "answer": "here",
+     "nudge": "ways to reach the top"
+    }
+   ]
+  },
+  "hints": [
+   "You stand at the top. From which steps can your last move have come?",
+   "The last move came from step n - 1 or n - 2. So ways(n) = ways(n - 1) + ways(n - 2). Calculate from the bottom up instead of recursively.",
+   "```\nbefore, here = 1, 1            # ways to reach step 0 and step 1\nrepeat n - 1 times:\n    before, here = here, before + here\nreturn here\n```\nThis is **dynamic programming**: solve small cases first, and build the next one from them.",
+   "Read the comments from top to bottom. Then close this hint and write it again from memory.\n\n```python\nclass Solution:\n    def climbStairs(self, n: int) -> int:\n        before, here = 1, 1\n        for _ in range(n - 1):\n            before, here = here, before + here\n        return here\n```"
+  ],
+  "solutions": {
+   "bruteForce": "class Solution:\n    def climbStairs(self, n: int) -> int:\n        if n <= 1:\n            return 1\n        return self.climbStairs(n - 1) + self.climbStairs(n - 2)\n",
+   "bruteForceNote": "Calculates the same steps again and again. At n = 45 that is over a billion calls. With `@cache` in front it would be fast.",
+   "optimal": "class Solution:\n    def climbStairs(self, n: int) -> int:\n        before, here = 1, 1\n        for _ in range(n - 1):\n            before, here = here, before + here\n        return here\n",
+   "comparison": "Each value depends only on the last two, so a complete list is unnecessary. The numbers are the Fibonacci sequence."
+  },
+  "complexity": {
+   "time": "O(n)",
+   "space": "O(1)",
+   "rationale": "One addition per step and two variables.",
+   "distractors": [
+    {
+     "time": "O(2ⁿ)",
+     "space": "O(n)"
+    },
+    {
+     "time": "O(n)",
+     "space": "O(n)"
+    },
+    {
+     "time": "O(n²)",
+     "space": "O(1)"
+    }
+   ]
+  },
+  "takeaway": "Count ways: add the ways of all states from which the last move can come.",
+  "tests": {
+   "spec": {
+    "kind": "function",
+    "method": "climbStairs",
+    "paramNames": [
+     "n"
+    ]
+   },
+   "visible": [
+    {
+     "name": "Example 1",
+     "args": [
+      3
+     ],
+     "expected": 3
+    },
+    {
+     "name": "Example 2",
+     "args": [
+      1
+     ],
+     "expected": 1
+    },
+    {
+     "name": "Example 3",
+     "args": [
+      2
+     ],
+     "expected": 2
+    }
+   ],
+   "hidden": [
+    {
+     "name": "four",
+     "hidden": true,
+     "args": [
+      4
+     ],
+     "expected": 5
+    },
+    {
+     "name": "five",
+     "hidden": true,
+     "args": [
+      5
+     ],
+     "expected": 8
+    },
+    {
+     "name": "ten",
+     "hidden": true,
+     "args": [
+      10
+     ],
+     "expected": 89
+    },
+    {
+     "name": "twenty",
+     "hidden": true,
+     "args": [
+      20
+     ],
+     "expected": 10946
+    },
+    {
+     "name": "maximum",
+     "hidden": true,
+     "args": [
+      45
+     ],
+     "expected": 1836311903
+    }
+   ]
+  }
+ },
+ {
+  "day": 100,
+  "id": 746,
+  "slug": "min-cost-climbing-stairs",
+  "title": "Min Cost Climbing Stairs",
+  "difficulty": "Easy",
+  "category": "1-D Dynamic Programming",
+  "leetcodeURL": "https://leetcode.com/problems/min-cost-climbing-stairs/",
+  "premium": false,
+  "prerequisites": [
+   "70"
+  ],
+  "estimatedMinutes": 25,
+  "pythonConcepts": {
+   "badge": "modeling a state",
+   "toolOfTheDay": "Before writing a DP, say in one sentence what a value means: “`here` is the lowest cost to stand on step i”. Then the formula almost writes itself. `min(a, b)` chooses the cheaper way.",
+   "warmupCode": "cost = [4, 1, 7]\nbefore, here = 0, 0\nfor i in range(2, 4):\n    before, here = here, min(here + cost[i - 1], before + cost[i - 2])\n    print(i, here)\n",
+   "expectedWarmupOutput": "2 1\n3 1\n",
+   "cStyleComparison": "Same logic in Swift."
+  },
+  "statement": {
+   "description": "`cost[i]` is the price for stepping off stair i. After paying you climb one or two stairs. You may begin on stair 0 or stair 1 for free. Return the lowest price for getting past the last stair.",
+   "constraints": [
+    "2 ≤ len(cost) ≤ 1,000",
+    "0 ≤ cost[i] ≤ 999"
+   ],
+   "examples": [
+    {
+     "input": "cost = [10, 15, 20]",
+     "output": "15",
+     "explanation": "Start on stair 1 and take two."
+    },
+    {
+     "input": "cost = [1, 100, 1, 1, 1, 100, 1, 1, 100, 1]",
+     "output": "6",
+     "explanation": "Avoid all the 100s."
+    },
+    {
+     "input": "cost = [10, 15]",
+     "output": "10",
+     "explanation": "From stair 0 over both."
+    }
+   ],
+   "edgeCaseQuiz": {
+    "question": "`cost = [10, 15]`. What is the result?",
+    "choices": [
+     "25",
+     "10",
+     "15"
+    ],
+    "answer": 1,
+    "rationale": "Start on stair 0, pay 10 and climb two stairs. The top is behind the last stair."
+   }
+  },
+  "visualizer": {
+   "title": "Two ways to every stair",
+   "frames": [
+    {
+     "caption": "Standing on stair 0 or 1 costs nothing.",
+     "panels": [
+      {
+       "type": "array",
+       "title": "cost",
+       "values": [
+        "10",
+        "15",
+        "20",
+        "5"
+       ]
+      },
+      {
+       "type": "array",
+       "title": "cheapest to stand on i",
+       "values": [
+        "0",
+        "0"
+       ]
+      }
+     ]
+    },
+    {
+     "caption": "Stair 2: from 1 it costs 0 + 15 = 15, from 0 it costs 0 + 10 = 10. Take 10.",
+     "panels": [
+      {
+       "type": "array",
+       "title": "cost",
+       "values": [
+        "10",
+        "15",
+        "20",
+        "5"
+       ],
+       "window": [
+        0,
+        1
+       ]
+      },
+      {
+       "type": "array",
+       "title": "cheapest to stand on i",
+       "values": [
+        "0",
+        "0",
+        "10"
+       ],
+       "active": [
+        2
+       ]
+      },
+      {
+       "type": "vars",
+       "title": "Variables",
+       "entries": [
+        {
+         "key": "one_step",
+         "value": "15"
+        },
+        {
+         "key": "two_steps",
+         "value": "10"
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "caption": "Stair 3: from 2 it costs 10 + 20 = 30, from 1 it costs 0 + 15 = 15. Take 15.",
+     "panels": [
+      {
+       "type": "array",
+       "title": "cost",
+       "values": [
+        "10",
+        "15",
+        "20",
+        "5"
+       ],
+       "window": [
+        1,
+        2
+       ]
+      },
+      {
+       "type": "array",
+       "title": "cheapest to stand on i",
+       "values": [
+        "0",
+        "0",
+        "10",
+        "15"
+       ],
+       "active": [
+        3
+       ]
+      },
+      {
+       "type": "vars",
+       "title": "Variables",
+       "entries": [
+        {
+         "key": "one_step",
+         "value": "30"
+        },
+        {
+         "key": "two_steps",
+         "value": "15"
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "caption": "The top: from 3 it costs 15 + 5 = 20, from 2 it costs 10 + 20 = 30. Take 20.",
+     "panels": [
+      {
+       "type": "array",
+       "title": "cost",
+       "values": [
+        "10",
+        "15",
+        "20",
+        "5"
+       ],
+       "window": [
+        2,
+        3
+       ]
+      },
+      {
+       "type": "array",
+       "title": "cheapest to stand on i",
+       "values": [
+        "0",
+        "0",
+        "10",
+        "15",
+        "20"
+       ],
+       "active": [
+        4
+       ]
+      },
+      {
+       "type": "vars",
+       "title": "Variables",
+       "entries": [
+        {
+         "key": "one_step",
+         "value": "20"
+        },
+        {
+         "key": "two_steps",
+         "value": "30"
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "caption": "The lowest price to get past the last stair is 20.",
+     "panels": [
+      {
+       "type": "array",
+       "title": "cheapest to stand on i",
+       "values": [
+        "0",
+        "0",
+        "10",
+        "15",
+        "20"
+       ],
+       "done": [
+        4
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  "starterCode": {
+   "independent": "class Solution:\n    def minCostClimbingStairs(self, cost: list[int]) -> int:\n        pass\n",
+   "guided": "class Solution:\n    def minCostClimbingStairs(self, cost: list[int]) -> int:\n        before, here = ____  # both starting stairs are free\n        for i in range(2, ____):  # the top is one behind the last stair\n            one_step = ____  # coming from the stair directly below\n            two_steps = ____  # coming from two stairs below\n            before, here = here, ____  # the cheaper way\n        return here\n",
+   "blanks": [
+    {
+     "answer": "0, 0",
+     "nudge": "both starting stairs are free"
+    },
+    {
+     "answer": "len(cost) + 1",
+     "nudge": "the top is one behind the last stair"
+    },
+    {
+     "answer": "here + cost[i - 1]",
+     "nudge": "coming from the stair directly below"
+    },
+    {
+     "answer": "before + cost[i - 2]",
+     "nudge": "coming from two stairs below"
+    },
+    {
+     "answer": "min(one_step, two_steps)",
+     "nudge": "the cheaper way"
+    }
+   ]
+  },
+  "hints": [
+   "The goal is not the last stair but the place behind it. From which stairs do you get there?",
+   "Lowest cost to stand on i = the smaller of (cost to stand on i - 1, plus cost[i - 1]) and (cost to stand on i - 2, plus cost[i - 2]).",
+   "```\nbefore, here = 0, 0            # standing on stairs 0 and 1 is free\nfor i from 2 to len(cost):     # len(cost) is the top\n    before, here = here, min(here + cost[i-1], before + cost[i-2])\nreturn here\n```",
+   "Read the comments from top to bottom. Then close this hint and write it again from memory.\n\n```python\nclass Solution:\n    def minCostClimbingStairs(self, cost: list[int]) -> int:\n        before, here = 0, 0\n        for i in range(2, len(cost) + 1):\n            one_step = here + cost[i - 1]\n            two_steps = before + cost[i - 2]\n            before, here = here, min(one_step, two_steps)\n        return here\n```"
+  ],
+  "solutions": {
+   "bruteForce": "class Solution:\n    def minCostClimbingStairs(self, cost: list[int]) -> int:\n        def cheapest(i):\n            if i < 2:\n                return 0\n            return min(cheapest(i - 1) + cost[i - 1], cheapest(i - 2) + cost[i - 2])\n\n        return cheapest(len(cost))\n",
+   "bruteForceNote": "The same formula without a memory solves the same stairs exponentially often.",
+   "optimal": "class Solution:\n    def minCostClimbingStairs(self, cost: list[int]) -> int:\n        before, here = 0, 0\n        for i in range(2, len(cost) + 1):\n            one_step = here + cost[i - 1]\n            two_steps = before + cost[i - 2]\n            before, here = here, min(one_step, two_steps)\n        return here\n",
+   "comparison": "Named intermediate values such as `one_step` make a DP formula readable. The interpreter hardly notices the additional variable."
+  },
+  "complexity": {
+   "time": "O(n)",
+   "space": "O(1)",
+   "rationale": "One comparison per stair.",
+   "distractors": [
+    {
+     "time": "O(2ⁿ)",
+     "space": "O(1)"
+    },
+    {
+     "time": "O(n log n)",
+     "space": "O(n)"
+    },
+    {
+     "time": "O(n²)",
+     "space": "O(n)"
+    }
+   ]
+  },
+  "takeaway": "Cheapest way through steps: take the minimum over all possible last moves.",
+  "tests": {
+   "spec": {
+    "kind": "function",
+    "method": "minCostClimbingStairs",
+    "paramNames": [
+     "cost"
+    ]
+   },
+   "visible": [
+    {
+     "name": "Example 1",
+     "args": [
+      [
+       10,
+       15,
+       20
+      ]
+     ],
+     "expected": 15
+    },
+    {
+     "name": "Example 2",
+     "args": [
+      [
+       1,
+       100,
+       1,
+       1,
+       1,
+       100,
+       1,
+       1,
+       100,
+       1
+      ]
+     ],
+     "expected": 6
+    },
+    {
+     "name": "Example 3",
+     "args": [
+      [
+       10,
+       15
+      ]
+     ],
+     "expected": 10
+    }
+   ],
+   "hidden": [
+    {
+     "name": "free",
+     "hidden": true,
+     "args": [
+      [
+       0,
+       0,
+       0
+      ]
+     ],
+     "expected": 0
+    },
+    {
+     "name": "rising",
+     "hidden": true,
+     "args": [
+      [
+       1,
+       2,
+       3,
+       4,
+       5
+      ]
+     ],
+     "expected": 6
+    },
+    {
+     "name": "expensive start",
+     "hidden": true,
+     "args": [
+      [
+       999,
+       1,
+       1,
+       999
+      ]
+     ],
+     "expected": 2
+    },
+    {
+     "name": "three equal",
+     "hidden": true,
+     "args": [
+      [
+       5,
+       5,
+       5
+      ]
+     ],
+     "expected": 5
+    },
+    {
+     "name": "zeros between",
+     "hidden": true,
+     "args": [
+      [
+       0,
+       7,
+       0,
+       7,
+       0
+      ]
+     ],
+     "expected": 0
+    },
+    {
+     "name": "large input",
+     "hidden": true,
+     "argsExpr": "[[random.randint(0, 999) for _ in range(1000)]]",
+     "expected": 201842
+    }
+   ]
+  }
+ },
+ {
+  "day": 101,
+  "id": 198,
+  "slug": "house-robber",
+  "title": "House Robber",
+  "difficulty": "Medium",
+  "category": "1-D Dynamic Programming",
+  "leetcodeURL": "https://leetcode.com/problems/house-robber/",
+  "premium": false,
+  "prerequisites": [
+   "746"
+  ],
+  "estimatedMinutes": 30,
+  "pythonConcepts": {
+   "badge": "take or skip",
+   "toolOfTheDay": "Many DP problems ask at each item: take it or skip it? Two variables hold the best result up to the previous item and the one before.",
+   "warmupCode": "nums = [5, 1, 1, 5]\nbefore, best = 0, 0\nfor n in nums:\n    before, best = best, max(best, before + n)\n    print(n, best)\n",
+   "expectedWarmupOutput": "5 5\n1 5\n1 6\n5 10\n",
+   "cStyleComparison": "Same logic in Swift."
+  },
+  "statement": {
+   "description": "`nums[i]` is the amount of money in house i of a street. An alarm goes off if two *neighbouring* houses are robbed. Return the largest amount you can take without an alarm.",
+   "constraints": [
+    "1 ≤ len(nums) ≤ 100",
+    "0 ≤ nums[i] ≤ 400"
+   ],
+   "examples": [
+    {
+     "input": "nums = [1, 2, 3, 1]",
+     "output": "4",
+     "explanation": "1 + 3."
+    },
+    {
+     "input": "nums = [2, 7, 9, 3, 1]",
+     "output": "12",
+     "explanation": "2 + 9 + 1."
+    },
+    {
+     "input": "nums = [5, 1, 1, 5]",
+     "output": "10",
+     "explanation": "Two skipped in a row."
+    }
+   ],
+   "edgeCaseQuiz": {
+    "question": "`nums = [5, 1, 1, 5]`. What is the best amount?",
+    "choices": [
+     "7",
+     "6",
+     "10"
+    ],
+    "answer": 2,
+    "rationale": "Skip two houses in a row: 5 + 5. Taking every second house is not always best."
+   }
+  },
+  "visualizer": {
+   "title": "Take it or skip it",
+   "frames": [
+    {
+     "caption": "best is the best amount so far. before is the best amount without the directly previous house.",
+     "panels": [
+      {
+       "type": "array",
+       "title": "houses",
+       "values": [
+        "2",
+        "7",
+        "9",
+        "3",
+        "1"
+       ]
+      },
+      {
+       "type": "vars",
+       "title": "Variables",
+       "entries": [
+        {
+         "key": "before",
+         "value": "0"
+        },
+        {
+         "key": "best",
+         "value": "0"
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "caption": "House 0 with 2: skip gives 0, take gives 0 + 2 = 2. Take it.",
+     "panels": [
+      {
+       "type": "array",
+       "title": "houses",
+       "values": [
+        "2",
+        "7",
+        "9",
+        "3",
+        "1"
+       ],
+       "active": [
+        0
+       ]
+      },
+      {
+       "type": "vars",
+       "title": "Variables",
+       "entries": [
+        {
+         "key": "before",
+         "value": "0"
+        },
+        {
+         "key": "best",
+         "value": "0"
+        },
+        {
+         "key": "skip",
+         "value": "0"
+        },
+        {
+         "key": "take",
+         "value": "2"
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "caption": "House 1 with 7: skip gives 2, take gives 0 + 7 = 7. Take it.",
+     "panels": [
+      {
+       "type": "array",
+       "title": "houses",
+       "values": [
+        "2",
+        "7",
+        "9",
+        "3",
+        "1"
+       ],
+       "active": [
+        1
+       ],
+       "done": [
+        0
+       ]
+      },
+      {
+       "type": "vars",
+       "title": "Variables",
+       "entries": [
+        {
+         "key": "before",
+         "value": "0"
+        },
+        {
+         "key": "best",
+         "value": "2"
+        },
+        {
+         "key": "skip",
+         "value": "2"
+        },
+        {
+         "key": "take",
+         "value": "7"
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "caption": "House 2 with 9: skip gives 7, take gives 2 + 9 = 11. Take it.",
+     "panels": [
+      {
+       "type": "array",
+       "title": "houses",
+       "values": [
+        "2",
+        "7",
+        "9",
+        "3",
+        "1"
+       ],
+       "active": [
+        2
+       ],
+       "done": [
+        0,
+        1
+       ]
+      },
+      {
+       "type": "vars",
+       "title": "Variables",
+       "entries": [
+        {
+         "key": "before",
+         "value": "2"
+        },
+        {
+         "key": "best",
+         "value": "7"
+        },
+        {
+         "key": "skip",
+         "value": "7"
+        },
+        {
+         "key": "take",
+         "value": "11"
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "caption": "House 3 with 3: skip gives 11, take gives 7 + 3 = 10. Skip it.",
+     "panels": [
+      {
+       "type": "array",
+       "title": "houses",
+       "values": [
+        "2",
+        "7",
+        "9",
+        "3",
+        "1"
+       ],
+       "active": [
+        3
+       ],
+       "done": [
+        0,
+        1,
+        2
+       ]
+      },
+      {
+       "type": "vars",
+       "title": "Variables",
+       "entries": [
+        {
+         "key": "before",
+         "value": "7"
+        },
+        {
+         "key": "best",
+         "value": "11"
+        },
+        {
+         "key": "skip",
+         "value": "11"
+        },
+        {
+         "key": "take",
+         "value": "10"
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "caption": "House 4 with 1: skip gives 11, take gives 11 + 1 = 12. Take it.",
+     "panels": [
+      {
+       "type": "array",
+       "title": "houses",
+       "values": [
+        "2",
+        "7",
+        "9",
+        "3",
+        "1"
+       ],
+       "active": [
+        4
+       ],
+       "done": [
+        0,
+        1,
+        2,
+        3
+       ]
+      },
+      {
+       "type": "vars",
+       "title": "Variables",
+       "entries": [
+        {
+         "key": "before",
+         "value": "11"
+        },
+        {
+         "key": "best",
+         "value": "11"
+        },
+        {
+         "key": "skip",
+         "value": "11"
+        },
+        {
+         "key": "take",
+         "value": "12"
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "caption": "After the last house the best amount is 12.",
+     "panels": [
+      {
+       "type": "array",
+       "title": "houses",
+       "values": [
+        "2",
+        "7",
+        "9",
+        "3",
+        "1"
+       ],
+       "done": [
+        0,
+        2,
+        4
+       ]
+      },
+      {
+       "type": "vars",
+       "title": "Variables",
+       "entries": [
+        {
+         "key": "result",
+         "value": "12"
+        }
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  "starterCode": {
+   "independent": "class Solution:\n    def rob(self, nums: list[int]) -> int:\n        pass\n",
+   "guided": "class Solution:\n    def rob(self, nums: list[int]) -> int:\n        before, best = 0, 0  # best result without and with the previous house in reach\n        for money in nums:\n            skip = ____  # leave this house, keep the best result so far\n            take = ____  # the previous house must be left out\n            before, best = ____  # move on by one house\n        return ____  # after the last house\n",
+   "blanks": [
+    {
+     "answer": "best",
+     "nudge": "leave this house, keep the best result so far"
+    },
+    {
+     "answer": "before + money",
+     "nudge": "the previous house must be left out"
+    },
+    {
+     "answer": "best, max(skip, take)",
+     "nudge": "move on by one house"
+    },
+    {
+     "answer": "best",
+     "nudge": "after the last house"
+    }
+   ]
+  },
+  "hints": [
+   "Look at the last house. There are two cases: you rob it or you do not. What remains in each case?",
+   "best up to i = max(best up to i - 1, best up to i - 2 + nums[i]). Skip the house or take it.",
+   "```\nbefore, best = 0, 0\nfor money in nums:\n    before, best = best, max(best, before + money)\nreturn best\n```",
+   "Read the comments from top to bottom. Then close this hint and write it again from memory.\n\n```python\nclass Solution:\n    def rob(self, nums: list[int]) -> int:\n        before, best = 0, 0  # best result without and with the previous house in reach\n        for money in nums:\n            skip = best\n            take = before + money\n            before, best = best, max(skip, take)\n        return best\n```"
+  ],
+  "solutions": {
+   "bruteForce": "class Solution:\n    def rob(self, nums: list[int]) -> int:\n        def best(i):\n            if i >= len(nums):\n                return 0\n            return max(best(i + 1), nums[i] + best(i + 2))\n\n        return best(0)\n",
+   "bruteForceNote": "Tries both options at every house: exponential.",
+   "optimal": "class Solution:\n    def rob(self, nums: list[int]) -> int:\n        before, best = 0, 0  # best result without and with the previous house in reach\n        for money in nums:\n            skip = best\n            take = before + money\n            before, best = best, max(skip, take)\n        return best\n",
+   "comparison": "Starting with 0, 0 needs no special cases for one or two houses."
+  },
+  "complexity": {
+   "time": "O(n)",
+   "space": "O(1)",
+   "rationale": "One decision per house, two variables.",
+   "distractors": [
+    {
+     "time": "O(2ⁿ)",
+     "space": "O(n)"
+    },
+    {
+     "time": "O(n²)",
+     "space": "O(1)"
+    },
+    {
+     "time": "O(n log n)",
+     "space": "O(n)"
+    }
+   ]
+  },
+  "takeaway": "Choose without neighbours: max(skip = best so far, take = best before the neighbour + value).",
+  "tests": {
+   "spec": {
+    "kind": "function",
+    "method": "rob",
+    "paramNames": [
+     "nums"
+    ]
+   },
+   "visible": [
+    {
+     "name": "Example 1",
+     "args": [
+      [
+       1,
+       2,
+       3,
+       1
+      ]
+     ],
+     "expected": 4
+    },
+    {
+     "name": "Example 2",
+     "args": [
+      [
+       2,
+       7,
+       9,
+       3,
+       1
+      ]
+     ],
+     "expected": 12
+    },
+    {
+     "name": "Example 3",
+     "args": [
+      [
+       5,
+       1,
+       1,
+       5
+      ]
+     ],
+     "expected": 10
+    }
+   ],
+   "hidden": [
+    {
+     "name": "one house",
+     "hidden": true,
+     "args": [
+      [
+       7
+      ]
+     ],
+     "expected": 7
+    },
+    {
+     "name": "two houses",
+     "hidden": true,
+     "args": [
+      [
+       2,
+       9
+      ]
+     ],
+     "expected": 9
+    },
+    {
+     "name": "all equal",
+     "hidden": true,
+     "args": [
+      [
+       4,
+       4,
+       4,
+       4,
+       4
+      ]
+     ],
+     "expected": 12
+    },
+    {
+     "name": "zeros",
+     "hidden": true,
+     "args": [
+      [
+       0,
+       0,
+       0
+      ]
+     ],
+     "expected": 0
+    },
+    {
+     "name": "big in the middle",
+     "hidden": true,
+     "args": [
+      [
+       1,
+       1,
+       50,
+       1,
+       1
+      ]
+     ],
+     "expected": 52
+    },
+    {
+     "name": "large input",
+     "hidden": true,
+     "argsExpr": "[[random.randint(0, 400) for _ in range(100)]]",
+     "expected": 11307
+    }
+   ]
+  }
+ },
+ {
+  "day": 102,
+  "id": 213,
+  "slug": "house-robber-ii",
+  "title": "House Robber II",
+  "difficulty": "Medium",
+  "category": "1-D Dynamic Programming",
+  "leetcodeURL": "https://leetcode.com/problems/house-robber-ii/",
+  "premium": false,
+  "prerequisites": [
+   "198"
+  ],
+  "estimatedMinutes": 30,
+  "pythonConcepts": {
+   "badge": "reusing a function",
+   "toolOfTheDay": "Slices make sub-problems simple: `nums[1:]` is everything without the first item, `nums[:-1]` everything without the last. A helper function can then be called for both.",
+   "warmupCode": "nums = [2, 3, 2]\nprint(nums[1:], nums[:-1])\none = [7]\nprint(one[1:], one[:-1])\n",
+   "expectedWarmupOutput": "[3, 2] [2, 3]\n[] []\n",
+   "cStyleComparison": "`nums.dropFirst()` and `nums.dropLast()` in Swift."
+  },
+  "statement": {
+   "description": "As in House Robber, but the houses stand in a *circle*: the first and the last are neighbours as well. Return the largest amount you can take without robbing two neighbouring houses.",
+   "constraints": [
+    "1 ≤ len(nums) ≤ 100",
+    "0 ≤ nums[i] ≤ 1,000"
+   ],
+   "examples": [
+    {
+     "input": "nums = [2, 3, 2]",
+     "output": "3",
+     "explanation": "Only the middle house."
+    },
+    {
+     "input": "nums = [1, 2, 3, 1]",
+     "output": "4",
+     "explanation": "1 + 3."
+    },
+    {
+     "input": "nums = [5]",
+     "output": "5",
+     "explanation": "One house."
+    }
+   ],
+   "edgeCaseQuiz": {
+    "question": "`nums = [2, 3, 2]`. What is the best amount?",
+    "choices": [
+     "5",
+     "4",
+     "3"
+    ],
+    "answer": 2,
+    "rationale": "The two 2s are neighbours in the circle."
+   }
+  },
+  "visualizer": {
+   "title": "One circle, two streets",
+   "frames": [
+    {
+     "caption": "House 0 and house 4 are neighbours in the circle, so at least one of them must be left out.",
+     "panels": [
+      {
+       "type": "array",
+       "title": "circle",
+       "values": [
+        "6",
+        "1",
+        "2",
+        "7",
+        "4"
+       ],
+       "active": [
+        0,
+        4
+       ]
+      }
+     ]
+    },
+    {
+     "caption": "The street without house 0 is the ordinary House Robber.",
+     "panels": [
+      {
+       "type": "array",
+       "title": "circle",
+       "values": [
+        "6",
+        "1",
+        "2",
+        "7",
+        "4"
+       ],
+       "window": [
+        1,
+        4
+       ]
+      },
+      {
+       "type": "array",
+       "title": "without house 0",
+       "values": [
+        "1",
+        "2",
+        "7",
+        "4"
+       ]
+      }
+     ]
+    },
+    {
+     "caption": "Its best amounts, house by house: [1, 2, 8, 8]. The result is 8.",
+     "panels": [
+      {
+       "type": "array",
+       "title": "without house 0",
+       "values": [
+        "1",
+        "2",
+        "7",
+        "4"
+       ]
+      },
+      {
+       "type": "array",
+       "title": "best so far",
+       "values": [
+        "1",
+        "2",
+        "8",
+        "8"
+       ],
+       "active": [
+        3
+       ]
+      },
+      {
+       "type": "vars",
+       "title": "Variables",
+       "entries": [
+        {
+         "key": "result",
+         "value": "8"
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "caption": "The street without house 4 is the ordinary House Robber.",
+     "panels": [
+      {
+       "type": "array",
+       "title": "circle",
+       "values": [
+        "6",
+        "1",
+        "2",
+        "7",
+        "4"
+       ],
+       "window": [
+        0,
+        3
+       ]
+      },
+      {
+       "type": "array",
+       "title": "without house 4",
+       "values": [
+        "6",
+        "1",
+        "2",
+        "7"
+       ]
+      }
+     ]
+    },
+    {
+     "caption": "Its best amounts, house by house: [6, 6, 8, 13]. The result is 13.",
+     "panels": [
+      {
+       "type": "array",
+       "title": "without house 4",
+       "values": [
+        "6",
+        "1",
+        "2",
+        "7"
+       ]
+      },
+      {
+       "type": "array",
+       "title": "best so far",
+       "values": [
+        "6",
+        "6",
+        "8",
+        "13"
+       ],
+       "active": [
+        3
+       ]
+      },
+      {
+       "type": "vars",
+       "title": "Variables",
+       "entries": [
+        {
+         "key": "result",
+         "value": "13"
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "caption": "The answer is the better one: max(8, 13) = 13.",
+     "panels": [
+      {
+       "type": "array",
+       "title": "circle",
+       "values": [
+        "6",
+        "1",
+        "2",
+        "7",
+        "4"
+       ],
+       "done": [
+        0,
+        3
+       ]
+      },
+      {
+       "type": "vars",
+       "title": "Variables",
+       "entries": [
+        {
+         "key": "first",
+         "value": "8"
+        },
+        {
+         "key": "second",
+         "value": "13"
+        },
+        {
+         "key": "answer",
+         "value": "13"
+        }
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  "starterCode": {
+   "independent": "class Solution:\n    def rob(self, nums: list[int]) -> int:\n        pass\n",
+   "guided": "class Solution:\n    def rob(self, nums: list[int]) -> int:\n        def street(houses):  # House Robber on a straight street\n            before, best = 0, 0\n            for money in houses:\n                before, best = best, ____  # skip or take\n            return best\n\n        if ____:  # is there just one house?\n            return nums[0]\n        return max(____, ____)  # without the first house / without the last house\n",
+   "blanks": [
+    {
+     "answer": "max(best, before + money)",
+     "nudge": "skip or take"
+    },
+    {
+     "answer": "len(nums) == 1",
+     "nudge": "is there just one house?"
+    },
+    {
+     "answer": "street(nums[1:])",
+     "nudge": "without the first house"
+    },
+    {
+     "answer": "street(nums[:-1])",
+     "nudge": "without the last house"
+    }
+   ]
+  },
+  "hints": [
+   "Which two houses can never both be robbed? What does that mean for the cases to consider?",
+   "At least one of the first and the last house stays untouched. Solve the straight street twice: without the first house and without the last. Take the better result.",
+   "```\nstreet(houses): the solution of House Robber\nif there is only one house: return it\nreturn max(street(nums[1:]), street(nums[:-1]))\n```",
+   "Read the comments from top to bottom. Then close this hint and write it again from memory.\n\n```python\nclass Solution:\n    def rob(self, nums: list[int]) -> int:\n        def street(houses):  # House Robber on a straight street\n            before, best = 0, 0\n            for money in houses:\n                before, best = best, max(best, before + money)\n            return best\n\n        if len(nums) == 1:\n            return nums[0]\n        return max(street(nums[1:]), street(nums[:-1]))\n```"
+  ],
+  "solutions": {
+   "bruteForce": "class Solution:\n    def rob(self, nums: list[int]) -> int:\n        n = len(nums)\n        if n == 1:\n            return nums[0]\n\n        def best(i, first_taken):\n            if i >= n:\n                return 0\n            result = best(i + 1, first_taken)\n            if not (i == n - 1 and first_taken):\n                result = max(result, nums[i] + best(i + 2, first_taken or i == 0))\n            return result\n\n        return best(0, False)\n",
+   "bruteForceNote": "Tries all choices and remembers whether the first house was taken. Exponential.",
+   "optimal": "class Solution:\n    def rob(self, nums: list[int]) -> int:\n        def street(houses):  # House Robber on a straight street\n            before, best = 0, 0\n            for money in houses:\n                before, best = best, max(best, before + money)\n            return best\n\n        if len(nums) == 1:\n            return nums[0]\n        return max(street(nums[1:]), street(nums[:-1]))\n",
+   "comparison": "A single house needs its own case, because both slices would be empty. Reducing a new problem to a solved one is often better than a new formula."
+  },
+  "complexity": {
+   "time": "O(n)",
+   "space": "O(n)",
+   "rationale": "Two passes. The slices copy the list; with index limits O(1) space would be possible.",
+   "distractors": [
+    {
+     "time": "O(n²)",
+     "space": "O(1)"
+    },
+    {
+     "time": "O(2ⁿ)",
+     "space": "O(n)"
+    },
+    {
+     "time": "O(n log n)",
+     "space": "O(n)"
+    }
+   ]
+  },
+  "takeaway": "Circle instead of line: solve it twice, once without the first and once without the last element.",
+  "tests": {
+   "spec": {
+    "kind": "function",
+    "method": "rob",
+    "paramNames": [
+     "nums"
+    ]
+   },
+   "visible": [
+    {
+     "name": "Example 1",
+     "args": [
+      [
+       2,
+       3,
+       2
+      ]
+     ],
+     "expected": 3
+    },
+    {
+     "name": "Example 2",
+     "args": [
+      [
+       1,
+       2,
+       3,
+       1
+      ]
+     ],
+     "expected": 4
+    },
+    {
+     "name": "Example 3",
+     "args": [
+      [
+       5
+      ]
+     ],
+     "expected": 5
+    }
+   ],
+   "hidden": [
+    {
+     "name": "two houses",
+     "hidden": true,
+     "args": [
+      [
+       4,
+       9
+      ]
+     ],
+     "expected": 9
+    },
+    {
+     "name": "both ends large",
+     "hidden": true,
+     "args": [
+      [
+       9,
+       1,
+       1,
+       9
+      ]
+     ],
+     "expected": 10
+    },
+    {
+     "name": "all equal",
+     "hidden": true,
+     "args": [
+      [
+       3,
+       3,
+       3,
+       3,
+       3
+      ]
+     ],
+     "expected": 6
+    },
+    {
+     "name": "zeros",
+     "hidden": true,
+     "args": [
+      [
+       0,
+       0
+      ]
+     ],
+     "expected": 0
+    },
+    {
+     "name": "three houses",
+     "hidden": true,
+     "args": [
+      [
+       1,
+       2,
+       3
+      ]
+     ],
+     "expected": 3
+    },
+    {
+     "name": "large input",
+     "hidden": true,
+     "argsExpr": "[[random.randint(0, 1000) for _ in range(100)]]",
+     "expected": 30129
+    }
+   ]
+  }
+ },
+ {
+  "day": 103,
+  "id": 647,
+  "slug": "palindromic-substrings",
+  "title": "Palindromic Substrings",
+  "difficulty": "Medium",
+  "category": "1-D Dynamic Programming",
+  "leetcodeURL": "https://leetcode.com/problems/palindromic-substrings/",
+  "premium": false,
+  "prerequisites": [
+   "125"
+  ],
+  "estimatedMinutes": 30,
+  "pythonConcepts": {
+   "badge": "expand around center",
+   "toolOfTheDay": "A palindrome is symmetrical around its center. A center is either one character or the gap between two: `(i, i)` and `(i, i + 1)`. So a text of length n has 2n - 1 centers.",
+   "warmupCode": "s = \"aba\"\nfor i in range(len(s)):\n    for left, right in ((i, i), (i, i + 1)):\n        print((left, right), end=\" \")\nprint()\n",
+   "expectedWarmupOutput": "(0, 0) (0, 1) (1, 1) (1, 2) (2, 2) (2, 3) \n",
+   "cStyleComparison": "Indexing a Swift string is awkward; convert it to an Array first. In Python `s[i]` is O(1)."
+  },
+  "statement": {
+   "description": "Return how many contiguous parts of the string `s` are palindromes, that is, read the same in both directions. Equal parts at different positions count separately.",
+   "constraints": [
+    "1 ≤ len(s) ≤ 1,000",
+    "Lowercase letters"
+   ],
+   "examples": [
+    {
+     "input": "s = 'abc'",
+     "output": "3",
+     "explanation": "Only the single letters."
+    },
+    {
+     "input": "s = 'aaa'",
+     "output": "6",
+     "explanation": "3 × a, 2 × aa, 1 × aaa."
+    },
+    {
+     "input": "s = 'aba'",
+     "output": "4",
+     "explanation": "a, b, a and aba."
+    }
+   ],
+   "edgeCaseQuiz": {
+    "question": "What is the result for `s = \"aa\"`?",
+    "choices": [
+     "3",
+     "2",
+     "1"
+    ],
+    "answer": 0,
+    "rationale": "The first a, the second a, and aa."
+   }
+  },
+  "visualizer": {
+   "title": "Growing around a center",
+   "frames": [
+    {
+     "caption": "Each letter and each gap between two letters can be a center.",
+     "panels": [
+      {
+       "type": "array",
+       "title": "s",
+       "values": [
+        "a",
+        "b",
+        "b",
+        "a"
+       ]
+      },
+      {
+       "type": "vars",
+       "title": "Variables",
+       "entries": [
+        {
+         "key": "count",
+         "value": "0"
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "caption": "“a” is a palindrome. Count it and extend by one on each side.",
+     "panels": [
+      {
+       "type": "array",
+       "title": "s",
+       "values": [
+        "a",
+        "b",
+        "b",
+        "a"
+       ],
+       "window": [
+        0,
+        0
+       ],
+       "pointers": [
+        {
+         "name": "left",
+         "index": 0
+        },
+        {
+         "name": "right",
+         "index": 0
+        }
+       ]
+      },
+      {
+       "type": "vars",
+       "title": "Variables",
+       "entries": [
+        {
+         "key": "count",
+         "value": "1"
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "caption": "The gap between 0 and 1: a and b differ, so there is no palindrome here.",
+     "panels": [
+      {
+       "type": "array",
+       "title": "s",
+       "values": [
+        "a",
+        "b",
+        "b",
+        "a"
+       ],
+       "active": [
+        0,
+        1
+       ]
+      },
+      {
+       "type": "vars",
+       "title": "Variables",
+       "entries": [
+        {
+         "key": "count",
+         "value": "1"
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "caption": "“b” is a palindrome. Count it and extend by one on each side.",
+     "panels": [
+      {
+       "type": "array",
+       "title": "s",
+       "values": [
+        "a",
+        "b",
+        "b",
+        "a"
+       ],
+       "window": [
+        1,
+        1
+       ],
+       "pointers": [
+        {
+         "name": "left",
+         "index": 1
+        },
+        {
+         "name": "right",
+         "index": 1
+        }
+       ]
+      },
+      {
+       "type": "vars",
+       "title": "Variables",
+       "entries": [
+        {
+         "key": "count",
+         "value": "2"
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "caption": "“bb” is a palindrome. Count it and extend by one on each side.",
+     "panels": [
+      {
+       "type": "array",
+       "title": "s",
+       "values": [
+        "a",
+        "b",
+        "b",
+        "a"
+       ],
+       "window": [
+        1,
+        2
+       ],
+       "pointers": [
+        {
+         "name": "left",
+         "index": 1
+        },
+        {
+         "name": "right",
+         "index": 2
+        }
+       ]
+      },
+      {
+       "type": "vars",
+       "title": "Variables",
+       "entries": [
+        {
+         "key": "count",
+         "value": "3"
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "caption": "“abba” is a palindrome. Count it and extend by one on each side.",
+     "panels": [
+      {
+       "type": "array",
+       "title": "s",
+       "values": [
+        "a",
+        "b",
+        "b",
+        "a"
+       ],
+       "window": [
+        0,
+        3
+       ],
+       "pointers": [
+        {
+         "name": "left",
+         "index": 0
+        },
+        {
+         "name": "right",
+         "index": 3
+        }
+       ]
+      },
+      {
+       "type": "vars",
+       "title": "Variables",
+       "entries": [
+        {
+         "key": "count",
+         "value": "4"
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "caption": "“b” is a palindrome. Count it and extend by one on each side.",
+     "panels": [
+      {
+       "type": "array",
+       "title": "s",
+       "values": [
+        "a",
+        "b",
+        "b",
+        "a"
+       ],
+       "window": [
+        2,
+        2
+       ],
+       "pointers": [
+        {
+         "name": "left",
+         "index": 2
+        },
+        {
+         "name": "right",
+         "index": 2
+        }
+       ]
+      },
+      {
+       "type": "vars",
+       "title": "Variables",
+       "entries": [
+        {
+         "key": "count",
+         "value": "5"
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "caption": "The gap between 2 and 3: b and a differ, so there is no palindrome here.",
+     "panels": [
+      {
+       "type": "array",
+       "title": "s",
+       "values": [
+        "a",
+        "b",
+        "b",
+        "a"
+       ],
+       "active": [
+        2,
+        3
+       ]
+      },
+      {
+       "type": "vars",
+       "title": "Variables",
+       "entries": [
+        {
+         "key": "count",
+         "value": "5"
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "caption": "“a” is a palindrome. Count it and extend by one on each side.",
+     "panels": [
+      {
+       "type": "array",
+       "title": "s",
+       "values": [
+        "a",
+        "b",
+        "b",
+        "a"
+       ],
+       "window": [
+        3,
+        3
+       ],
+       "pointers": [
+        {
+         "name": "left",
+         "index": 3
+        },
+        {
+         "name": "right",
+         "index": 3
+        }
+       ]
+      },
+      {
+       "type": "vars",
+       "title": "Variables",
+       "entries": [
+        {
+         "key": "count",
+         "value": "6"
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "caption": "All centers are processed: 6 palindromes.",
+     "panels": [
+      {
+       "type": "array",
+       "title": "s",
+       "values": [
+        "a",
+        "b",
+        "b",
+        "a"
+       ],
+       "done": [
+        0,
+        1,
+        2,
+        3
+       ]
+      },
+      {
+       "type": "vars",
+       "title": "Variables",
+       "entries": [
+        {
+         "key": "count",
+         "value": "6"
+        }
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  "starterCode": {
+   "independent": "class Solution:\n    def countSubstrings(self, s: str) -> int:\n        pass\n",
+   "guided": "class Solution:\n    def countSubstrings(self, s: str) -> int:\n        def expand(left, right):  # number of palindromes with this center\n            count = 0\n            while ____ and ____:  # are both positions inside? / is it still symmetrical?\n                count += 1\n                ____  # one to the left\n                right += 1\n            return count\n\n        return sum(expand(i, i) + ____ for i in range(len(s)))  # centers between two letters\n",
+   "blanks": [
+    {
+     "answer": "left >= 0 and right < len(s)",
+     "nudge": "are both positions inside?"
+    },
+    {
+     "answer": "s[left] == s[right]",
+     "nudge": "is it still symmetrical?"
+    },
+    {
+     "answer": "left -= 1",
+     "nudge": "one to the left"
+    },
+    {
+     "answer": "expand(i, i + 1)",
+     "nudge": "centers between two letters"
+    }
+   ]
+  },
+  "hints": [
+   "How can one palindrome be used to find a longer one?",
+   "For each possible center, extend to the left and to the right as long as both characters are equal. Each successful step is one palindrome.",
+   "```\nexpand(left, right):\n    count = 0\n    while both are inside and s[left] == s[right]:\n        count += 1; left -= 1; right += 1\n    return count\nsum of expand(i, i) + expand(i, i + 1) over all i\n```",
+   "Read the comments from top to bottom. Then close this hint and write it again from memory.\n\n```python\nclass Solution:\n    def countSubstrings(self, s: str) -> int:\n        def expand(left, right):  # number of palindromes with this center\n            count = 0\n            while left >= 0 and right < len(s) and s[left] == s[right]:\n                count += 1\n                left -= 1\n                right += 1\n            return count\n\n        return sum(expand(i, i) + expand(i, i + 1) for i in range(len(s)))\n```"
+  ],
+  "solutions": {
+   "bruteForce": "class Solution:\n    def countSubstrings(self, s: str) -> int:\n        count = 0\n        for i in range(len(s)):\n            for j in range(i + 1, len(s) + 1):\n                if s[i:j] == s[i:j][::-1]:\n                    count += 1\n        return count\n",
+   "bruteForceNote": "Reverses and compares each of the n² parts: O(n³).",
+   "optimal": "class Solution:\n    def countSubstrings(self, s: str) -> int:\n        def expand(left, right):  # number of palindromes with this center\n            count = 0\n            while left >= 0 and right < len(s) and s[left] == s[right]:\n                count += 1\n                left -= 1\n                right += 1\n            return count\n\n        return sum(expand(i, i) + expand(i, i + 1) for i in range(len(s)))\n",
+   "comparison": "The bounds check must come before the comparison, because `and` stops at the first False. Otherwise s[-1] would silently read the last letter."
+  },
+  "complexity": {
+   "time": "O(n²)",
+   "space": "O(1)",
+   "rationale": "2n - 1 centers, and each can expand up to n / 2 steps.",
+   "distractors": [
+    {
+     "time": "O(n)",
+     "space": "O(n)"
+    },
+    {
+     "time": "O(n³)",
+     "space": "O(1)"
+    },
+    {
+     "time": "O(n log n)",
+     "space": "O(1)"
+    }
+   ]
+  },
+  "takeaway": "Palindromic parts: expand around all 2n - 1 centers.",
+  "tests": {
+   "spec": {
+    "kind": "function",
+    "method": "countSubstrings",
+    "paramNames": [
+     "s"
+    ]
+   },
+   "visible": [
+    {
+     "name": "Example 1",
+     "args": [
+      "abc"
+     ],
+     "expected": 3
+    },
+    {
+     "name": "Example 2",
+     "args": [
+      "aaa"
+     ],
+     "expected": 6
+    },
+    {
+     "name": "Example 3",
+     "args": [
+      "aba"
+     ],
+     "expected": 4
+    }
+   ],
+   "hidden": [
+    {
+     "name": "one letter",
+     "hidden": true,
+     "args": [
+      "z"
+     ],
+     "expected": 1
+    },
+    {
+     "name": "even palindrome",
+     "hidden": true,
+     "args": [
+      "abba"
+     ],
+     "expected": 6
+    },
+    {
+     "name": "two words",
+     "hidden": true,
+     "args": [
+      "racecar"
+     ],
+     "expected": 10
+    },
+    {
+     "name": "no repeats",
+     "hidden": true,
+     "args": [
+      "abcdef"
+     ],
+     "expected": 6
+    },
+    {
+     "name": "alternating",
+     "hidden": true,
+     "args": [
+      "ababab"
+     ],
+     "expected": 12
+    },
+    {
+     "name": "large input",
+     "hidden": true,
+     "argsExpr": "['a' * 1000]",
+     "expected": 500500
+    }
+   ]
+  }
+ },
+ {
+  "day": 104,
+  "id": 5,
+  "slug": "longest-palindromic-substring",
+  "title": "Longest Palindromic Substring",
+  "difficulty": "Medium",
+  "category": "1-D Dynamic Programming",
+  "leetcodeURL": "https://leetcode.com/problems/longest-palindromic-substring/",
+  "premium": false,
+  "prerequisites": [
+   "647"
+  ],
+  "estimatedMinutes": 30,
+  "pythonConcepts": {
+   "badge": "max(key=len)",
+   "toolOfTheDay": "`max(a, b, key=len)` returns the longest of several strings. If two have the same length, the first one wins.",
+   "warmupCode": "best = \"\"\nfor part in [\"a\", \"bab\", \"aba\"]:\n    best = max(best, part, key=len)\nprint(best)\n",
+   "expectedWarmupOutput": "bab\n",
+   "cStyleComparison": "`[a, b].max { $0.count < $1.count }` in Swift."
+  },
+  "statement": {
+   "description": "Return the longest contiguous part of the string `s` that reads the same forwards and backwards. If several have the same length, any of them is accepted.",
+   "constraints": [
+    "1 ≤ len(s) ≤ 1,000",
+    "Letters and digits"
+   ],
+   "examples": [
+    {
+     "input": "s = 'babad'",
+     "output": "'bab'",
+     "explanation": "“aba” is accepted as well."
+    },
+    {
+     "input": "s = 'cbbd'",
+     "output": "'bb'",
+     "explanation": "Even length."
+    },
+    {
+     "input": "s = 'x'",
+     "output": "'x'",
+     "explanation": "One letter."
+    }
+   ],
+   "edgeCaseQuiz": {
+    "question": "What is a correct answer for `s = \"babad\"`?",
+    "choices": [
+     "\"bab\" or \"aba\"",
+     "Only \"bab\"",
+     "\"babab\""
+    ],
+    "answer": 0,
+    "rationale": "Both have length 3 and occur in the string."
+   }
+  },
+  "visualizer": {
+   "title": "Keep the longest",
+   "frames": [
+    {
+     "caption": "Expand around every center and keep the longest result.",
+     "panels": [
+      {
+       "type": "array",
+       "title": "s",
+       "values": [
+        "c",
+        "a",
+        "b",
+        "b",
+        "a",
+        "d"
+       ]
+      },
+      {
+       "type": "vars",
+       "title": "Variables",
+       "entries": [
+        {
+         "key": "best",
+         "value": "“”"
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "caption": "The center at 0 gives “c”. That is longer than before, so keep it.",
+     "panels": [
+      {
+       "type": "array",
+       "title": "s",
+       "values": [
+        "c",
+        "a",
+        "b",
+        "b",
+        "a",
+        "d"
+       ],
+       "window": [
+        0,
+        0
+       ]
+      },
+      {
+       "type": "vars",
+       "title": "Variables",
+       "entries": [
+        {
+         "key": "best",
+         "value": "“c”"
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "caption": "The center at 1 gives only “a”, which is not longer.",
+     "panels": [
+      {
+       "type": "array",
+       "title": "s",
+       "values": [
+        "c",
+        "a",
+        "b",
+        "b",
+        "a",
+        "d"
+       ],
+       "window": [
+        1,
+        1
+       ]
+      },
+      {
+       "type": "vars",
+       "title": "Variables",
+       "entries": [
+        {
+         "key": "best",
+         "value": "“c”"
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "caption": "The center at 2|3 gives “abba”. That is longer than before, so keep it.",
+     "panels": [
+      {
+       "type": "array",
+       "title": "s",
+       "values": [
+        "c",
+        "a",
+        "b",
+        "b",
+        "a",
+        "d"
+       ],
+       "window": [
+        1,
+        4
+       ]
+      },
+      {
+       "type": "vars",
+       "title": "Variables",
+       "entries": [
+        {
+         "key": "best",
+         "value": "“abba”"
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "caption": "The longest palindrome is “abba”.",
+     "panels": [
+      {
+       "type": "array",
+       "title": "s",
+       "values": [
+        "c",
+        "a",
+        "b",
+        "b",
+        "a",
+        "d"
+       ],
+       "done": [
+        1,
+        2,
+        3,
+        4
+       ]
+      },
+      {
+       "type": "vars",
+       "title": "Variables",
+       "entries": [
+        {
+         "key": "best",
+         "value": "“abba”"
+        }
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  "starterCode": {
+   "independent": "class Solution:\n    def longestPalindrome(self, s: str) -> str:\n        pass\n",
+   "guided": "class Solution:\n    def longestPalindrome(self, s: str) -> str:\n        def expand(left, right):\n            while left >= 0 and right < len(s) and s[left] == s[right]:\n                left -= 1\n                ____  # one further to the right\n            return ____  # both are one step too far outside\n\n        best = \"\"\n        for i in range(len(s)):\n            best = max(best, ____, ____, key=____)  # odd length / even length / compare by length\n        return best\n",
+   "blanks": [
+    {
+     "answer": "right += 1",
+     "nudge": "one further to the right"
+    },
+    {
+     "answer": "s[left + 1 : right]",
+     "nudge": "both are one step too far outside"
+    },
+    {
+     "answer": "expand(i, i)",
+     "nudge": "odd length"
+    },
+    {
+     "answer": "expand(i, i + 1)",
+     "nudge": "even length"
+    },
+    {
+     "answer": "len",
+     "nudge": "compare by length"
+    }
+   ]
+  },
+  "hints": [
+   "You already know how to visit all palindromes. What do you need to remember now instead of the number?",
+   "Expand around every center as far as possible. The largest palindrome of each center is enough; keep the longest one.",
+   "```\nexpand(left, right):\n    while inside and s[left] == s[right]: move both outwards\n    return s[left + 1:right]\nbest = longest of best, expand(i, i), expand(i, i + 1) over all i\n```\nAfter the loop both positions are one step too far outside.",
+   "Read the comments from top to bottom. Then close this hint and write it again from memory.\n\n```python\nclass Solution:\n    def longestPalindrome(self, s: str) -> str:\n        def expand(left, right):\n            while left >= 0 and right < len(s) and s[left] == s[right]:\n                left -= 1\n                right += 1\n            return s[left + 1 : right]\n\n        best = \"\"\n        for i in range(len(s)):\n            best = max(best, expand(i, i), expand(i, i + 1), key=len)\n        return best\n```"
+  ],
+  "solutions": {
+   "bruteForce": "class Solution:\n    def longestPalindrome(self, s: str) -> str:\n        for length in range(len(s), 0, -1):\n            for i in range(len(s) - length + 1):\n                part = s[i : i + length]\n                if part == part[::-1]:\n                    return part\n",
+   "bruteForceNote": "Tests all parts from long to short: O(n³).",
+   "optimal": "class Solution:\n    def longestPalindrome(self, s: str) -> str:\n        def expand(left, right):\n            while left >= 0 and right < len(s) and s[left] == s[right]:\n                left -= 1\n                right += 1\n            return s[left + 1 : right]\n\n        best = \"\"\n        for i in range(len(s)):\n            best = max(best, expand(i, i), expand(i, i + 1), key=len)\n        return best\n",
+   "comparison": "Slices make it possible to return the text itself; no start and length have to be stored. There is an O(n) method (Manacher), but nobody expects it in an interview."
+  },
+  "complexity": {
+   "time": "O(n²)",
+   "space": "O(n)",
+   "rationale": "2n - 1 centers with up to n / 2 steps. The slices need O(n).",
+   "distractors": [
+    {
+     "time": "O(n)",
+     "space": "O(1)"
+    },
+    {
+     "time": "O(n³)",
+     "space": "O(n)"
+    },
+    {
+     "time": "O(n log n)",
+     "space": "O(n)"
+    }
+   ]
+  },
+  "takeaway": "Longest palindrome: the widest expansion over all centers.",
+  "tests": {
+   "spec": {
+    "kind": "function",
+    "method": "longestPalindrome",
+    "paramNames": [
+     "s"
+    ],
+    "compare": "palindrome"
+   },
+   "visible": [
+    {
+     "name": "Example 1",
+     "args": [
+      "babad"
+     ],
+     "expected": "bab"
+    },
+    {
+     "name": "Example 2",
+     "args": [
+      "cbbd"
+     ],
+     "expected": "bb"
+    },
+    {
+     "name": "Example 3",
+     "args": [
+      "x"
+     ],
+     "expected": "x"
+    }
+   ],
+   "hidden": [
+    {
+     "name": "everything",
+     "hidden": true,
+     "args": [
+      "racecar"
+     ],
+     "expected": "racecar"
+    },
+    {
+     "name": "no repeats",
+     "hidden": true,
+     "args": [
+      "abc"
+     ],
+     "expected": "a"
+    },
+    {
+     "name": "at the end",
+     "hidden": true,
+     "args": [
+      "xyzzy"
+     ],
+     "expected": "yzzy"
+    },
+    {
+     "name": "all equal",
+     "hidden": true,
+     "args": [
+      "aaaa"
+     ],
+     "expected": "aaaa"
+    },
+    {
+     "name": "digits",
+     "hidden": true,
+     "args": [
+      "a1221b"
+     ],
+     "expected": "1221"
+    },
+    {
+     "name": "long even one",
+     "hidden": true,
+     "args": [
+      "qabccbat"
+     ],
+     "expected": "abccba"
+    },
+    {
+     "name": "large input",
+     "hidden": true,
+     "argsExpr": "['ab' * 500]",
+     "expected": "abababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababa"
+    }
+   ]
+  }
+ },
+ {
+  "day": 105,
+  "id": 91,
+  "slug": "decode-ways",
+  "title": "Decode Ways",
+  "difficulty": "Medium",
+  "category": "1-D Dynamic Programming",
+  "leetcodeURL": "https://leetcode.com/problems/decode-ways/",
+  "premium": false,
+  "prerequisites": [
+   "70",
+   "17"
+  ],
+  "estimatedMinutes": 35,
+  "pythonConcepts": {
+   "badge": "int(s[i-1:i+1])",
+   "toolOfTheDay": "Numbers can be read from slices: `int(\"226\"[0:2])` is 22. `10 <= x <= 26` checks both limits at once and automatically excludes \"06\", because `int(\"06\")` is 6.",
+   "warmupCode": "s = \"2067\"\nfor i in range(1, len(s)):\n    pair = s[i - 1:i + 1]\n    print(pair, 10 <= int(pair) <= 26)\n",
+   "expectedWarmupOutput": "20 True\n06 False\n67 False\n",
+   "cStyleComparison": "`Int(...)` in Swift returns an optional; `int(...)` in Python raises an error for invalid text."
+  },
+  "statement": {
+   "description": "Letters are encoded as numbers: A = 1, B = 2, …, Z = 26. A string `s` of digits may have several meanings, since the borders between the numbers are missing. Return in how many ways it can be decoded. Codes with a leading zero such as \"06\" are not valid.",
+   "constraints": [
+    "1 ≤ len(s) ≤ 100",
+    "Only digits, possibly with leading zeros"
+   ],
+   "examples": [
+    {
+     "input": "s = '226'",
+     "output": "3",
+     "explanation": "2|2|6, 22|6 and 2|26."
+    },
+    {
+     "input": "s = '12'",
+     "output": "2",
+     "explanation": "AB or L."
+    },
+    {
+     "input": "s = '06'",
+     "output": "0",
+     "explanation": "No code begins with 0."
+    }
+   ],
+   "edgeCaseQuiz": {
+    "question": "How many ways are there for `s = \"10\"`?",
+    "choices": [
+     "2",
+     "0",
+     "1"
+    ],
+    "answer": 2,
+    "rationale": "Only J (10). A single 0 is not a letter."
+   }
+  },
+  "visualizer": {
+   "title": "One digit or two?",
+   "frames": [
+    {
+     "caption": "There is one way to decode nothing and one way for the first digit.",
+     "panels": [
+      {
+       "type": "array",
+       "title": "s",
+       "values": [
+        "2",
+        "2",
+        "6",
+        "1",
+        "0"
+       ],
+       "active": [
+        0
+       ]
+      },
+      {
+       "type": "array",
+       "title": "ways (index = number of digits)",
+       "values": [
+        "1",
+        "1"
+       ]
+      }
+     ]
+    },
+    {
+     "caption": "2 alone is a letter: 1 ways. 22 is a letter as well: 1 more. Total 2.",
+     "panels": [
+      {
+       "type": "array",
+       "title": "s",
+       "values": [
+        "2",
+        "2",
+        "6",
+        "1",
+        "0"
+       ],
+       "window": [
+        0,
+        1
+       ],
+       "active": [
+        1
+       ]
+      },
+      {
+       "type": "array",
+       "title": "ways (index = number of digits)",
+       "values": [
+        "1",
+        "1",
+        "2"
+       ],
+       "active": [
+        2
+       ]
+      },
+      {
+       "type": "vars",
+       "title": "Variables",
+       "entries": [
+        {
+         "key": "one_digit",
+         "value": "1"
+        },
+        {
+         "key": "two_digits",
+         "value": "1"
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "caption": "6 alone is a letter: 2 ways. 26 is a letter as well: 1 more. Total 3.",
+     "panels": [
+      {
+       "type": "array",
+       "title": "s",
+       "values": [
+        "2",
+        "2",
+        "6",
+        "1",
+        "0"
+       ],
+       "window": [
+        1,
+        2
+       ],
+       "active": [
+        2
+       ]
+      },
+      {
+       "type": "array",
+       "title": "ways (index = number of digits)",
+       "values": [
+        "1",
+        "1",
+        "2",
+        "3"
+       ],
+       "active": [
+        3
+       ]
+      },
+      {
+       "type": "vars",
+       "title": "Variables",
+       "entries": [
+        {
+         "key": "one_digit",
+         "value": "2"
+        },
+        {
+         "key": "two_digits",
+         "value": "1"
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "caption": "1 alone is a letter: 3 ways. 61 is not between 10 and 26. Total 3.",
+     "panels": [
+      {
+       "type": "array",
+       "title": "s",
+       "values": [
+        "2",
+        "2",
+        "6",
+        "1",
+        "0"
+       ],
+       "window": [
+        2,
+        3
+       ],
+       "active": [
+        3
+       ]
+      },
+      {
+       "type": "array",
+       "title": "ways (index = number of digits)",
+       "values": [
+        "1",
+        "1",
+        "2",
+        "3",
+        "3"
+       ],
+       "active": [
+        4
+       ]
+      },
+      {
+       "type": "vars",
+       "title": "Variables",
+       "entries": [
+        {
+         "key": "one_digit",
+         "value": "3"
+        },
+        {
+         "key": "two_digits",
+         "value": "0"
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "caption": "0 alone is not a letter. 10 is a letter as well: 3 more. Total 3.",
+     "panels": [
+      {
+       "type": "array",
+       "title": "s",
+       "values": [
+        "2",
+        "2",
+        "6",
+        "1",
+        "0"
+       ],
+       "window": [
+        3,
+        4
+       ],
+       "active": [
+        4
+       ]
+      },
+      {
+       "type": "array",
+       "title": "ways (index = number of digits)",
+       "values": [
+        "1",
+        "1",
+        "2",
+        "3",
+        "3",
+        "3"
+       ],
+       "active": [
+        5
+       ]
+      },
+      {
+       "type": "vars",
+       "title": "Variables",
+       "entries": [
+        {
+         "key": "one_digit",
+         "value": "0"
+        },
+        {
+         "key": "two_digits",
+         "value": "3"
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "caption": "There are 3 ways to decode the whole string.",
+     "panels": [
+      {
+       "type": "array",
+       "title": "ways (index = number of digits)",
+       "values": [
+        "1",
+        "1",
+        "2",
+        "3",
+        "3",
+        "3"
+       ],
+       "done": [
+        5
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  "starterCode": {
+   "independent": "class Solution:\n    def numDecodings(self, s: str) -> int:\n        pass\n",
+   "guided": "class Solution:\n    def numDecodings(self, s: str) -> int:\n        before = 1  # one way to decode nothing\n        here = ____  # a leading zero has no meaning\n        for i in range(1, len(s)):\n            new = 0\n            if ____:  # can this digit stand alone?\n                new += ____  # ways up to the previous digit\n            if ____:  # do the last two digits form a letter?\n                new += ____  # ways up to two digits earlier\n            before, here = here, new\n        return here\n",
+   "blanks": [
+    {
+     "answer": "0 if s[0] == \"0\" else 1",
+     "nudge": "a leading zero has no meaning"
+    },
+    {
+     "answer": "s[i] != \"0\"",
+     "nudge": "can this digit stand alone?"
+    },
+    {
+     "answer": "here",
+     "nudge": "ways up to the previous digit"
+    },
+    {
+     "answer": "10 <= int(s[i - 1 : i + 1]) <= 26",
+     "nudge": "do the last two digits form a letter?"
+    },
+    {
+     "answer": "before",
+     "nudge": "ways up to two digits earlier"
+    }
+   ]
+  },
+  "hints": [
+   "Similar to Climbing Stairs: the last letter was encoded by one digit or by two. When is each of them allowed?",
+   "ways(i) = ways(i - 1) if the last digit is not 0, plus ways(i - 2) if the last two digits form a number from 10 to 26.",
+   "```\nbefore, here = 1, 1 if s[0] is not \"0\" else 0\nfor i from 1 to the end:\n    new = 0\n    if s[i] != \"0\": new += here\n    if 10 <= int(s[i-1:i+1]) <= 26: new += before\n    before, here = here, new\nreturn here\n```",
+   "Read the comments from top to bottom. Then close this hint and write it again from memory.\n\n```python\nclass Solution:\n    def numDecodings(self, s: str) -> int:\n        before = 1  # one way to decode nothing\n        here = 0 if s[0] == \"0\" else 1\n        for i in range(1, len(s)):\n            new = 0\n            if s[i] != \"0\":\n                new += here\n            if 10 <= int(s[i - 1 : i + 1]) <= 26:\n                new += before\n            before, here = here, new\n        return here\n```"
+  ],
+  "solutions": {
+   "bruteForce": "class Solution:\n    def numDecodings(self, s: str) -> int:\n        def ways(i):\n            if i == len(s):\n                return 1\n            if s[i] == \"0\":\n                return 0\n            result = ways(i + 1)\n            if i + 1 < len(s) and int(s[i : i + 2]) <= 26:\n                result += ways(i + 2)\n            return result\n\n        return ways(0)\n",
+   "bruteForceNote": "Decodes the same endings again and again: exponential.",
+   "optimal": "class Solution:\n    def numDecodings(self, s: str) -> int:\n        before = 1  # one way to decode nothing\n        here = 0 if s[0] == \"0\" else 1\n        for i in range(1, len(s)):\n            new = 0\n            if s[i] != \"0\":\n                new += here\n            if 10 <= int(s[i - 1 : i + 1]) <= 26:\n                new += before\n            before, here = here, new\n        return here\n",
+   "comparison": "If a zero cannot be combined, `new` stays 0, and this 0 carries through to the end. No special exit is needed."
+  },
+  "complexity": {
+   "time": "O(n)",
+   "space": "O(1)",
+   "rationale": "Each digit is processed once with two checks.",
+   "distractors": [
+    {
+     "time": "O(2ⁿ)",
+     "space": "O(n)"
+    },
+    {
+     "time": "O(n²)",
+     "space": "O(1)"
+    },
+    {
+     "time": "O(26ⁿ)",
+     "space": "O(1)"
+    }
+   ]
+  },
+  "takeaway": "Splitting a string into codes: ways(i) is the sum of ways before each valid last code.",
+  "tests": {
+   "spec": {
+    "kind": "function",
+    "method": "numDecodings",
+    "paramNames": [
+     "s"
+    ]
+   },
+   "visible": [
+    {
+     "name": "Example 1",
+     "args": [
+      "226"
+     ],
+     "expected": 3
+    },
+    {
+     "name": "Example 2",
+     "args": [
+      "12"
+     ],
+     "expected": 2
+    },
+    {
+     "name": "Example 3",
+     "args": [
+      "06"
+     ],
+     "expected": 0
+    }
+   ],
+   "hidden": [
+    {
+     "name": "only zero",
+     "hidden": true,
+     "args": [
+      "0"
+     ],
+     "expected": 0
+    },
+    {
+     "name": "ten",
+     "hidden": true,
+     "args": [
+      "10"
+     ],
+     "expected": 1
+    },
+    {
+     "name": "27 is too large",
+     "hidden": true,
+     "args": [
+      "27"
+     ],
+     "expected": 1
+    },
+    {
+     "name": "zero after 3",
+     "hidden": true,
+     "args": [
+      "30"
+     ],
+     "expected": 0
+    },
+    {
+     "name": "double zero",
+     "hidden": true,
+     "args": [
+      "100"
+     ],
+     "expected": 0
+    },
+    {
+     "name": "zeros inside",
+     "hidden": true,
+     "args": [
+      "2101"
+     ],
+     "expected": 1
+    },
+    {
+     "name": "many ways",
+     "hidden": true,
+     "args": [
+      "1111111111"
+     ],
+     "expected": 89
+    },
+    {
+     "name": "large input",
+     "hidden": true,
+     "args": [
+      "11111111111111111111111111111111111111111111"
+     ],
+     "expected": 1134903170
+    }
+   ]
+  }
+ },
+ {
+  "day": 106,
+  "id": 322,
+  "slug": "coin-change",
+  "title": "Coin Change",
+  "difficulty": "Medium",
+  "category": "1-D Dynamic Programming",
+  "leetcodeURL": "https://leetcode.com/problems/coin-change/",
+  "premium": false,
+  "prerequisites": [
+   "746"
+  ],
+  "estimatedMinutes": 40,
+  "pythonConcepts": {
+   "badge": "float('inf') as unreachable",
+   "toolOfTheDay": "`[0] + [float(\"inf\")] * amount` is the usual start for “minimum” tables: 0 for the empty case, infinity for “not reachable yet”. `inf + 1` stays inf.",
+   "warmupCode": "dp = [0] + [float(\"inf\")] * 3\nprint(dp)\nprint(min(dp[3] + 1, 5), dp[1] + 1 == dp[1])\n",
+   "expectedWarmupOutput": "[0, inf, inf, inf]\n5 True\n",
+   "cStyleComparison": "In Swift `Int.max + 1` crashes. In Python infinity is safe to add to."
+  },
+  "statement": {
+   "description": "`coins` contains the values of coins, and there are as many as you like of each. Return the smallest number of coins that add up exactly to `amount`, or -1 if that is impossible.",
+   "constraints": [
+    "1 ≤ len(coins) ≤ 12",
+    "0 ≤ amount ≤ 10,000"
+   ],
+   "examples": [
+    {
+     "input": "coins = [1, 2, 5], amount = 11",
+     "output": "3",
+     "explanation": "5 + 5 + 1."
+    },
+    {
+     "input": "coins = [2], amount = 3",
+     "output": "-1",
+     "explanation": "Only even amounts."
+    },
+    {
+     "input": "coins = [1], amount = 0",
+     "output": "0",
+     "explanation": "Nothing to pay."
+    }
+   ],
+   "edgeCaseQuiz": {
+    "question": "`coins = [1, 3, 4]`, amount = 6. Always taking the largest coin gives 4 + 1 + 1. Is that best?",
+    "choices": [
+     "No, 3 + 3 needs only two coins",
+     "Yes, three coins are the minimum",
+     "It is impossible"
+    ],
+    "answer": 0,
+    "rationale": "Greedy fails here. All amounts have to be considered."
+   }
+  },
+  "visualizer": {
+   "title": "Amount by amount",
+   "frames": [
+    {
+     "caption": "0 coins are enough for amount 0. All others are unknown.",
+     "panels": [
+      {
+       "type": "array",
+       "title": "dp",
+       "values": [
+        "0",
+        "∞",
+        "∞",
+        "∞",
+        "∞",
+        "∞",
+        "∞"
+       ],
+       "active": [
+        0
+       ]
+      },
+      {
+       "type": "array",
+       "title": "coins",
+       "values": [
+        "1",
+        "3",
+        "4"
+       ]
+      }
+     ]
+    },
+    {
+     "caption": "Amount 1: coin 1 gives dp[0] + 1 = 1. The best is 1.",
+     "panels": [
+      {
+       "type": "array",
+       "title": "dp",
+       "values": [
+        "0",
+        "1",
+        "∞",
+        "∞",
+        "∞",
+        "∞",
+        "∞"
+       ],
+       "active": [
+        1
+       ],
+       "done": [
+        0
+       ]
+      },
+      {
+       "type": "array",
+       "title": "coins",
+       "values": [
+        "1",
+        "3",
+        "4"
+       ],
+       "active": [
+        0
+       ]
+      },
+      {
+       "type": "vars",
+       "title": "Variables",
+       "entries": [
+        {
+         "key": "best",
+         "value": "1"
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "caption": "Amount 2: coin 1 gives dp[1] + 1 = 2. The best is 2.",
+     "panels": [
+      {
+       "type": "array",
+       "title": "dp",
+       "values": [
+        "0",
+        "1",
+        "2",
+        "∞",
+        "∞",
+        "∞",
+        "∞"
+       ],
+       "active": [
+        2
+       ],
+       "done": [
+        1
+       ]
+      },
+      {
+       "type": "array",
+       "title": "coins",
+       "values": [
+        "1",
+        "3",
+        "4"
+       ],
+       "active": [
+        0
+       ]
+      },
+      {
+       "type": "vars",
+       "title": "Variables",
+       "entries": [
+        {
+         "key": "best",
+         "value": "2"
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "caption": "Amount 3: coin 1 gives dp[2] + 1 = 3, coin 3 gives dp[0] + 1 = 1. The best is 1.",
+     "panels": [
+      {
+       "type": "array",
+       "title": "dp",
+       "values": [
+        "0",
+        "1",
+        "2",
+        "1",
+        "∞",
+        "∞",
+        "∞"
+       ],
+       "active": [
+        3
+       ],
+       "done": [
+        0
+       ]
+      },
+      {
+       "type": "array",
+       "title": "coins",
+       "values": [
+        "1",
+        "3",
+        "4"
+       ],
+       "active": [
+        1
+       ]
+      },
+      {
+       "type": "vars",
+       "title": "Variables",
+       "entries": [
+        {
+         "key": "best",
+         "value": "1"
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "caption": "Amount 4: coin 1 gives dp[3] + 1 = 2, coin 3 gives dp[1] + 1 = 2, coin 4 gives dp[0] + 1 = 1. The best is 1.",
+     "panels": [
+      {
+       "type": "array",
+       "title": "dp",
+       "values": [
+        "0",
+        "1",
+        "2",
+        "1",
+        "1",
+        "∞",
+        "∞"
+       ],
+       "active": [
+        4
+       ],
+       "done": [
+        0
+       ]
+      },
+      {
+       "type": "array",
+       "title": "coins",
+       "values": [
+        "1",
+        "3",
+        "4"
+       ],
+       "active": [
+        2
+       ]
+      },
+      {
+       "type": "vars",
+       "title": "Variables",
+       "entries": [
+        {
+         "key": "best",
+         "value": "1"
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "caption": "Amount 5: coin 1 gives dp[4] + 1 = 2, coin 3 gives dp[2] + 1 = 3, coin 4 gives dp[1] + 1 = 2. The best is 2.",
+     "panels": [
+      {
+       "type": "array",
+       "title": "dp",
+       "values": [
+        "0",
+        "1",
+        "2",
+        "1",
+        "1",
+        "2",
+        "∞"
+       ],
+       "active": [
+        5
+       ],
+       "done": [
+        4
+       ]
+      },
+      {
+       "type": "array",
+       "title": "coins",
+       "values": [
+        "1",
+        "3",
+        "4"
+       ],
+       "active": [
+        0
+       ]
+      },
+      {
+       "type": "vars",
+       "title": "Variables",
+       "entries": [
+        {
+         "key": "best",
+         "value": "2"
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "caption": "Amount 6: coin 1 gives dp[5] + 1 = 3, coin 3 gives dp[3] + 1 = 2, coin 4 gives dp[2] + 1 = 3. The best is 2.",
+     "panels": [
+      {
+       "type": "array",
+       "title": "dp",
+       "values": [
+        "0",
+        "1",
+        "2",
+        "1",
+        "1",
+        "2",
+        "2"
+       ],
+       "active": [
+        6
+       ],
+       "done": [
+        3
+       ]
+      },
+      {
+       "type": "array",
+       "title": "coins",
+       "values": [
+        "1",
+        "3",
+        "4"
+       ],
+       "active": [
+        1
+       ]
+      },
+      {
+       "type": "vars",
+       "title": "Variables",
+       "entries": [
+        {
+         "key": "best",
+         "value": "2"
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "caption": "6 needs 2 coins: 3 + 3. Always taking the largest would have needed three.",
+     "panels": [
+      {
+       "type": "array",
+       "title": "dp",
+       "values": [
+        "0",
+        "1",
+        "2",
+        "1",
+        "1",
+        "2",
+        "2"
+       ],
+       "done": [
+        0,
+        3,
+        6
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  "starterCode": {
+   "independent": "class Solution:\n    def coinChange(self, coins: list[int], amount: int) -> int:\n        pass\n",
+   "guided": "class Solution:\n    def coinChange(self, coins: list[int], amount: int) -> int:\n        INF = float(\"inf\")\n        dp = ____  # 0 coins for amount 0, everything else unknown\n        for a in range(1, ____):  # up to and including the amount\n            for coin in coins:\n                if ____:  # does the coin fit?\n                    dp[a] = min(dp[a], ____)  # this coin plus the best for the rest\n        return ____  # impossible, or the number\n",
+   "blanks": [
+    {
+     "answer": "[0] + [INF] * amount",
+     "nudge": "0 coins for amount 0, everything else unknown"
+    },
+    {
+     "answer": "amount + 1",
+     "nudge": "up to and including the amount"
+    },
+    {
+     "answer": "coin <= a",
+     "nudge": "does the coin fit?"
+    },
+    {
+     "answer": "dp[a - coin] + 1",
+     "nudge": "this coin plus the best for the rest"
+    },
+    {
+     "answer": "-1 if dp[amount] == INF else dp[amount]",
+     "nudge": "impossible, or the number"
+    }
+   ]
+  },
+  "hints": [
+   "Suppose you already know the best number of coins for all smaller amounts. How do you find it for `amount`?",
+   "The last coin has some value c. Then the number is 1 + best(amount - c). Try all coins and take the minimum, from small amounts to large ones.",
+   "```\ndp = [0] + [infinity] * amount\nfor a from 1 to amount:\n    for c in coins:\n        if c <= a: dp[a] = min(dp[a], dp[a - c] + 1)\nreturn dp[amount], or -1 if it is infinity\n```",
+   "Read the comments from top to bottom. Then close this hint and write it again from memory.\n\n```python\nclass Solution:\n    def coinChange(self, coins: list[int], amount: int) -> int:\n        INF = float(\"inf\")\n        dp = [0] + [INF] * amount  # dp[a]: fewest coins for amount a\n        for a in range(1, amount + 1):\n            for coin in coins:\n                if coin <= a:\n                    dp[a] = min(dp[a], dp[a - coin] + 1)\n        return -1 if dp[amount] == INF else dp[amount]\n```"
+  ],
+  "solutions": {
+   "bruteForce": "class Solution:\n    def coinChange(self, coins: list[int], amount: int) -> int:\n        def fewest(rest):\n            if rest == 0:\n                return 0\n            return min((1 + fewest(rest - c) for c in coins if c <= rest), default=float(\"inf\"))\n\n        best = fewest(amount)\n        return -1 if best == float(\"inf\") else best\n",
+   "bruteForceNote": "Tries every order of coins: exponential.",
+   "optimal": "class Solution:\n    def coinChange(self, coins: list[int], amount: int) -> int:\n        INF = float(\"inf\")\n        dp = [0] + [INF] * amount  # dp[a]: fewest coins for amount a\n        for a in range(1, amount + 1):\n            for coin in coins:\n                if coin <= a:\n                    dp[a] = min(dp[a], dp[a - coin] + 1)\n        return -1 if dp[amount] == INF else dp[amount]\n",
+   "comparison": "The outer loop runs over amounts and the inner one over coins. For “fewest coins” the order does not matter; for counting combinations (Coin Change II) it will."
+  },
+  "complexity": {
+   "time": "O(amount · coins)",
+   "space": "O(amount)",
+   "rationale": "For each amount all coins are tried once.",
+   "distractors": [
+    {
+     "time": "O(coins log coins)",
+     "space": "O(1)"
+    },
+    {
+     "time": "O(coins^amount)",
+     "space": "O(amount)"
+    },
+    {
+     "time": "O(amount²)",
+     "space": "O(coins)"
+    }
+   ]
+  },
+  "takeaway": "Fewest pieces for a total: dp[a] = 1 + min(dp[a - piece]); greedy is not reliable.",
+  "tests": {
+   "spec": {
+    "kind": "function",
+    "method": "coinChange",
+    "paramNames": [
+     "coins",
+     "amount"
+    ]
+   },
+   "visible": [
+    {
+     "name": "Example 1",
+     "args": [
+      [
+       1,
+       2,
+       5
+      ],
+      11
+     ],
+     "expected": 3
+    },
+    {
+     "name": "Example 2",
+     "args": [
+      [
+       2
+      ],
+      3
+     ],
+     "expected": -1
+    },
+    {
+     "name": "Example 3",
+     "args": [
+      [
+       1
+      ],
+      0
+     ],
+     "expected": 0
+    }
+   ],
+   "hidden": [
+    {
+     "name": "greedy fails",
+     "hidden": true,
+     "args": [
+      [
+       1,
+       3,
+       4
+      ],
+      6
+     ],
+     "expected": 2
+    },
+    {
+     "name": "exactly one coin",
+     "hidden": true,
+     "args": [
+      [
+       7,
+       3
+      ],
+      7
+     ],
+     "expected": 1
+    },
+    {
+     "name": "coin too large",
+     "hidden": true,
+     "args": [
+      [
+       5
+      ],
+      3
+     ],
+     "expected": -1
+    },
+    {
+     "name": "unsorted",
+     "hidden": true,
+     "args": [
+      [
+       5,
+       1,
+       2
+      ],
+      9
+     ],
+     "expected": 3
+    },
+    {
+     "name": "greedy ends in a dead end",
+     "hidden": true,
+     "args": [
+      [
+       5,
+       4
+      ],
+      8
+     ],
+     "expected": 2
+    },
+    {
+     "name": "large amount",
+     "hidden": true,
+     "args": [
+      [
+       186,
+       419,
+       83,
+       408
+      ],
+      6249
+     ],
+     "expected": 20
+    },
+    {
+     "name": "only ones",
+     "hidden": true,
+     "args": [
+      [
+       1
+      ],
+      1000
+     ],
+     "expected": 1000
+    }
+   ]
+  }
+ },
+ {
+  "day": 107,
+  "id": 152,
+  "slug": "maximum-product-subarray",
+  "title": "Maximum Product Subarray",
+  "difficulty": "Medium",
+  "category": "1-D Dynamic Programming",
+  "leetcodeURL": "https://leetcode.com/problems/maximum-product-subarray/",
+  "premium": false,
+  "prerequisites": [
+   "198",
+   "238"
+  ],
+  "estimatedMinutes": 35,
+  "pythonConcepts": {
+   "badge": "tracking min and max",
+   "toolOfTheDay": "`max` and `min` accept any number of arguments. With `high, low = max(a, b, c), min(a, b, c)` both are calculated from the *old* values.",
+   "warmupCode": "high, low, n = 6, -8, -2\nhigh, low = max(n, high * n, low * n), min(n, high * n, low * n)\nprint(high, low)\n",
+   "expectedWarmupOutput": "16 -12\n",
+   "cStyleComparison": "Same in Swift with a tuple assignment."
+  },
+  "statement": {
+   "description": "Return the largest product that a contiguous, non-empty part of `nums` can have. The numbers may be negative or 0.",
+   "constraints": [
+    "1 ≤ len(nums) ≤ 20,000",
+    "-10 ≤ nums[i] ≤ 10"
+   ],
+   "examples": [
+    {
+     "input": "nums = [2, 3, -2, 4]",
+     "output": "6",
+     "explanation": "2 · 3."
+    },
+    {
+     "input": "nums = [-2, 0, -1]",
+     "output": "0",
+     "explanation": "Zero is better than any negative number."
+    },
+    {
+     "input": "nums = [-2, 3, -4]",
+     "output": "24",
+     "explanation": "All of them."
+    }
+   ],
+   "edgeCaseQuiz": {
+    "question": "`nums = [-2, 3, -4]`. What is the largest product?",
+    "choices": [
+     "12",
+     "24",
+     "3"
+    ],
+    "answer": 1,
+    "rationale": "All three together: two negatives make a positive."
+   }
+  },
+  "visualizer": {
+   "title": "The smallest may become the largest",
+   "frames": [
+    {
+     "caption": "high and low are the largest and smallest product of a part that ends here.",
+     "panels": [
+      {
+       "type": "array",
+       "title": "nums",
+       "values": [
+        "2",
+        "3",
+        "-2",
+        "4",
+        "-1"
+       ],
+       "active": [
+        0
+       ]
+      },
+      {
+       "type": "vars",
+       "title": "Variables",
+       "entries": [
+        {
+         "key": "high",
+         "value": "2"
+        },
+        {
+         "key": "low",
+         "value": "2"
+        },
+        {
+         "key": "best",
+         "value": "2"
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "caption": "Candidates: 3, 2 · 3 = 6, 2 · 3 = 6. Keep the largest and the smallest.",
+     "panels": [
+      {
+       "type": "array",
+       "title": "nums",
+       "values": [
+        "2",
+        "3",
+        "-2",
+        "4",
+        "-1"
+       ],
+       "active": [
+        1
+       ],
+       "done": [
+        0
+       ]
+      },
+      {
+       "type": "array",
+       "title": "candidates",
+       "values": [
+        "3",
+        "6",
+        "6"
+       ],
+       "active": [
+        1
+       ]
+      },
+      {
+       "type": "vars",
+       "title": "Variables",
+       "entries": [
+        {
+         "key": "high",
+         "value": "6"
+        },
+        {
+         "key": "low",
+         "value": "3"
+        },
+        {
+         "key": "best",
+         "value": "6"
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "caption": "Candidates: -2, 6 · -2 = -12, 3 · -2 = -6. The negative number swaps the roles of large and small.",
+     "panels": [
+      {
+       "type": "array",
+       "title": "nums",
+       "values": [
+        "2",
+        "3",
+        "-2",
+        "4",
+        "-1"
+       ],
+       "active": [
+        2
+       ],
+       "done": [
+        0,
+        1
+       ]
+      },
+      {
+       "type": "array",
+       "title": "candidates",
+       "values": [
+        "-2",
+        "-12",
+        "-6"
+       ],
+       "active": [
+        0
+       ]
+      },
+      {
+       "type": "vars",
+       "title": "Variables",
+       "entries": [
+        {
+         "key": "high",
+         "value": "-2"
+        },
+        {
+         "key": "low",
+         "value": "-12"
+        },
+        {
+         "key": "best",
+         "value": "6"
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "caption": "Candidates: 4, -2 · 4 = -8, -12 · 4 = -48. Keep the largest and the smallest.",
+     "panels": [
+      {
+       "type": "array",
+       "title": "nums",
+       "values": [
+        "2",
+        "3",
+        "-2",
+        "4",
+        "-1"
+       ],
+       "active": [
+        3
+       ],
+       "done": [
+        0,
+        1,
+        2
+       ]
+      },
+      {
+       "type": "array",
+       "title": "candidates",
+       "values": [
+        "4",
+        "-8",
+        "-48"
+       ],
+       "active": [
+        0
+       ]
+      },
+      {
+       "type": "vars",
+       "title": "Variables",
+       "entries": [
+        {
+         "key": "high",
+         "value": "4"
+        },
+        {
+         "key": "low",
+         "value": "-48"
+        },
+        {
+         "key": "best",
+         "value": "6"
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "caption": "Candidates: -1, 4 · -1 = -4, -48 · -1 = 48. The negative number swaps the roles of large and small.",
+     "panels": [
+      {
+       "type": "array",
+       "title": "nums",
+       "values": [
+        "2",
+        "3",
+        "-2",
+        "4",
+        "-1"
+       ],
+       "active": [
+        4
+       ],
+       "done": [
+        0,
+        1,
+        2,
+        3
+       ]
+      },
+      {
+       "type": "array",
+       "title": "candidates",
+       "values": [
+        "-1",
+        "-4",
+        "48"
+       ],
+       "active": [
+        2
+       ]
+      },
+      {
+       "type": "vars",
+       "title": "Variables",
+       "entries": [
+        {
+         "key": "high",
+         "value": "48"
+        },
+        {
+         "key": "low",
+         "value": "-4"
+        },
+        {
+         "key": "best",
+         "value": "48"
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "caption": "The largest product is 48. It uses the very small -48 from the step before.",
+     "panels": [
+      {
+       "type": "array",
+       "title": "nums",
+       "values": [
+        "2",
+        "3",
+        "-2",
+        "4",
+        "-1"
+       ],
+       "done": [
+        0,
+        1,
+        2,
+        3,
+        4
+       ]
+      },
+      {
+       "type": "vars",
+       "title": "Variables",
+       "entries": [
+        {
+         "key": "best",
+         "value": "48"
+        }
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  "starterCode": {
+   "independent": "class Solution:\n    def maxProduct(self, nums: list[int]) -> int:\n        pass\n",
+   "guided": "class Solution:\n    def maxProduct(self, nums: list[int]) -> int:\n        best = high = low = nums[0]  # high and low: extreme products ending here\n        for n in ____:  # all numbers after the first\n            candidates = (____, high * n, ____)  # start again here / a negative number turns the smallest into the largest\n            high, low = max(candidates), ____  # it may become useful later\n            best = ____  # best product anywhere\n        return best\n",
+   "blanks": [
+    {
+     "answer": "nums[1:]",
+     "nudge": "all numbers after the first"
+    },
+    {
+     "answer": "n",
+     "nudge": "start again here"
+    },
+    {
+     "answer": "low * n",
+     "nudge": "a negative number turns the smallest into the largest"
+    },
+    {
+     "answer": "min(candidates)",
+     "nudge": "it may become useful later"
+    },
+    {
+     "answer": "max(best, high)",
+     "nudge": "best product anywhere"
+    }
+   ]
+  },
+  "hints": [
+   "For sums it is enough to know the best result so far. What can happen to a very *small* product when a negative number follows?",
+   "For each position keep the largest and the smallest product that ends there. The new values come from three candidates: the number alone, times the largest, times the smallest.",
+   "```\nbest = high = low = nums[0]\nfor n in the rest:\n    candidates = n, high * n, low * n\n    high, low = largest, smallest candidate\n    best = max(best, high)\n```\nA zero resets everything, because then n = 0 is itself a candidate.",
+   "Read the comments from top to bottom. Then close this hint and write it again from memory.\n\n```python\nclass Solution:\n    def maxProduct(self, nums: list[int]) -> int:\n        best = high = low = nums[0]  # high and low: extreme products ending here\n        for n in nums[1:]:\n            candidates = (n, high * n, low * n)\n            high, low = max(candidates), min(candidates)\n            best = max(best, high)\n        return best\n```"
+  ],
+  "solutions": {
+   "bruteForce": "class Solution:\n    def maxProduct(self, nums: list[int]) -> int:\n        best = nums[0]\n        for i in range(len(nums)):\n            product = 1\n            for j in range(i, len(nums)):\n                product *= nums[j]\n                best = max(best, product)\n        return best\n",
+   "bruteForceNote": "Multiplies from every start to every end: O(n²).",
+   "optimal": "class Solution:\n    def maxProduct(self, nums: list[int]) -> int:\n        best = high = low = nums[0]  # high and low: extreme products ending here\n        for n in nums[1:]:\n            candidates = (n, high * n, low * n)\n            high, low = max(candidates), min(candidates)\n            best = max(best, high)\n        return best\n",
+   "comparison": "The tuple `candidates` is calculated once from the old values. Two separate lines `high = ...` and `low = ...` with the formula would use the new `high` by mistake."
+  },
+  "complexity": {
+   "time": "O(n)",
+   "space": "O(1)",
+   "rationale": "One pass with three variables. The slice copies the list, which can be avoided with an index loop.",
+   "distractors": [
+    {
+     "time": "O(n²)",
+     "space": "O(1)"
+    },
+    {
+     "time": "O(n log n)",
+     "space": "O(n)"
+    },
+    {
+     "time": "O(2ⁿ)",
+     "space": "O(n)"
+    }
+   ]
+  },
+  "takeaway": "Largest product: carry both the largest and the smallest product ending here.",
+  "tests": {
+   "spec": {
+    "kind": "function",
+    "method": "maxProduct",
+    "paramNames": [
+     "nums"
+    ]
+   },
+   "visible": [
+    {
+     "name": "Example 1",
+     "args": [
+      [
+       2,
+       3,
+       -2,
+       4
+      ]
+     ],
+     "expected": 6
+    },
+    {
+     "name": "Example 2",
+     "args": [
+      [
+       -2,
+       0,
+       -1
+      ]
+     ],
+     "expected": 0
+    },
+    {
+     "name": "Example 3",
+     "args": [
+      [
+       -2,
+       3,
+       -4
+      ]
+     ],
+     "expected": 24
+    }
+   ],
+   "hidden": [
+    {
+     "name": "one negative",
+     "hidden": true,
+     "args": [
+      [
+       -3
+      ]
+     ],
+     "expected": -3
+    },
+    {
+     "name": "one negative among others",
+     "hidden": true,
+     "args": [
+      [
+       2,
+       -5,
+       3
+      ]
+     ],
+     "expected": 3
+    },
+    {
+     "name": "zeros separate",
+     "hidden": true,
+     "args": [
+      [
+       2,
+       3,
+       0,
+       4,
+       2
+      ]
+     ],
+     "expected": 8
+    },
+    {
+     "name": "three negatives",
+     "hidden": true,
+     "args": [
+      [
+       -1,
+       -2,
+       -3
+      ]
+     ],
+     "expected": 6
+    },
+    {
+     "name": "minimum turns",
+     "hidden": true,
+     "args": [
+      [
+       2,
+       -5,
+       -2,
+       -4,
+       3
+      ]
+     ],
+     "expected": 24
+    },
+    {
+     "name": "only zeros",
+     "hidden": true,
+     "args": [
+      [
+       0,
+       0
+      ]
+     ],
+     "expected": 0
+    },
+    {
+     "name": "larger",
+     "hidden": true,
+     "argsExpr": "[[random.choice([-2, -1, 1, 2, 0]) for _ in range(400)]]",
+     "expected": 8192
+    }
+   ]
+  }
+ },
+ {
+  "day": 108,
+  "id": 139,
+  "slug": "word-break",
+  "title": "Word Break",
+  "difficulty": "Medium",
+  "category": "1-D Dynamic Programming",
+  "leetcodeURL": "https://leetcode.com/problems/word-break/",
+  "premium": false,
+  "prerequisites": [
+   "322",
+   "208"
+  ],
+  "estimatedMinutes": 35,
+  "pythonConcepts": {
+   "badge": "any() with slices",
+   "toolOfTheDay": "`s[j:i] in words` tests whether a part of a string is in a set. Together with `any(...)` this expresses “is there a cut that works?” in one line.",
+   "warmupCode": "words = {\"lunch\", \"box\"}\ns = \"lunchbox\"\nprint([j for j in range(len(s)) if s[j:] in words])\nprint(any(s[j:] in words for j in range(len(s))))\n",
+   "expectedWarmupOutput": "[5]\nTrue\n",
+   "cStyleComparison": "`words.contains(String(chars[j..<i]))` in Swift."
+  },
+  "statement": {
+   "description": "Return whether the string `s` can be cut completely into words from `wordDict`. Each word may be used any number of times.",
+   "constraints": [
+    "1 ≤ len(s) ≤ 300",
+    "1 ≤ len(wordDict) ≤ 1,000",
+    "Words with 1 to 20 letters, all different"
+   ],
+   "examples": [
+    {
+     "input": "s = 'leetcode', wordDict = ['leet', 'code']",
+     "output": "True",
+     "explanation": "leet + code."
+    },
+    {
+     "input": "s = 'catsandog', wordDict = ['cats', 'dog', 'sand', 'and', 'cat']",
+     "output": "False",
+     "explanation": "og always remains."
+    },
+    {
+     "input": "s = 'cars', wordDict = ['car', 'ca', 'rs']",
+     "output": "True",
+     "explanation": "ca + rs."
+    }
+   ],
+   "edgeCaseQuiz": {
+    "question": "`s = \"cars\"`, words [\"car\", \"ca\", \"rs\"]. Is it possible?",
+    "choices": [
+     "No, the words overlap",
+     "No, after car only s remains",
+     "Yes, as ca + rs"
+    ],
+    "answer": 2,
+    "rationale": "If you always take the longest word, you miss the right cut."
+   }
+  },
+  "visualizer": {
+   "title": "Which beginnings can be cut?",
+   "frames": [
+    {
+     "caption": "dp[i] says whether the first i letters can be cut into words. The empty beginning can.",
+     "panels": [
+      {
+       "type": "array",
+       "title": "s",
+       "values": [
+        "c",
+        "a",
+        "r",
+        "s",
+        "a",
+        "l",
+        "e"
+       ]
+      },
+      {
+       "type": "array",
+       "title": "dp",
+       "values": [
+        "✓",
+        "·",
+        "·",
+        "·",
+        "·",
+        "·",
+        "·",
+        "·"
+       ],
+       "active": [
+        0
+       ]
+      },
+      {
+       "type": "set",
+       "title": "words",
+       "entries": [
+        {
+         "key": "ale"
+        },
+        {
+         "key": "car"
+        },
+        {
+         "key": "cars"
+        },
+        {
+         "key": "sale"
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "caption": "The first 1 letters “c”: no cut leaves a word at the end.",
+     "panels": [
+      {
+       "type": "array",
+       "title": "s",
+       "values": [
+        "c",
+        "a",
+        "r",
+        "s",
+        "a",
+        "l",
+        "e"
+       ],
+       "window": [
+        0,
+        0
+       ]
+      },
+      {
+       "type": "array",
+       "title": "dp",
+       "values": [
+        "✓",
+        "·",
+        "·",
+        "·",
+        "·",
+        "·",
+        "·",
+        "·"
+       ],
+       "active": [
+        1
+       ]
+      },
+      {
+       "type": "set",
+       "title": "words",
+       "entries": [
+        {
+         "key": "ale"
+        },
+        {
+         "key": "car"
+        },
+        {
+         "key": "cars"
+        },
+        {
+         "key": "sale"
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "caption": "The first 3 letters: up to 0 it works, and “car” is a word. So dp[3] is true.",
+     "panels": [
+      {
+       "type": "array",
+       "title": "s",
+       "values": [
+        "c",
+        "a",
+        "r",
+        "s",
+        "a",
+        "l",
+        "e"
+       ],
+       "window": [
+        0,
+        2
+       ]
+      },
+      {
+       "type": "array",
+       "title": "dp",
+       "values": [
+        "✓",
+        "·",
+        "·",
+        "✓",
+        "·",
+        "·",
+        "·",
+        "·"
+       ],
+       "active": [
+        3
+       ],
+       "done": [
+        0
+       ]
+      },
+      {
+       "type": "set",
+       "title": "words",
+       "entries": [
+        {
+         "key": "ale"
+        },
+        {
+         "key": "car"
+        },
+        {
+         "key": "cars"
+        },
+        {
+         "key": "sale"
+        }
+       ],
+       "activeKey": "car"
+      }
+     ]
+    },
+    {
+     "caption": "The first 4 letters: up to 0 it works, and “cars” is a word. So dp[4] is true.",
+     "panels": [
+      {
+       "type": "array",
+       "title": "s",
+       "values": [
+        "c",
+        "a",
+        "r",
+        "s",
+        "a",
+        "l",
+        "e"
+       ],
+       "window": [
+        0,
+        3
+       ]
+      },
+      {
+       "type": "array",
+       "title": "dp",
+       "values": [
+        "✓",
+        "·",
+        "·",
+        "✓",
+        "✓",
+        "·",
+        "·",
+        "·"
+       ],
+       "active": [
+        4
+       ],
+       "done": [
+        0
+       ]
+      },
+      {
+       "type": "set",
+       "title": "words",
+       "entries": [
+        {
+         "key": "ale"
+        },
+        {
+         "key": "car"
+        },
+        {
+         "key": "cars"
+        },
+        {
+         "key": "sale"
+        }
+       ],
+       "activeKey": "cars"
+      }
+     ]
+    },
+    {
+     "caption": "The first 5 letters “carsa”: no cut leaves a word at the end.",
+     "panels": [
+      {
+       "type": "array",
+       "title": "s",
+       "values": [
+        "c",
+        "a",
+        "r",
+        "s",
+        "a",
+        "l",
+        "e"
+       ],
+       "window": [
+        0,
+        4
+       ]
+      },
+      {
+       "type": "array",
+       "title": "dp",
+       "values": [
+        "✓",
+        "·",
+        "·",
+        "✓",
+        "✓",
+        "·",
+        "·",
+        "·"
+       ],
+       "active": [
+        5
+       ]
+      },
+      {
+       "type": "set",
+       "title": "words",
+       "entries": [
+        {
+         "key": "ale"
+        },
+        {
+         "key": "car"
+        },
+        {
+         "key": "cars"
+        },
+        {
+         "key": "sale"
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "caption": "The first 7 letters: up to 3 it works, and “sale” is a word. So dp[7] is true.",
+     "panels": [
+      {
+       "type": "array",
+       "title": "s",
+       "values": [
+        "c",
+        "a",
+        "r",
+        "s",
+        "a",
+        "l",
+        "e"
+       ],
+       "window": [
+        3,
+        6
+       ]
+      },
+      {
+       "type": "array",
+       "title": "dp",
+       "values": [
+        "✓",
+        "·",
+        "·",
+        "✓",
+        "✓",
+        "·",
+        "·",
+        "✓"
+       ],
+       "active": [
+        7
+       ],
+       "done": [
+        3
+       ]
+      },
+      {
+       "type": "set",
+       "title": "words",
+       "entries": [
+        {
+         "key": "ale"
+        },
+        {
+         "key": "car"
+        },
+        {
+         "key": "cars"
+        },
+        {
+         "key": "sale"
+        }
+       ],
+       "activeKey": "sale"
+      }
+     ]
+    },
+    {
+     "caption": "dp[7] is true: the whole string can be cut, for example into car + sale.",
+     "panels": [
+      {
+       "type": "array",
+       "title": "s",
+       "values": [
+        "c",
+        "a",
+        "r",
+        "s",
+        "a",
+        "l",
+        "e"
+       ],
+       "done": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6
+       ]
+      },
+      {
+       "type": "array",
+       "title": "dp",
+       "values": [
+        "✓",
+        "·",
+        "·",
+        "✓",
+        "✓",
+        "·",
+        "·",
+        "✓"
+       ],
+       "done": [
+        0,
+        3,
+        7
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  "starterCode": {
+   "independent": "class Solution:\n    def wordBreak(self, s: str, wordDict: list[str]) -> bool:\n        pass\n",
+   "guided": "class Solution:\n    def wordBreak(self, s: str, wordDict: list[str]) -> bool:\n        words = ____  # fast membership test\n        longest = max(map(len, words))\n        dp = ____  # the empty beginning is always possible\n        for i in range(1, len(s) + 1):\n            for j in range(____, i):  # no word is longer than this\n                if ____:  # beginning works and the rest is a word\n                    dp[i] = True\n                    ____  # one way is enough\n        return ____  # the whole string\n",
+   "blanks": [
+    {
+     "answer": "set(wordDict)",
+     "nudge": "fast membership test"
+    },
+    {
+     "answer": "[True] + [False] * len(s)",
+     "nudge": "the empty beginning is always possible"
+    },
+    {
+     "answer": "max(0, i - longest)",
+     "nudge": "no word is longer than this"
+    },
+    {
+     "answer": "dp[j] and s[j:i] in words",
+     "nudge": "beginning works and the rest is a word"
+    },
+    {
+     "answer": "break",
+     "nudge": "one way is enough"
+    },
+    {
+     "answer": "dp[len(s)]",
+     "nudge": "the whole string"
+    }
+   ]
+  },
+  "hints": [
+   "When can the first i letters be cut? What must be true of the last word?",
+   "dp[i] says whether the first i letters can be cut. That is the case if there is a cut j with dp[j] true and s[j:i] a word.",
+   "```\nwords = set(wordDict)\ndp = [True] + [False] * len(s)\nfor i from 1 to len(s):\n    dp[i] = is there a j < i with dp[j] and s[j:i] in words\nreturn dp[len(s)]\n```",
+   "Read the comments from top to bottom. Then close this hint and write it again from memory.\n\n```python\nclass Solution:\n    def wordBreak(self, s: str, wordDict: list[str]) -> bool:\n        words = set(wordDict)\n        longest = max(map(len, words))\n        dp = [True] + [False] * len(s)  # dp[i]: can s[:i] be cut?\n        for i in range(1, len(s) + 1):\n            for j in range(max(0, i - longest), i):\n                if dp[j] and s[j:i] in words:\n                    dp[i] = True\n                    break\n        return dp[len(s)]\n```"
+  ],
+  "solutions": {
+   "bruteForce": "class Solution:\n    def wordBreak(self, s: str, wordDict: list[str]) -> bool:\n        if not s:\n            return True\n        return any(s.startswith(w) and self.wordBreak(s[len(w) :], wordDict) for w in wordDict)\n",
+   "bruteForceNote": "Tries all cuts and examines the same endings repeatedly: exponential for texts like aaaa…b.",
+   "optimal": "class Solution:\n    def wordBreak(self, s: str, wordDict: list[str]) -> bool:\n        words = set(wordDict)\n        longest = max(map(len, words))\n        dp = [True] + [False] * len(s)  # dp[i]: can s[:i] be cut?\n        for i in range(1, len(s) + 1):\n            for j in range(max(0, i - longest), i):\n                if dp[j] and s[j:i] in words:\n                    dp[i] = True\n                    break\n        return dp[len(s)]\n",
+   "comparison": "Limiting j to the longest word turns O(n²) cuts into O(n · 20). `max(map(len, words))` finds the length without a loop."
+  },
+  "complexity": {
+   "time": "O(n · L²)",
+   "space": "O(n)",
+   "rationale": "L is the length of the longest word: for each of n positions there are L cuts, and each slice costs up to L.",
+   "distractors": [
+    {
+     "time": "O(2ⁿ)",
+     "space": "O(n)"
+    },
+    {
+     "time": "O(n)",
+     "space": "O(1)"
+    },
+    {
+     "time": "O(n · words!)",
+     "space": "O(n)"
+    }
+   ]
+  },
+  "takeaway": "Can it be cut into words? dp[i] is true if some dp[j] is true and s[j:i] is a word.",
+  "tests": {
+   "spec": {
+    "kind": "function",
+    "method": "wordBreak",
+    "paramNames": [
+     "s",
+     "wordDict"
+    ]
+   },
+   "visible": [
+    {
+     "name": "Example 1",
+     "args": [
+      "leetcode",
+      [
+       "leet",
+       "code"
+      ]
+     ],
+     "expected": true
+    },
+    {
+     "name": "Example 2",
+     "args": [
+      "catsandog",
+      [
+       "cats",
+       "dog",
+       "sand",
+       "and",
+       "cat"
+      ]
+     ],
+     "expected": false
+    },
+    {
+     "name": "Example 3",
+     "args": [
+      "cars",
+      [
+       "car",
+       "ca",
+       "rs"
+      ]
+     ],
+     "expected": true
+    }
+   ],
+   "hidden": [
+    {
+     "name": "one word",
+     "hidden": true,
+     "args": [
+      "a",
+      [
+       "a"
+      ]
+     ],
+     "expected": true
+    },
+    {
+     "name": "not at all",
+     "hidden": true,
+     "args": [
+      "b",
+      [
+       "a"
+      ]
+     ],
+     "expected": false
+    },
+    {
+     "name": "used repeatedly",
+     "hidden": true,
+     "args": [
+      "appleapple",
+      [
+       "apple",
+       "pen"
+      ]
+     ],
+     "expected": true
+    },
+    {
+     "name": "nested words",
+     "hidden": true,
+     "args": [
+      "aaaaaaa",
+      [
+       "aaaa",
+       "aaa"
+      ]
+     ],
+     "expected": true
+    },
+    {
+     "name": "rest is missing",
+     "hidden": true,
+     "args": [
+      "abcd",
+      [
+       "a",
+       "abc",
+       "b",
+       "cd"
+      ]
+     ],
+     "expected": true
+    },
+    {
+     "name": "almost",
+     "hidden": true,
+     "args": [
+      "goalspecial",
+      [
+       "go",
+       "goal",
+       "goals",
+       "special"
+      ]
+     ],
+     "expected": true
+    },
+    {
+     "name": "many a's, b at the end",
+     "hidden": true,
+     "argsExpr": "['a' * 280 + 'b', ['a' * k for k in range(1, 15)]]",
+     "expected": false
+    }
+   ]
+  }
+ },
+ {
+  "day": 109,
+  "id": 300,
+  "slug": "longest-increasing-subsequence",
+  "title": "Longest Increasing Subsequence",
+  "difficulty": "Medium",
+  "category": "1-D Dynamic Programming",
+  "leetcodeURL": "https://leetcode.com/problems/longest-increasing-subsequence/",
+  "premium": false,
+  "prerequisites": [
+   "704",
+   "322"
+  ],
+  "estimatedMinutes": 40,
+  "pythonConcepts": {
+   "badge": "bisect_left on tails",
+   "toolOfTheDay": "`bisect_left(a, x)` finds the first position in a sorted list whose value is ≥ x. If the position equals `len(a)`, x is larger than everything and is appended.",
+   "warmupCode": "from bisect import bisect_left\ntails = [2, 5, 9]\nprint(bisect_left(tails, 5), bisect_left(tails, 6), bisect_left(tails, 10))\ntails[bisect_left(tails, 6)] = 6\nprint(tails)\n",
+   "expectedWarmupOutput": "1 2 3\n[2, 5, 6]\n",
+   "cStyleComparison": "Swift has no bisect. You would write the binary search yourself."
+  },
+  "statement": {
+   "description": "Return the length of the longest strictly increasing subsequence of `nums`. For a subsequence you may leave out numbers, but the order of the others stays the same.",
+   "constraints": [
+    "1 ≤ len(nums) ≤ 2,500",
+    "Strictly increasing: equal numbers do not count"
+   ],
+   "examples": [
+    {
+     "input": "nums = [10, 9, 2, 5, 3, 7, 101, 18]",
+     "output": "4",
+     "explanation": "For example 2, 3, 7, 18."
+    },
+    {
+     "input": "nums = [0, 1, 0, 3, 2, 3]",
+     "output": "4",
+     "explanation": "0, 1, 2, 3."
+    },
+    {
+     "input": "nums = [7, 7, 7]",
+     "output": "1",
+     "explanation": "Equal numbers do not count."
+    }
+   ],
+   "edgeCaseQuiz": {
+    "question": "What is the result for `nums = [7, 7, 7]`?",
+    "choices": [
+     "1",
+     "3",
+     "0"
+    ],
+    "answer": 0,
+    "rationale": "Strictly increasing means that every number must be larger than the one before."
+   }
+  },
+  "visualizer": {
+   "title": "Smaller ends are better",
+   "frames": [
+    {
+     "caption": "tails[k] will hold the smallest end of an increasing subsequence of length k + 1.",
+     "panels": [
+      {
+       "type": "array",
+       "title": "nums",
+       "values": [
+        "10",
+        "9",
+        "2",
+        "5",
+        "3",
+        "7",
+        "18",
+        "4"
+       ]
+      },
+      {
+       "type": "array",
+       "title": "tails",
+       "values": []
+      }
+     ]
+    },
+    {
+     "caption": "10 is larger than all ends, so there is now a subsequence of length 1.",
+     "panels": [
+      {
+       "type": "array",
+       "title": "nums",
+       "values": [
+        "10",
+        "9",
+        "2",
+        "5",
+        "3",
+        "7",
+        "18",
+        "4"
+       ],
+       "active": [
+        0
+       ]
+      },
+      {
+       "type": "array",
+       "title": "tails",
+       "values": [
+        "10"
+       ],
+       "active": [
+        0
+       ]
+      },
+      {
+       "type": "vars",
+       "title": "Variables",
+       "entries": [
+        {
+         "key": "length",
+         "value": "1"
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "caption": "9 replaces 10: length 1 can now end with a smaller number. The length does not change.",
+     "panels": [
+      {
+       "type": "array",
+       "title": "nums",
+       "values": [
+        "10",
+        "9",
+        "2",
+        "5",
+        "3",
+        "7",
+        "18",
+        "4"
+       ],
+       "active": [
+        1
+       ],
+       "done": [
+        0
+       ]
+      },
+      {
+       "type": "array",
+       "title": "tails",
+       "values": [
+        "9"
+       ],
+       "active": [
+        0
+       ]
+      },
+      {
+       "type": "vars",
+       "title": "Variables",
+       "entries": [
+        {
+         "key": "length",
+         "value": "1"
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "caption": "2 replaces 9: length 1 can now end with a smaller number. The length does not change.",
+     "panels": [
+      {
+       "type": "array",
+       "title": "nums",
+       "values": [
+        "10",
+        "9",
+        "2",
+        "5",
+        "3",
+        "7",
+        "18",
+        "4"
+       ],
+       "active": [
+        2
+       ],
+       "done": [
+        0,
+        1
+       ]
+      },
+      {
+       "type": "array",
+       "title": "tails",
+       "values": [
+        "2"
+       ],
+       "active": [
+        0
+       ]
+      },
+      {
+       "type": "vars",
+       "title": "Variables",
+       "entries": [
+        {
+         "key": "length",
+         "value": "1"
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "caption": "5 is larger than all ends, so there is now a subsequence of length 2.",
+     "panels": [
+      {
+       "type": "array",
+       "title": "nums",
+       "values": [
+        "10",
+        "9",
+        "2",
+        "5",
+        "3",
+        "7",
+        "18",
+        "4"
+       ],
+       "active": [
+        3
+       ],
+       "done": [
+        0,
+        1,
+        2
+       ]
+      },
+      {
+       "type": "array",
+       "title": "tails",
+       "values": [
+        "2",
+        "5"
+       ],
+       "active": [
+        1
+       ]
+      },
+      {
+       "type": "vars",
+       "title": "Variables",
+       "entries": [
+        {
+         "key": "length",
+         "value": "2"
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "caption": "3 replaces 5: length 2 can now end with a smaller number. The length does not change.",
+     "panels": [
+      {
+       "type": "array",
+       "title": "nums",
+       "values": [
+        "10",
+        "9",
+        "2",
+        "5",
+        "3",
+        "7",
+        "18",
+        "4"
+       ],
+       "active": [
+        4
+       ],
+       "done": [
+        0,
+        1,
+        2,
+        3
+       ]
+      },
+      {
+       "type": "array",
+       "title": "tails",
+       "values": [
+        "2",
+        "3"
+       ],
+       "active": [
+        1
+       ]
+      },
+      {
+       "type": "vars",
+       "title": "Variables",
+       "entries": [
+        {
+         "key": "length",
+         "value": "2"
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "caption": "7 is larger than all ends, so there is now a subsequence of length 3.",
+     "panels": [
+      {
+       "type": "array",
+       "title": "nums",
+       "values": [
+        "10",
+        "9",
+        "2",
+        "5",
+        "3",
+        "7",
+        "18",
+        "4"
+       ],
+       "active": [
+        5
+       ],
+       "done": [
+        0,
+        1,
+        2,
+        3,
+        4
+       ]
+      },
+      {
+       "type": "array",
+       "title": "tails",
+       "values": [
+        "2",
+        "3",
+        "7"
+       ],
+       "active": [
+        2
+       ]
+      },
+      {
+       "type": "vars",
+       "title": "Variables",
+       "entries": [
+        {
+         "key": "length",
+         "value": "3"
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "caption": "18 is larger than all ends, so there is now a subsequence of length 4.",
+     "panels": [
+      {
+       "type": "array",
+       "title": "nums",
+       "values": [
+        "10",
+        "9",
+        "2",
+        "5",
+        "3",
+        "7",
+        "18",
+        "4"
+       ],
+       "active": [
+        6
+       ],
+       "done": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5
+       ]
+      },
+      {
+       "type": "array",
+       "title": "tails",
+       "values": [
+        "2",
+        "3",
+        "7",
+        "18"
+       ],
+       "active": [
+        3
+       ]
+      },
+      {
+       "type": "vars",
+       "title": "Variables",
+       "entries": [
+        {
+         "key": "length",
+         "value": "4"
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "caption": "4 replaces 7: length 3 can now end with a smaller number. The length does not change.",
+     "panels": [
+      {
+       "type": "array",
+       "title": "nums",
+       "values": [
+        "10",
+        "9",
+        "2",
+        "5",
+        "3",
+        "7",
+        "18",
+        "4"
+       ],
+       "active": [
+        7
+       ],
+       "done": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6
+       ]
+      },
+      {
+       "type": "array",
+       "title": "tails",
+       "values": [
+        "2",
+        "3",
+        "4",
+        "18"
+       ],
+       "active": [
+        2
+       ]
+      },
+      {
+       "type": "vars",
+       "title": "Variables",
+       "entries": [
+        {
+         "key": "length",
+         "value": "4"
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "caption": "The longest increasing subsequence has length 4, for example 2, 3, 7, 18.",
+     "panels": [
+      {
+       "type": "array",
+       "title": "nums",
+       "values": [
+        "10",
+        "9",
+        "2",
+        "5",
+        "3",
+        "7",
+        "18",
+        "4"
+       ],
+       "done": [
+        2,
+        4,
+        5,
+        6
+       ]
+      },
+      {
+       "type": "array",
+       "title": "tails",
+       "values": [
+        "2",
+        "3",
+        "4",
+        "18"
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  "starterCode": {
+   "independent": "class Solution:\n    def lengthOfLIS(self, nums: list[int]) -> int:\n        pass\n",
+   "guided": "from bisect import bisect_left\n\n\nclass Solution:\n    def lengthOfLIS(self, nums: list[int]) -> int:\n        tails = []  # tails[k]: smallest end of an increasing subsequence of length k + 1\n        for n in nums:\n            i = ____  # first end that is not smaller than n\n            if ____:  # is n larger than all ends?\n                ____  # the longest one grows\n            else:\n                ____  # a better end for this length\n        return ____  # one entry per length\n",
+   "blanks": [
+    {
+     "answer": "bisect_left(tails, n)",
+     "nudge": "first end that is not smaller than n"
+    },
+    {
+     "answer": "i == len(tails)",
+     "nudge": "is n larger than all ends?"
+    },
+    {
+     "answer": "tails.append(n)",
+     "nudge": "the longest one grows"
+    },
+    {
+     "answer": "tails[i] = n",
+     "nudge": "a better end for this length"
+    },
+    {
+     "answer": "len(tails)",
+     "nudge": "one entry per length"
+    }
+   ]
+  },
+  "hints": [
+   "If two increasing subsequences have the same length, which one is easier to extend later?",
+   "For each length remember the smallest possible last number. A new number either extends the longest one or improves one of the stored ends. The list of ends is always sorted, so binary search works.",
+   "```\ntails = []\nfor n in nums:\n    i = first position in tails with a value >= n\n    if i == len(tails): append n\n    else: tails[i] = n\nreturn len(tails)\n```\n`tails` is not itself the subsequence; only its length is right.",
+   "Read the comments from top to bottom. Then close this hint and write it again from memory.\n\n```python\nfrom bisect import bisect_left\n\n\nclass Solution:\n    def lengthOfLIS(self, nums: list[int]) -> int:\n        tails = []  # tails[k]: smallest end of an increasing subsequence of length k + 1\n        for n in nums:\n            i = bisect_left(tails, n)\n            if i == len(tails):\n                tails.append(n)\n            else:\n                tails[i] = n\n        return len(tails)\n```"
+  ],
+  "solutions": {
+   "bruteForce": "class Solution:\n    def lengthOfLIS(self, nums: list[int]) -> int:\n        dp = [1] * len(nums)\n        for i in range(len(nums)):\n            for j in range(i):\n                if nums[j] < nums[i]:\n                    dp[i] = max(dp[i], dp[j] + 1)\n        return max(dp)\n",
+   "bruteForceNote": "The classic DP: dp[i] is the best length ending at i. O(n²), and a good answer to start with.",
+   "optimal": "from bisect import bisect_left\n\n\nclass Solution:\n    def lengthOfLIS(self, nums: list[int]) -> int:\n        tails = []  # tails[k]: smallest end of an increasing subsequence of length k + 1\n        for n in nums:\n            i = bisect_left(tails, n)\n            if i == len(tails):\n                tails.append(n)\n            else:\n                tails[i] = n\n        return len(tails)\n",
+   "comparison": "`bisect_left` gives strictly increasing sequences. If equal numbers were allowed, `bisect_right` would be the right choice."
+  },
+  "complexity": {
+   "time": "O(n log n)",
+   "space": "O(n)",
+   "rationale": "One binary search in at most n ends for each number.",
+   "distractors": [
+    {
+     "time": "O(n)",
+     "space": "O(1)"
+    },
+    {
+     "time": "O(2ⁿ)",
+     "space": "O(n)"
+    },
+    {
+     "time": "O(n² log n)",
+     "space": "O(1)"
+    }
+   ]
+  },
+  "takeaway": "Longest increasing subsequence: keep the smallest end per length and place each number by binary search.",
+  "tests": {
+   "spec": {
+    "kind": "function",
+    "method": "lengthOfLIS",
+    "paramNames": [
+     "nums"
+    ]
+   },
+   "visible": [
+    {
+     "name": "Example 1",
+     "args": [
+      [
+       10,
+       9,
+       2,
+       5,
+       3,
+       7,
+       101,
+       18
+      ]
+     ],
+     "expected": 4
+    },
+    {
+     "name": "Example 2",
+     "args": [
+      [
+       0,
+       1,
+       0,
+       3,
+       2,
+       3
+      ]
+     ],
+     "expected": 4
+    },
+    {
+     "name": "Example 3",
+     "args": [
+      [
+       7,
+       7,
+       7
+      ]
+     ],
+     "expected": 1
+    }
+   ],
+   "hidden": [
+    {
+     "name": "one number",
+     "hidden": true,
+     "args": [
+      [
+       5
+      ]
+     ],
+     "expected": 1
+    },
+    {
+     "name": "sorted",
+     "hidden": true,
+     "args": [
+      [
+       1,
+       2,
+       3,
+       4
+      ]
+     ],
+     "expected": 4
+    },
+    {
+     "name": "falling",
+     "hidden": true,
+     "args": [
+      [
+       4,
+       3,
+       2,
+       1
+      ]
+     ],
+     "expected": 1
+    },
+    {
+     "name": "negatives",
+     "hidden": true,
+     "args": [
+      [
+       -2,
+       -1,
+       -3,
+       0
+      ]
+     ],
+     "expected": 3
+    },
+    {
+     "name": "late rise",
+     "hidden": true,
+     "args": [
+      [
+       10,
+       20,
+       1,
+       2,
+       3
+      ]
+     ],
+     "expected": 3
+    },
+    {
+     "name": "tails is not a subsequence",
+     "hidden": true,
+     "args": [
+      [
+       3,
+       5,
+       6,
+       2,
+       5,
+       4,
+       19,
+       5,
+       6,
+       7,
+       12
+      ]
+     ],
+     "expected": 6
+    },
+    {
+     "name": "large input",
+     "hidden": true,
+     "argsExpr": "[[random.randint(-10000, 10000) for _ in range(2500)]]",
+     "expected": 91
+    }
+   ]
+  }
+ },
+ {
+  "day": 110,
+  "id": 416,
+  "slug": "partition-equal-subset-sum",
+  "title": "Partition Equal Subset Sum",
+  "difficulty": "Medium",
+  "category": "1-D Dynamic Programming",
+  "leetcodeURL": "https://leetcode.com/problems/partition-equal-subset-sum/",
+  "premium": false,
+  "prerequisites": [
+   "322",
+   "139"
+  ],
+  "estimatedMinutes": 35,
+  "pythonConcepts": {
+   "badge": "set of reachable sums",
+   "toolOfTheDay": "A set comprehension creates a new set from an old one: `{s + n for s in sums}`. `sums | {...}` joins both. The old set stays unchanged while the new one is created.",
+   "warmupCode": "sums = {0}\nfor n in [1, 5]:\n    sums = sums | {s + n for s in sums}\n    print(sorted(sums))\n",
+   "expectedWarmupOutput": "[0, 1]\n[0, 1, 5, 6]\n",
+   "cStyleComparison": "`sums.union(sums.map { $0 + n })` in Swift."
+  },
+  "statement": {
+   "description": "Return whether `nums` can be divided into two groups with the same sum. Every number must belong to exactly one group.",
+   "constraints": [
+    "1 ≤ len(nums) ≤ 200",
+    "1 ≤ nums[i] ≤ 100"
+   ],
+   "examples": [
+    {
+     "input": "nums = [1, 5, 11, 5]",
+     "output": "True",
+     "explanation": "11 and 1 + 5 + 5."
+    },
+    {
+     "input": "nums = [1, 2, 3, 5]",
+     "output": "False",
+     "explanation": "Total 11 is odd."
+    },
+    {
+     "input": "nums = [2, 2]",
+     "output": "True",
+     "explanation": "One each."
+    }
+   ],
+   "edgeCaseQuiz": {
+    "question": "`nums = [1, 2, 4]`. Why can you answer at once?",
+    "choices": [
+     "4 is too large",
+     "The total 7 is odd",
+     "There are three numbers"
+    ],
+    "answer": 1,
+    "rationale": "Two equal integer sums always give an even total."
+   }
+  },
+  "visualizer": {
+   "title": "All reachable sums",
+   "frames": [
+    {
+     "caption": "The total is 22, so each group must sum to 11. At the start only the sum 0 is reachable.",
+     "panels": [
+      {
+       "type": "array",
+       "title": "nums",
+       "values": [
+        "1",
+        "5",
+        "11",
+        "5"
+       ]
+      },
+      {
+       "type": "set",
+       "title": "sums",
+       "entries": [
+        {
+         "key": "0"
+        }
+       ]
+      },
+      {
+       "type": "vars",
+       "title": "Variables",
+       "entries": [
+        {
+         "key": "target",
+         "value": "11"
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "caption": "With 1 these sums are added: [1].",
+     "panels": [
+      {
+       "type": "array",
+       "title": "nums",
+       "values": [
+        "1",
+        "5",
+        "11",
+        "5"
+       ],
+       "active": [
+        0
+       ]
+      },
+      {
+       "type": "set",
+       "title": "sums",
+       "entries": [
+        {
+         "key": "0"
+        },
+        {
+         "key": "1"
+        }
+       ]
+      },
+      {
+       "type": "vars",
+       "title": "Variables",
+       "entries": [
+        {
+         "key": "target",
+         "value": "11"
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "caption": "With 5 these sums are added: [5, 6].",
+     "panels": [
+      {
+       "type": "array",
+       "title": "nums",
+       "values": [
+        "1",
+        "5",
+        "11",
+        "5"
+       ],
+       "active": [
+        1
+       ],
+       "done": [
+        0
+       ]
+      },
+      {
+       "type": "set",
+       "title": "sums",
+       "entries": [
+        {
+         "key": "0"
+        },
+        {
+         "key": "1"
+        },
+        {
+         "key": "5"
+        },
+        {
+         "key": "6"
+        }
+       ]
+      },
+      {
+       "type": "vars",
+       "title": "Variables",
+       "entries": [
+        {
+         "key": "target",
+         "value": "11"
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "caption": "With 11 these sums are added: [11]. 3 sum(s) above 11 are dropped.",
+     "panels": [
+      {
+       "type": "array",
+       "title": "nums",
+       "values": [
+        "1",
+        "5",
+        "11",
+        "5"
+       ],
+       "active": [
+        2
+       ],
+       "done": [
+        0,
+        1
+       ]
+      },
+      {
+       "type": "set",
+       "title": "sums",
+       "entries": [
+        {
+         "key": "0"
+        },
+        {
+         "key": "1"
+        },
+        {
+         "key": "5"
+        },
+        {
+         "key": "6"
+        },
+        {
+         "key": "11"
+        }
+       ],
+       "activeKey": "11"
+      },
+      {
+       "type": "vars",
+       "title": "Variables",
+       "entries": [
+        {
+         "key": "target",
+         "value": "11"
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "caption": "11 is reachable, so the other numbers also sum to 11. Return True.",
+     "panels": [
+      {
+       "type": "array",
+       "title": "nums",
+       "values": [
+        "1",
+        "5",
+        "11",
+        "5"
+       ],
+       "active": [
+        2
+       ]
+      },
+      {
+       "type": "set",
+       "title": "sums",
+       "entries": [
+        {
+         "key": "0"
+        },
+        {
+         "key": "1"
+        },
+        {
+         "key": "5"
+        },
+        {
+         "key": "6"
+        },
+        {
+         "key": "11"
+        }
+       ],
+       "activeKey": "11"
+      },
+      {
+       "type": "vars",
+       "title": "Variables",
+       "entries": [
+        {
+         "key": "result",
+         "value": "True"
+        }
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  "starterCode": {
+   "independent": "class Solution:\n    def canPartition(self, nums: list[int]) -> bool:\n        pass\n",
+   "guided": "class Solution:\n    def canPartition(self, nums: list[int]) -> bool:\n        total = sum(nums)\n        if ____:  # is the total odd?\n            return False\n        target = ____  # the sum of each group\n        sums = ____  # reachable without any number\n        for n in nums:\n            sums |= {____ for s in sums if ____}  # the old sum plus this number / larger sums are useless\n            if target in sums:\n                return True\n        return ____  # the target was never reached\n",
+   "blanks": [
+    {
+     "answer": "total % 2 == 1",
+     "nudge": "is the total odd?"
+    },
+    {
+     "answer": "total // 2",
+     "nudge": "the sum of each group"
+    },
+    {
+     "answer": "{0}",
+     "nudge": "reachable without any number"
+    },
+    {
+     "answer": "s + n",
+     "nudge": "the old sum plus this number"
+    },
+    {
+     "answer": "s + n <= target",
+     "nudge": "larger sums are useless"
+    },
+    {
+     "answer": "False",
+     "nudge": "the target was never reached"
+    }
+   ]
+  },
+  "hints": [
+   "If both groups have the same sum, how large is it? So what do you really have to find?",
+   "Find numbers with the sum total / 2. Keep the set of all sums that are reachable with the numbers so far. Each new number doubles the options: with it or without it.",
+   "```\ntotal = sum(nums); if it is odd: return False\ntarget = total // 2; sums = {0}\nfor n in nums:\n    sums = sums | {s + n for every s in sums, if s + n <= target}\n    if target in sums: return True\nreturn False\n```",
+   "Read the comments from top to bottom. Then close this hint and write it again from memory.\n\n```python\nclass Solution:\n    def canPartition(self, nums: list[int]) -> bool:\n        total = sum(nums)\n        if total % 2 == 1:\n            return False\n        target = total // 2\n        sums = {0}\n        for n in nums:\n            sums |= {s + n for s in sums if s + n <= target}\n            if target in sums:\n                return True\n        return False\n```"
+  ],
+  "solutions": {
+   "bruteForce": "class Solution:\n    def canPartition(self, nums: list[int]) -> bool:\n        def split(i, a, b):\n            if i == len(nums):\n                return a == b\n            return split(i + 1, a + nums[i], b) or split(i + 1, a, b + nums[i])\n\n        return split(0, 0, 0)\n",
+   "bruteForceNote": "Tries all 2ⁿ assignments.",
+   "optimal": "class Solution:\n    def canPartition(self, nums: list[int]) -> bool:\n        total = sum(nums)\n        if total % 2 == 1:\n            return False\n        target = total // 2\n        sums = {0}\n        for n in nums:\n            sums |= {s + n for s in sums if s + n <= target}\n            if target in sums:\n                return True\n        return False\n",
+   "comparison": "The set holds at most `target` + 1 different sums, even with 2ⁿ possible selections. This is why the solution is fast. The set comprehension is finished before `|=` changes the set."
+  },
+  "complexity": {
+   "time": "O(n · total)",
+   "space": "O(total)",
+   "rationale": "For each number at most total / 2 different sums are examined.",
+   "distractors": [
+    {
+     "time": "O(2ⁿ)",
+     "space": "O(n)"
+    },
+    {
+     "time": "O(n log n)",
+     "space": "O(1)"
+    },
+    {
+     "time": "O(n²)",
+     "space": "O(n)"
+    }
+   ]
+  },
+  "takeaway": "Subset with a given sum (0/1 knapsack): keep the set of reachable sums, number by number.",
+  "tests": {
+   "spec": {
+    "kind": "function",
+    "method": "canPartition",
+    "paramNames": [
+     "nums"
+    ]
+   },
+   "visible": [
+    {
+     "name": "Example 1",
+     "args": [
+      [
+       1,
+       5,
+       11,
+       5
+      ]
+     ],
+     "expected": true
+    },
+    {
+     "name": "Example 2",
+     "args": [
+      [
+       1,
+       2,
+       3,
+       5
+      ]
+     ],
+     "expected": false
+    },
+    {
+     "name": "Example 3",
+     "args": [
+      [
+       2,
+       2
+      ]
+     ],
+     "expected": true
+    }
+   ],
+   "hidden": [
+    {
+     "name": "one number",
+     "hidden": true,
+     "args": [
+      [
+       4
+      ]
+     ],
+     "expected": false
+    },
+    {
+     "name": "even total, impossible",
+     "hidden": true,
+     "args": [
+      [
+       1,
+       2,
+       5
+      ]
+     ],
+     "expected": false
+    },
+    {
+     "name": "one large number",
+     "hidden": true,
+     "args": [
+      [
+       100,
+       1,
+       1
+      ]
+     ],
+     "expected": false
+    },
+    {
+     "name": "equal numbers",
+     "hidden": true,
+     "args": [
+      [
+       3,
+       3,
+       3,
+       3
+      ]
+     ],
+     "expected": true
+    },
+    {
+     "name": "three equal",
+     "hidden": true,
+     "args": [
+      [
+       2,
+       2,
+       2
+      ]
+     ],
+     "expected": false
+    },
+    {
+     "name": "needs several",
+     "hidden": true,
+     "args": [
+      [
+       1,
+       2,
+       3,
+       4,
+       5,
+       6,
+       7
+      ]
+     ],
+     "expected": true
+    },
+    {
+     "name": "large input",
+     "hidden": true,
+     "argsExpr": "[[100] * 199 + [99, 1]]",
+     "expected": true
+    }
+   ]
+  }
+ }
+]

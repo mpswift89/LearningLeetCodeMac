@@ -1,0 +1,3135 @@
+[
+ {
+  "day": 77,
+  "id": 208,
+  "slug": "implement-trie-prefix-tree",
+  "title": "Implement Trie (Prefix Tree)",
+  "difficulty": "Medium",
+  "category": "Tries",
+  "leetcodeURL": "https://leetcode.com/problems/implement-trie-prefix-tree/",
+  "premium": false,
+  "prerequisites": [
+   "155",
+   "104"
+  ],
+  "estimatedMinutes": 35,
+  "pythonConcepts": {
+   "badge": "setdefault()",
+   "toolOfTheDay": "`d.setdefault(key, {})` returns the value for key and first stores the default if the key is missing. This makes nested dicts very short. A **trie** is a tree in which each edge is a letter; words with the same beginning share a path.",
+   "warmupCode": "root = {}\nnode = root\nfor ch in \"at\":\n    node = node.setdefault(ch, {})\nnode[\"end\"] = True\nprint(root)\n",
+   "expectedWarmupOutput": "{'a': {'t': {'end': True}}}\n",
+   "cStyleComparison": "Like `d[key, default: X()]` with classes as values, except that setdefault really stores the default."
+  },
+  "statement": {
+   "description": "Build a class `Trie`: `insert(word)` stores a word, `search(word)` says whether exactly this word was stored, and `startsWith(prefix)` says whether any stored word begins with `prefix`.",
+   "constraints": [
+    "Lowercase letters, 1 to 2,000 characters",
+    "Up to 30,000 calls"
+   ],
+   "examples": [
+    {
+     "input": "Trie()\ninsert('apple')\nsearch('apple')\nsearch('app')\nstartsWith('app')\ninsert('app')\nsearch('app')",
+     "output": "[None, None, True, False, True, None, True]",
+     "explanation": "app only counts as a word after it has been inserted."
+    },
+    {
+     "input": "Trie()\nsearch('a')\nstartsWith('a')",
+     "output": "[None, False, False]",
+     "explanation": "An empty trie knows nothing."
+    }
+   ],
+   "edgeCaseQuiz": {
+    "question": "Only \"apple\" was inserted. What does `search(\"app\")` return?",
+    "choices": [
+     "True, because startsWith is true",
+     "False, app was not stored as a word",
+     "True, the path exists"
+    ],
+    "answer": 1,
+    "rationale": "The path exists, but no word ends there. That is why each node needs an end marker."
+   }
+  },
+  "visualizer": {
+   "title": "Words that share a path",
+   "frames": [
+    {
+     "caption": "The root stands for the empty text. Each edge below it is one letter.",
+     "panels": [
+      {
+       "type": "tree",
+       "title": "trie",
+       "nodes": [
+        {
+         "id": 0,
+         "label": "•",
+         "x": 0.5,
+         "y": 0.0
+        }
+       ],
+       "active": [
+        0
+       ],
+       "done": [
+        0
+       ]
+      }
+     ]
+    },
+    {
+     "caption": "insert(\"car\"): create c, a and r, then mark r as the end of a word.",
+     "panels": [
+      {
+       "type": "tree",
+       "title": "trie",
+       "nodes": [
+        {
+         "id": 0,
+         "label": "•",
+         "x": 0.0,
+         "y": 0.0
+        },
+        {
+         "id": 1,
+         "label": "c",
+         "x": 0.0,
+         "y": 0.3333
+        },
+        {
+         "id": 2,
+         "label": "a",
+         "x": 0.0,
+         "y": 0.6667
+        },
+        {
+         "id": 3,
+         "label": "r",
+         "x": 0.0,
+         "y": 1.0,
+         "badge": "end"
+        }
+       ],
+       "edges": [
+        {
+         "from": 0,
+         "to": 1
+        },
+        {
+         "from": 1,
+         "to": 2
+        },
+        {
+         "from": 2,
+         "to": 3
+        }
+       ],
+       "active": [
+        3
+       ],
+       "done": [
+        0,
+        1,
+        2
+       ]
+      }
+     ]
+    },
+    {
+     "caption": "insert(\"cat\"): c and a exist already and are reused. Only t is new.",
+     "panels": [
+      {
+       "type": "tree",
+       "title": "trie",
+       "nodes": [
+        {
+         "id": 0,
+         "label": "•",
+         "x": 0.5,
+         "y": 0.0
+        },
+        {
+         "id": 1,
+         "label": "c",
+         "x": 0.5,
+         "y": 0.3333
+        },
+        {
+         "id": 2,
+         "label": "a",
+         "x": 0.5,
+         "y": 0.6667
+        },
+        {
+         "id": 3,
+         "label": "r",
+         "x": 0.0,
+         "y": 1.0,
+         "badge": "end"
+        },
+        {
+         "id": 4,
+         "label": "t",
+         "x": 1.0,
+         "y": 1.0,
+         "badge": "end"
+        }
+       ],
+       "edges": [
+        {
+         "from": 0,
+         "to": 1
+        },
+        {
+         "from": 1,
+         "to": 2
+        },
+        {
+         "from": 2,
+         "to": 3
+        },
+        {
+         "from": 2,
+         "to": 4
+        }
+       ],
+       "active": [
+        4
+       ],
+       "done": [
+        0,
+        1,
+        2
+       ]
+      }
+     ]
+    },
+    {
+     "caption": "insert(\"do\"): a different first letter starts a new branch.",
+     "panels": [
+      {
+       "type": "tree",
+       "title": "trie",
+       "nodes": [
+        {
+         "id": 0,
+         "label": "•",
+         "x": 0.625,
+         "y": 0.0
+        },
+        {
+         "id": 1,
+         "label": "c",
+         "x": 0.25,
+         "y": 0.3333
+        },
+        {
+         "id": 2,
+         "label": "a",
+         "x": 0.25,
+         "y": 0.6667
+        },
+        {
+         "id": 3,
+         "label": "r",
+         "x": 0.0,
+         "y": 1.0,
+         "badge": "end"
+        },
+        {
+         "id": 4,
+         "label": "t",
+         "x": 0.5,
+         "y": 1.0,
+         "badge": "end"
+        },
+        {
+         "id": 5,
+         "label": "d",
+         "x": 1.0,
+         "y": 0.3333
+        },
+        {
+         "id": 6,
+         "label": "o",
+         "x": 1.0,
+         "y": 0.6667,
+         "badge": "end"
+        }
+       ],
+       "edges": [
+        {
+         "from": 0,
+         "to": 1
+        },
+        {
+         "from": 1,
+         "to": 2
+        },
+        {
+         "from": 2,
+         "to": 3
+        },
+        {
+         "from": 2,
+         "to": 4
+        },
+        {
+         "from": 0,
+         "to": 5
+        },
+        {
+         "from": 5,
+         "to": 6
+        }
+       ],
+       "active": [
+        6
+       ],
+       "done": [
+        0,
+        5
+       ]
+      }
+     ]
+    },
+    {
+     "caption": "search(\"ca\"): the path exists, but the node a has no end marker, so the answer is False.",
+     "panels": [
+      {
+       "type": "tree",
+       "title": "trie",
+       "nodes": [
+        {
+         "id": 0,
+         "label": "•",
+         "x": 0.625,
+         "y": 0.0
+        },
+        {
+         "id": 1,
+         "label": "c",
+         "x": 0.25,
+         "y": 0.3333
+        },
+        {
+         "id": 2,
+         "label": "a",
+         "x": 0.25,
+         "y": 0.6667
+        },
+        {
+         "id": 3,
+         "label": "r",
+         "x": 0.0,
+         "y": 1.0,
+         "badge": "end"
+        },
+        {
+         "id": 4,
+         "label": "t",
+         "x": 0.5,
+         "y": 1.0,
+         "badge": "end"
+        },
+        {
+         "id": 5,
+         "label": "d",
+         "x": 1.0,
+         "y": 0.3333
+        },
+        {
+         "id": 6,
+         "label": "o",
+         "x": 1.0,
+         "y": 0.6667,
+         "badge": "end"
+        }
+       ],
+       "edges": [
+        {
+         "from": 0,
+         "to": 1
+        },
+        {
+         "from": 1,
+         "to": 2
+        },
+        {
+         "from": 2,
+         "to": 3
+        },
+        {
+         "from": 2,
+         "to": 4
+        },
+        {
+         "from": 0,
+         "to": 5
+        },
+        {
+         "from": 5,
+         "to": 6
+        }
+       ],
+       "active": [
+        2
+       ],
+       "done": [
+        0,
+        1
+       ]
+      },
+      {
+       "type": "vars",
+       "title": "Variables",
+       "entries": [
+        {
+         "key": "is_word",
+         "value": "False"
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "caption": "startsWith(\"ca\"): for a prefix the existing path is enough, so True.",
+     "panels": [
+      {
+       "type": "tree",
+       "title": "trie",
+       "nodes": [
+        {
+         "id": 0,
+         "label": "•",
+         "x": 0.625,
+         "y": 0.0
+        },
+        {
+         "id": 1,
+         "label": "c",
+         "x": 0.25,
+         "y": 0.3333
+        },
+        {
+         "id": 2,
+         "label": "a",
+         "x": 0.25,
+         "y": 0.6667
+        },
+        {
+         "id": 3,
+         "label": "r",
+         "x": 0.0,
+         "y": 1.0,
+         "badge": "end"
+        },
+        {
+         "id": 4,
+         "label": "t",
+         "x": 0.5,
+         "y": 1.0,
+         "badge": "end"
+        },
+        {
+         "id": 5,
+         "label": "d",
+         "x": 1.0,
+         "y": 0.3333
+        },
+        {
+         "id": 6,
+         "label": "o",
+         "x": 1.0,
+         "y": 0.6667,
+         "badge": "end"
+        }
+       ],
+       "edges": [
+        {
+         "from": 0,
+         "to": 1
+        },
+        {
+         "from": 1,
+         "to": 2
+        },
+        {
+         "from": 2,
+         "to": 3
+        },
+        {
+         "from": 2,
+         "to": 4
+        },
+        {
+         "from": 0,
+         "to": 5
+        },
+        {
+         "from": 5,
+         "to": 6
+        }
+       ],
+       "active": [
+        2
+       ],
+       "done": [
+        0,
+        1
+       ]
+      },
+      {
+       "type": "vars",
+       "title": "Variables",
+       "entries": [
+        {
+         "key": "result",
+         "value": "True"
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "caption": "search(\"cow\"): below c there is no o. Stop and return False.",
+     "panels": [
+      {
+       "type": "tree",
+       "title": "trie",
+       "nodes": [
+        {
+         "id": 0,
+         "label": "•",
+         "x": 0.625,
+         "y": 0.0
+        },
+        {
+         "id": 1,
+         "label": "c",
+         "x": 0.25,
+         "y": 0.3333
+        },
+        {
+         "id": 2,
+         "label": "a",
+         "x": 0.25,
+         "y": 0.6667
+        },
+        {
+         "id": 3,
+         "label": "r",
+         "x": 0.0,
+         "y": 1.0,
+         "badge": "end"
+        },
+        {
+         "id": 4,
+         "label": "t",
+         "x": 0.5,
+         "y": 1.0,
+         "badge": "end"
+        },
+        {
+         "id": 5,
+         "label": "d",
+         "x": 1.0,
+         "y": 0.3333
+        },
+        {
+         "id": 6,
+         "label": "o",
+         "x": 1.0,
+         "y": 0.6667,
+         "badge": "end"
+        }
+       ],
+       "edges": [
+        {
+         "from": 0,
+         "to": 1
+        },
+        {
+         "from": 1,
+         "to": 2
+        },
+        {
+         "from": 2,
+         "to": 3
+        },
+        {
+         "from": 2,
+         "to": 4
+        },
+        {
+         "from": 0,
+         "to": 5
+        },
+        {
+         "from": 5,
+         "to": 6
+        }
+       ],
+       "active": [
+        1
+       ],
+       "done": [
+        0
+       ]
+      },
+      {
+       "type": "vars",
+       "title": "Variables",
+       "entries": [
+        {
+         "key": "missing",
+         "value": "o"
+        }
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  "starterCode": {
+   "independent": "class Trie:\n    def __init__(self):\n        pass\n\n    def insert(self, word: str) -> None:\n        pass\n\n    def search(self, word: str) -> bool:\n        pass\n\n    def startsWith(self, prefix: str) -> bool:\n        pass\n",
+   "guided": "class TrieNode:\n    def __init__(self):\n        self.children = ____  # letter -> child node\n        self.is_word = False  # does a word end here?\n\n\nclass Trie:\n    def __init__(self):\n        self.root = TrieNode()\n\n    def insert(self, word: str) -> None:\n        node = self.root\n        for ch in word:\n            node = node.children.setdefault(ch, ____)  # used only if the letter is missing\n        ____  # mark the end of a word\n\n    def _walk(self, text):  # the node reached by text, or None\n        node = self.root\n        for ch in text:\n            if ____:  # does the path end here?\n                return None\n            node = ____  # follow the letter\n        return node\n\n    def search(self, word: str) -> bool:\n        node = self._walk(word)\n        return ____  # path exists and a word ends there\n\n    def startsWith(self, prefix: str) -> bool:\n        return ____  # the path alone is enough\n",
+   "blanks": [
+    {
+     "answer": "{}",
+     "nudge": "letter -> child node"
+    },
+    {
+     "answer": "TrieNode()",
+     "nudge": "used only if the letter is missing"
+    },
+    {
+     "answer": "node.is_word = True",
+     "nudge": "mark the end of a word"
+    },
+    {
+     "answer": "ch not in node.children",
+     "nudge": "does the path end here?"
+    },
+    {
+     "answer": "node.children[ch]",
+     "nudge": "follow the letter"
+    },
+    {
+     "answer": "node is not None and node.is_word",
+     "nudge": "path exists and a word ends there"
+    },
+    {
+     "answer": "self._walk(prefix) is not None",
+     "nudge": "the path alone is enough"
+    }
+   ]
+  },
+  "hints": [
+   "How does a paper dictionary use the fact that many words begin the same way?",
+   "Each node has a dict from letter to child node and a flag that says whether a word ends here. All three methods walk letter by letter from the root.",
+   "```\nclass TrieNode: children = {}, is_word = False\ninsert: walk, creating missing children; mark the last node\nwalk(text): follow the letters; return the last node or None\nsearch: node exists and node.is_word\nstartsWith: node exists\n```\nA shared helper `_walk` saves repeating the loop.",
+   "Read the comments from top to bottom. Then close this hint and write it again from memory.\n\n```python\nclass TrieNode:\n    def __init__(self):\n        self.children = {}\n        self.is_word = False  # does a word end here?\n\n\nclass Trie:\n    def __init__(self):\n        self.root = TrieNode()\n\n    def insert(self, word: str) -> None:\n        node = self.root\n        for ch in word:\n            node = node.children.setdefault(ch, TrieNode())\n        node.is_word = True\n\n    def _walk(self, text):  # the node reached by text, or None\n        node = self.root\n        for ch in text:\n            if ch not in node.children:\n                return None\n            node = node.children[ch]\n        return node\n\n    def search(self, word: str) -> bool:\n        node = self._walk(word)\n        return node is not None and node.is_word\n\n    def startsWith(self, prefix: str) -> bool:\n        return self._walk(prefix) is not None\n```"
+  ],
+  "solutions": {
+   "bruteForce": "class Trie:\n    def __init__(self):\n        self.words = set()\n\n    def insert(self, word: str) -> None:\n        self.words.add(word)\n\n    def search(self, word: str) -> bool:\n        return word in self.words\n\n    def startsWith(self, prefix: str) -> bool:\n        return any(w.startswith(prefix) for w in self.words)\n",
+   "bruteForceNote": "A set is perfect for whole words, but startsWith has to look at every word.",
+   "optimal": "class TrieNode:\n    def __init__(self):\n        self.children = {}\n        self.is_word = False  # does a word end here?\n\n\nclass Trie:\n    def __init__(self):\n        self.root = TrieNode()\n\n    def insert(self, word: str) -> None:\n        node = self.root\n        for ch in word:\n            node = node.children.setdefault(ch, TrieNode())\n        node.is_word = True\n\n    def _walk(self, text):  # the node reached by text, or None\n        node = self.root\n        for ch in text:\n            if ch not in node.children:\n                return None\n            node = node.children[ch]\n        return node\n\n    def search(self, word: str) -> bool:\n        node = self._walk(word)\n        return node is not None and node.is_word\n\n    def startsWith(self, prefix: str) -> bool:\n        return self._walk(prefix) is not None\n",
+   "comparison": "A dict per node holds only letters that occur, whereas other languages often use an array of 26. The helper `_walk` starts with an underscore: this is Python's convention for \"internal\"."
+  },
+  "complexity": {
+   "time": "O(L) per call",
+   "space": "O(total letters)",
+   "rationale": "L is the length of the word. It does not matter how many words are stored.",
+   "distractors": [
+    {
+     "time": "O(n · L) per call",
+     "space": "O(n)"
+    },
+    {
+     "time": "O(log n) per call",
+     "space": "O(n)"
+    },
+    {
+     "time": "O(1) per call",
+     "space": "O(1)"
+    }
+   ]
+  },
+  "takeaway": "Questions about prefixes: a trie with a children dict and an end-of-word flag per node.",
+  "tests": {
+   "spec": {
+    "kind": "design",
+    "className": "Trie"
+   },
+   "visible": [
+    {
+     "name": "Example 1",
+     "args": [
+      [
+       "Trie",
+       "insert",
+       "search",
+       "search",
+       "startsWith",
+       "insert",
+       "search"
+      ],
+      [
+       [],
+       [
+        "apple"
+       ],
+       [
+        "apple"
+       ],
+       [
+        "app"
+       ],
+       [
+        "app"
+       ],
+       [
+        "app"
+       ],
+       [
+        "app"
+       ]
+      ]
+     ],
+     "expected": [
+      null,
+      null,
+      true,
+      false,
+      true,
+      null,
+      true
+     ]
+    },
+    {
+     "name": "Example 2",
+     "args": [
+      [
+       "Trie",
+       "search",
+       "startsWith"
+      ],
+      [
+       [],
+       [
+        "a"
+       ],
+       [
+        "a"
+       ]
+      ]
+     ],
+     "expected": [
+      null,
+      false,
+      false
+     ]
+    }
+   ],
+   "hidden": [
+    {
+     "name": "shared beginning",
+     "hidden": true,
+     "args": [
+      [
+       "Trie",
+       "insert",
+       "insert",
+       "search",
+       "search",
+       "startsWith"
+      ],
+      [
+       [],
+       [
+        "car"
+       ],
+       [
+        "cat"
+       ],
+       [
+        "car"
+       ],
+       [
+        "ca"
+       ],
+       [
+        "ca"
+       ]
+      ]
+     ],
+     "expected": [
+      null,
+      null,
+      null,
+      true,
+      false,
+      true
+     ]
+    },
+    {
+     "name": "longer than the word",
+     "hidden": true,
+     "args": [
+      [
+       "Trie",
+       "insert",
+       "search",
+       "startsWith"
+      ],
+      [
+       [],
+       [
+        "in"
+       ],
+       [
+        "inn"
+       ],
+       [
+        "inn"
+       ]
+      ]
+     ],
+     "expected": [
+      null,
+      null,
+      false,
+      false
+     ]
+    },
+    {
+     "name": "inserted twice",
+     "hidden": true,
+     "args": [
+      [
+       "Trie",
+       "insert",
+       "insert",
+       "search"
+      ],
+      [
+       [],
+       [
+        "go"
+       ],
+       [
+        "go"
+       ],
+       [
+        "go"
+       ]
+      ]
+     ],
+     "expected": [
+      null,
+      null,
+      null,
+      true
+     ]
+    },
+    {
+     "name": "different first letter",
+     "hidden": true,
+     "args": [
+      [
+       "Trie",
+       "insert",
+       "startsWith"
+      ],
+      [
+       [],
+       [
+        "dog"
+       ],
+       [
+        "og"
+       ]
+      ]
+     ],
+     "expected": [
+      null,
+      null,
+      false
+     ]
+    },
+    {
+     "name": "one inside the other",
+     "hidden": true,
+     "args": [
+      [
+       "Trie",
+       "insert",
+       "insert",
+       "search",
+       "search",
+       "search"
+      ],
+      [
+       [],
+       [
+        "abc"
+       ],
+       [
+        "ab"
+       ],
+       [
+        "ab"
+       ],
+       [
+        "abc"
+       ],
+       [
+        "a"
+       ]
+      ]
+     ],
+     "expected": [
+      null,
+      null,
+      null,
+      true,
+      true,
+      false
+     ]
+    },
+    {
+     "name": "many calls",
+     "hidden": true,
+     "argsExpr": "(lambda ws: [['Trie'] + ['insert'] * 5000 + ['startsWith'] * 5000, [[]] + [[w] for w in ws] + [[w[:4]] for w in ws]])([''.join(random.choice('abcd') for _ in range(8)) for _ in range(5000)])",
+     "expectedHash": "e108bde88d84a6a5eb69f3540c7ed2ed0cedf592b3895c40e61e115fed3ef14c",
+     "expectedPreview": "[None, None, None, None, None, None, None, None, None, None, None, None, None, None, None, None, None, None, None, None, None, None, None, None, None, None, None, None, None, None, None, None, None, None, None, None, None, None, None, None, None, None, None, None, None, None, None, None, None, None, … (60006 characters)"
+    }
+   ]
+  }
+ },
+ {
+  "day": 78,
+  "id": 211,
+  "slug": "design-add-and-search-words-data-structure",
+  "title": "Design Add and Search Words Data Structure",
+  "difficulty": "Medium",
+  "category": "Tries",
+  "leetcodeURL": "https://leetcode.com/problems/design-add-and-search-words-data-structure/",
+  "premium": false,
+  "prerequisites": [
+   "208",
+   "79"
+  ],
+  "estimatedMinutes": 35,
+  "pythonConcepts": {
+   "badge": "any() over branches",
+   "toolOfTheDay": "`any(search(child) for child in node.children.values())` tries all branches and stops at the first True. Without a hit the result is False, also for an empty dict.",
+   "warmupCode": "children = {\"a\": 3, \"b\": 8}\nprint(any(v > 5 for v in children.values()))\nprint(any(v > 5 for v in {}.values()))\n",
+   "expectedWarmupOutput": "True\nFalse\n",
+   "cStyleComparison": "`children.values.contains { $0 > 5 }` in Swift."
+  },
+  "statement": {
+   "description": "Build a class `WordDictionary`: `addWord(word)` stores a word. `search(word)` says whether a stored word matches, where a dot `.` in the search text stands for any single letter.",
+   "constraints": [
+    "1 to 25 lowercase letters",
+    "At most 2 dots in a search",
+    "Up to 10,000 calls"
+   ],
+   "examples": [
+    {
+     "input": "WordDictionary()\naddWord('bad')\naddWord('mad')\nsearch('pad')\nsearch('bad')\nsearch('.ad')\nsearch('b..')",
+     "output": "[None, None, None, False, True, True, True]",
+     "explanation": "The dot matches b as well as m."
+    },
+    {
+     "input": "WordDictionary()\naddWord('at')\nsearch('...')\nsearch('..')",
+     "output": "[None, None, False, True]",
+     "explanation": "The length must match."
+    }
+   ],
+   "edgeCaseQuiz": {
+    "question": "\"at\" is stored. Does `search(\"...\")` match?",
+    "choices": [
+     "No, the length has to match exactly",
+     "Yes, dots match anything",
+     "Yes, extra dots are ignored"
+    ],
+    "answer": 0,
+    "rationale": "Each dot stands for exactly one letter."
+   }
+  },
+  "visualizer": {
+   "title": "A dot tries every branch",
+   "frames": [
+    {
+     "caption": "Three words are stored. Search for “.an”.",
+     "panels": [
+      {
+       "type": "tree",
+       "title": "trie",
+       "nodes": [
+        {
+         "id": 0,
+         "label": "•",
+         "x": 0.5,
+         "y": 0.0
+        },
+        {
+         "id": 1,
+         "label": "b",
+         "x": 0.0,
+         "y": 0.3333
+        },
+        {
+         "id": 2,
+         "label": "a",
+         "x": 0.0,
+         "y": 0.6667
+        },
+        {
+         "id": 3,
+         "label": "d",
+         "x": 0.0,
+         "y": 1.0,
+         "badge": "end"
+        },
+        {
+         "id": 4,
+         "label": "d",
+         "x": 0.5,
+         "y": 0.3333
+        },
+        {
+         "id": 5,
+         "label": "a",
+         "x": 0.5,
+         "y": 0.6667
+        },
+        {
+         "id": 6,
+         "label": "d",
+         "x": 0.5,
+         "y": 1.0,
+         "badge": "end"
+        },
+        {
+         "id": 7,
+         "label": "m",
+         "x": 1.0,
+         "y": 0.3333
+        },
+        {
+         "id": 8,
+         "label": "a",
+         "x": 1.0,
+         "y": 0.6667
+        },
+        {
+         "id": 9,
+         "label": "n",
+         "x": 1.0,
+         "y": 1.0,
+         "badge": "end"
+        }
+       ],
+       "edges": [
+        {
+         "from": 0,
+         "to": 1
+        },
+        {
+         "from": 1,
+         "to": 2
+        },
+        {
+         "from": 2,
+         "to": 3
+        },
+        {
+         "from": 0,
+         "to": 4
+        },
+        {
+         "from": 4,
+         "to": 5
+        },
+        {
+         "from": 5,
+         "to": 6
+        },
+        {
+         "from": 0,
+         "to": 7
+        },
+        {
+         "from": 7,
+         "to": 8
+        },
+        {
+         "from": 8,
+         "to": 9
+        }
+       ],
+       "active": [
+        0
+       ],
+       "done": [
+        0
+       ]
+      },
+      {
+       "type": "array",
+       "title": "word",
+       "values": [
+        ".",
+        "a",
+        "n"
+       ],
+       "pointers": [
+        {
+         "name": "i",
+         "index": 0
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "caption": "The dot matches any letter, so try b, d and m one after another.",
+     "panels": [
+      {
+       "type": "tree",
+       "title": "trie",
+       "nodes": [
+        {
+         "id": 0,
+         "label": "•",
+         "x": 0.5,
+         "y": 0.0
+        },
+        {
+         "id": 1,
+         "label": "b",
+         "x": 0.0,
+         "y": 0.3333
+        },
+        {
+         "id": 2,
+         "label": "a",
+         "x": 0.0,
+         "y": 0.6667
+        },
+        {
+         "id": 3,
+         "label": "d",
+         "x": 0.0,
+         "y": 1.0,
+         "badge": "end"
+        },
+        {
+         "id": 4,
+         "label": "d",
+         "x": 0.5,
+         "y": 0.3333
+        },
+        {
+         "id": 5,
+         "label": "a",
+         "x": 0.5,
+         "y": 0.6667
+        },
+        {
+         "id": 6,
+         "label": "d",
+         "x": 0.5,
+         "y": 1.0,
+         "badge": "end"
+        },
+        {
+         "id": 7,
+         "label": "m",
+         "x": 1.0,
+         "y": 0.3333
+        },
+        {
+         "id": 8,
+         "label": "a",
+         "x": 1.0,
+         "y": 0.6667
+        },
+        {
+         "id": 9,
+         "label": "n",
+         "x": 1.0,
+         "y": 1.0,
+         "badge": "end"
+        }
+       ],
+       "edges": [
+        {
+         "from": 0,
+         "to": 1
+        },
+        {
+         "from": 1,
+         "to": 2
+        },
+        {
+         "from": 2,
+         "to": 3
+        },
+        {
+         "from": 0,
+         "to": 4
+        },
+        {
+         "from": 4,
+         "to": 5
+        },
+        {
+         "from": 5,
+         "to": 6
+        },
+        {
+         "from": 0,
+         "to": 7
+        },
+        {
+         "from": 7,
+         "to": 8
+        },
+        {
+         "from": 8,
+         "to": 9
+        }
+       ],
+       "active": [
+        0
+       ],
+       "done": [
+        0
+       ]
+      },
+      {
+       "type": "array",
+       "title": "word",
+       "values": [
+        ".",
+        "a",
+        "n"
+       ],
+       "active": [
+        0
+       ],
+       "pointers": [
+        {
+         "name": "i",
+         "index": 0
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "caption": "Branch b: a follows, but below it there is only d and no n. Go back.",
+     "panels": [
+      {
+       "type": "tree",
+       "title": "trie",
+       "nodes": [
+        {
+         "id": 0,
+         "label": "•",
+         "x": 0.5,
+         "y": 0.0
+        },
+        {
+         "id": 1,
+         "label": "b",
+         "x": 0.0,
+         "y": 0.3333
+        },
+        {
+         "id": 2,
+         "label": "a",
+         "x": 0.0,
+         "y": 0.6667
+        },
+        {
+         "id": 3,
+         "label": "d",
+         "x": 0.0,
+         "y": 1.0,
+         "badge": "end"
+        },
+        {
+         "id": 4,
+         "label": "d",
+         "x": 0.5,
+         "y": 0.3333
+        },
+        {
+         "id": 5,
+         "label": "a",
+         "x": 0.5,
+         "y": 0.6667
+        },
+        {
+         "id": 6,
+         "label": "d",
+         "x": 0.5,
+         "y": 1.0,
+         "badge": "end"
+        },
+        {
+         "id": 7,
+         "label": "m",
+         "x": 1.0,
+         "y": 0.3333
+        },
+        {
+         "id": 8,
+         "label": "a",
+         "x": 1.0,
+         "y": 0.6667
+        },
+        {
+         "id": 9,
+         "label": "n",
+         "x": 1.0,
+         "y": 1.0,
+         "badge": "end"
+        }
+       ],
+       "edges": [
+        {
+         "from": 0,
+         "to": 1
+        },
+        {
+         "from": 1,
+         "to": 2
+        },
+        {
+         "from": 2,
+         "to": 3
+        },
+        {
+         "from": 0,
+         "to": 4
+        },
+        {
+         "from": 4,
+         "to": 5
+        },
+        {
+         "from": 5,
+         "to": 6
+        },
+        {
+         "from": 0,
+         "to": 7
+        },
+        {
+         "from": 7,
+         "to": 8
+        },
+        {
+         "from": 8,
+         "to": 9
+        }
+       ],
+       "active": [
+        2
+       ],
+       "done": [
+        0,
+        1
+       ]
+      },
+      {
+       "type": "array",
+       "title": "word",
+       "values": [
+        ".",
+        "a",
+        "n"
+       ],
+       "active": [
+        2
+       ],
+       "done": [
+        0,
+        1
+       ],
+       "pointers": [
+        {
+         "name": "i",
+         "index": 2
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "caption": "Branch d: the same, da is followed only by d. Go back.",
+     "panels": [
+      {
+       "type": "tree",
+       "title": "trie",
+       "nodes": [
+        {
+         "id": 0,
+         "label": "•",
+         "x": 0.5,
+         "y": 0.0
+        },
+        {
+         "id": 1,
+         "label": "b",
+         "x": 0.0,
+         "y": 0.3333
+        },
+        {
+         "id": 2,
+         "label": "a",
+         "x": 0.0,
+         "y": 0.6667
+        },
+        {
+         "id": 3,
+         "label": "d",
+         "x": 0.0,
+         "y": 1.0,
+         "badge": "end"
+        },
+        {
+         "id": 4,
+         "label": "d",
+         "x": 0.5,
+         "y": 0.3333
+        },
+        {
+         "id": 5,
+         "label": "a",
+         "x": 0.5,
+         "y": 0.6667
+        },
+        {
+         "id": 6,
+         "label": "d",
+         "x": 0.5,
+         "y": 1.0,
+         "badge": "end"
+        },
+        {
+         "id": 7,
+         "label": "m",
+         "x": 1.0,
+         "y": 0.3333
+        },
+        {
+         "id": 8,
+         "label": "a",
+         "x": 1.0,
+         "y": 0.6667
+        },
+        {
+         "id": 9,
+         "label": "n",
+         "x": 1.0,
+         "y": 1.0,
+         "badge": "end"
+        }
+       ],
+       "edges": [
+        {
+         "from": 0,
+         "to": 1
+        },
+        {
+         "from": 1,
+         "to": 2
+        },
+        {
+         "from": 2,
+         "to": 3
+        },
+        {
+         "from": 0,
+         "to": 4
+        },
+        {
+         "from": 4,
+         "to": 5
+        },
+        {
+         "from": 5,
+         "to": 6
+        },
+        {
+         "from": 0,
+         "to": 7
+        },
+        {
+         "from": 7,
+         "to": 8
+        },
+        {
+         "from": 8,
+         "to": 9
+        }
+       ],
+       "active": [
+        5
+       ],
+       "done": [
+        0,
+        4
+       ]
+      },
+      {
+       "type": "array",
+       "title": "word",
+       "values": [
+        ".",
+        "a",
+        "n"
+       ],
+       "active": [
+        2
+       ],
+       "done": [
+        0,
+        1
+       ],
+       "pointers": [
+        {
+         "name": "i",
+         "index": 2
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "caption": "Branch m: a and then n exist, and n has an end marker. any() stops here and returns True.",
+     "panels": [
+      {
+       "type": "tree",
+       "title": "trie",
+       "nodes": [
+        {
+         "id": 0,
+         "label": "•",
+         "x": 0.5,
+         "y": 0.0
+        },
+        {
+         "id": 1,
+         "label": "b",
+         "x": 0.0,
+         "y": 0.3333
+        },
+        {
+         "id": 2,
+         "label": "a",
+         "x": 0.0,
+         "y": 0.6667
+        },
+        {
+         "id": 3,
+         "label": "d",
+         "x": 0.0,
+         "y": 1.0,
+         "badge": "end"
+        },
+        {
+         "id": 4,
+         "label": "d",
+         "x": 0.5,
+         "y": 0.3333
+        },
+        {
+         "id": 5,
+         "label": "a",
+         "x": 0.5,
+         "y": 0.6667
+        },
+        {
+         "id": 6,
+         "label": "d",
+         "x": 0.5,
+         "y": 1.0,
+         "badge": "end"
+        },
+        {
+         "id": 7,
+         "label": "m",
+         "x": 1.0,
+         "y": 0.3333
+        },
+        {
+         "id": 8,
+         "label": "a",
+         "x": 1.0,
+         "y": 0.6667
+        },
+        {
+         "id": 9,
+         "label": "n",
+         "x": 1.0,
+         "y": 1.0,
+         "badge": "end"
+        }
+       ],
+       "edges": [
+        {
+         "from": 0,
+         "to": 1
+        },
+        {
+         "from": 1,
+         "to": 2
+        },
+        {
+         "from": 2,
+         "to": 3
+        },
+        {
+         "from": 0,
+         "to": 4
+        },
+        {
+         "from": 4,
+         "to": 5
+        },
+        {
+         "from": 5,
+         "to": 6
+        },
+        {
+         "from": 0,
+         "to": 7
+        },
+        {
+         "from": 7,
+         "to": 8
+        },
+        {
+         "from": 8,
+         "to": 9
+        }
+       ],
+       "active": [
+        9
+       ],
+       "done": [
+        0,
+        7,
+        8
+       ]
+      },
+      {
+       "type": "array",
+       "title": "word",
+       "values": [
+        ".",
+        "a",
+        "n"
+       ],
+       "done": [
+        0,
+        1,
+        2
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  "starterCode": {
+   "independent": "class WordDictionary:\n    def __init__(self):\n        pass\n\n    def addWord(self, word: str) -> None:\n        pass\n\n    def search(self, word: str) -> bool:\n        pass\n",
+   "guided": "class TrieNode:\n    def __init__(self):\n        self.children = {}\n        self.is_word = False\n\n\nclass WordDictionary:\n    def __init__(self):\n        self.root = TrieNode()\n\n    def addWord(self, word: str) -> None:\n        node = self.root\n        for ch in word:\n            node = ____  # get or create the child\n        node.is_word = True\n\n    def search(self, word: str) -> bool:\n        def match(i, node):  # does word[i:] match below node?\n            if i == len(word):\n                return ____  # does a word end exactly here?\n            if word[i] == \".\":\n                return any(____ for child in node.children.values())  # try this branch for the next letter\n            if word[i] not in node.children:\n                return False\n            return ____  # follow the one matching child\n\n        return match(0, self.root)\n",
+   "blanks": [
+    {
+     "answer": "node.children.setdefault(ch, TrieNode())",
+     "nudge": "get or create the child"
+    },
+    {
+     "answer": "node.is_word",
+     "nudge": "does a word end exactly here?"
+    },
+    {
+     "answer": "match(i + 1, child)",
+     "nudge": "try this branch for the next letter"
+    },
+    {
+     "answer": "match(i + 1, node.children[word[i]])",
+     "nudge": "follow the one matching child"
+    }
+   ]
+  },
+  "hints": [
+   "Without dots this is an ordinary trie. What changes at a dot?",
+   "At a letter follow one child. At a dot try all children: that is a small depth-first search in the trie.",
+   "```\nmatch(i, node):\n    if i == len(word): return node.is_word\n    if word[i] == \".\": return whether any child matches from i + 1\n    if the letter is missing: return False\n    return match(i + 1, that child)\n```",
+   "Read the comments from top to bottom. Then close this hint and write it again from memory.\n\n```python\nclass TrieNode:\n    def __init__(self):\n        self.children = {}\n        self.is_word = False\n\n\nclass WordDictionary:\n    def __init__(self):\n        self.root = TrieNode()\n\n    def addWord(self, word: str) -> None:\n        node = self.root\n        for ch in word:\n            node = node.children.setdefault(ch, TrieNode())\n        node.is_word = True\n\n    def search(self, word: str) -> bool:\n        def match(i, node):  # does word[i:] match below node?\n            if i == len(word):\n                return node.is_word\n            if word[i] == \".\":\n                return any(match(i + 1, child) for child in node.children.values())\n            if word[i] not in node.children:\n                return False\n            return match(i + 1, node.children[word[i]])\n\n        return match(0, self.root)\n```"
+  ],
+  "solutions": {
+   "bruteForce": "class WordDictionary:\n    def __init__(self):\n        self.words = []\n\n    def addWord(self, word: str) -> None:\n        self.words.append(word)\n\n    def search(self, word: str) -> bool:\n        return any(len(w) == len(word) and all(a in (b, \".\") for a, b in zip(word, w)) for w in self.words)\n",
+   "bruteForceNote": "Compares the pattern with every stored word.",
+   "optimal": "class TrieNode:\n    def __init__(self):\n        self.children = {}\n        self.is_word = False\n\n\nclass WordDictionary:\n    def __init__(self):\n        self.root = TrieNode()\n\n    def addWord(self, word: str) -> None:\n        node = self.root\n        for ch in word:\n            node = node.children.setdefault(ch, TrieNode())\n        node.is_word = True\n\n    def search(self, word: str) -> bool:\n        def match(i, node):  # does word[i:] match below node?\n            if i == len(word):\n                return node.is_word\n            if word[i] == \".\":\n                return any(match(i + 1, child) for child in node.children.values())\n            if word[i] not in node.children:\n                return False\n            return match(i + 1, node.children[word[i]])\n\n        return match(0, self.root)\n",
+   "comparison": "The recursion works on an index instead of slices like `word[1:]`, so no strings are copied."
+  },
+  "complexity": {
+   "time": "O(26^d · L) per search",
+   "space": "O(total letters)",
+   "rationale": "d is the number of dots; each of them can branch 26 times. Without dots it is O(L).",
+   "distractors": [
+    {
+     "time": "O(L) per search",
+     "space": "O(1)"
+    },
+    {
+     "time": "O(2^L) per search",
+     "space": "O(L)"
+    },
+    {
+     "time": "O(1) per search",
+     "space": "O(n)"
+    }
+   ]
+  },
+  "takeaway": "Wildcard search: walk a trie, and at a wildcard try every child.",
+  "tests": {
+   "spec": {
+    "kind": "design",
+    "className": "WordDictionary"
+   },
+   "visible": [
+    {
+     "name": "Example 1",
+     "args": [
+      [
+       "WordDictionary",
+       "addWord",
+       "addWord",
+       "search",
+       "search",
+       "search",
+       "search"
+      ],
+      [
+       [],
+       [
+        "bad"
+       ],
+       [
+        "mad"
+       ],
+       [
+        "pad"
+       ],
+       [
+        "bad"
+       ],
+       [
+        ".ad"
+       ],
+       [
+        "b.."
+       ]
+      ]
+     ],
+     "expected": [
+      null,
+      null,
+      null,
+      false,
+      true,
+      true,
+      true
+     ]
+    },
+    {
+     "name": "Example 2",
+     "args": [
+      [
+       "WordDictionary",
+       "addWord",
+       "search",
+       "search"
+      ],
+      [
+       [],
+       [
+        "at"
+       ],
+       [
+        "..."
+       ],
+       [
+        ".."
+       ]
+      ]
+     ],
+     "expected": [
+      null,
+      null,
+      false,
+      true
+     ]
+    }
+   ],
+   "hidden": [
+    {
+     "name": "empty dictionary",
+     "hidden": true,
+     "args": [
+      [
+       "WordDictionary",
+       "search"
+      ],
+      [
+       [],
+       [
+        "."
+       ]
+      ]
+     ],
+     "expected": [
+      null,
+      false
+     ]
+    },
+    {
+     "name": "prefix is not a word",
+     "hidden": true,
+     "args": [
+      [
+       "WordDictionary",
+       "addWord",
+       "search",
+       "search"
+      ],
+      [
+       [],
+       [
+        "ab"
+       ],
+       [
+        "a"
+       ],
+       [
+        "a."
+       ]
+      ]
+     ],
+     "expected": [
+      null,
+      null,
+      false,
+      true
+     ]
+    },
+    {
+     "name": "dot at the end",
+     "hidden": true,
+     "args": [
+      [
+       "WordDictionary",
+       "addWord",
+       "addWord",
+       "search",
+       "search"
+      ],
+      [
+       [],
+       [
+        "run"
+       ],
+       [
+        "runs"
+       ],
+       [
+        "run."
+       ],
+       [
+        "ru."
+       ]
+      ]
+     ],
+     "expected": [
+      null,
+      null,
+      null,
+      true,
+      true
+     ]
+    },
+    {
+     "name": "only one branch fits",
+     "hidden": true,
+     "args": [
+      [
+       "WordDictionary",
+       "addWord",
+       "addWord",
+       "search",
+       "search"
+      ],
+      [
+       [],
+       [
+        "abx"
+       ],
+       [
+        "cby"
+       ],
+       [
+        ".bx"
+       ],
+       [
+        ".bz"
+       ]
+      ]
+     ],
+     "expected": [
+      null,
+      null,
+      null,
+      true,
+      false
+     ]
+    },
+    {
+     "name": "two dots",
+     "hidden": true,
+     "args": [
+      [
+       "WordDictionary",
+       "addWord",
+       "search",
+       "search"
+      ],
+      [
+       [],
+       [
+        "tree"
+       ],
+       [
+        "t..e"
+       ],
+       [
+        "t..s"
+       ]
+      ]
+     ],
+     "expected": [
+      null,
+      null,
+      true,
+      false
+     ]
+    },
+    {
+     "name": "many calls",
+     "hidden": true,
+     "argsExpr": "(lambda ws: [['WordDictionary'] + ['addWord'] * 3000 + ['search'] * 3000, [[]] + [[w] for w in ws] + [['.' + w[1:3] + '.' + w[4:]] for w in ws]])([''.join(random.choice(string.ascii_lowercase) for _ in range(7)) for _ in range(3000)])",
+     "expectedHash": "ba751241e9af5556d5ea131ef77df6dedf6e550b82afcb3d1fe2dc494d6d6a93",
+     "expectedPreview": "[None, None, None, None, None, None, None, None, None, None, None, None, None, None, None, None, None, None, None, None, None, None, None, None, None, None, None, None, None, None, None, None, None, None, None, None, None, None, None, None, None, None, None, None, None, None, None, None, None, None, … (36006 characters)"
+    }
+   ]
+  }
+ },
+ {
+  "day": 79,
+  "id": 212,
+  "slug": "word-search-ii",
+  "title": "Word Search II",
+  "difficulty": "Hard",
+  "category": "Tries",
+  "leetcodeURL": "https://leetcode.com/problems/word-search-ii/",
+  "premium": false,
+  "prerequisites": [
+   "79",
+   "208"
+  ],
+  "estimatedMinutes": 55,
+  "pythonConcepts": {
+   "badge": "dict.pop & pruning",
+   "toolOfTheDay": "`d.pop(key)` removes an entry and returns its value. `d.pop(key, None)` does not fail if it is missing. Storing the complete word at the end node avoids putting it together from single letters.",
+   "warmupCode": "node = {\"a\": {}, \"word\": \"cat\"}\nprint(node.pop(\"word\"))\nprint(node.pop(\"word\", None))\nprint(node, not node[\"a\"])\n",
+   "expectedWarmupOutput": "cat\nNone\n{'a': {}} True\n",
+   "cStyleComparison": "`d.removeValue(forKey:)` in Swift, which returns an optional."
+  },
+  "statement": {
+   "description": "You get a grid of letters `board` and a list `words`. Return all words from the list that can be read along a path of neighbouring cells, using no cell twice within a word. Each word appears once in the result.",
+   "constraints": [
+    "1 ≤ rows, columns ≤ 12",
+    "Up to 30,000 words with up to 10 letters",
+    "All words are different"
+   ],
+   "examples": [
+    {
+     "input": "board = [['o', 'a', 't'], ['e', 't', 'h'], ['i', 'n', 'k']], words = ['oath', 'think', 'tea', 'note']",
+     "output": "['oath']",
+     "explanation": "o → a → t → h. The others would need cells that are not neighbours."
+    },
+    {
+     "input": "board = [['a', 'b'], ['c', 'd']], words = ['abdc', 'abcd']",
+     "output": "['abdc']",
+     "explanation": "b and c are only diagonal neighbours."
+    },
+    {
+     "input": "board = [['a']], words = ['b']",
+     "output": "[]",
+     "explanation": "Not on the board."
+    }
+   ],
+   "edgeCaseQuiz": {
+    "question": "Why not simply run Word Search for every word?",
+    "choices": [
+     "Cells could be used twice",
+     "Words with the same beginning would repeat the same paths",
+     "It would give wrong results"
+    ],
+    "answer": 1,
+    "rationale": "With 30,000 words the board would be searched 30,000 times. A trie follows all words at once."
+   }
+  },
+  "visualizer": {
+   "title": "Board and trie at the same time",
+   "frames": [
+    {
+     "caption": "All words are in one trie. oat and oath share their beginning.",
+     "panels": [
+      {
+       "type": "grid",
+       "title": "board",
+       "rows": [
+        [
+         "o",
+         "a",
+         "t"
+        ],
+        [
+         "e",
+         "t",
+         "h"
+        ]
+       ]
+      },
+      {
+       "type": "tree",
+       "title": "trie",
+       "nodes": [
+        {
+         "id": 0,
+         "label": "•",
+         "x": 0.5,
+         "y": 0.0
+        },
+        {
+         "id": 1,
+         "label": "o",
+         "x": 0.0,
+         "y": 0.25
+        },
+        {
+         "id": 2,
+         "label": "a",
+         "x": 0.0,
+         "y": 0.5
+        },
+        {
+         "id": 3,
+         "label": "t",
+         "x": 0.0,
+         "y": 0.75,
+         "badge": "end"
+        },
+        {
+         "id": 4,
+         "label": "h",
+         "x": 0.0,
+         "y": 1.0,
+         "badge": "end"
+        },
+        {
+         "id": 5,
+         "label": "e",
+         "x": 1.0,
+         "y": 0.25
+        },
+        {
+         "id": 6,
+         "label": "a",
+         "x": 1.0,
+         "y": 0.5
+        },
+        {
+         "id": 7,
+         "label": "t",
+         "x": 1.0,
+         "y": 0.75,
+         "badge": "end"
+        }
+       ],
+       "edges": [
+        {
+         "from": 0,
+         "to": 1
+        },
+        {
+         "from": 1,
+         "to": 2
+        },
+        {
+         "from": 2,
+         "to": 3
+        },
+        {
+         "from": 3,
+         "to": 4
+        },
+        {
+         "from": 0,
+         "to": 5
+        },
+        {
+         "from": 5,
+         "to": 6
+        },
+        {
+         "from": 6,
+         "to": 7
+        }
+       ],
+       "active": [
+        0
+       ],
+       "done": [
+        0
+       ]
+      }
+     ]
+    },
+    {
+     "caption": "Start at o. The trie has a branch o, so it is worth going on.",
+     "panels": [
+      {
+       "type": "grid",
+       "title": "board",
+       "rows": [
+        [
+         "o",
+         "a",
+         "t"
+        ],
+        [
+         "e",
+         "t",
+         "h"
+        ]
+       ],
+       "activeCells": [
+        [
+         0,
+         0
+        ]
+       ]
+      },
+      {
+       "type": "tree",
+       "title": "trie",
+       "nodes": [
+        {
+         "id": 0,
+         "label": "•",
+         "x": 0.5,
+         "y": 0.0
+        },
+        {
+         "id": 1,
+         "label": "o",
+         "x": 0.0,
+         "y": 0.25
+        },
+        {
+         "id": 2,
+         "label": "a",
+         "x": 0.0,
+         "y": 0.5
+        },
+        {
+         "id": 3,
+         "label": "t",
+         "x": 0.0,
+         "y": 0.75,
+         "badge": "end"
+        },
+        {
+         "id": 4,
+         "label": "h",
+         "x": 0.0,
+         "y": 1.0,
+         "badge": "end"
+        },
+        {
+         "id": 5,
+         "label": "e",
+         "x": 1.0,
+         "y": 0.25
+        },
+        {
+         "id": 6,
+         "label": "a",
+         "x": 1.0,
+         "y": 0.5
+        },
+        {
+         "id": 7,
+         "label": "t",
+         "x": 1.0,
+         "y": 0.75,
+         "badge": "end"
+        }
+       ],
+       "edges": [
+        {
+         "from": 0,
+         "to": 1
+        },
+        {
+         "from": 1,
+         "to": 2
+        },
+        {
+         "from": 2,
+         "to": 3
+        },
+        {
+         "from": 3,
+         "to": 4
+        },
+        {
+         "from": 0,
+         "to": 5
+        },
+        {
+         "from": 5,
+         "to": 6
+        },
+        {
+         "from": 6,
+         "to": 7
+        }
+       ],
+       "active": [
+        1
+       ],
+       "done": [
+        0
+       ]
+      }
+     ]
+    },
+    {
+     "caption": "Neighbours of o are a and e. The trie allows only a after o, so e is ignored.",
+     "panels": [
+      {
+       "type": "grid",
+       "title": "board",
+       "rows": [
+        [
+         "o",
+         "a",
+         "t"
+        ],
+        [
+         "e",
+         "t",
+         "h"
+        ]
+       ],
+       "activeCells": [
+        [
+         0,
+         1
+        ]
+       ],
+       "depCells": [
+        [
+         1,
+         0
+        ]
+       ],
+       "doneCells": [
+        [
+         0,
+         0
+        ]
+       ]
+      },
+      {
+       "type": "tree",
+       "title": "trie",
+       "nodes": [
+        {
+         "id": 0,
+         "label": "•",
+         "x": 0.5,
+         "y": 0.0
+        },
+        {
+         "id": 1,
+         "label": "o",
+         "x": 0.0,
+         "y": 0.25
+        },
+        {
+         "id": 2,
+         "label": "a",
+         "x": 0.0,
+         "y": 0.5
+        },
+        {
+         "id": 3,
+         "label": "t",
+         "x": 0.0,
+         "y": 0.75,
+         "badge": "end"
+        },
+        {
+         "id": 4,
+         "label": "h",
+         "x": 0.0,
+         "y": 1.0,
+         "badge": "end"
+        },
+        {
+         "id": 5,
+         "label": "e",
+         "x": 1.0,
+         "y": 0.25
+        },
+        {
+         "id": 6,
+         "label": "a",
+         "x": 1.0,
+         "y": 0.5
+        },
+        {
+         "id": 7,
+         "label": "t",
+         "x": 1.0,
+         "y": 0.75,
+         "badge": "end"
+        }
+       ],
+       "edges": [
+        {
+         "from": 0,
+         "to": 1
+        },
+        {
+         "from": 1,
+         "to": 2
+        },
+        {
+         "from": 2,
+         "to": 3
+        },
+        {
+         "from": 3,
+         "to": 4
+        },
+        {
+         "from": 0,
+         "to": 5
+        },
+        {
+         "from": 5,
+         "to": 6
+        },
+        {
+         "from": 6,
+         "to": 7
+        }
+       ],
+       "active": [
+        2
+       ],
+       "done": [
+        0,
+        1
+       ]
+      }
+     ]
+    },
+    {
+     "caption": "t is reached on the right. A word ends here: record “oat” and remove its marker.",
+     "panels": [
+      {
+       "type": "grid",
+       "title": "board",
+       "rows": [
+        [
+         "o",
+         "a",
+         "t"
+        ],
+        [
+         "e",
+         "t",
+         "h"
+        ]
+       ],
+       "activeCells": [
+        [
+         0,
+         2
+        ]
+       ],
+       "doneCells": [
+        [
+         0,
+         0
+        ],
+        [
+         0,
+         1
+        ]
+       ]
+      },
+      {
+       "type": "tree",
+       "title": "trie",
+       "nodes": [
+        {
+         "id": 0,
+         "label": "•",
+         "x": 0.5,
+         "y": 0.0
+        },
+        {
+         "id": 1,
+         "label": "o",
+         "x": 0.0,
+         "y": 0.25
+        },
+        {
+         "id": 2,
+         "label": "a",
+         "x": 0.0,
+         "y": 0.5
+        },
+        {
+         "id": 3,
+         "label": "t",
+         "x": 0.0,
+         "y": 0.75
+        },
+        {
+         "id": 4,
+         "label": "h",
+         "x": 0.0,
+         "y": 1.0,
+         "badge": "end"
+        },
+        {
+         "id": 5,
+         "label": "e",
+         "x": 1.0,
+         "y": 0.25
+        },
+        {
+         "id": 6,
+         "label": "a",
+         "x": 1.0,
+         "y": 0.5
+        },
+        {
+         "id": 7,
+         "label": "t",
+         "x": 1.0,
+         "y": 0.75,
+         "badge": "end"
+        }
+       ],
+       "edges": [
+        {
+         "from": 0,
+         "to": 1
+        },
+        {
+         "from": 1,
+         "to": 2
+        },
+        {
+         "from": 2,
+         "to": 3
+        },
+        {
+         "from": 3,
+         "to": 4
+        },
+        {
+         "from": 0,
+         "to": 5
+        },
+        {
+         "from": 5,
+         "to": 6
+        },
+        {
+         "from": 6,
+         "to": 7
+        }
+       ],
+       "active": [
+        3
+       ],
+       "done": [
+        0,
+        1,
+        2
+       ]
+      },
+      {
+       "type": "set",
+       "title": "found",
+       "entries": [
+        {
+         "key": "oat"
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "caption": "Do not stop: the trie continues with h, and h lies below. “oath” is found on the same path.",
+     "panels": [
+      {
+       "type": "grid",
+       "title": "board",
+       "rows": [
+        [
+         "o",
+         "a",
+         "t"
+        ],
+        [
+         "e",
+         "t",
+         "h"
+        ]
+       ],
+       "activeCells": [
+        [
+         1,
+         2
+        ]
+       ],
+       "doneCells": [
+        [
+         0,
+         0
+        ],
+        [
+         0,
+         1
+        ],
+        [
+         0,
+         2
+        ]
+       ]
+      },
+      {
+       "type": "tree",
+       "title": "trie",
+       "nodes": [
+        {
+         "id": 0,
+         "label": "•",
+         "x": 0.5,
+         "y": 0.0
+        },
+        {
+         "id": 1,
+         "label": "o",
+         "x": 0.0,
+         "y": 0.25
+        },
+        {
+         "id": 2,
+         "label": "a",
+         "x": 0.0,
+         "y": 0.5
+        },
+        {
+         "id": 3,
+         "label": "t",
+         "x": 0.0,
+         "y": 0.75
+        },
+        {
+         "id": 4,
+         "label": "h",
+         "x": 0.0,
+         "y": 1.0,
+         "badge": "end"
+        },
+        {
+         "id": 5,
+         "label": "e",
+         "x": 1.0,
+         "y": 0.25
+        },
+        {
+         "id": 6,
+         "label": "a",
+         "x": 1.0,
+         "y": 0.5
+        },
+        {
+         "id": 7,
+         "label": "t",
+         "x": 1.0,
+         "y": 0.75,
+         "badge": "end"
+        }
+       ],
+       "edges": [
+        {
+         "from": 0,
+         "to": 1
+        },
+        {
+         "from": 1,
+         "to": 2
+        },
+        {
+         "from": 2,
+         "to": 3
+        },
+        {
+         "from": 3,
+         "to": 4
+        },
+        {
+         "from": 0,
+         "to": 5
+        },
+        {
+         "from": 5,
+         "to": 6
+        },
+        {
+         "from": 6,
+         "to": 7
+        }
+       ],
+       "active": [
+        4
+       ],
+       "done": [
+        0,
+        1,
+        2,
+        3
+       ]
+      },
+      {
+       "type": "set",
+       "title": "found",
+       "entries": [
+        {
+         "key": "oat"
+        },
+        {
+         "key": "oath"
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "caption": "The branch o is used up, so it is deleted from the trie. Later searches will not enter it again.",
+     "panels": [
+      {
+       "type": "grid",
+       "title": "board",
+       "rows": [
+        [
+         "o",
+         "a",
+         "t"
+        ],
+        [
+         "e",
+         "t",
+         "h"
+        ]
+       ]
+      },
+      {
+       "type": "tree",
+       "title": "trie",
+       "nodes": [
+        {
+         "id": 0,
+         "label": "•",
+         "x": 0.0,
+         "y": 0.0
+        },
+        {
+         "id": 1,
+         "label": "e",
+         "x": 0.0,
+         "y": 0.3333
+        },
+        {
+         "id": 2,
+         "label": "a",
+         "x": 0.0,
+         "y": 0.6667
+        },
+        {
+         "id": 3,
+         "label": "t",
+         "x": 0.0,
+         "y": 1.0,
+         "badge": "end"
+        }
+       ],
+       "edges": [
+        {
+         "from": 0,
+         "to": 1
+        },
+        {
+         "from": 1,
+         "to": 2
+        },
+        {
+         "from": 2,
+         "to": 3
+        }
+       ],
+       "active": [
+        0
+       ],
+       "done": [
+        0
+       ]
+      },
+      {
+       "type": "set",
+       "title": "found",
+       "entries": [
+        {
+         "key": "oat"
+        },
+        {
+         "key": "oath"
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "caption": "Starting at e: a is only a diagonal neighbour of e, so “eat” cannot be read.",
+     "panels": [
+      {
+       "type": "grid",
+       "title": "board",
+       "rows": [
+        [
+         "o",
+         "a",
+         "t"
+        ],
+        [
+         "e",
+         "t",
+         "h"
+        ]
+       ],
+       "activeCells": [
+        [
+         1,
+         0
+        ]
+       ],
+       "depCells": [
+        [
+         0,
+         0
+        ],
+        [
+         1,
+         1
+        ]
+       ]
+      },
+      {
+       "type": "tree",
+       "title": "trie",
+       "nodes": [
+        {
+         "id": 0,
+         "label": "•",
+         "x": 0.0,
+         "y": 0.0
+        },
+        {
+         "id": 1,
+         "label": "e",
+         "x": 0.0,
+         "y": 0.3333
+        },
+        {
+         "id": 2,
+         "label": "a",
+         "x": 0.0,
+         "y": 0.6667
+        },
+        {
+         "id": 3,
+         "label": "t",
+         "x": 0.0,
+         "y": 1.0,
+         "badge": "end"
+        }
+       ],
+       "edges": [
+        {
+         "from": 0,
+         "to": 1
+        },
+        {
+         "from": 1,
+         "to": 2
+        },
+        {
+         "from": 2,
+         "to": 3
+        }
+       ],
+       "active": [
+        1
+       ],
+       "done": [
+        0
+       ]
+      },
+      {
+       "type": "set",
+       "title": "found",
+       "entries": [
+        {
+         "key": "oat"
+        },
+        {
+         "key": "oath"
+        }
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  "starterCode": {
+   "independent": "class Solution:\n    def findWords(self, board: list[list[str]], words: list[str]) -> list[str]:\n        pass\n",
+   "guided": "class Solution:\n    def findWords(self, board: list[list[str]], words: list[str]) -> list[str]:\n        trie = {}  # nested dicts; the key \"word\" marks an end\n        for word in words:\n            node = trie\n            for ch in word:\n                node = ____  # get or create the child dict\n            node[\"word\"] = word\n        rows, cols = len(board), len(board[0])\n        found = []\n\n        def search(r, c, node):\n            if not (0 <= r < rows and 0 <= c < cols) or ____:  # does no word continue like this?\n                return  # a used cell contains \"#\", which is never in the trie\n            letter = board[r][c]\n            child = node[letter]\n            if ____:  # does a word end here?\n                found.append(____)  # take the word out, so it is found only once\n            board[r][c] = \"#\"\n            for dr, dc in ((1, 0), (-1, 0), (0, 1), (0, -1)):\n                search(____)  # the neighbour, one level deeper in the trie\n            board[r][c] = letter\n            if ____:  # is this branch completely used up?\n                del node[letter]  # never walk here again\n\n        for r in range(rows):\n            for c in range(cols):\n                search(r, c, trie)\n        return found\n",
+   "blanks": [
+    {
+     "answer": "node.setdefault(ch, {})",
+     "nudge": "get or create the child dict"
+    },
+    {
+     "answer": "board[r][c] not in node",
+     "nudge": "does no word continue like this?"
+    },
+    {
+     "answer": "\"word\" in child",
+     "nudge": "does a word end here?"
+    },
+    {
+     "answer": "child.pop(\"word\")",
+     "nudge": "take the word out, so it is found only once"
+    },
+    {
+     "answer": "r + dr, c + dc, child",
+     "nudge": "the neighbour, one level deeper in the trie"
+    },
+    {
+     "answer": "not child",
+     "nudge": "is this branch completely used up?"
+    }
+   ]
+  },
+  "hints": [
+   "Turn the question around: walk through the board and ask at each step whether *any* word still begins like this.",
+   "Put all words in a trie. Start a depth-first search at each cell and follow the trie at the same time. If the letter is not a child, stop. If a word ends here, record it.",
+   "```\nbuild a trie; store the word at its end node\nsearch(r, c, node):\n    if outside or the letter is not in node: return\n    child = node[letter]\n    if a word is stored at child: add it to the result and remove it\n    mark the cell; search the 4 neighbours with child; restore the cell\n    if child is now empty: remove it from node      # pruning\n```\nRemoving found words prevents repeats.",
+   "Read the comments from top to bottom. Then close this hint and write it again from memory.\n\n```python\nclass Solution:\n    def findWords(self, board: list[list[str]], words: list[str]) -> list[str]:\n        trie = {}  # nested dicts; the key \"word\" marks an end\n        for word in words:\n            node = trie\n            for ch in word:\n                node = node.setdefault(ch, {})\n            node[\"word\"] = word\n        rows, cols = len(board), len(board[0])\n        found = []\n\n        def search(r, c, node):\n            if not (0 <= r < rows and 0 <= c < cols) or board[r][c] not in node:\n                return  # a used cell contains \"#\", which is never in the trie\n            letter = board[r][c]\n            child = node[letter]\n            if \"word\" in child:\n                found.append(child.pop(\"word\"))\n            board[r][c] = \"#\"\n            for dr, dc in ((1, 0), (-1, 0), (0, 1), (0, -1)):\n                search(r + dr, c + dc, child)\n            board[r][c] = letter\n            if not child:\n                del node[letter]  # never walk here again\n\n        for r in range(rows):\n            for c in range(cols):\n                search(r, c, trie)\n        return found\n```"
+  ],
+  "solutions": {
+   "bruteForce": "class Solution:\n    def findWords(self, board: list[list[str]], words: list[str]) -> list[str]:\n        rows, cols = len(board), len(board[0])\n\n        def exists(word, i, r, c, used):\n            if i == len(word):\n                return True\n            if not (0 <= r < rows and 0 <= c < cols) or (r, c) in used or board[r][c] != word[i]:\n                return False\n            used = used | {(r, c)}\n            return any(exists(word, i + 1, r + dr, c + dc, used) for dr, dc in ((1, 0), (-1, 0), (0, 1), (0, -1)))\n\n        return [w for w in words if any(exists(w, 0, r, c, frozenset()) for r in range(rows) for c in range(cols))]\n",
+   "bruteForceNote": "Searches the board again for every single word.",
+   "optimal": "class Solution:\n    def findWords(self, board: list[list[str]], words: list[str]) -> list[str]:\n        trie = {}  # nested dicts; the key \"word\" marks an end\n        for word in words:\n            node = trie\n            for ch in word:\n                node = node.setdefault(ch, {})\n            node[\"word\"] = word\n        rows, cols = len(board), len(board[0])\n        found = []\n\n        def search(r, c, node):\n            if not (0 <= r < rows and 0 <= c < cols) or board[r][c] not in node:\n                return  # a used cell contains \"#\", which is never in the trie\n            letter = board[r][c]\n            child = node[letter]\n            if \"word\" in child:\n                found.append(child.pop(\"word\"))\n            board[r][c] = \"#\"\n            for dr, dc in ((1, 0), (-1, 0), (0, 1), (0, -1)):\n                search(r + dr, c + dc, child)\n            board[r][c] = letter\n            if not child:\n                del node[letter]  # never walk here again\n\n        for r in range(rows):\n            for c in range(cols):\n                search(r, c, trie)\n        return found\n",
+   "comparison": "Nested dicts make a complete trie without a class. Deleting used-up branches looks like a detail, but on boards with many equal letters it makes a large difference."
+  },
+  "complexity": {
+   "time": "O(m · n · 4 · 3^(L-1))",
+   "space": "O(total letters)",
+   "rationale": "From each cell at most 4 and then 3 directions are followed, for words of length L. The number of words only affects building the trie.",
+   "distractors": [
+    {
+     "time": "O(words · m · n)",
+     "space": "O(1)"
+    },
+    {
+     "time": "O(m · n)",
+     "space": "O(L)"
+    },
+    {
+     "time": "O(L · words)",
+     "space": "O(m · n)"
+    }
+   ]
+  },
+  "takeaway": "Many words in one grid: put the words in a trie and let a grid DFS follow it.",
+  "tests": {
+   "spec": {
+    "kind": "function",
+    "method": "findWords",
+    "paramNames": [
+     "board",
+     "words"
+    ],
+    "compare": "unordered"
+   },
+   "visible": [
+    {
+     "name": "Example 1",
+     "args": [
+      [
+       [
+        "o",
+        "a",
+        "t"
+       ],
+       [
+        "e",
+        "t",
+        "h"
+       ],
+       [
+        "i",
+        "n",
+        "k"
+       ]
+      ],
+      [
+       "oath",
+       "think",
+       "tea",
+       "note"
+      ]
+     ],
+     "expected": [
+      "oath"
+     ]
+    },
+    {
+     "name": "Example 2",
+     "args": [
+      [
+       [
+        "a",
+        "b"
+       ],
+       [
+        "c",
+        "d"
+       ]
+      ],
+      [
+       "abdc",
+       "abcd"
+      ]
+     ],
+     "expected": [
+      "abdc"
+     ]
+    },
+    {
+     "name": "Example 3",
+     "args": [
+      [
+       [
+        "a"
+       ]
+      ],
+      [
+       "b"
+      ]
+     ],
+     "expected": []
+    }
+   ],
+   "hidden": [
+    {
+     "name": "single cell",
+     "hidden": true,
+     "args": [
+      [
+       [
+        "a"
+       ]
+      ],
+      [
+       "a"
+      ]
+     ],
+     "expected": [
+      "a"
+     ]
+    },
+    {
+     "name": "one inside the other",
+     "hidden": true,
+     "args": [
+      [
+       [
+        "c",
+        "a",
+        "r",
+        "t"
+       ]
+      ],
+      [
+       "car",
+       "cart",
+       "art",
+       "arc"
+      ]
+     ],
+     "expected": [
+      "car",
+      "cart",
+      "art"
+     ]
+    },
+    {
+     "name": "no cell twice",
+     "hidden": true,
+     "args": [
+      [
+       [
+        "a",
+        "a"
+       ]
+      ],
+      [
+       "aa",
+       "aaa"
+      ]
+     ],
+     "expected": [
+      "aa"
+     ]
+    },
+    {
+     "name": "word found on two paths",
+     "hidden": true,
+     "args": [
+      [
+       [
+        "a",
+        "b"
+       ],
+       [
+        "b",
+        "a"
+       ]
+      ],
+      [
+       "ab",
+       "ba",
+       "aba"
+      ]
+     ],
+     "expected": [
+      "ab",
+      "aba",
+      "ba"
+     ]
+    },
+    {
+     "name": "classic",
+     "hidden": true,
+     "args": [
+      [
+       [
+        "o",
+        "a",
+        "a",
+        "n"
+       ],
+       [
+        "e",
+        "t",
+        "a",
+        "e"
+       ],
+       [
+        "i",
+        "h",
+        "k",
+        "r"
+       ],
+       [
+        "i",
+        "f",
+        "l",
+        "v"
+       ]
+      ],
+      [
+       "oath",
+       "pea",
+       "eat",
+       "rain",
+       "hike"
+      ]
+     ],
+     "expected": [
+      "oath",
+      "eat"
+     ]
+    },
+    {
+     "name": "many equal letters",
+     "hidden": true,
+     "argsExpr": "[[['a'] * 6 for _ in range(6)], ['a' * n for n in range(1, 9)] + ['a' * 8 + 'b']]",
+     "expected": [
+      "a",
+      "aa",
+      "aaa",
+      "aaaa",
+      "aaaaa",
+      "aaaaaa",
+      "aaaaaaa",
+      "aaaaaaaa"
+     ]
+    }
+   ]
+  }
+ }
+]

@@ -1,0 +1,8 @@
+Py150.xcodeproj/
+build/
+.build/
+DerivedData/
+__pycache__/
+.DS_Store
+xcuserdata/
+build.log

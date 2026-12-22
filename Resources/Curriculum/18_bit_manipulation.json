@@ -1,0 +1,3464 @@
+[
+ {
+  "day": 144,
+  "id": 136,
+  "slug": "single-number",
+  "title": "Single Number",
+  "difficulty": "Easy",
+  "category": "Bit Manipulation",
+  "leetcodeURL": "https://leetcode.com/problems/single-number/",
+  "premium": false,
+  "prerequisites": [
+   "217"
+  ],
+  "estimatedMinutes": 15,
+  "pythonConcepts": {
+   "badge": "^ (XOR)",
+   "toolOfTheDay": "`a ^ b` is XOR: a bit is 1 if the two bits differ. Two rules make it useful: `x ^ x == 0` and `x ^ 0 == x`. The order does not matter. `bin(6)` shows `0b110`.",
+   "warmupCode": "print(bin(6), bin(3), bin(6 ^ 3))\nprint(5 ^ 5, 5 ^ 0)\nprint(5 ^ 9 ^ 5)\n",
+   "expectedWarmupOutput": "0b110 0b11 0b101\n0 5\n9\n",
+   "cStyleComparison": "Same operator in Swift. `String(6, radix: 2)` corresponds to `bin(6)`."
+  },
+  "statement": {
+   "description": "In `nums` each number occurs exactly twice, except for one that occurs only once. Return this number. Use only constant additional space.",
+   "constraints": [
+    "1 ≤ len(nums) ≤ 30,000",
+    "Numbers may be negative"
+   ],
+   "examples": [
+    {
+     "input": "nums = [2, 2, 1]",
+     "output": "1",
+     "explanation": "The 2s cancel out."
+    },
+    {
+     "input": "nums = [4, 1, 2, 1, 2]",
+     "output": "4",
+     "explanation": "Pairs need not be neighbours."
+    },
+    {
+     "input": "nums = [7]",
+     "output": "7",
+     "explanation": "Only one number."
+    }
+   ],
+   "edgeCaseQuiz": {
+    "question": "What is 7 ^ 4 ^ 7?",
+    "choices": [
+     "4",
+     "7",
+     "0"
+    ],
+    "answer": 0,
+    "rationale": "The two 7s cancel each other out, wherever they stand."
+   }
+  },
+  "visualizer": {
+   "title": "Pairs cancel out",
+   "frames": [
+    {
+     "caption": "XOR compares bit by bit: equal gives 0, different gives 1.",
+     "panels": [
+      {
+       "type": "array",
+       "title": "nums",
+       "values": [
+        "4",
+        "1",
+        "2",
+        "1",
+        "2"
+       ]
+      },
+      {
+       "type": "bits",
+       "title": "bits",
+       "rows": [
+        [
+         "result",
+         "0",
+         "0",
+         "0",
+         "0",
+         "0"
+        ]
+       ]
+      }
+     ]
+    },
+    {
+     "caption": "XOR with the next number: 0 ^ 4 = 4.",
+     "panels": [
+      {
+       "type": "array",
+       "title": "nums",
+       "values": [
+        "4",
+        "1",
+        "2",
+        "1",
+        "2"
+       ],
+       "active": [
+        0
+       ]
+      },
+      {
+       "type": "bits",
+       "title": "bits",
+       "rows": [
+        [
+         "before",
+         "0",
+         "0",
+         "0",
+         "0",
+         "0"
+        ],
+        [
+         "n = 4",
+         "0",
+         "1",
+         "0",
+         "0",
+         "4"
+        ],
+        [
+         "result",
+         "0",
+         "1",
+         "0",
+         "0",
+         "4"
+        ]
+       ]
+      }
+     ]
+    },
+    {
+     "caption": "XOR with the next number: 4 ^ 1 = 5.",
+     "panels": [
+      {
+       "type": "array",
+       "title": "nums",
+       "values": [
+        "4",
+        "1",
+        "2",
+        "1",
+        "2"
+       ],
+       "active": [
+        1
+       ],
+       "done": [
+        0
+       ]
+      },
+      {
+       "type": "bits",
+       "title": "bits",
+       "rows": [
+        [
+         "before",
+         "0",
+         "1",
+         "0",
+         "0",
+         "4"
+        ],
+        [
+         "n = 1",
+         "0",
+         "0",
+         "0",
+         "1",
+         "1"
+        ],
+        [
+         "result",
+         "0",
+         "1",
+         "0",
+         "1",
+         "5"
+        ]
+       ]
+      }
+     ]
+    },
+    {
+     "caption": "XOR with the next number: 5 ^ 2 = 7.",
+     "panels": [
+      {
+       "type": "array",
+       "title": "nums",
+       "values": [
+        "4",
+        "1",
+        "2",
+        "1",
+        "2"
+       ],
+       "active": [
+        2
+       ],
+       "done": [
+        0,
+        1
+       ]
+      },
+      {
+       "type": "bits",
+       "title": "bits",
+       "rows": [
+        [
+         "before",
+         "0",
+         "1",
+         "0",
+         "1",
+         "5"
+        ],
+        [
+         "n = 2",
+         "0",
+         "0",
+         "1",
+         "0",
+         "2"
+        ],
+        [
+         "result",
+         "0",
+         "1",
+         "1",
+         "1",
+         "7"
+        ]
+       ]
+      }
+     ]
+    },
+    {
+     "caption": "XOR with the next number: 7 ^ 1 = 6. This was the second 1, so its bits disappear again.",
+     "panels": [
+      {
+       "type": "array",
+       "title": "nums",
+       "values": [
+        "4",
+        "1",
+        "2",
+        "1",
+        "2"
+       ],
+       "active": [
+        3
+       ],
+       "done": [
+        0,
+        1,
+        2
+       ]
+      },
+      {
+       "type": "bits",
+       "title": "bits",
+       "rows": [
+        [
+         "before",
+         "0",
+         "1",
+         "1",
+         "1",
+         "7"
+        ],
+        [
+         "n = 1",
+         "0",
+         "0",
+         "0",
+         "1",
+         "1"
+        ],
+        [
+         "result",
+         "0",
+         "1",
+         "1",
+         "0",
+         "6"
+        ]
+       ]
+      }
+     ]
+    },
+    {
+     "caption": "XOR with the next number: 6 ^ 2 = 4. This was the second 2, so its bits disappear again.",
+     "panels": [
+      {
+       "type": "array",
+       "title": "nums",
+       "values": [
+        "4",
+        "1",
+        "2",
+        "1",
+        "2"
+       ],
+       "active": [
+        4
+       ],
+       "done": [
+        0,
+        1,
+        2,
+        3
+       ]
+      },
+      {
+       "type": "bits",
+       "title": "bits",
+       "rows": [
+        [
+         "before",
+         "0",
+         "1",
+         "1",
+         "0",
+         "6"
+        ],
+        [
+         "n = 2",
+         "0",
+         "0",
+         "1",
+         "0",
+         "2"
+        ],
+        [
+         "result",
+         "0",
+         "1",
+         "0",
+         "0",
+         "4"
+        ]
+       ]
+      }
+     ]
+    },
+    {
+     "caption": "Only the 4 is left.",
+     "panels": [
+      {
+       "type": "array",
+       "title": "nums",
+       "values": [
+        "4",
+        "1",
+        "2",
+        "1",
+        "2"
+       ],
+       "done": [
+        0
+       ]
+      },
+      {
+       "type": "bits",
+       "title": "bits",
+       "rows": [
+        [
+         "result",
+         "0",
+         "1",
+         "0",
+         "0",
+         "4"
+        ]
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  "starterCode": {
+   "independent": "class Solution:\n    def singleNumber(self, nums: list[int]) -> int:\n        pass\n",
+   "guided": "class Solution:\n    def singleNumber(self, nums: list[int]) -> int:\n        result = ____  # the neutral element of XOR\n        for n in nums:\n            result ____ n  # XOR in place\n        return ____  # the pairs have cancelled out\n",
+   "blanks": [
+    {
+     "answer": "0",
+     "nudge": "the neutral element of XOR"
+    },
+    {
+     "answer": "^=",
+     "nudge": "XOR in place"
+    },
+    {
+     "answer": "result",
+     "nudge": "the pairs have cancelled out"
+    }
+   ]
+  },
+  "hints": [
+   "You are looking for an operation in which two equal numbers cancel each other out.",
+   "XOR does exactly that. If you XOR all numbers, all pairs disappear and the single number remains.",
+   "```\nresult = 0\nfor n in nums: result ^= n\nreturn result\n```",
+   "Read the comments from top to bottom. Then close this hint and write it again from memory.\n\n```python\nclass Solution:\n    def singleNumber(self, nums: list[int]) -> int:\n        result = 0\n        for n in nums:\n            result ^= n\n        return result\n```"
+  ],
+  "solutions": {
+   "bruteForce": "from collections import Counter\n\n\nclass Solution:\n    def singleNumber(self, nums: list[int]) -> int:\n        return next(n for n, count in Counter(nums).items() if count == 1)\n",
+   "bruteForceNote": "Just as fast, but the Counter needs O(n) space.",
+   "optimal": "class Solution:\n    def singleNumber(self, nums: list[int]) -> int:\n        result = 0\n        for n in nums:\n            result ^= n\n        return result\n",
+   "comparison": "`functools.reduce(operator.xor, nums)` does it in one line. The loop is easier to read."
+  },
+  "complexity": {
+   "time": "O(n)",
+   "space": "O(1)",
+   "rationale": "One operation per number and a single variable.",
+   "distractors": [
+    {
+     "time": "O(n)",
+     "space": "O(n)"
+    },
+    {
+     "time": "O(n log n)",
+     "space": "O(1)"
+    },
+    {
+     "time": "O(n²)",
+     "space": "O(1)"
+    }
+   ]
+  },
+  "takeaway": "Everything in pairs except one: XOR all numbers.",
+  "tests": {
+   "spec": {
+    "kind": "function",
+    "method": "singleNumber",
+    "paramNames": [
+     "nums"
+    ]
+   },
+   "visible": [
+    {
+     "name": "Example 1",
+     "args": [
+      [
+       2,
+       2,
+       1
+      ]
+     ],
+     "expected": 1
+    },
+    {
+     "name": "Example 2",
+     "args": [
+      [
+       4,
+       1,
+       2,
+       1,
+       2
+      ]
+     ],
+     "expected": 4
+    },
+    {
+     "name": "Example 3",
+     "args": [
+      [
+       7
+      ]
+     ],
+     "expected": 7
+    }
+   ],
+   "hidden": [
+    {
+     "name": "negatives",
+     "hidden": true,
+     "args": [
+      [
+       -1,
+       -1,
+       -2
+      ]
+     ],
+     "expected": -2
+    },
+    {
+     "name": "zero is alone",
+     "hidden": true,
+     "args": [
+      [
+       3,
+       0,
+       3
+      ]
+     ],
+     "expected": 0
+    },
+    {
+     "name": "at the end",
+     "hidden": true,
+     "args": [
+      [
+       5,
+       6,
+       5,
+       6,
+       9
+      ]
+     ],
+     "expected": 9
+    },
+    {
+     "name": "negative and positive",
+     "hidden": true,
+     "args": [
+      [
+       -4,
+       4,
+       -4
+      ]
+     ],
+     "expected": 4
+    },
+    {
+     "name": "large input",
+     "hidden": true,
+     "argsExpr": "[[n for n in range(1, 10000) for _ in range(2)] + [12345]]",
+     "expected": 12345
+    }
+   ]
+  }
+ },
+ {
+  "day": 145,
+  "id": 191,
+  "slug": "number-of-1-bits",
+  "title": "Number of 1 Bits",
+  "difficulty": "Easy",
+  "category": "Bit Manipulation",
+  "leetcodeURL": "https://leetcode.com/problems/number-of-1-bits/",
+  "premium": false,
+  "prerequisites": [
+   "136"
+  ],
+  "estimatedMinutes": 15,
+  "pythonConcepts": {
+   "badge": "& and >>",
+   "toolOfTheDay": "`n & 1` gives the last bit, `n >> 1` moves all bits one place to the right. `n & (n - 1)` removes the lowest 1 bit: 12 (1100) becomes 8 (1000).",
+   "warmupCode": "n = 12\nprint(bin(n), n & 1, bin(n >> 1))\nprint(bin(n & (n - 1)))\nprint(n.bit_count())\n",
+   "expectedWarmupOutput": "0b1100 0 0b110\n0b1000\n2\n",
+   "cStyleComparison": "`n.nonzeroBitCount` in Swift."
+  },
+  "statement": {
+   "description": "Return how many 1 bits the positive integer `n` has in binary notation.",
+   "constraints": [
+    "1 ≤ n < 2³¹"
+   ],
+   "examples": [
+    {
+     "input": "n = 11",
+     "output": "3",
+     "explanation": "1011."
+    },
+    {
+     "input": "n = 128",
+     "output": "1",
+     "explanation": "10000000."
+    },
+    {
+     "input": "n = 2147483645",
+     "output": "30",
+     "explanation": "Only one bit is missing."
+    }
+   ],
+   "edgeCaseQuiz": {
+    "question": "How many 1 bits does 8 have?",
+    "choices": [
+     "3",
+     "1",
+     "4"
+    ],
+    "answer": 1,
+    "rationale": "8 is 1000 in binary."
+   }
+  },
+  "visualizer": {
+   "title": "Removing the lowest 1",
+   "frames": [
+    {
+     "caption": "44 is 101100 in binary. We remove one 1 bit at a time.",
+     "panels": [
+      {
+       "type": "bits",
+       "title": "bits",
+       "rows": [
+        [
+         "n",
+         "1",
+         "0",
+         "1",
+         "1",
+         "0",
+         "0",
+         "44"
+        ]
+       ]
+      },
+      {
+       "type": "vars",
+       "title": "Variables",
+       "entries": [
+        {
+         "key": "count",
+         "value": "0"
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "caption": "44 & 43 = 40. Subtracting 1 flips the lowest 1 and everything behind it, so AND removes that 1.",
+     "panels": [
+      {
+       "type": "bits",
+       "title": "bits",
+       "rows": [
+        [
+         "n",
+         "1",
+         "0",
+         "1",
+         "1",
+         "0",
+         "0",
+         "44"
+        ],
+        [
+         "n - 1",
+         "1",
+         "0",
+         "1",
+         "0",
+         "1",
+         "1",
+         "43"
+        ],
+        [
+         "n & (n - 1)",
+         "1",
+         "0",
+         "1",
+         "0",
+         "0",
+         "0",
+         "40"
+        ]
+       ]
+      },
+      {
+       "type": "vars",
+       "title": "Variables",
+       "entries": [
+        {
+         "key": "count",
+         "value": "1"
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "caption": "40 & 39 = 32. Subtracting 1 flips the lowest 1 and everything behind it, so AND removes that 1.",
+     "panels": [
+      {
+       "type": "bits",
+       "title": "bits",
+       "rows": [
+        [
+         "n",
+         "1",
+         "0",
+         "1",
+         "0",
+         "0",
+         "0",
+         "40"
+        ],
+        [
+         "n - 1",
+         "1",
+         "0",
+         "0",
+         "1",
+         "1",
+         "1",
+         "39"
+        ],
+        [
+         "n & (n - 1)",
+         "1",
+         "0",
+         "0",
+         "0",
+         "0",
+         "0",
+         "32"
+        ]
+       ]
+      },
+      {
+       "type": "vars",
+       "title": "Variables",
+       "entries": [
+        {
+         "key": "count",
+         "value": "2"
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "caption": "32 & 31 = 0. Subtracting 1 flips the lowest 1 and everything behind it, so AND removes that 1.",
+     "panels": [
+      {
+       "type": "bits",
+       "title": "bits",
+       "rows": [
+        [
+         "n",
+         "1",
+         "0",
+         "0",
+         "0",
+         "0",
+         "0",
+         "32"
+        ],
+        [
+         "n - 1",
+         "0",
+         "1",
+         "1",
+         "1",
+         "1",
+         "1",
+         "31"
+        ],
+        [
+         "n & (n - 1)",
+         "0",
+         "0",
+         "0",
+         "0",
+         "0",
+         "0",
+         "0"
+        ]
+       ]
+      },
+      {
+       "type": "vars",
+       "title": "Variables",
+       "entries": [
+        {
+         "key": "count",
+         "value": "3"
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "caption": "n is 0, so all 3 bits have been counted.",
+     "panels": [
+      {
+       "type": "bits",
+       "title": "bits",
+       "rows": [
+        [
+         "n",
+         "0",
+         "0",
+         "0",
+         "0",
+         "0",
+         "0",
+         "0"
+        ]
+       ]
+      },
+      {
+       "type": "vars",
+       "title": "Variables",
+       "entries": [
+        {
+         "key": "count",
+         "value": "3"
+        }
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  "starterCode": {
+   "independent": "class Solution:\n    def hammingWeight(self, n: int) -> int:\n        pass\n",
+   "guided": "class Solution:\n    def hammingWeight(self, n: int) -> int:\n        count = 0\n        while ____:  # is there a 1 bit left?\n            n &= ____  # removes the lowest 1 bit\n            ____  # one bit was removed\n        return ____  # number of removed bits\n",
+   "blanks": [
+    {
+     "answer": "n",
+     "nudge": "is there a 1 bit left?"
+    },
+    {
+     "answer": "n - 1",
+     "nudge": "removes the lowest 1 bit"
+    },
+    {
+     "answer": "count += 1",
+     "nudge": "one bit was removed"
+    },
+    {
+     "answer": "count",
+     "nudge": "number of removed bits"
+    }
+   ]
+  },
+  "hints": [
+   "You could look at every bit. Can you also jump directly from one 1 bit to the next?",
+   "n - 1 turns the lowest 1 into 0 and all zeros behind it into 1. AND with n therefore removes exactly the lowest 1. Count how often this is possible.",
+   "```\ncount = 0\nwhile n:\n    n = n & (n - 1)      # removes the lowest 1\n    count += 1\nreturn count\n```",
+   "Read the comments from top to bottom. Then close this hint and write it again from memory.\n\n```python\nclass Solution:\n    def hammingWeight(self, n: int) -> int:\n        count = 0\n        while n:\n            n &= n - 1\n            count += 1\n        return count\n```"
+  ],
+  "solutions": {
+   "bruteForce": "class Solution:\n    def hammingWeight(self, n: int) -> int:\n        return bin(n).count(\"1\")\n",
+   "bruteForceNote": "Practical and short, but through a string. In an interview you should also know the bit version.",
+   "optimal": "class Solution:\n    def hammingWeight(self, n: int) -> int:\n        count = 0\n        while n:\n            n &= n - 1\n            count += 1\n        return count\n",
+   "comparison": "Since Python 3.10 there is `n.bit_count()`, which is fastest. The loop runs only as often as there are 1 bits."
+  },
+  "complexity": {
+   "time": "O(k)",
+   "space": "O(1)",
+   "rationale": "k is the number of 1 bits, at most 31 here. That is why O(1) is often given as well.",
+   "distractors": [
+    {
+     "time": "O(n)",
+     "space": "O(1)"
+    },
+    {
+     "time": "O(n log n)",
+     "space": "O(1)"
+    },
+    {
+     "time": "O(2ⁿ)",
+     "space": "O(1)"
+    }
+   ]
+  },
+  "takeaway": "Count 1 bits: n & (n - 1) removes the lowest one each time.",
+  "tests": {
+   "spec": {
+    "kind": "function",
+    "method": "hammingWeight",
+    "paramNames": [
+     "n"
+    ]
+   },
+   "visible": [
+    {
+     "name": "Example 1",
+     "args": [
+      11
+     ],
+     "expected": 3
+    },
+    {
+     "name": "Example 2",
+     "args": [
+      128
+     ],
+     "expected": 1
+    },
+    {
+     "name": "Example 3",
+     "args": [
+      2147483645
+     ],
+     "expected": 30
+    }
+   ],
+   "hidden": [
+    {
+     "name": "one",
+     "hidden": true,
+     "args": [
+      1
+     ],
+     "expected": 1
+    },
+    {
+     "name": "three",
+     "hidden": true,
+     "args": [
+      3
+     ],
+     "expected": 2
+    },
+    {
+     "name": "largest",
+     "hidden": true,
+     "args": [
+      2147483647
+     ],
+     "expected": 31
+    },
+    {
+     "name": "power of two",
+     "hidden": true,
+     "args": [
+      1073741824
+     ],
+     "expected": 1
+    },
+    {
+     "name": "alternating",
+     "hidden": true,
+     "args": [
+      1431655765
+     ],
+     "expected": 16
+    },
+    {
+     "name": "255",
+     "hidden": true,
+     "args": [
+      255
+     ],
+     "expected": 8
+    }
+   ]
+  }
+ },
+ {
+  "day": 146,
+  "id": 338,
+  "slug": "counting-bits",
+  "title": "Counting Bits",
+  "difficulty": "Easy",
+  "category": "Bit Manipulation",
+  "leetcodeURL": "https://leetcode.com/problems/counting-bits/",
+  "premium": false,
+  "prerequisites": [
+   "191",
+   "70"
+  ],
+  "estimatedMinutes": 20,
+  "pythonConcepts": {
+   "badge": "DP with bits",
+   "toolOfTheDay": "`i >> 1` is `i // 2`: the number without its last bit. `i & 1` is that last bit. Together they split a number into “already known” and “new”.",
+   "warmupCode": "for i in (6, 7):\n    print(bin(i), bin(i >> 1), i & 1)\n",
+   "expectedWarmupOutput": "0b110 0b11 0\n0b111 0b11 1\n",
+   "cStyleComparison": "Same operators in Swift."
+  },
+  "statement": {
+   "description": "Return a list with `n + 1` entries in which place i contains the number of 1 bits of i, for all i from 0 to `n`.",
+   "constraints": [
+    "0 ≤ n ≤ 100,000"
+   ],
+   "examples": [
+    {
+     "input": "n = 2",
+     "output": "[0, 1, 1]",
+     "explanation": "0, 1, 10."
+    },
+    {
+     "input": "n = 5",
+     "output": "[0, 1, 1, 2, 1, 2]",
+     "explanation": "Up to 101."
+    },
+    {
+     "input": "n = 0",
+     "output": "[0]",
+     "explanation": "Only zero."
+    }
+   ],
+   "edgeCaseQuiz": {
+    "question": "5 has two 1 bits. How many does 10 have?",
+    "choices": [
+     "3",
+     "4",
+     "2"
+    ],
+    "answer": 2,
+    "rationale": "10 is 5 · 2: the same bits with a 0 appended."
+   }
+  },
+  "visualizer": {
+   "title": "Half the number is already solved",
+   "frames": [
+    {
+     "caption": "0 has no 1 bits.",
+     "panels": [
+      {
+       "type": "array",
+       "title": "bits",
+       "values": [
+        "0"
+       ],
+       "active": [
+        0
+       ]
+      }
+     ]
+    },
+    {
+     "caption": "1 is 1. Without the last bit it is 0 = 0, which has 0. The last bit adds 1.",
+     "panels": [
+      {
+       "type": "bits",
+       "title": "bits",
+       "rows": [
+        [
+         "i = 1",
+         "0",
+         "0",
+         "0",
+         "1",
+         "1"
+        ],
+        [
+         "i >> 1 = 0",
+         "0",
+         "0",
+         "0",
+         "0",
+         "0"
+        ]
+       ],
+       "active": [
+        0
+       ]
+      },
+      {
+       "type": "array",
+       "title": "bits",
+       "values": [
+        "0",
+        "1"
+       ],
+       "active": [
+        1
+       ],
+       "done": [
+        0
+       ]
+      }
+     ]
+    },
+    {
+     "caption": "2 is 10. Without the last bit it is 1 = 1, which has 1. The last bit adds 0.",
+     "panels": [
+      {
+       "type": "bits",
+       "title": "bits",
+       "rows": [
+        [
+         "i = 2",
+         "0",
+         "0",
+         "1",
+         "0",
+         "2"
+        ],
+        [
+         "i >> 1 = 1",
+         "0",
+         "0",
+         "0",
+         "1",
+         "1"
+        ]
+       ],
+       "active": [
+        0
+       ]
+      },
+      {
+       "type": "array",
+       "title": "bits",
+       "values": [
+        "0",
+        "1",
+        "1"
+       ],
+       "active": [
+        2
+       ],
+       "done": [
+        1
+       ]
+      }
+     ]
+    },
+    {
+     "caption": "3 is 11. Without the last bit it is 1 = 1, which has 1. The last bit adds 1.",
+     "panels": [
+      {
+       "type": "bits",
+       "title": "bits",
+       "rows": [
+        [
+         "i = 3",
+         "0",
+         "0",
+         "1",
+         "1",
+         "3"
+        ],
+        [
+         "i >> 1 = 1",
+         "0",
+         "0",
+         "0",
+         "1",
+         "1"
+        ]
+       ],
+       "active": [
+        0
+       ]
+      },
+      {
+       "type": "array",
+       "title": "bits",
+       "values": [
+        "0",
+        "1",
+        "1",
+        "2"
+       ],
+       "active": [
+        3
+       ],
+       "done": [
+        1
+       ]
+      }
+     ]
+    },
+    {
+     "caption": "4 is 100. Without the last bit it is 10 = 2, which has 1. The last bit adds 0.",
+     "panels": [
+      {
+       "type": "bits",
+       "title": "bits",
+       "rows": [
+        [
+         "i = 4",
+         "0",
+         "1",
+         "0",
+         "0",
+         "4"
+        ],
+        [
+         "i >> 1 = 2",
+         "0",
+         "0",
+         "1",
+         "0",
+         "2"
+        ]
+       ],
+       "active": [
+        0
+       ]
+      },
+      {
+       "type": "array",
+       "title": "bits",
+       "values": [
+        "0",
+        "1",
+        "1",
+        "2",
+        "1"
+       ],
+       "active": [
+        4
+       ],
+       "done": [
+        2
+       ]
+      }
+     ]
+    },
+    {
+     "caption": "5 is 101. Without the last bit it is 10 = 2, which has 1. The last bit adds 1.",
+     "panels": [
+      {
+       "type": "bits",
+       "title": "bits",
+       "rows": [
+        [
+         "i = 5",
+         "0",
+         "1",
+         "0",
+         "1",
+         "5"
+        ],
+        [
+         "i >> 1 = 2",
+         "0",
+         "0",
+         "1",
+         "0",
+         "2"
+        ]
+       ],
+       "active": [
+        0
+       ]
+      },
+      {
+       "type": "array",
+       "title": "bits",
+       "values": [
+        "0",
+        "1",
+        "1",
+        "2",
+        "1",
+        "2"
+       ],
+       "active": [
+        5
+       ],
+       "done": [
+        2
+       ]
+      }
+     ]
+    },
+    {
+     "caption": "6 is 110. Without the last bit it is 11 = 3, which has 2. The last bit adds 0.",
+     "panels": [
+      {
+       "type": "bits",
+       "title": "bits",
+       "rows": [
+        [
+         "i = 6",
+         "0",
+         "1",
+         "1",
+         "0",
+         "6"
+        ],
+        [
+         "i >> 1 = 3",
+         "0",
+         "0",
+         "1",
+         "1",
+         "3"
+        ]
+       ],
+       "active": [
+        0
+       ]
+      },
+      {
+       "type": "array",
+       "title": "bits",
+       "values": [
+        "0",
+        "1",
+        "1",
+        "2",
+        "1",
+        "2",
+        "2"
+       ],
+       "active": [
+        6
+       ],
+       "done": [
+        3
+       ]
+      }
+     ]
+    },
+    {
+     "caption": "7 is 111. Without the last bit it is 11 = 3, which has 2. The last bit adds 1.",
+     "panels": [
+      {
+       "type": "bits",
+       "title": "bits",
+       "rows": [
+        [
+         "i = 7",
+         "0",
+         "1",
+         "1",
+         "1",
+         "7"
+        ],
+        [
+         "i >> 1 = 3",
+         "0",
+         "0",
+         "1",
+         "1",
+         "3"
+        ]
+       ],
+       "active": [
+        0
+       ]
+      },
+      {
+       "type": "array",
+       "title": "bits",
+       "values": [
+        "0",
+        "1",
+        "1",
+        "2",
+        "1",
+        "2",
+        "2",
+        "3"
+       ],
+       "active": [
+        7
+       ],
+       "done": [
+        3
+       ]
+      }
+     ]
+    },
+    {
+     "caption": "8 is 1000. Without the last bit it is 100 = 4, which has 1. The last bit adds 0.",
+     "panels": [
+      {
+       "type": "bits",
+       "title": "bits",
+       "rows": [
+        [
+         "i = 8",
+         "1",
+         "0",
+         "0",
+         "0",
+         "8"
+        ],
+        [
+         "i >> 1 = 4",
+         "0",
+         "1",
+         "0",
+         "0",
+         "4"
+        ]
+       ],
+       "active": [
+        0
+       ]
+      },
+      {
+       "type": "array",
+       "title": "bits",
+       "values": [
+        "0",
+        "1",
+        "1",
+        "2",
+        "1",
+        "2",
+        "2",
+        "3",
+        "1"
+       ],
+       "active": [
+        8
+       ],
+       "done": [
+        4
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  "starterCode": {
+   "independent": "class Solution:\n    def countBits(self, n: int) -> list[int]:\n        pass\n",
+   "guided": "class Solution:\n    def countBits(self, n: int) -> list[int]:\n        bits = ____  # one place for each number from 0 to n\n        for i in range(____):  # 0 is already right\n            bits[i] = ____ + (____)  # result for i without its last bit / the last bit\n        return bits\n",
+   "blanks": [
+    {
+     "answer": "[0] * (n + 1)",
+     "nudge": "one place for each number from 0 to n"
+    },
+    {
+     "answer": "1, n + 1",
+     "nudge": "0 is already right"
+    },
+    {
+     "answer": "bits[i >> 1]",
+     "nudge": "result for i without its last bit"
+    },
+    {
+     "answer": "i & 1",
+     "nudge": "the last bit"
+    }
+   ]
+  },
+  "hints": [
+   "How do the bits of i differ from those of i // 2?",
+   "i // 2 is i without the last bit. The result for it is already in the list. So bits[i] = bits[i // 2] + last bit.",
+   "```\nbits = [0] * (n + 1)\nfor i from 1 to n:\n    bits[i] = bits[i >> 1] + (i & 1)\nreturn bits\n```",
+   "Read the comments from top to bottom. Then close this hint and write it again from memory.\n\n```python\nclass Solution:\n    def countBits(self, n: int) -> list[int]:\n        bits = [0] * (n + 1)\n        for i in range(1, n + 1):\n            bits[i] = bits[i >> 1] + (i & 1)\n        return bits\n```"
+  ],
+  "solutions": {
+   "bruteForce": "class Solution:\n    def countBits(self, n: int) -> list[int]:\n        return [bin(i).count(\"1\") for i in range(n + 1)]\n",
+   "bruteForceNote": "Counts every number from the beginning: O(n log n).",
+   "optimal": "class Solution:\n    def countBits(self, n: int) -> list[int]:\n        bits = [0] * (n + 1)\n        for i in range(1, n + 1):\n            bits[i] = bits[i >> 1] + (i & 1)\n        return bits\n",
+   "comparison": "The parentheses around `i & 1` are necessary: `+` binds more tightly than `&` in Python."
+  },
+  "complexity": {
+   "time": "O(n)",
+   "space": "O(1)",
+   "rationale": "One step per number. The returned list is not counted.",
+   "distractors": [
+    {
+     "time": "O(n log n)",
+     "space": "O(n)"
+    },
+    {
+     "time": "O(n²)",
+     "space": "O(1)"
+    },
+    {
+     "time": "O(log n)",
+     "space": "O(1)"
+    }
+   ]
+  },
+  "takeaway": "Bit counts from 0 to n: bits[i] = bits[i >> 1] + (i & 1).",
+  "tests": {
+   "spec": {
+    "kind": "function",
+    "method": "countBits",
+    "paramNames": [
+     "n"
+    ]
+   },
+   "visible": [
+    {
+     "name": "Example 1",
+     "args": [
+      2
+     ],
+     "expected": [
+      0,
+      1,
+      1
+     ]
+    },
+    {
+     "name": "Example 2",
+     "args": [
+      5
+     ],
+     "expected": [
+      0,
+      1,
+      1,
+      2,
+      1,
+      2
+     ]
+    },
+    {
+     "name": "Example 3",
+     "args": [
+      0
+     ],
+     "expected": [
+      0
+     ]
+    }
+   ],
+   "hidden": [
+    {
+     "name": "one",
+     "hidden": true,
+     "args": [
+      1
+     ],
+     "expected": [
+      0,
+      1
+     ]
+    },
+    {
+     "name": "up to a power of two",
+     "hidden": true,
+     "args": [
+      16
+     ],
+     "expected": [
+      0,
+      1,
+      1,
+      2,
+      1,
+      2,
+      2,
+      3,
+      1,
+      2,
+      2,
+      3,
+      2,
+      3,
+      3,
+      4,
+      1
+     ]
+    },
+    {
+     "name": "just below one",
+     "hidden": true,
+     "args": [
+      15
+     ],
+     "expected": [
+      0,
+      1,
+      1,
+      2,
+      1,
+      2,
+      2,
+      3,
+      1,
+      2,
+      2,
+      3,
+      2,
+      3,
+      3,
+      4
+     ]
+    },
+    {
+     "name": "hundred",
+     "hidden": true,
+     "args": [
+      100
+     ],
+     "expected": [
+      0,
+      1,
+      1,
+      2,
+      1,
+      2,
+      2,
+      3,
+      1,
+      2,
+      2,
+      3,
+      2,
+      3,
+      3,
+      4,
+      1,
+      2,
+      2,
+      3,
+      2,
+      3,
+      3,
+      4,
+      2,
+      3,
+      3,
+      4,
+      3,
+      4,
+      4,
+      5,
+      1,
+      2,
+      2,
+      3,
+      2,
+      3,
+      3,
+      4,
+      2,
+      3,
+      3,
+      4,
+      3,
+      4,
+      4,
+      5,
+      2,
+      3,
+      3,
+      4,
+      3,
+      4,
+      4,
+      5,
+      3,
+      4,
+      4,
+      5,
+      4,
+      5,
+      5,
+      6,
+      1,
+      2,
+      2,
+      3,
+      2,
+      3,
+      3,
+      4,
+      2,
+      3,
+      3,
+      4,
+      3,
+      4,
+      4,
+      5,
+      2,
+      3,
+      3,
+      4,
+      3,
+      4,
+      4,
+      5,
+      3,
+      4,
+      4,
+      5,
+      4,
+      5,
+      5,
+      6,
+      2,
+      3,
+      3,
+      4,
+      3
+     ]
+    },
+    {
+     "name": "large input",
+     "hidden": true,
+     "args": [
+      20000
+     ],
+     "expectedHash": "f78f5be6007c2d83b672aff73936c48e07343c4ba229ea32efd132afc710b42f",
+     "expectedPreview": "[0, 1, 1, 2, 1, 2, 2, 3, 1, 2, 2, 3, 2, 3, 3, 4, 1, 2, 2, 3, 2, 3, 3, 4, 2, 3, 3, 4, 3, 4, 4, 5, 1, 2, 2, 3, 2, 3, 3, 4, 2, 3, 3, 4, 3, 4, 4, 5, 2, 3, 3, 4, 3, 4, 4, 5, 3, 4, 4, 5, 4, 5, 5, 6, 1, 2, 2, 3, 2, 3, 3, 4, 2, 3, 3, 4, 3, 4, 4, 5, 2, 3, 3, 4, 3, 4, 4, 5, 3, 4, 4, 5, 4, 5, 5, 6, 2, 3, 3, 4, … (61643 characters)"
+    }
+   ]
+  }
+ },
+ {
+  "day": 147,
+  "id": 190,
+  "slug": "reverse-bits",
+  "title": "Reverse Bits",
+  "difficulty": "Easy",
+  "category": "Bit Manipulation",
+  "leetcodeURL": "https://leetcode.com/problems/reverse-bits/",
+  "premium": false,
+  "prerequisites": [
+   "191"
+  ],
+  "estimatedMinutes": 20,
+  "pythonConcepts": {
+   "badge": "<< and |",
+   "toolOfTheDay": "`x << 1` moves all bits to the left and appends a 0. `x | bit` puts a bit in this free place. This way a number can be built bit by bit, like a decimal number with `x * 10 + digit`.",
+   "warmupCode": "result = 0\nfor bit in [1, 0, 1]:\n    result = result << 1 | bit\n    print(bin(result))\nprint(f\"{5:08b}\")\n",
+   "expectedWarmupOutput": "0b1\n0b10\n0b101\n00000101\n",
+   "cStyleComparison": "Same operators, but a UInt32 in Swift has a fixed width. Python integers are unlimited, so you have to count to 32 yourself."
+  },
+  "statement": {
+   "description": "Treat `n` as a number with exactly 32 bits and reverse their order: the first becomes the last. Return the resulting number.",
+   "constraints": [
+    "0 ≤ n < 2³²",
+    "Always 32 bits, including zeros at the front"
+   ],
+   "examples": [
+    {
+     "input": "n = 43261596",
+     "output": "964176192",
+     "explanation": "00000010100101000001111010011100 reversed."
+    },
+    {
+     "input": "n = 1",
+     "output": "2147483648",
+     "explanation": "From the back to the front."
+    },
+    {
+     "input": "n = 0",
+     "output": "0",
+     "explanation": "Only zeros."
+    }
+   ],
+   "edgeCaseQuiz": {
+    "question": "What becomes of n = 1?",
+    "choices": [
+     "1",
+     "0",
+     "2³¹"
+    ],
+    "answer": 2,
+    "rationale": "The last bit moves to the very front of the 32 places."
+   }
+  },
+  "visualizer": {
+   "title": "Taking off and appending",
+   "frames": [
+    {
+     "caption": "Shown with 8 instead of 32 bits. The last bit of n is always appended to the result.",
+     "panels": [
+      {
+       "type": "bits",
+       "title": "bits",
+       "rows": [
+        [
+         "n",
+         "0",
+         "0",
+         "0",
+         "1",
+         "0",
+         "1",
+         "1",
+         "0",
+         "22"
+        ],
+        [
+         "result",
+         "0",
+         "0",
+         "0",
+         "0",
+         "0",
+         "0",
+         "0",
+         "0",
+         "0"
+        ]
+       ],
+       "active": [
+        0
+       ]
+      }
+     ]
+    },
+    {
+     "caption": "Step 1: the last bit was 0. Move the result to the left and append it; move n to the right.",
+     "panels": [
+      {
+       "type": "bits",
+       "title": "bits",
+       "rows": [
+        [
+         "n",
+         "0",
+         "0",
+         "0",
+         "0",
+         "1",
+         "0",
+         "1",
+         "1",
+         "11"
+        ],
+        [
+         "result",
+         "0",
+         "0",
+         "0",
+         "0",
+         "0",
+         "0",
+         "0",
+         "0",
+         "0"
+        ]
+       ],
+       "active": [
+        0
+       ]
+      }
+     ]
+    },
+    {
+     "caption": "Step 2: the last bit was 1. Move the result to the left and append it; move n to the right.",
+     "panels": [
+      {
+       "type": "bits",
+       "title": "bits",
+       "rows": [
+        [
+         "n",
+         "0",
+         "0",
+         "0",
+         "0",
+         "0",
+         "1",
+         "0",
+         "1",
+         "5"
+        ],
+        [
+         "result",
+         "0",
+         "0",
+         "0",
+         "0",
+         "0",
+         "0",
+         "0",
+         "1",
+         "1"
+        ]
+       ],
+       "active": [
+        0
+       ]
+      }
+     ]
+    },
+    {
+     "caption": "Step 3: the last bit was 1. Move the result to the left and append it; move n to the right.",
+     "panels": [
+      {
+       "type": "bits",
+       "title": "bits",
+       "rows": [
+        [
+         "n",
+         "0",
+         "0",
+         "0",
+         "0",
+         "0",
+         "0",
+         "1",
+         "0",
+         "2"
+        ],
+        [
+         "result",
+         "0",
+         "0",
+         "0",
+         "0",
+         "0",
+         "0",
+         "1",
+         "1",
+         "3"
+        ]
+       ],
+       "active": [
+        0
+       ]
+      }
+     ]
+    },
+    {
+     "caption": "Step 4: the last bit was 0. Move the result to the left and append it; move n to the right.",
+     "panels": [
+      {
+       "type": "bits",
+       "title": "bits",
+       "rows": [
+        [
+         "n",
+         "0",
+         "0",
+         "0",
+         "0",
+         "0",
+         "0",
+         "0",
+         "1",
+         "1"
+        ],
+        [
+         "result",
+         "0",
+         "0",
+         "0",
+         "0",
+         "0",
+         "1",
+         "1",
+         "0",
+         "6"
+        ]
+       ],
+       "active": [
+        0
+       ]
+      }
+     ]
+    },
+    {
+     "caption": "Step 5: the last bit was 1. Move the result to the left and append it; move n to the right.",
+     "panels": [
+      {
+       "type": "bits",
+       "title": "bits",
+       "rows": [
+        [
+         "n",
+         "0",
+         "0",
+         "0",
+         "0",
+         "0",
+         "0",
+         "0",
+         "0",
+         "0"
+        ],
+        [
+         "result",
+         "0",
+         "0",
+         "0",
+         "0",
+         "1",
+         "1",
+         "0",
+         "1",
+         "13"
+        ]
+       ],
+       "active": [
+        0
+       ]
+      }
+     ]
+    },
+    {
+     "caption": "Step 6: the last bit was 0. Move the result to the left and append it; move n to the right.",
+     "panels": [
+      {
+       "type": "bits",
+       "title": "bits",
+       "rows": [
+        [
+         "n",
+         "0",
+         "0",
+         "0",
+         "0",
+         "0",
+         "0",
+         "0",
+         "0",
+         "0"
+        ],
+        [
+         "result",
+         "0",
+         "0",
+         "0",
+         "1",
+         "1",
+         "0",
+         "1",
+         "0",
+         "26"
+        ]
+       ],
+       "active": [
+        0
+       ]
+      }
+     ]
+    },
+    {
+     "caption": "Step 7: the last bit was 0. Move the result to the left and append it; move n to the right.",
+     "panels": [
+      {
+       "type": "bits",
+       "title": "bits",
+       "rows": [
+        [
+         "n",
+         "0",
+         "0",
+         "0",
+         "0",
+         "0",
+         "0",
+         "0",
+         "0",
+         "0"
+        ],
+        [
+         "result",
+         "0",
+         "0",
+         "1",
+         "1",
+         "0",
+         "1",
+         "0",
+         "0",
+         "52"
+        ]
+       ],
+       "active": [
+        0
+       ]
+      }
+     ]
+    },
+    {
+     "caption": "Step 8: the last bit was 0. Move the result to the left and append it; move n to the right.",
+     "panels": [
+      {
+       "type": "bits",
+       "title": "bits",
+       "rows": [
+        [
+         "n",
+         "0",
+         "0",
+         "0",
+         "0",
+         "0",
+         "0",
+         "0",
+         "0",
+         "0"
+        ],
+        [
+         "result",
+         "0",
+         "1",
+         "1",
+         "0",
+         "1",
+         "0",
+         "0",
+         "0",
+         "104"
+        ]
+       ],
+       "active": [
+        0
+       ]
+      }
+     ]
+    },
+    {
+     "caption": "All places are done: 00010110 has become 01101000. With 32 bits it works the same way.",
+     "panels": [
+      {
+       "type": "bits",
+       "title": "bits",
+       "rows": [
+        [
+         "result",
+         "0",
+         "1",
+         "1",
+         "0",
+         "1",
+         "0",
+         "0",
+         "0",
+         "104"
+        ]
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  "starterCode": {
+   "independent": "class Solution:\n    def reverseBits(self, n: int) -> int:\n        pass\n",
+   "guided": "class Solution:\n    def reverseBits(self, n: int) -> int:\n        result = 0\n        for _ in range(____):  # always all places\n            result = ____ | ____  # make room at the end / the last bit of n\n            n ____ 1  # move the bits to the right\n        return result\n",
+   "blanks": [
+    {
+     "answer": "32",
+     "nudge": "always all places"
+    },
+    {
+     "answer": "result << 1",
+     "nudge": "make room at the end"
+    },
+    {
+     "answer": "(n & 1)",
+     "nudge": "the last bit of n"
+    },
+    {
+     "answer": ">>=",
+     "nudge": "move the bits to the right"
+    }
+   ]
+  },
+  "hints": [
+   "How would you reverse a decimal number digit by digit?",
+   "Take the last bit from n, append it to the result, and move n to the right. Do this exactly 32 times, even if n is already 0.",
+   "```\nresult = 0\nrepeat 32 times:\n    result = (result << 1) | (n & 1)\n    n >>= 1\nreturn result\n```",
+   "Read the comments from top to bottom. Then close this hint and write it again from memory.\n\n```python\nclass Solution:\n    def reverseBits(self, n: int) -> int:\n        result = 0\n        for _ in range(32):\n            result = result << 1 | (n & 1)\n            n >>= 1\n        return result\n```"
+  ],
+  "solutions": {
+   "bruteForce": "class Solution:\n    def reverseBits(self, n: int) -> int:\n        return int(f\"{n:032b}\"[::-1], 2)\n",
+   "bruteForceNote": "Through a string: fill up to 32 places, reverse, read as binary. Short and correct; with bits you avoid the text.",
+   "optimal": "class Solution:\n    def reverseBits(self, n: int) -> int:\n        result = 0\n        for _ in range(32):\n            result = result << 1 | (n & 1)\n            n >>= 1\n        return result\n",
+   "comparison": "`f\"{n:032b}\"` formats as binary with 32 places and leading zeros, which is very useful for debugging."
+  },
+  "complexity": {
+   "time": "O(1)",
+   "space": "O(1)",
+   "rationale": "Always exactly 32 steps.",
+   "distractors": [
+    {
+     "time": "O(n)",
+     "space": "O(1)"
+    },
+    {
+     "time": "O(log n)",
+     "space": "O(n)"
+    },
+    {
+     "time": "O(n)",
+     "space": "O(n)"
+    }
+   ]
+  },
+  "takeaway": "Reverse bits: 32 times take the last bit and append it to the result.",
+  "tests": {
+   "spec": {
+    "kind": "function",
+    "method": "reverseBits",
+    "paramNames": [
+     "n"
+    ]
+   },
+   "visible": [
+    {
+     "name": "Example 1",
+     "args": [
+      43261596
+     ],
+     "expected": 964176192
+    },
+    {
+     "name": "Example 2",
+     "args": [
+      1
+     ],
+     "expected": 2147483648
+    },
+    {
+     "name": "Example 3",
+     "args": [
+      0
+     ],
+     "expected": 0
+    }
+   ],
+   "hidden": [
+    {
+     "name": "all ones",
+     "hidden": true,
+     "args": [
+      4294967295
+     ],
+     "expected": 4294967295
+    },
+    {
+     "name": "only the first bit",
+     "hidden": true,
+     "args": [
+      2147483648
+     ],
+     "expected": 1
+    },
+    {
+     "name": "almost all ones",
+     "hidden": true,
+     "args": [
+      4294967293
+     ],
+     "expected": 3221225471
+    },
+    {
+     "name": "small number",
+     "hidden": true,
+     "args": [
+      6
+     ],
+     "expected": 1610612736
+    },
+    {
+     "name": "symmetrical",
+     "hidden": true,
+     "args": [
+      2147483649
+     ],
+     "expected": 2147483649
+    }
+   ]
+  }
+ },
+ {
+  "day": 148,
+  "id": 268,
+  "slug": "missing-number",
+  "title": "Missing Number",
+  "difficulty": "Easy",
+  "category": "Bit Manipulation",
+  "leetcodeURL": "https://leetcode.com/problems/missing-number/",
+  "premium": false,
+  "prerequisites": [
+   "136"
+  ],
+  "estimatedMinutes": 15,
+  "pythonConcepts": {
+   "badge": "sum(range())",
+   "toolOfTheDay": "`sum(range(n + 1))` is 0 + 1 + … + n, which equals `n * (n + 1) // 2`. Use `//` so that the result stays an int; `/` would give a float.",
+   "warmupCode": "n = 4\nprint(sum(range(n + 1)), n * (n + 1) // 2, n * (n + 1) / 2)\n",
+   "expectedWarmupOutput": "10 10 10.0\n",
+   "cStyleComparison": "`(0...n).reduce(0, +)` in Swift."
+  },
+  "statement": {
+   "description": "`nums` contains `n` different numbers from the range 0 to n. So exactly one number of this range is missing. Return it.",
+   "constraints": [
+    "1 ≤ n ≤ 10,000",
+    "All numbers are different"
+   ],
+   "examples": [
+    {
+     "input": "nums = [3, 0, 1]",
+     "output": "2",
+     "explanation": "0, 1, 3 are there."
+    },
+    {
+     "input": "nums = [0, 1]",
+     "output": "2",
+     "explanation": "The last one is missing."
+    },
+    {
+     "input": "nums = [1]",
+     "output": "0",
+     "explanation": "Zero is missing."
+    }
+   ],
+   "edgeCaseQuiz": {
+    "question": "`nums = [0, 1]`. Which number is missing?",
+    "choices": [
+     "2",
+     "0",
+     "None"
+    ],
+    "answer": 0,
+    "rationale": "n is 2, so the range is 0, 1, 2."
+   }
+  },
+  "visualizer": {
+   "title": "Index and value as partners",
+   "frames": [
+    {
+     "caption": "n is 3. Every number from 0 to 3 occurs once as an index or as n; the values occur too, except one.",
+     "panels": [
+      {
+       "type": "array",
+       "title": "nums",
+       "values": [
+        "3",
+        "0",
+        "1"
+       ]
+      },
+      {
+       "type": "bits",
+       "title": "bits",
+       "rows": [
+        [
+         "result = n",
+         "1",
+         "1",
+         "3"
+        ]
+       ]
+      }
+     ]
+    },
+    {
+     "caption": "XOR with the index 0 and the value 3: 3 ^ 0 ^ 3 = 0.",
+     "panels": [
+      {
+       "type": "array",
+       "title": "nums",
+       "values": [
+        "3",
+        "0",
+        "1"
+       ],
+       "active": [
+        0
+       ],
+       "pointers": [
+        {
+         "name": "i",
+         "index": 0
+        }
+       ]
+      },
+      {
+       "type": "bits",
+       "title": "bits",
+       "rows": [
+        [
+         "before",
+         "1",
+         "1",
+         "3"
+        ],
+        [
+         "index",
+         "0",
+         "0",
+         "0"
+        ],
+        [
+         "value",
+         "1",
+         "1",
+         "3"
+        ],
+        [
+         "result",
+         "0",
+         "0",
+         "0"
+        ]
+       ]
+      }
+     ]
+    },
+    {
+     "caption": "XOR with the index 1 and the value 0: 0 ^ 1 ^ 0 = 1.",
+     "panels": [
+      {
+       "type": "array",
+       "title": "nums",
+       "values": [
+        "3",
+        "0",
+        "1"
+       ],
+       "active": [
+        1
+       ],
+       "pointers": [
+        {
+         "name": "i",
+         "index": 1
+        }
+       ]
+      },
+      {
+       "type": "bits",
+       "title": "bits",
+       "rows": [
+        [
+         "before",
+         "0",
+         "0",
+         "0"
+        ],
+        [
+         "index",
+         "0",
+         "1",
+         "1"
+        ],
+        [
+         "value",
+         "0",
+         "0",
+         "0"
+        ],
+        [
+         "result",
+         "0",
+         "1",
+         "1"
+        ]
+       ]
+      }
+     ]
+    },
+    {
+     "caption": "XOR with the index 2 and the value 1: 1 ^ 2 ^ 1 = 2.",
+     "panels": [
+      {
+       "type": "array",
+       "title": "nums",
+       "values": [
+        "3",
+        "0",
+        "1"
+       ],
+       "active": [
+        2
+       ],
+       "pointers": [
+        {
+         "name": "i",
+         "index": 2
+        }
+       ]
+      },
+      {
+       "type": "bits",
+       "title": "bits",
+       "rows": [
+        [
+         "before",
+         "0",
+         "1",
+         "1"
+        ],
+        [
+         "index",
+         "1",
+         "0",
+         "2"
+        ],
+        [
+         "value",
+         "0",
+         "1",
+         "1"
+        ],
+        [
+         "result",
+         "1",
+         "0",
+         "2"
+        ]
+       ]
+      }
+     ]
+    },
+    {
+     "caption": "0, 1 and 3 occurred twice and cancelled out. 2 is missing.",
+     "panels": [
+      {
+       "type": "array",
+       "title": "nums",
+       "values": [
+        "3",
+        "0",
+        "1"
+       ],
+       "done": [
+        0,
+        1,
+        2
+       ]
+      },
+      {
+       "type": "bits",
+       "title": "bits",
+       "rows": [
+        [
+         "result",
+         "1",
+         "0",
+         "2"
+        ]
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  "starterCode": {
+   "independent": "class Solution:\n    def missingNumber(self, nums: list[int]) -> int:\n        pass\n",
+   "guided": "class Solution:\n    def missingNumber(self, nums: list[int]) -> int:\n        result = ____  # the index loop does not reach n itself\n        for i, n in enumerate(nums):\n            result ^= ____  # index and value: each pair cancels out\n        return ____  # the number without a partner\n",
+   "blanks": [
+    {
+     "answer": "len(nums)",
+     "nudge": "the index loop does not reach n itself"
+    },
+    {
+     "answer": "i ^ n",
+     "nudge": "index and value: each pair cancels out"
+    },
+    {
+     "answer": "result",
+     "nudge": "the number without a partner"
+    }
+   ]
+  },
+  "hints": [
+   "You know what the sum would be if nothing were missing.",
+   "The difference between the full sum and the actual sum is the missing number. With XOR it works too: all numbers from 0 to n together with all in nums, and only the missing one has no partner.",
+   "```\nn = len(nums)\nreturn n * (n + 1) // 2 - sum(nums)\n```",
+   "Read the comments from top to bottom. Then close this hint and write it again from memory.\n\n```python\nclass Solution:\n    def missingNumber(self, nums: list[int]) -> int:\n        result = len(nums)\n        for i, n in enumerate(nums):\n            result ^= i ^ n\n        return result\n```"
+  ],
+  "solutions": {
+   "bruteForce": "class Solution:\n    def missingNumber(self, nums: list[int]) -> int:\n        present = set(nums)\n        return next(i for i in range(len(nums) + 1) if i not in present)\n",
+   "bruteForceNote": "Just as fast, but the set needs O(n) space.",
+   "optimal": "class Solution:\n    def missingNumber(self, nums: list[int]) -> int:\n        result = len(nums)\n        for i, n in enumerate(nums):\n            result ^= i ^ n\n        return result\n",
+   "comparison": "The sum formula is shorter: `len(nums) * (len(nums) + 1) // 2 - sum(nums)`. In languages with fixed integers XOR has the advantage that nothing can overflow."
+  },
+  "complexity": {
+   "time": "O(n)",
+   "space": "O(1)",
+   "rationale": "One pass and one variable.",
+   "distractors": [
+    {
+     "time": "O(n log n)",
+     "space": "O(1)"
+    },
+    {
+     "time": "O(n)",
+     "space": "O(n)"
+    },
+    {
+     "time": "O(n²)",
+     "space": "O(1)"
+    }
+   ]
+  },
+  "takeaway": "One number missing from 0..n: full sum minus sum, or XOR of indexes and values.",
+  "tests": {
+   "spec": {
+    "kind": "function",
+    "method": "missingNumber",
+    "paramNames": [
+     "nums"
+    ]
+   },
+   "visible": [
+    {
+     "name": "Example 1",
+     "args": [
+      [
+       3,
+       0,
+       1
+      ]
+     ],
+     "expected": 2
+    },
+    {
+     "name": "Example 2",
+     "args": [
+      [
+       0,
+       1
+      ]
+     ],
+     "expected": 2
+    },
+    {
+     "name": "Example 3",
+     "args": [
+      [
+       1
+      ]
+     ],
+     "expected": 0
+    }
+   ],
+   "hidden": [
+    {
+     "name": "only zero",
+     "hidden": true,
+     "args": [
+      [
+       0
+      ]
+     ],
+     "expected": 1
+    },
+    {
+     "name": "unsorted",
+     "hidden": true,
+     "args": [
+      [
+       9,
+       6,
+       4,
+       2,
+       3,
+       5,
+       7,
+       0,
+       1
+      ]
+     ],
+     "expected": 8
+    },
+    {
+     "name": "first missing",
+     "hidden": true,
+     "args": [
+      [
+       2,
+       1,
+       3
+      ]
+     ],
+     "expected": 0
+    },
+    {
+     "name": "middle missing",
+     "hidden": true,
+     "args": [
+      [
+       0,
+       1,
+       2,
+       4
+      ]
+     ],
+     "expected": 3
+    },
+    {
+     "name": "large input",
+     "hidden": true,
+     "argsExpr": "[[i for i in range(10000) if i != 4321]]",
+     "expected": 4321
+    }
+   ]
+  }
+ },
+ {
+  "day": 149,
+  "id": 371,
+  "slug": "sum-of-two-integers",
+  "title": "Sum of Two Integers",
+  "difficulty": "Medium",
+  "category": "Bit Manipulation",
+  "leetcodeURL": "https://leetcode.com/problems/sum-of-two-integers/",
+  "premium": false,
+  "prerequisites": [
+   "190",
+   "136"
+  ],
+  "estimatedMinutes": 35,
+  "pythonConcepts": {
+   "badge": "32-bit masks",
+   "toolOfTheDay": "Python integers have no fixed width, and negative numbers behave as if they had infinitely many 1 bits in front. `x & 0xFFFFFFFF` limits a number to 32 bits. `0xFFFFFFFF` is 2³² - 1.",
+   "warmupCode": "MASK = 0xFFFFFFFF\nprint(-1 & MASK, MASK == 2 ** 32 - 1)\nx = -5 & MASK\nprint(x, ~(x ^ MASK))\n",
+   "expectedWarmupOutput": "4294967295 True\n4294967291 -5\n",
+   "cStyleComparison": "In Swift `&+` adds with overflow in a fixed width. In Python you have to simulate the width with a mask."
+  },
+  "statement": {
+   "description": "Return the sum of the integers `a` and `b` without using the operators `+` and `-`.",
+   "constraints": [
+    "-1,000 ≤ a, b ≤ 1,000"
+   ],
+   "examples": [
+    {
+     "input": "a = 1, b = 2",
+     "output": "3",
+     "explanation": "No carry at all."
+    },
+    {
+     "input": "a = 2, b = 3",
+     "output": "5",
+     "explanation": "With a carry."
+    },
+    {
+     "input": "a = -1, b = 1",
+     "output": "0",
+     "explanation": "The carry runs through all 32 bits."
+    }
+   ],
+   "edgeCaseQuiz": {
+    "question": "What do XOR and AND of two bits correspond to when adding?",
+    "choices": [
+     "XOR is the sum digit, AND the carry",
+     "Both are the sum",
+     "XOR is the carry, AND the sum digit"
+    ],
+    "answer": 0,
+    "rationale": "1 + 1 = 10 in binary: sum digit 0 (XOR), carry 1 (AND)."
+   }
+  },
+  "visualizer": {
+   "title": "Sum and carry",
+   "frames": [
+    {
+     "caption": "6 + 7 without the plus sign. XOR adds without carries, AND finds the carries.",
+     "panels": [
+      {
+       "type": "bits",
+       "title": "bits",
+       "rows": [
+        [
+         "a",
+         "0",
+         "1",
+         "1",
+         "0",
+         "6"
+        ],
+        [
+         "b",
+         "0",
+         "1",
+         "1",
+         "1",
+         "7"
+        ]
+       ]
+      }
+     ]
+    },
+    {
+     "caption": "a ^ b = 1 is the sum without carries. (a & b) << 1 = 12 are the carries, one place further left.",
+     "panels": [
+      {
+       "type": "bits",
+       "title": "bits",
+       "rows": [
+        [
+         "a",
+         "0",
+         "0",
+         "1",
+         "1",
+         "0",
+         "6"
+        ],
+        [
+         "b",
+         "0",
+         "0",
+         "1",
+         "1",
+         "1",
+         "7"
+        ],
+        [
+         "a ^ b",
+         "0",
+         "0",
+         "0",
+         "0",
+         "1",
+         "1"
+        ],
+        [
+         "carry",
+         "0",
+         "1",
+         "1",
+         "0",
+         "0",
+         "12"
+        ]
+       ]
+      }
+     ]
+    },
+    {
+     "caption": "a ^ b = 13 is the sum without carries. (a & b) << 1 = 0 are the carries, one place further left.",
+     "panels": [
+      {
+       "type": "bits",
+       "title": "bits",
+       "rows": [
+        [
+         "a",
+         "0",
+         "0",
+         "0",
+         "0",
+         "1",
+         "1"
+        ],
+        [
+         "b",
+         "0",
+         "1",
+         "1",
+         "0",
+         "0",
+         "12"
+        ],
+        [
+         "a ^ b",
+         "0",
+         "1",
+         "1",
+         "0",
+         "1",
+         "13"
+        ],
+        [
+         "carry",
+         "0",
+         "0",
+         "0",
+         "0",
+         "0",
+         "0"
+        ]
+       ]
+      }
+     ]
+    },
+    {
+     "caption": "There is no carry left, so a = 13 is the sum.",
+     "panels": [
+      {
+       "type": "bits",
+       "title": "bits",
+       "rows": [
+        [
+         "a",
+         "0",
+         "1",
+         "1",
+         "0",
+         "1",
+         "13"
+        ]
+       ]
+      },
+      {
+       "type": "vars",
+       "title": "Variables",
+       "entries": [
+        {
+         "key": "result",
+         "value": "13"
+        }
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  "starterCode": {
+   "independent": "class Solution:\n    def getSum(self, a: int, b: int) -> int:\n        pass\n",
+   "guided": "class Solution:\n    def getSum(self, a: int, b: int) -> int:\n        MASK = ____  # 32 one bits\n        a, b = a & MASK, b & MASK\n        while ____:  # is there a carry left?\n            carry = ____  # both bits are 1: carry to the left\n            a = ____  # sum without the carry\n            b = ____  # stay within 32 bits\n        return a if ____ else ~(a ^ MASK)  # is the sign bit not set?\n",
+   "blanks": [
+    {
+     "answer": "0xFFFFFFFF",
+     "nudge": "32 one bits"
+    },
+    {
+     "answer": "b",
+     "nudge": "is there a carry left?"
+    },
+    {
+     "answer": "(a & b) << 1",
+     "nudge": "both bits are 1: carry to the left"
+    },
+    {
+     "answer": "a ^ b",
+     "nudge": "sum without the carry"
+    },
+    {
+     "answer": "carry & MASK",
+     "nudge": "stay within 32 bits"
+    },
+    {
+     "answer": "a <= 0x7FFFFFFF",
+     "nudge": "is the sign bit not set?"
+    }
+   ]
+  },
+  "hints": [
+   "Add two binary numbers on paper. What do you write down for 1 + 1, and what do you carry?",
+   "a ^ b is the sum without carries, (a & b) << 1 are the carries. Add both again until there is no carry left. For negative numbers limit everything to 32 bits.",
+   "```\nMASK = 0xFFFFFFFF\nwhile b & MASK:\n    a, b = a ^ b, (a & b) << 1\nif b is 0: a is the result\notherwise the carry left the 32 bits: use a & MASK\n```\nSimpler: mask both at each step and convert the result back if it is larger than 0x7FFFFFFF.",
+   "Read the comments from top to bottom. Then close this hint and write it again from memory.\n\n```python\nclass Solution:\n    def getSum(self, a: int, b: int) -> int:\n        MASK = 0xFFFFFFFF\n        a, b = a & MASK, b & MASK\n        while b:\n            carry = (a & b) << 1\n            a = a ^ b\n            b = carry & MASK\n        return a if a <= 0x7FFFFFFF else ~(a ^ MASK)\n```"
+  ],
+  "solutions": {
+   "bruteForce": "class Solution:\n    def getSum(self, a: int, b: int) -> int:\n        return sum([a, b])\n",
+   "bruteForceNote": "Avoids the operator but not the addition. The task is meant to show how a processor adds.",
+   "optimal": "class Solution:\n    def getSum(self, a: int, b: int) -> int:\n        MASK = 0xFFFFFFFF\n        a, b = a & MASK, b & MASK\n        while b:\n            carry = (a & b) << 1\n            a = a ^ b\n            b = carry & MASK\n        return a if a <= 0x7FFFFFFF else ~(a ^ MASK)\n",
+   "comparison": "If the top bit is set, the 32-bit number is negative. `~(a ^ MASK)` converts it into the matching negative Python number."
+  },
+  "complexity": {
+   "time": "O(1)",
+   "space": "O(1)",
+   "rationale": "The carry moves at least one place to the left in each step, so there are at most 32 steps.",
+   "distractors": [
+    {
+     "time": "O(a + b)",
+     "space": "O(1)"
+    },
+    {
+     "time": "O(log n)",
+     "space": "O(log n)"
+    },
+    {
+     "time": "O(n)",
+     "space": "O(n)"
+    }
+   ]
+  },
+  "takeaway": "Adding with bits: XOR is the sum, AND shifted left is the carry; repeat until no carry is left.",
+  "tests": {
+   "spec": {
+    "kind": "function",
+    "method": "getSum",
+    "paramNames": [
+     "a",
+     "b"
+    ]
+   },
+   "visible": [
+    {
+     "name": "Example 1",
+     "args": [
+      1,
+      2
+     ],
+     "expected": 3
+    },
+    {
+     "name": "Example 2",
+     "args": [
+      2,
+      3
+     ],
+     "expected": 5
+    },
+    {
+     "name": "Example 3",
+     "args": [
+      -1,
+      1
+     ],
+     "expected": 0
+    }
+   ],
+   "hidden": [
+    {
+     "name": "zero",
+     "hidden": true,
+     "args": [
+      0,
+      0
+     ],
+     "expected": 0
+    },
+    {
+     "name": "one is zero",
+     "hidden": true,
+     "args": [
+      7,
+      0
+     ],
+     "expected": 7
+    },
+    {
+     "name": "both negative",
+     "hidden": true,
+     "args": [
+      -5,
+      -7
+     ],
+     "expected": -12
+    },
+    {
+     "name": "negative result",
+     "hidden": true,
+     "args": [
+      -10,
+      3
+     ],
+     "expected": -7
+    },
+    {
+     "name": "positive result",
+     "hidden": true,
+     "args": [
+      10,
+      -3
+     ],
+     "expected": 7
+    },
+    {
+     "name": "largest",
+     "hidden": true,
+     "args": [
+      1000,
+      1000
+     ],
+     "expected": 2000
+    },
+    {
+     "name": "smallest",
+     "hidden": true,
+     "args": [
+      -1000,
+      -1000
+     ],
+     "expected": -2000
+    },
+    {
+     "name": "many carries",
+     "hidden": true,
+     "args": [
+      255,
+      1
+     ],
+     "expected": 256
+    }
+   ]
+  }
+ },
+ {
+  "day": 150,
+  "id": 7,
+  "slug": "reverse-integer",
+  "title": "Reverse Integer",
+  "difficulty": "Medium",
+  "category": "Bit Manipulation",
+  "leetcodeURL": "https://leetcode.com/problems/reverse-integer/",
+  "premium": false,
+  "prerequisites": [
+   "202",
+   "190"
+  ],
+  "estimatedMinutes": 25,
+  "pythonConcepts": {
+   "badge": "% with negatives",
+   "toolOfTheDay": "`%` and `//` behave differently for negative numbers than in Swift: `-123 % 10` is 7 in Python, not -3. Therefore it is safest to calculate with `abs(x)` and to put the sign back at the end.",
+   "warmupCode": "print(-123 % 10, -123 // 10)\nprint(abs(-123) % 10)\nsign = -1 if -123 < 0 else 1\nprint(sign)\n",
+   "expectedWarmupOutput": "7 -13\n3\n-1\n",
+   "cStyleComparison": "-123 % 10 is -3 in Swift, since the remainder follows the sign of the dividend there."
+  },
+  "statement": {
+   "description": "Reverse the digits of the integer `x` and keep its sign. If the result does not fit in a signed 32-bit integer (from -2³¹ to 2³¹ - 1), return 0.",
+   "constraints": [
+    "-2³¹ ≤ x ≤ 2³¹ - 1"
+   ],
+   "examples": [
+    {
+     "input": "x = 123",
+     "output": "321",
+     "explanation": "Three digits."
+    },
+    {
+     "input": "x = -123",
+     "output": "-321",
+     "explanation": "The sign stays."
+    },
+    {
+     "input": "x = 120",
+     "output": "21",
+     "explanation": "The zero disappears."
+    }
+   ],
+   "edgeCaseQuiz": {
+    "question": "What is the result for x = 120?",
+    "choices": [
+     "12",
+     "21",
+     "021"
+    ],
+    "answer": 1,
+    "rationale": "Zeros at the front disappear in a number."
+   }
+  },
+  "visualizer": {
+   "title": "Off the end, onto the end",
+   "frames": [
+    {
+     "caption": "-1204 is to be reversed. Remember the sign and calculate with 1204.",
+     "panels": [
+      {
+       "type": "vars",
+       "title": "Variables",
+       "entries": [
+        {
+         "key": "sign",
+         "value": "-1"
+        },
+        {
+         "key": "x",
+         "value": "1204"
+        },
+        {
+         "key": "result",
+         "value": "0"
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "caption": "Split off the 4. The result becomes 0 · 10 + 4 = 4.",
+     "panels": [
+      {
+       "type": "array",
+       "title": "x (remaining)",
+       "values": [
+        "1",
+        "2",
+        "0"
+       ]
+      },
+      {
+       "type": "array",
+       "title": "result",
+       "values": [
+        "4"
+       ],
+       "active": [
+        0
+       ]
+      },
+      {
+       "type": "vars",
+       "title": "Variables",
+       "entries": [
+        {
+         "key": "x",
+         "value": "120"
+        },
+        {
+         "key": "digit",
+         "value": "4"
+        },
+        {
+         "key": "result",
+         "value": "4"
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "caption": "Split off the 0. The result becomes 4 · 10 + 0 = 40.",
+     "panels": [
+      {
+       "type": "array",
+       "title": "x (remaining)",
+       "values": [
+        "1",
+        "2"
+       ]
+      },
+      {
+       "type": "array",
+       "title": "result",
+       "values": [
+        "4",
+        "0"
+       ],
+       "active": [
+        1
+       ]
+      },
+      {
+       "type": "vars",
+       "title": "Variables",
+       "entries": [
+        {
+         "key": "x",
+         "value": "12"
+        },
+        {
+         "key": "digit",
+         "value": "0"
+        },
+        {
+         "key": "result",
+         "value": "40"
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "caption": "Split off the 2. The result becomes 40 · 10 + 2 = 402.",
+     "panels": [
+      {
+       "type": "array",
+       "title": "x (remaining)",
+       "values": [
+        "1"
+       ]
+      },
+      {
+       "type": "array",
+       "title": "result",
+       "values": [
+        "4",
+        "0",
+        "2"
+       ],
+       "active": [
+        2
+       ]
+      },
+      {
+       "type": "vars",
+       "title": "Variables",
+       "entries": [
+        {
+         "key": "x",
+         "value": "1"
+        },
+        {
+         "key": "digit",
+         "value": "2"
+        },
+        {
+         "key": "result",
+         "value": "402"
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "caption": "Split off the 1. The result becomes 402 · 10 + 1 = 4021.",
+     "panels": [
+      {
+       "type": "array",
+       "title": "x (remaining)",
+       "values": []
+      },
+      {
+       "type": "array",
+       "title": "result",
+       "values": [
+        "4",
+        "0",
+        "2",
+        "1"
+       ],
+       "active": [
+        3
+       ]
+      },
+      {
+       "type": "vars",
+       "title": "Variables",
+       "entries": [
+        {
+         "key": "x",
+         "value": "0"
+        },
+        {
+         "key": "digit",
+         "value": "1"
+        },
+        {
+         "key": "result",
+         "value": "4021"
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "caption": "Put the sign back: -4021. It lies within the 32-bit limits, so return it.",
+     "panels": [
+      {
+       "type": "vars",
+       "title": "Variables",
+       "entries": [
+        {
+         "key": "result",
+         "value": "-4021"
+        }
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  "starterCode": {
+   "independent": "class Solution:\n    def reverse(self, x: int) -> int:\n        pass\n",
+   "guided": "class Solution:\n    def reverse(self, x: int) -> int:\n        sign = ____  # remember the sign\n        x = abs(x)\n        result = 0\n        while x:\n            x, digit = ____  # split off the last digit\n            result = ____  # append the digit\n        result *= ____  # put the sign back\n        return result if ____ else 0  # does it fit into 32 bits?\n",
+   "blanks": [
+    {
+     "answer": "-1 if x < 0 else 1",
+     "nudge": "remember the sign"
+    },
+    {
+     "answer": "divmod(x, 10)",
+     "nudge": "split off the last digit"
+    },
+    {
+     "answer": "result * 10 + digit",
+     "nudge": "append the digit"
+    },
+    {
+     "answer": "sign",
+     "nudge": "put the sign back"
+    },
+    {
+     "answer": "-(2**31) <= result <= 2**31 - 1",
+     "nudge": "does it fit into 32 bits?"
+    }
+   ]
+  },
+  "hints": [
+   "You know how to split off the last digit. How do you append a digit to a number?",
+   "`result * 10 + digit` appends a digit. Work with the absolute value and check the 32-bit limit at the end.",
+   "```\nsign = -1 if x < 0 else 1\nx = abs(x); result = 0\nwhile x:\n    x, digit = divmod(x, 10)\n    result = result * 10 + digit\nresult *= sign\nreturn result if it is within the limits, else 0\n```",
+   "Read the comments from top to bottom. Then close this hint and write it again from memory.\n\n```python\nclass Solution:\n    def reverse(self, x: int) -> int:\n        sign = -1 if x < 0 else 1\n        x = abs(x)\n        result = 0\n        while x:\n            x, digit = divmod(x, 10)\n            result = result * 10 + digit\n        result *= sign\n        return result if -(2**31) <= result <= 2**31 - 1 else 0\n```"
+  ],
+  "solutions": {
+   "bruteForce": "class Solution:\n    def reverse(self, x: int) -> int:\n        result = int(str(abs(x))[::-1]) * (-1 if x < 0 else 1)\n        return result if -(2**31) <= result <= 2**31 - 1 else 0\n",
+   "bruteForceNote": "Through a string. Equally fast in practice, but the arithmetic version is what is asked for.",
+   "optimal": "class Solution:\n    def reverse(self, x: int) -> int:\n        sign = -1 if x < 0 else 1\n        x = abs(x)\n        result = 0\n        while x:\n            x, digit = divmod(x, 10)\n            result = result * 10 + digit\n        result *= sign\n        return result if -(2**31) <= result <= 2**31 - 1 else 0\n",
+   "comparison": "Python never overflows, so the check can wait until the end. In languages with 32-bit integers it has to happen *before* each multiplication. Write `-(2**31)` with parentheses to avoid doubt about the precedence."
+  },
+  "complexity": {
+   "time": "O(log x)",
+   "space": "O(1)",
+   "rationale": "One step per digit, at most ten.",
+   "distractors": [
+    {
+     "time": "O(x)",
+     "space": "O(1)"
+    },
+    {
+     "time": "O(1)",
+     "space": "O(x)"
+    },
+    {
+     "time": "O(x log x)",
+     "space": "O(1)"
+    }
+   ]
+  },
+  "takeaway": "Reverse digits: divmod takes one off, times 10 plus digit appends it; check the limits.",
+  "tests": {
+   "spec": {
+    "kind": "function",
+    "method": "reverse",
+    "paramNames": [
+     "x"
+    ]
+   },
+   "visible": [
+    {
+     "name": "Example 1",
+     "args": [
+      123
+     ],
+     "expected": 321
+    },
+    {
+     "name": "Example 2",
+     "args": [
+      -123
+     ],
+     "expected": -321
+    },
+    {
+     "name": "Example 3",
+     "args": [
+      120
+     ],
+     "expected": 21
+    }
+   ],
+   "hidden": [
+    {
+     "name": "zero",
+     "hidden": true,
+     "args": [
+      0
+     ],
+     "expected": 0
+    },
+    {
+     "name": "one digit",
+     "hidden": true,
+     "args": [
+      7
+     ],
+     "expected": 7
+    },
+    {
+     "name": "too large",
+     "hidden": true,
+     "args": [
+      1534236469
+     ],
+     "expected": 0
+    },
+    {
+     "name": "too small",
+     "hidden": true,
+     "args": [
+      -2147483648
+     ],
+     "expected": 0
+    },
+    {
+     "name": "largest that fits",
+     "hidden": true,
+     "args": [
+      1463847412
+     ],
+     "expected": 2147483641
+    },
+    {
+     "name": "just too large",
+     "hidden": true,
+     "args": [
+      1563847412
+     ],
+     "expected": 0
+    },
+    {
+     "name": "zeros inside",
+     "hidden": true,
+     "args": [
+      1002
+     ],
+     "expected": 2001
+    }
+   ]
+  }
+ }
+]

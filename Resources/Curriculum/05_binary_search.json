@@ -1,0 +1,3783 @@
+[
+ {
+  "day": 28,
+  "id": 704,
+  "slug": "binary-search",
+  "title": "Binary Search",
+  "difficulty": "Easy",
+  "category": "Binary Search",
+  "leetcodeURL": "https://leetcode.com/problems/binary-search/",
+  "premium": false,
+  "prerequisites": [
+   "167"
+  ],
+  "estimatedMinutes": 20,
+  "pythonConcepts": {
+   "badge": "// integer division",
+   "toolOfTheDay": "`(lo + hi) // 2` gives a whole number. With `/` you would get a float such as 3.0, and using that as an index raises TypeError. Python integers never overflow, so the usual warning about `lo + hi` does not apply.",
+   "warmupCode": "print((0 + 7) // 2, (0 + 7) / 2)\nitems = [10, 20, 30]\nprint(items[(0 + 2) // 2])\n",
+   "expectedWarmupOutput": "3 3.5\n20\n",
+   "cStyleComparison": "Swift needs `lo + (hi - lo) / 2` to avoid overflow. Python ints grow as needed."
+  },
+  "statement": {
+   "description": "`nums` is sorted in increasing order without repeats. Return the index of `target`, or -1 if it is not there. The solution must run in O(log n).",
+   "constraints": [
+    "1 ≤ len(nums) ≤ 10,000",
+    "Sorted, all values different"
+   ],
+   "examples": [
+    {
+     "input": "nums = [-4, 1, 3, 7, 9, 12], target = 9",
+     "output": "4",
+     "explanation": "9 is at index 4."
+    },
+    {
+     "input": "nums = [-4, 1, 3, 7, 9, 12], target = 2",
+     "output": "-1",
+     "explanation": "2 would sit between 1 and 3 but is missing."
+    },
+    {
+     "input": "nums = [5], target = 5",
+     "output": "0",
+     "explanation": "One element, and it matches."
+    }
+   ],
+   "edgeCaseQuiz": {
+    "question": "Why is the loop condition `lo <= hi` and not `lo < hi`?",
+    "choices": [
+     "When lo equals hi, one candidate is still unchecked",
+     "To avoid an endless loop",
+     "Because the list may be empty"
+    ],
+    "answer": 0,
+    "rationale": "For a list with one element, lo and hi both start at 0. With `<` it would never be examined."
+   }
+  },
+  "visualizer": {
+   "title": "Halving the range",
+   "frames": [
+    {
+     "caption": "The target 9 must be inside the shaded range, if it exists.",
+     "panels": [
+      {
+       "type": "array",
+       "title": "nums",
+       "values": [
+        "-4",
+        "1",
+        "3",
+        "7",
+        "9",
+        "12",
+        "15"
+       ],
+       "window": [
+        0,
+        6
+       ],
+       "pointers": [
+        {
+         "name": "lo",
+         "index": 0
+        },
+        {
+         "name": "hi",
+         "index": 6
+        }
+       ]
+      },
+      {
+       "type": "vars",
+       "title": "Variables",
+       "entries": [
+        {
+         "key": "target",
+         "value": "9"
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "caption": "The middle value 7 is smaller than 9. Everything up to index 3 is too small, so move lo.",
+     "panels": [
+      {
+       "type": "array",
+       "title": "nums",
+       "values": [
+        "-4",
+        "1",
+        "3",
+        "7",
+        "9",
+        "12",
+        "15"
+       ],
+       "window": [
+        0,
+        6
+       ],
+       "active": [
+        3
+       ],
+       "pointers": [
+        {
+         "name": "lo",
+         "index": 0
+        },
+        {
+         "name": "mid",
+         "index": 3
+        },
+        {
+         "name": "hi",
+         "index": 6
+        }
+       ]
+      },
+      {
+       "type": "vars",
+       "title": "Variables",
+       "entries": [
+        {
+         "key": "target",
+         "value": "9"
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "caption": "The middle value 12 is larger than 9. Everything from index 5 on is too big, so move hi.",
+     "panels": [
+      {
+       "type": "array",
+       "title": "nums",
+       "values": [
+        "-4",
+        "1",
+        "3",
+        "7",
+        "9",
+        "12",
+        "15"
+       ],
+       "window": [
+        4,
+        6
+       ],
+       "active": [
+        5
+       ],
+       "pointers": [
+        {
+         "name": "lo",
+         "index": 4
+        },
+        {
+         "name": "mid",
+         "index": 5
+        },
+        {
+         "name": "hi",
+         "index": 6
+        }
+       ]
+      },
+      {
+       "type": "vars",
+       "title": "Variables",
+       "entries": [
+        {
+         "key": "target",
+         "value": "9"
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "caption": "nums[4] is 9. Found it after looking at only a few values.",
+     "panels": [
+      {
+       "type": "array",
+       "title": "nums",
+       "values": [
+        "-4",
+        "1",
+        "3",
+        "7",
+        "9",
+        "12",
+        "15"
+       ],
+       "window": [
+        4,
+        4
+       ],
+       "active": [
+        4
+       ],
+       "pointers": [
+        {
+         "name": "lo",
+         "index": 4
+        },
+        {
+         "name": "mid",
+         "index": 4
+        },
+        {
+         "name": "hi",
+         "index": 4
+        }
+       ]
+      },
+      {
+       "type": "vars",
+       "title": "Variables",
+       "entries": [
+        {
+         "key": "target",
+         "value": "9"
+        }
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  "starterCode": {
+   "independent": "class Solution:\n    def search(self, nums: list[int], target: int) -> int:\n        pass\n",
+   "guided": "class Solution:\n    def search(self, nums: list[int], target: int) -> int:\n        lo, hi = 0, len(nums) - 1  # both ends are included\n        while ____:  # is at least one candidate left?\n            mid = ____  # the middle as a whole number\n            if nums[mid] == target:\n                return mid\n            if nums[mid] < target:\n                lo = ____  # mid is too small, so drop it and everything left of it\n            else:\n                hi = ____  # mid is too big, so drop it and everything right of it\n        return -1\n",
+   "blanks": [
+    {
+     "answer": "lo <= hi",
+     "nudge": "is at least one candidate left?"
+    },
+    {
+     "answer": "(lo + hi) // 2",
+     "nudge": "the middle as a whole number"
+    },
+    {
+     "answer": "mid + 1",
+     "nudge": "mid is too small, so drop it and everything left of it"
+    },
+    {
+     "answer": "mid - 1",
+     "nudge": "mid is too big, so drop it and everything right of it"
+    }
+   ]
+  },
+  "hints": [
+   "Open the list in the middle, as you would a dictionary. One look tells you which half to forget.",
+   "Keep a range [lo, hi] that must contain the target if it exists. Compare the middle value and move one border past it.",
+   "```\nlo = 0, hi = last index\nwhile lo <= hi:\n    mid = (lo + hi) // 2\n    if found: return mid\n    if nums[mid] is too small: lo = mid + 1\n    else: hi = mid - 1\nreturn -1\n```\nThe `+ 1` and `- 1` guarantee that the range shrinks.",
+   "Read the comments from top to bottom. Then close this hint and write it again from memory.\n\n```python\nclass Solution:\n    def search(self, nums: list[int], target: int) -> int:\n        lo, hi = 0, len(nums) - 1  # both ends are included\n        while lo <= hi:\n            mid = (lo + hi) // 2\n            if nums[mid] == target:\n                return mid\n            if nums[mid] < target:\n                lo = mid + 1\n            else:\n                hi = mid - 1\n        return -1\n```"
+  ],
+  "solutions": {
+   "bruteForce": "class Solution:\n    def search(self, nums: list[int], target: int) -> int:\n        for i, n in enumerate(nums):\n            if n == target:\n                return i\n        return -1\n",
+   "bruteForceNote": "Checks up to every element: O(n). It ignores the sorted order.",
+   "optimal": "class Solution:\n    def search(self, nums: list[int], target: int) -> int:\n        lo, hi = 0, len(nums) - 1  # both ends are included\n        while lo <= hi:\n            mid = (lo + hi) // 2\n            if nums[mid] == target:\n                return mid\n            if nums[mid] < target:\n                lo = mid + 1\n            else:\n                hi = mid - 1\n        return -1\n",
+   "comparison": "The standard library offers `bisect.bisect_left(nums, target)`, which finds the insertion point. Being able to write the loop yourself is what the next problems need."
+  },
+  "complexity": {
+   "time": "O(log n)",
+   "space": "O(1)",
+   "rationale": "Each step halves the range. 10,000 elements need at most 14 steps.",
+   "distractors": [
+    {
+     "time": "O(n)",
+     "space": "O(1)"
+    },
+    {
+     "time": "O(n log n)",
+     "space": "O(1)"
+    },
+    {
+     "time": "O(log n)",
+     "space": "O(n)"
+    }
+   ]
+  },
+  "takeaway": "Sorted data and one target: halve the range until it is empty.",
+  "tests": {
+   "spec": {
+    "kind": "function",
+    "method": "search",
+    "paramNames": [
+     "nums",
+     "target"
+    ]
+   },
+   "visible": [
+    {
+     "name": "Example 1",
+     "args": [
+      [
+       -4,
+       1,
+       3,
+       7,
+       9,
+       12
+      ],
+      9
+     ],
+     "expected": 4
+    },
+    {
+     "name": "Example 2",
+     "args": [
+      [
+       -4,
+       1,
+       3,
+       7,
+       9,
+       12
+      ],
+      2
+     ],
+     "expected": -1
+    },
+    {
+     "name": "Example 3",
+     "args": [
+      [
+       5
+      ],
+      5
+     ],
+     "expected": 0
+    }
+   ],
+   "hidden": [
+    {
+     "name": "one element, missing",
+     "hidden": true,
+     "args": [
+      [
+       5
+      ],
+      -5
+     ],
+     "expected": -1
+    },
+    {
+     "name": "first",
+     "hidden": true,
+     "args": [
+      [
+       1,
+       2,
+       3,
+       4
+      ],
+      1
+     ],
+     "expected": 0
+    },
+    {
+     "name": "last",
+     "hidden": true,
+     "args": [
+      [
+       1,
+       2,
+       3,
+       4
+      ],
+      4
+     ],
+     "expected": 3
+    },
+    {
+     "name": "below everything",
+     "hidden": true,
+     "args": [
+      [
+       10,
+       20
+      ],
+      5
+     ],
+     "expected": -1
+    },
+    {
+     "name": "above everything",
+     "hidden": true,
+     "args": [
+      [
+       10,
+       20
+      ],
+      25
+     ],
+     "expected": -1
+    },
+    {
+     "name": "two elements",
+     "hidden": true,
+     "args": [
+      [
+       1,
+       3
+      ],
+      3
+     ],
+     "expected": 1
+    },
+    {
+     "name": "large input",
+     "hidden": true,
+     "argsExpr": "[list(range(0, 20000, 2)), 13578]",
+     "expected": 6789
+    }
+   ]
+  }
+ },
+ {
+  "day": 29,
+  "id": 74,
+  "slug": "search-a-2d-matrix",
+  "title": "Search a 2D Matrix",
+  "difficulty": "Medium",
+  "category": "Binary Search",
+  "leetcodeURL": "https://leetcode.com/problems/search-a-2d-matrix/",
+  "premium": false,
+  "prerequisites": [
+   "704"
+  ],
+  "estimatedMinutes": 25,
+  "pythonConcepts": {
+   "badge": "divmod()",
+   "toolOfTheDay": "`divmod(a, b)` returns the quotient and the remainder together: `divmod(7, 3)` is `(2, 1)`. It is handy for turning one number into a row and a column. `len(matrix)` is the number of rows, `len(matrix[0])` the number of columns.",
+   "warmupCode": "m = [[1, 2, 3], [4, 5, 6]]\nr, c = divmod(4, 3)\nprint(r, c, m[r][c])\nprint(len(m), len(m[0]))\n",
+   "expectedWarmupOutput": "1 1 5\n2 3\n",
+   "cStyleComparison": "Same as Swift's `quotientAndRemainder(dividingBy:)`, but short enough to use."
+  },
+  "statement": {
+   "description": "Each row of `matrix` is sorted from left to right, and each row starts with a number larger than the last number of the row before it. Return whether `target` is present, in O(log(rows × columns)).",
+   "constraints": [
+    "1 ≤ rows, columns ≤ 100"
+   ],
+   "examples": [
+    {
+     "input": "matrix = [[1, 4, 6, 9], [12, 15, 18, 20], [25, 30, 33, 40]], target = 18",
+     "output": "True",
+     "explanation": "18 is in the second row."
+    },
+    {
+     "input": "matrix = [[1, 4, 6, 9], [12, 15, 18, 20], [25, 30, 33, 40]], target = 10",
+     "output": "False",
+     "explanation": "10 would fall between the first two rows."
+    },
+    {
+     "input": "matrix = [[7]], target = 7",
+     "output": "True",
+     "explanation": "A 1 × 1 matrix."
+    }
+   ],
+   "edgeCaseQuiz": {
+    "question": "In a 3 × 4 matrix, which cell is number 6 when counting from 0 row by row?",
+    "choices": [
+     "Row 2, column 1",
+     "Row 1, column 2",
+     "Row 1, column 3"
+    ],
+    "answer": 1,
+    "rationale": "6 // 4 = 1 and 6 % 4 = 2."
+   }
+  },
+  "visualizer": {
+   "title": "One sorted line, folded into rows",
+   "frames": [
+    {
+     "caption": "Read row by row, all 12 numbers are in increasing order. Search them as one list.",
+     "panels": [
+      {
+       "type": "grid",
+       "title": "matrix",
+       "rows": [
+        [
+         "1",
+         "4",
+         "6",
+         "9"
+        ],
+        [
+         "12",
+         "15",
+         "18",
+         "20"
+        ],
+        [
+         "25",
+         "30",
+         "33",
+         "40"
+        ]
+       ],
+       "depCells": [
+        [
+         0,
+         0
+        ],
+        [
+         0,
+         1
+        ],
+        [
+         0,
+         2
+        ],
+        [
+         0,
+         3
+        ],
+        [
+         1,
+         0
+        ],
+        [
+         1,
+         1
+        ],
+        [
+         1,
+         2
+        ],
+        [
+         1,
+         3
+        ],
+        [
+         2,
+         0
+        ],
+        [
+         2,
+         1
+        ],
+        [
+         2,
+         2
+        ],
+        [
+         2,
+         3
+        ]
+       ]
+      },
+      {
+       "type": "vars",
+       "title": "Variables",
+       "entries": [
+        {
+         "key": "target",
+         "value": "18"
+        },
+        {
+         "key": "lo",
+         "value": "0"
+        },
+        {
+         "key": "hi",
+         "value": "11"
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "caption": "mid = 5 → row 5 // 4 = 1, column 5 % 4 = 1. The value 15 is below 18, so drop everything up to it.",
+     "panels": [
+      {
+       "type": "grid",
+       "title": "matrix",
+       "rows": [
+        [
+         "1",
+         "4",
+         "6",
+         "9"
+        ],
+        [
+         "12",
+         "15",
+         "18",
+         "20"
+        ],
+        [
+         "25",
+         "30",
+         "33",
+         "40"
+        ]
+       ],
+       "activeCells": [
+        [
+         1,
+         1
+        ]
+       ],
+       "depCells": [
+        [
+         0,
+         0
+        ],
+        [
+         0,
+         1
+        ],
+        [
+         0,
+         2
+        ],
+        [
+         0,
+         3
+        ],
+        [
+         1,
+         0
+        ],
+        [
+         1,
+         1
+        ],
+        [
+         1,
+         2
+        ],
+        [
+         1,
+         3
+        ],
+        [
+         2,
+         0
+        ],
+        [
+         2,
+         1
+        ],
+        [
+         2,
+         2
+        ],
+        [
+         2,
+         3
+        ]
+       ]
+      },
+      {
+       "type": "vars",
+       "title": "Variables",
+       "entries": [
+        {
+         "key": "target",
+         "value": "18"
+        },
+        {
+         "key": "lo",
+         "value": "0"
+        },
+        {
+         "key": "mid",
+         "value": "5"
+        },
+        {
+         "key": "hi",
+         "value": "11"
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "caption": "mid = 8 → row 8 // 4 = 2, column 8 % 4 = 0. The value 25 is above 18, so drop everything after it.",
+     "panels": [
+      {
+       "type": "grid",
+       "title": "matrix",
+       "rows": [
+        [
+         "1",
+         "4",
+         "6",
+         "9"
+        ],
+        [
+         "12",
+         "15",
+         "18",
+         "20"
+        ],
+        [
+         "25",
+         "30",
+         "33",
+         "40"
+        ]
+       ],
+       "activeCells": [
+        [
+         2,
+         0
+        ]
+       ],
+       "depCells": [
+        [
+         1,
+         2
+        ],
+        [
+         1,
+         3
+        ],
+        [
+         2,
+         0
+        ],
+        [
+         2,
+         1
+        ],
+        [
+         2,
+         2
+        ],
+        [
+         2,
+         3
+        ]
+       ]
+      },
+      {
+       "type": "vars",
+       "title": "Variables",
+       "entries": [
+        {
+         "key": "target",
+         "value": "18"
+        },
+        {
+         "key": "lo",
+         "value": "6"
+        },
+        {
+         "key": "mid",
+         "value": "8"
+        },
+        {
+         "key": "hi",
+         "value": "11"
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "caption": "mid = 6 → row 6 // 4 = 1, column 6 % 4 = 2. The value 18 is the target.",
+     "panels": [
+      {
+       "type": "grid",
+       "title": "matrix",
+       "rows": [
+        [
+         "1",
+         "4",
+         "6",
+         "9"
+        ],
+        [
+         "12",
+         "15",
+         "18",
+         "20"
+        ],
+        [
+         "25",
+         "30",
+         "33",
+         "40"
+        ]
+       ],
+       "activeCells": [
+        [
+         1,
+         2
+        ]
+       ],
+       "depCells": [
+        [
+         1,
+         2
+        ],
+        [
+         1,
+         3
+        ]
+       ]
+      },
+      {
+       "type": "vars",
+       "title": "Variables",
+       "entries": [
+        {
+         "key": "target",
+         "value": "18"
+        },
+        {
+         "key": "lo",
+         "value": "6"
+        },
+        {
+         "key": "mid",
+         "value": "6"
+        },
+        {
+         "key": "hi",
+         "value": "7"
+        }
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  "starterCode": {
+   "independent": "class Solution:\n    def searchMatrix(self, matrix: list[list[int]], target: int) -> bool:\n        pass\n",
+   "guided": "class Solution:\n    def searchMatrix(self, matrix: list[list[int]], target: int) -> bool:\n        rows, cols = len(matrix), len(matrix[0])\n        lo, hi = 0, ____  # the last position if all rows were joined\n        while lo <= hi:\n            mid = (lo + hi) // 2\n            row, col = ____  # position to row and column\n            value = matrix[row][col]\n            if value == target:\n                return True\n            if ____:  # is the answer further right?\n                lo = mid + 1\n            else:\n                hi = ____  # drop the right part\n        return False\n",
+   "blanks": [
+    {
+     "answer": "rows * cols - 1",
+     "nudge": "the last position if all rows were joined"
+    },
+    {
+     "answer": "divmod(mid, cols)",
+     "nudge": "position to row and column"
+    },
+    {
+     "answer": "value < target",
+     "nudge": "is the answer further right?"
+    },
+    {
+     "answer": "mid - 1",
+     "nudge": "drop the right part"
+    }
+   ]
+  },
+  "hints": [
+   "If you wrote the rows one after another on a single line, what would the result look like?",
+   "Treat the matrix as one sorted list of rows × columns numbers and run ordinary binary search. Convert the middle position into a row and a column.",
+   "```\nlo = 0, hi = rows * cols - 1\nwhile lo <= hi:\n    mid = (lo + hi) // 2\n    row, col = divmod(mid, cols)\n    compare matrix[row][col] with target as usual\nreturn False\n```\nDivide by the number of *columns*.",
+   "Read the comments from top to bottom. Then close this hint and write it again from memory.\n\n```python\nclass Solution:\n    def searchMatrix(self, matrix: list[list[int]], target: int) -> bool:\n        rows, cols = len(matrix), len(matrix[0])\n        lo, hi = 0, rows * cols - 1\n        while lo <= hi:\n            mid = (lo + hi) // 2\n            row, col = divmod(mid, cols)  # same as mid // cols, mid % cols\n            value = matrix[row][col]\n            if value == target:\n                return True\n            if value < target:\n                lo = mid + 1\n            else:\n                hi = mid - 1\n        return False\n```"
+  ],
+  "solutions": {
+   "bruteForce": "class Solution:\n    def searchMatrix(self, matrix: list[list[int]], target: int) -> bool:\n        for row in matrix:\n            for value in row:\n                if value == target:\n                    return True\n        return False\n",
+   "bruteForceNote": "Looks at every cell.",
+   "optimal": "class Solution:\n    def searchMatrix(self, matrix: list[list[int]], target: int) -> bool:\n        rows, cols = len(matrix), len(matrix[0])\n        lo, hi = 0, rows * cols - 1\n        while lo <= hi:\n            mid = (lo + hi) // 2\n            row, col = divmod(mid, cols)  # same as mid // cols, mid % cols\n            value = matrix[row][col]\n            if value == target:\n                return True\n            if value < target:\n                lo = mid + 1\n            else:\n                hi = mid - 1\n        return False\n",
+   "comparison": "No data is copied: only the *index* is flattened. `divmod` with unpacking names both parts in one line."
+  },
+  "complexity": {
+   "time": "O(log(m · n))",
+   "space": "O(1)",
+   "rationale": "Binary search over m · n positions with constant work per step.",
+   "distractors": [
+    {
+     "time": "O(m · n)",
+     "space": "O(1)"
+    },
+    {
+     "time": "O(m + n)",
+     "space": "O(1)"
+    },
+    {
+     "time": "O(m · log n)",
+     "space": "O(1)"
+    }
+   ]
+  },
+  "takeaway": "A matrix that is sorted end to end is just a sorted list: map mid to a cell with divmod.",
+  "tests": {
+   "spec": {
+    "kind": "function",
+    "method": "searchMatrix",
+    "paramNames": [
+     "matrix",
+     "target"
+    ]
+   },
+   "visible": [
+    {
+     "name": "Example 1",
+     "args": [
+      [
+       [
+        1,
+        4,
+        6,
+        9
+       ],
+       [
+        12,
+        15,
+        18,
+        20
+       ],
+       [
+        25,
+        30,
+        33,
+        40
+       ]
+      ],
+      18
+     ],
+     "expected": true
+    },
+    {
+     "name": "Example 2",
+     "args": [
+      [
+       [
+        1,
+        4,
+        6,
+        9
+       ],
+       [
+        12,
+        15,
+        18,
+        20
+       ],
+       [
+        25,
+        30,
+        33,
+        40
+       ]
+      ],
+      10
+     ],
+     "expected": false
+    },
+    {
+     "name": "Example 3",
+     "args": [
+      [
+       [
+        7
+       ]
+      ],
+      7
+     ],
+     "expected": true
+    }
+   ],
+   "hidden": [
+    {
+     "name": "first cell",
+     "hidden": true,
+     "args": [
+      [
+       [
+        1,
+        2
+       ],
+       [
+        3,
+        4
+       ]
+      ],
+      1
+     ],
+     "expected": true
+    },
+    {
+     "name": "last cell",
+     "hidden": true,
+     "args": [
+      [
+       [
+        1,
+        2
+       ],
+       [
+        3,
+        4
+       ]
+      ],
+      4
+     ],
+     "expected": true
+    },
+    {
+     "name": "single row",
+     "hidden": true,
+     "args": [
+      [
+       [
+        1,
+        3,
+        5
+       ]
+      ],
+      3
+     ],
+     "expected": true
+    },
+    {
+     "name": "single column",
+     "hidden": true,
+     "args": [
+      [
+       [
+        1
+       ],
+       [
+        3
+       ],
+       [
+        5
+       ]
+      ],
+      4
+     ],
+     "expected": false
+    },
+    {
+     "name": "too small",
+     "hidden": true,
+     "args": [
+      [
+       [
+        5,
+        6
+       ]
+      ],
+      1
+     ],
+     "expected": false
+    },
+    {
+     "name": "too big",
+     "hidden": true,
+     "args": [
+      [
+       [
+        5,
+        6
+       ]
+      ],
+      9
+     ],
+     "expected": false
+    },
+    {
+     "name": "large input",
+     "hidden": true,
+     "argsExpr": "[[list(range(r * 100, r * 100 + 100)) for r in range(100)], 7777]",
+     "expected": true
+    }
+   ]
+  }
+ },
+ {
+  "day": 30,
+  "id": 875,
+  "slug": "koko-eating-bananas",
+  "title": "Koko Eating Bananas",
+  "difficulty": "Medium",
+  "category": "Binary Search",
+  "leetcodeURL": "https://leetcode.com/problems/koko-eating-bananas/",
+  "premium": false,
+  "prerequisites": [
+   "704"
+  ],
+  "estimatedMinutes": 30,
+  "pythonConcepts": {
+   "badge": "math.ceil & sum()",
+   "toolOfTheDay": "Round up with `math.ceil(a / b)`, or stay in integers with `(a + b - 1) // b`. `sum(expression for x in items)` adds up a value for each item without building a list.",
+   "warmupCode": "import math\nprint(math.ceil(7 / 3), (7 + 3 - 1) // 3)\npiles = [3, 6, 7]\nprint(sum(math.ceil(p / 4) for p in piles))\n",
+   "expectedWarmupOutput": "3 3\n5\n",
+   "cStyleComparison": "`sum(f(p) for p in piles)` is `piles.reduce(0) { $0 + f($1) }`."
+  },
+  "statement": {
+   "description": "Koko eats bananas from the heaps in `piles` and has `h` hours. She picks a speed of k bananas per hour. Each hour she eats from one pile only; if fewer than k are left there, she finishes it and waits for the next hour. Return the smallest whole k that lets her finish in time.",
+   "constraints": [
+    "1 ≤ len(piles) ≤ h",
+    "1 ≤ piles[i] ≤ 1,000,000,000"
+   ],
+   "examples": [
+    {
+     "input": "piles = [3, 6, 7, 11], h = 8",
+     "output": "4",
+     "explanation": "Hours at speed 4: 1 + 2 + 2 + 3 = 8."
+    },
+    {
+     "input": "piles = [30, 11], h = 2",
+     "output": "30",
+     "explanation": "One hour per pile."
+    },
+    {
+     "input": "piles = [5], h = 5",
+     "output": "1",
+     "explanation": "One banana an hour is enough."
+    }
+   ],
+   "edgeCaseQuiz": {
+    "question": "`piles = [30, 11]` and `h = 2`. What speed is needed?",
+    "choices": [
+     "30",
+     "21",
+     "20"
+    ],
+    "answer": 0,
+    "rationale": "With two hours and two piles, each pile must be finished within one hour, so the largest pile decides."
+   }
+  },
+  "visualizer": {
+   "title": "Searching among speeds",
+   "frames": [
+    {
+     "caption": "Possible speeds run from 1 to the largest pile. Slow ones fail, fast ones work. Find the first that works.",
+     "panels": [
+      {
+       "type": "array",
+       "title": "piles",
+       "values": [
+        "3",
+        "6",
+        "7",
+        "11"
+       ]
+      },
+      {
+       "type": "array",
+       "title": "speed k",
+       "values": [
+        "1",
+        "2",
+        "3",
+        "4",
+        "5",
+        "6",
+        "7",
+        "8",
+        "9",
+        "10",
+        "11"
+       ],
+       "window": [
+        0,
+        10
+       ],
+       "pointers": [
+        {
+         "name": "lo",
+         "index": 0
+        },
+        {
+         "name": "hi",
+         "index": 10
+        }
+       ]
+      },
+      {
+       "type": "vars",
+       "title": "Variables",
+       "entries": [
+        {
+         "key": "h",
+         "value": "8"
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "caption": "Speed 6 takes 1 + 1 + 2 + 2 = 6 hours. That fits in 8, so 6 may be the answer, but try slower.",
+     "panels": [
+      {
+       "type": "array",
+       "title": "hours per pile",
+       "values": [
+        "1",
+        "1",
+        "2",
+        "2"
+       ]
+      },
+      {
+       "type": "array",
+       "title": "speed k",
+       "values": [
+        "1",
+        "2",
+        "3",
+        "4",
+        "5",
+        "6",
+        "7",
+        "8",
+        "9",
+        "10",
+        "11"
+       ],
+       "window": [
+        0,
+        10
+       ],
+       "active": [
+        5
+       ],
+       "pointers": [
+        {
+         "name": "lo",
+         "index": 0
+        },
+        {
+         "name": "k",
+         "index": 5
+        },
+        {
+         "name": "hi",
+         "index": 10
+        }
+       ]
+      },
+      {
+       "type": "vars",
+       "title": "Variables",
+       "entries": [
+        {
+         "key": "h",
+         "value": "8"
+        },
+        {
+         "key": "hours",
+         "value": "6"
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "caption": "Speed 3 takes 1 + 2 + 3 + 4 = 10 hours. That is more than 8, so 3 and everything slower fail.",
+     "panels": [
+      {
+       "type": "array",
+       "title": "hours per pile",
+       "values": [
+        "1",
+        "2",
+        "3",
+        "4"
+       ]
+      },
+      {
+       "type": "array",
+       "title": "speed k",
+       "values": [
+        "1",
+        "2",
+        "3",
+        "4",
+        "5",
+        "6",
+        "7",
+        "8",
+        "9",
+        "10",
+        "11"
+       ],
+       "window": [
+        0,
+        5
+       ],
+       "active": [
+        2
+       ],
+       "pointers": [
+        {
+         "name": "lo",
+         "index": 0
+        },
+        {
+         "name": "k",
+         "index": 2
+        },
+        {
+         "name": "hi",
+         "index": 5
+        }
+       ]
+      },
+      {
+       "type": "vars",
+       "title": "Variables",
+       "entries": [
+        {
+         "key": "h",
+         "value": "8"
+        },
+        {
+         "key": "hours",
+         "value": "10"
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "caption": "Speed 5 takes 1 + 2 + 2 + 3 = 8 hours. That fits in 8, so 5 may be the answer, but try slower.",
+     "panels": [
+      {
+       "type": "array",
+       "title": "hours per pile",
+       "values": [
+        "1",
+        "2",
+        "2",
+        "3"
+       ]
+      },
+      {
+       "type": "array",
+       "title": "speed k",
+       "values": [
+        "1",
+        "2",
+        "3",
+        "4",
+        "5",
+        "6",
+        "7",
+        "8",
+        "9",
+        "10",
+        "11"
+       ],
+       "window": [
+        3,
+        5
+       ],
+       "active": [
+        4
+       ],
+       "pointers": [
+        {
+         "name": "lo",
+         "index": 3
+        },
+        {
+         "name": "k",
+         "index": 4
+        },
+        {
+         "name": "hi",
+         "index": 5
+        }
+       ]
+      },
+      {
+       "type": "vars",
+       "title": "Variables",
+       "entries": [
+        {
+         "key": "h",
+         "value": "8"
+        },
+        {
+         "key": "hours",
+         "value": "8"
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "caption": "Speed 4 takes 1 + 2 + 2 + 3 = 8 hours. That fits in 8, so 4 may be the answer, but try slower.",
+     "panels": [
+      {
+       "type": "array",
+       "title": "hours per pile",
+       "values": [
+        "1",
+        "2",
+        "2",
+        "3"
+       ]
+      },
+      {
+       "type": "array",
+       "title": "speed k",
+       "values": [
+        "1",
+        "2",
+        "3",
+        "4",
+        "5",
+        "6",
+        "7",
+        "8",
+        "9",
+        "10",
+        "11"
+       ],
+       "window": [
+        3,
+        4
+       ],
+       "active": [
+        3
+       ],
+       "pointers": [
+        {
+         "name": "lo",
+         "index": 3
+        },
+        {
+         "name": "k",
+         "index": 3
+        },
+        {
+         "name": "hi",
+         "index": 4
+        }
+       ]
+      },
+      {
+       "type": "vars",
+       "title": "Variables",
+       "entries": [
+        {
+         "key": "h",
+         "value": "8"
+        },
+        {
+         "key": "hours",
+         "value": "8"
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "caption": "One speed is left: 4. It is the slowest that works.",
+     "panels": [
+      {
+       "type": "array",
+       "title": "piles",
+       "values": [
+        "3",
+        "6",
+        "7",
+        "11"
+       ]
+      },
+      {
+       "type": "array",
+       "title": "speed k",
+       "values": [
+        "1",
+        "2",
+        "3",
+        "4",
+        "5",
+        "6",
+        "7",
+        "8",
+        "9",
+        "10",
+        "11"
+       ],
+       "active": [
+        3
+       ],
+       "pointers": [
+        {
+         "name": "lo",
+         "index": 3
+        }
+       ]
+      },
+      {
+       "type": "vars",
+       "title": "Variables",
+       "entries": [
+        {
+         "key": "h",
+         "value": "8"
+        }
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  "starterCode": {
+   "independent": "class Solution:\n    def minEatingSpeed(self, piles: list[int], h: int) -> int:\n        pass\n",
+   "guided": "class Solution:\n    def minEatingSpeed(self, piles: list[int], h: int) -> int:\n        lo, hi = ____  # slowest and fastest useful speed\n        while lo < hi:  # stops when one speed is left\n            k = (lo + hi) // 2\n            hours = ____  # total hours, rounding each pile up\n            if ____:  # is this speed fast enough?\n                hi = ____  # k works, so keep it as a candidate\n            else:\n                lo = ____  # k is too slow, so drop it\n        return lo\n",
+   "blanks": [
+    {
+     "answer": "1, max(piles)",
+     "nudge": "slowest and fastest useful speed"
+    },
+    {
+     "answer": "sum((p + k - 1) // k for p in piles)",
+     "nudge": "total hours, rounding each pile up"
+    },
+    {
+     "answer": "hours <= h",
+     "nudge": "is this speed fast enough?"
+    },
+    {
+     "answer": "k",
+     "nudge": "k works, so keep it as a candidate"
+    },
+    {
+     "answer": "k + 1",
+     "nudge": "k is too slow, so drop it"
+    }
+   ]
+  },
+  "hints": [
+   "You are not searching in `piles`. You are searching among possible speeds. If speed 5 is enough, what do you know about speed 6?",
+   "Feasible speeds form a pattern: no, no, no, yes, yes, yes. Binary search for the first yes between 1 and max(piles).",
+   "```\nlo = 1, hi = max(piles)\nwhile lo < hi:\n    k = (lo + hi) // 2\n    hours = sum of ceil(pile / k) over all piles\n    if hours <= h: hi = k        # works, try slower\n    else: lo = k + 1             # too slow\nreturn lo\n```\nKeep k in the range when it works, so use `hi = k`, not `k - 1`.",
+   "Read the comments from top to bottom. Then close this hint and write it again from memory.\n\n```python\nclass Solution:\n    def minEatingSpeed(self, piles: list[int], h: int) -> int:\n        lo, hi = 1, max(piles)\n        while lo < hi:  # stops when one speed is left\n            k = (lo + hi) // 2\n            hours = sum((p + k - 1) // k for p in piles)  # integer ceiling\n            if hours <= h:\n                hi = k\n            else:\n                lo = k + 1\n        return lo\n```"
+  ],
+  "solutions": {
+   "bruteForce": "class Solution:\n    def minEatingSpeed(self, piles: list[int], h: int) -> int:\n        k = 1\n        while sum((p + k - 1) // k for p in piles) > h:\n            k += 1\n        return k\n",
+   "bruteForceNote": "Tries every speed from 1. With piles up to a billion this may take a billion rounds.",
+   "optimal": "class Solution:\n    def minEatingSpeed(self, piles: list[int], h: int) -> int:\n        lo, hi = 1, max(piles)\n        while lo < hi:  # stops when one speed is left\n            k = (lo + hi) // 2\n            hours = sum((p + k - 1) // k for p in piles)  # integer ceiling\n            if hours <= h:\n                hi = k\n            else:\n                lo = k + 1\n        return lo\n",
+   "comparison": "`(p + k - 1) // k` rounds up without floats, so it stays exact for huge numbers. A generator inside `sum()` avoids a temporary list."
+  },
+  "complexity": {
+   "time": "O(n · log m)",
+   "space": "O(1)",
+   "rationale": "m is the largest pile. There are log m speeds to test, and each test adds up n piles.",
+   "distractors": [
+    {
+     "time": "O(n · m)",
+     "space": "O(1)"
+    },
+    {
+     "time": "O(n log n)",
+     "space": "O(1)"
+    },
+    {
+     "time": "O(log n)",
+     "space": "O(1)"
+    }
+   ]
+  },
+  "takeaway": "“Smallest value that works”: binary search on the answer when working stays true above it.",
+  "tests": {
+   "spec": {
+    "kind": "function",
+    "method": "minEatingSpeed",
+    "paramNames": [
+     "piles",
+     "h"
+    ]
+   },
+   "visible": [
+    {
+     "name": "Example 1",
+     "args": [
+      [
+       3,
+       6,
+       7,
+       11
+      ],
+      8
+     ],
+     "expected": 4
+    },
+    {
+     "name": "Example 2",
+     "args": [
+      [
+       30,
+       11
+      ],
+      2
+     ],
+     "expected": 30
+    },
+    {
+     "name": "Example 3",
+     "args": [
+      [
+       5
+      ],
+      5
+     ],
+     "expected": 1
+    }
+   ],
+   "hidden": [
+    {
+     "name": "one pile, one hour",
+     "hidden": true,
+     "args": [
+      [
+       9
+      ],
+      1
+     ],
+     "expected": 9
+    },
+    {
+     "name": "plenty of time",
+     "hidden": true,
+     "args": [
+      [
+       4,
+       4
+      ],
+      100
+     ],
+     "expected": 1
+    },
+    {
+     "name": "tight",
+     "hidden": true,
+     "args": [
+      [
+       30,
+       11,
+       23,
+       4,
+       20
+      ],
+      5
+     ],
+     "expected": 30
+    },
+    {
+     "name": "one spare hour",
+     "hidden": true,
+     "args": [
+      [
+       30,
+       11,
+       23,
+       4,
+       20
+      ],
+      6
+     ],
+     "expected": 23
+    },
+    {
+     "name": "equal piles",
+     "hidden": true,
+     "args": [
+      [
+       8,
+       8,
+       8
+      ],
+      6
+     ],
+     "expected": 4
+    },
+    {
+     "name": "huge pile",
+     "hidden": true,
+     "args": [
+      [
+       1000000000
+      ],
+      2
+     ],
+     "expected": 500000000
+    },
+    {
+     "name": "large input",
+     "hidden": true,
+     "argsExpr": "[[random.randint(1, 10**9) for _ in range(10000)], 20000]",
+     "expected": 331846737
+    }
+   ]
+  }
+ },
+ {
+  "day": 31,
+  "id": 153,
+  "slug": "find-minimum-in-rotated-sorted-array",
+  "title": "Find Minimum in Rotated Sorted Array",
+  "difficulty": "Medium",
+  "category": "Binary Search",
+  "leetcodeURL": "https://leetcode.com/problems/find-minimum-in-rotated-sorted-array/",
+  "premium": false,
+  "prerequisites": [
+   "704"
+  ],
+  "estimatedMinutes": 25,
+  "pythonConcepts": {
+   "badge": "negative indexes",
+   "toolOfTheDay": "`nums[-1]` is the last item, `nums[-2]` the one before it. There is no need for `nums[len(nums) - 1]`. An accidental negative index does not crash. It silently reads from the end, which can hide bugs.",
+   "warmupCode": "nums = [4, 5, 1]\nprint(nums[-1], nums[-3])\nprint(nums[0] > nums[-1])\n",
+   "expectedWarmupOutput": "1 4\nTrue\n",
+   "cStyleComparison": "A negative index crashes in Swift. In Python it counts from the end."
+  },
+  "statement": {
+   "description": "A sorted list of different numbers was cut at some point and its two parts were swapped, for example `[4, 5, 6, 1, 2]`. It may also be unchanged. Return the smallest number in O(log n).",
+   "constraints": [
+    "1 ≤ len(nums) ≤ 5,000",
+    "All values are different"
+   ],
+   "examples": [
+    {
+     "input": "nums = [4, 5, 6, 1, 2]",
+     "output": "1",
+     "explanation": "The low part starts at index 3."
+    },
+    {
+     "input": "nums = [1, 2, 3]",
+     "output": "1",
+     "explanation": "Not rotated."
+    },
+    {
+     "input": "nums = [2, 1]",
+     "output": "1",
+     "explanation": "Two elements, rotated once."
+    }
+   ],
+   "edgeCaseQuiz": {
+    "question": "What does your method have to return for `[1, 2, 3]`, which was not rotated?",
+    "choices": [
+     "It cannot occur",
+     "1, the first element",
+     "3, the last element"
+    ],
+    "answer": 1,
+    "rationale": "A rotation by 0 is allowed. Comparing with the right end handles this case without extra code."
+   }
+  },
+  "visualizer": {
+   "title": "Which side is the drop on?",
+   "frames": [
+    {
+     "caption": "A high part is followed by a low part. We look for the start of the low part.",
+     "panels": [
+      {
+       "type": "array",
+       "title": "nums",
+       "values": [
+        "6",
+        "8",
+        "9",
+        "1",
+        "2",
+        "4"
+       ],
+       "window": [
+        0,
+        5
+       ],
+       "pointers": [
+        {
+         "name": "lo",
+         "index": 0
+        },
+        {
+         "name": "hi",
+         "index": 5
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "caption": "9 > 4: mid is in the high part, so the minimum lies to its right.",
+     "panels": [
+      {
+       "type": "array",
+       "title": "nums",
+       "values": [
+        "6",
+        "8",
+        "9",
+        "1",
+        "2",
+        "4"
+       ],
+       "window": [
+        0,
+        5
+       ],
+       "active": [
+        2,
+        5
+       ],
+       "pointers": [
+        {
+         "name": "lo",
+         "index": 0
+        },
+        {
+         "name": "mid",
+         "index": 2
+        },
+        {
+         "name": "hi",
+         "index": 5
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "caption": "2 ≤ 4: from mid to hi everything is in order, so the minimum is mid or to its left.",
+     "panels": [
+      {
+       "type": "array",
+       "title": "nums",
+       "values": [
+        "6",
+        "8",
+        "9",
+        "1",
+        "2",
+        "4"
+       ],
+       "window": [
+        3,
+        5
+       ],
+       "active": [
+        4,
+        5
+       ],
+       "pointers": [
+        {
+         "name": "lo",
+         "index": 3
+        },
+        {
+         "name": "mid",
+         "index": 4
+        },
+        {
+         "name": "hi",
+         "index": 5
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "caption": "1 ≤ 2: from mid to hi everything is in order, so the minimum is mid or to its left.",
+     "panels": [
+      {
+       "type": "array",
+       "title": "nums",
+       "values": [
+        "6",
+        "8",
+        "9",
+        "1",
+        "2",
+        "4"
+       ],
+       "window": [
+        3,
+        4
+       ],
+       "active": [
+        3,
+        4
+       ],
+       "pointers": [
+        {
+         "name": "lo",
+         "index": 3
+        },
+        {
+         "name": "mid",
+         "index": 3
+        },
+        {
+         "name": "hi",
+         "index": 4
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "caption": "One candidate is left: 1.",
+     "panels": [
+      {
+       "type": "array",
+       "title": "nums",
+       "values": [
+        "6",
+        "8",
+        "9",
+        "1",
+        "2",
+        "4"
+       ],
+       "active": [
+        3
+       ],
+       "pointers": [
+        {
+         "name": "lo",
+         "index": 3
+        }
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  "starterCode": {
+   "independent": "class Solution:\n    def findMin(self, nums: list[int]) -> int:\n        pass\n",
+   "guided": "class Solution:\n    def findMin(self, nums: list[int]) -> int:\n        lo, hi = 0, len(nums) - 1\n        while ____:  # more than one candidate left?\n            mid = (lo + hi) // 2\n            if ____:  # is mid in the high part?\n                lo = ____  # the minimum is to the right of mid\n            else:\n                hi = ____  # mid itself may be the minimum\n        return nums[lo]\n",
+   "blanks": [
+    {
+     "answer": "lo < hi",
+     "nudge": "more than one candidate left?"
+    },
+    {
+     "answer": "nums[mid] > nums[hi]",
+     "nudge": "is mid in the high part?"
+    },
+    {
+     "answer": "mid + 1",
+     "nudge": "the minimum is to the right of mid"
+    },
+    {
+     "answer": "mid",
+     "nudge": "mid itself may be the minimum"
+    }
+   ]
+  },
+  "hints": [
+   "The list consists of a high part followed by a low part. The answer is where the low part begins. How can one comparison tell you which part mid is in?",
+   "Compare the middle value with the value at the right end. If it is larger, the drop lies to the right of mid. Otherwise the minimum is at mid or to its left.",
+   "```\nlo = 0, hi = last index\nwhile lo < hi:\n    mid = (lo + hi) // 2\n    if nums[mid] > nums[hi]: lo = mid + 1\n    else: hi = mid\nreturn nums[lo]\n```\nDo not compare with the left end: it fails on lists that are not rotated.",
+   "Read the comments from top to bottom. Then close this hint and write it again from memory.\n\n```python\nclass Solution:\n    def findMin(self, nums: list[int]) -> int:\n        lo, hi = 0, len(nums) - 1\n        while lo < hi:\n            mid = (lo + hi) // 2\n            if nums[mid] > nums[hi]:\n                lo = mid + 1\n            else:\n                hi = mid\n        return nums[lo]\n```"
+  ],
+  "solutions": {
+   "bruteForce": "class Solution:\n    def findMin(self, nums: list[int]) -> int:\n        smallest = nums[0]\n        for n in nums:\n            if n < smallest:\n                smallest = n\n        return smallest\n",
+   "bruteForceNote": "Reads everything, O(n), and never uses the ordering.",
+   "optimal": "class Solution:\n    def findMin(self, nums: list[int]) -> int:\n        lo, hi = 0, len(nums) - 1\n        while lo < hi:\n            mid = (lo + hi) // 2\n            if nums[mid] > nums[hi]:\n                lo = mid + 1\n            else:\n                hi = mid\n        return nums[lo]\n",
+   "comparison": "`min(nums)` is the obvious one-liner and is O(n). The binary search uses the same \"first yes\" shape as Koko: the question is \"am I already in the low part?\"."
+  },
+  "complexity": {
+   "time": "O(log n)",
+   "space": "O(1)",
+   "rationale": "The range halves each time.",
+   "distractors": [
+    {
+     "time": "O(n)",
+     "space": "O(1)"
+    },
+    {
+     "time": "O(n log n)",
+     "space": "O(1)"
+    },
+    {
+     "time": "O(log n)",
+     "space": "O(n)"
+    }
+   ]
+  },
+  "takeaway": "Rotated sorted list: compare mid with the right end to see which side the drop is on.",
+  "tests": {
+   "spec": {
+    "kind": "function",
+    "method": "findMin",
+    "paramNames": [
+     "nums"
+    ]
+   },
+   "visible": [
+    {
+     "name": "Example 1",
+     "args": [
+      [
+       4,
+       5,
+       6,
+       1,
+       2
+      ]
+     ],
+     "expected": 1
+    },
+    {
+     "name": "Example 2",
+     "args": [
+      [
+       1,
+       2,
+       3
+      ]
+     ],
+     "expected": 1
+    },
+    {
+     "name": "Example 3",
+     "args": [
+      [
+       2,
+       1
+      ]
+     ],
+     "expected": 1
+    }
+   ],
+   "hidden": [
+    {
+     "name": "single",
+     "hidden": true,
+     "args": [
+      [
+       8
+      ]
+     ],
+     "expected": 8
+    },
+    {
+     "name": "minimum is last",
+     "hidden": true,
+     "args": [
+      [
+       2,
+       3,
+       4,
+       5,
+       1
+      ]
+     ],
+     "expected": 1
+    },
+    {
+     "name": "minimum is second",
+     "hidden": true,
+     "args": [
+      [
+       9,
+       1,
+       2,
+       3,
+       4
+      ]
+     ],
+     "expected": 1
+    },
+    {
+     "name": "negatives",
+     "hidden": true,
+     "args": [
+      [
+       3,
+       5,
+       -7,
+       -2,
+       0
+      ]
+     ],
+     "expected": -7
+    },
+    {
+     "name": "even length",
+     "hidden": true,
+     "args": [
+      [
+       5,
+       6,
+       7,
+       8,
+       1,
+       2
+      ]
+     ],
+     "expected": 1
+    },
+    {
+     "name": "large input",
+     "hidden": true,
+     "argsExpr": "[list(range(2500, 5000)) + list(range(2500))]",
+     "expected": 0
+    }
+   ]
+  }
+ },
+ {
+  "day": 32,
+  "id": 33,
+  "slug": "search-in-rotated-sorted-array",
+  "title": "Search in Rotated Sorted Array",
+  "difficulty": "Medium",
+  "category": "Binary Search",
+  "leetcodeURL": "https://leetcode.com/problems/search-in-rotated-sorted-array/",
+  "premium": false,
+  "prerequisites": [
+   "153"
+  ],
+  "estimatedMinutes": 35,
+  "pythonConcepts": {
+   "badge": "chained comparisons",
+   "toolOfTheDay": "Python lets you chain comparisons as in mathematics: `low <= x < high` means `low <= x and x < high`, and x is evaluated once.",
+   "warmupCode": "x = 7\nprint(5 <= x < 10)\nprint(5 <= x < 7)\nprint(1 < 3 < 2)\n",
+   "expectedWarmupOutput": "True\nFalse\nFalse\n",
+   "cStyleComparison": "Swift needs `low <= x && x < high` or `(low..<high).contains(x)`."
+  },
+  "statement": {
+   "description": "`nums` is a sorted list of different numbers that may have been rotated, for example `[5, 7, 9, 1, 3]`. Return the index of `target`, or -1. Aim for O(log n).",
+   "constraints": [
+    "1 ≤ len(nums) ≤ 5,000",
+    "All values are different"
+   ],
+   "examples": [
+    {
+     "input": "nums = [5, 7, 9, 1, 3], target = 1",
+     "output": "3",
+     "explanation": "1 is at index 3."
+    },
+    {
+     "input": "nums = [5, 7, 9, 1, 3], target = 6",
+     "output": "-1",
+     "explanation": "6 is not in the list."
+    },
+    {
+     "input": "nums = [1, 2, 3], target = 3",
+     "output": "2",
+     "explanation": "Works without rotation too."
+    }
+   ],
+   "edgeCaseQuiz": {
+    "question": "In `[6, 7, 1, 2, 3]` you look at the middle value 1. Which side is fully sorted?",
+    "choices": [
+     "The left side: 6, 7, 1",
+     "The right side: 1, 2, 3",
+     "Neither"
+    ],
+    "answer": 1,
+    "rationale": "In a rotated list at least one half around mid is always in order. Here 1 ≤ 3, so it is the right one."
+   }
+  },
+  "visualizer": {
+   "title": "One half is always in order",
+   "frames": [
+    {
+     "caption": "6 ≤ 11, so the left half is in order.",
+     "panels": [
+      {
+       "type": "array",
+       "title": "nums",
+       "values": [
+        "6",
+        "8",
+        "9",
+        "11",
+        "1",
+        "3",
+        "4"
+       ],
+       "window": [
+        0,
+        3
+       ],
+       "active": [
+        3
+       ],
+       "pointers": [
+        {
+         "name": "lo",
+         "index": 0
+        },
+        {
+         "name": "mid",
+         "index": 3
+        },
+        {
+         "name": "hi",
+         "index": 6
+        }
+       ]
+      },
+      {
+       "type": "vars",
+       "title": "Variables",
+       "entries": [
+        {
+         "key": "target",
+         "value": "1"
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "caption": "1 is not inside the range 6 to 11, so continue on the right.",
+     "panels": [
+      {
+       "type": "array",
+       "title": "nums",
+       "values": [
+        "6",
+        "8",
+        "9",
+        "11",
+        "1",
+        "3",
+        "4"
+       ],
+       "window": [
+        4,
+        6
+       ],
+       "active": [
+        3
+       ],
+       "pointers": [
+        {
+         "name": "lo",
+         "index": 0
+        },
+        {
+         "name": "mid",
+         "index": 3
+        },
+        {
+         "name": "hi",
+         "index": 6
+        }
+       ]
+      },
+      {
+       "type": "vars",
+       "title": "Variables",
+       "entries": [
+        {
+         "key": "target",
+         "value": "1"
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "caption": "1 ≤ 3, so the left half is in order.",
+     "panels": [
+      {
+       "type": "array",
+       "title": "nums",
+       "values": [
+        "6",
+        "8",
+        "9",
+        "11",
+        "1",
+        "3",
+        "4"
+       ],
+       "window": [
+        4,
+        5
+       ],
+       "active": [
+        5
+       ],
+       "pointers": [
+        {
+         "name": "lo",
+         "index": 4
+        },
+        {
+         "name": "mid",
+         "index": 5
+        },
+        {
+         "name": "hi",
+         "index": 6
+        }
+       ]
+      },
+      {
+       "type": "vars",
+       "title": "Variables",
+       "entries": [
+        {
+         "key": "target",
+         "value": "1"
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "caption": "1 is inside the range 1 to 3, so continue on the left.",
+     "panels": [
+      {
+       "type": "array",
+       "title": "nums",
+       "values": [
+        "6",
+        "8",
+        "9",
+        "11",
+        "1",
+        "3",
+        "4"
+       ],
+       "window": [
+        4,
+        4
+       ],
+       "active": [
+        5
+       ],
+       "pointers": [
+        {
+         "name": "lo",
+         "index": 4
+        },
+        {
+         "name": "mid",
+         "index": 5
+        },
+        {
+         "name": "hi",
+         "index": 6
+        }
+       ]
+      },
+      {
+       "type": "vars",
+       "title": "Variables",
+       "entries": [
+        {
+         "key": "target",
+         "value": "1"
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "caption": "nums[4] = 1. Return 4.",
+     "panels": [
+      {
+       "type": "array",
+       "title": "nums",
+       "values": [
+        "6",
+        "8",
+        "9",
+        "11",
+        "1",
+        "3",
+        "4"
+       ],
+       "window": [
+        4,
+        4
+       ],
+       "active": [
+        4
+       ],
+       "pointers": [
+        {
+         "name": "lo",
+         "index": 4
+        },
+        {
+         "name": "mid",
+         "index": 4
+        },
+        {
+         "name": "hi",
+         "index": 4
+        }
+       ]
+      },
+      {
+       "type": "vars",
+       "title": "Variables",
+       "entries": [
+        {
+         "key": "target",
+         "value": "1"
+        }
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  "starterCode": {
+   "independent": "class Solution:\n    def search(self, nums: list[int], target: int) -> int:\n        pass\n",
+   "guided": "class Solution:\n    def search(self, nums: list[int], target: int) -> int:\n        lo, hi = 0, len(nums) - 1\n        while lo <= hi:\n            mid = (lo + hi) // 2\n            if nums[mid] == target:\n                return mid\n            if ____:  # is the left half in order?\n                if ____:  # is the target inside the left half?\n                    hi = mid - 1\n                else:\n                    lo = mid + 1\n            else:  # then the right half is in order\n                if ____:  # is the target inside the right half?\n                    lo = ____  # continue on the right\n                else:\n                    hi = mid - 1\n        return -1\n",
+   "blanks": [
+    {
+     "answer": "nums[lo] <= nums[mid]",
+     "nudge": "is the left half in order?"
+    },
+    {
+     "answer": "nums[lo] <= target < nums[mid]",
+     "nudge": "is the target inside the left half?"
+    },
+    {
+     "answer": "nums[mid] < target <= nums[hi]",
+     "nudge": "is the target inside the right half?"
+    },
+    {
+     "answer": "mid + 1",
+     "nudge": "continue on the right"
+    }
+   ]
+  },
+  "hints": [
+   "Cut a rotated list anywhere and at least one half is still in order. In an ordered half, two comparisons tell you whether the target is inside.",
+   "Find out which half is sorted. If the target lies between the ends of that half, continue there. Otherwise continue in the other half.",
+   "```\nwhile lo <= hi:\n    mid = ...; if found return mid\n    if nums[lo] <= nums[mid]:                    # left half sorted\n        if nums[lo] <= target < nums[mid]: go left\n        else: go right\n    else:                                        # right half sorted\n        if nums[mid] < target <= nums[hi]: go right\n        else: go left\nreturn -1\n```\nThe `<=` in the first test matters when lo equals mid.",
+   "Read the comments from top to bottom. Then close this hint and write it again from memory.\n\n```python\nclass Solution:\n    def search(self, nums: list[int], target: int) -> int:\n        lo, hi = 0, len(nums) - 1\n        while lo <= hi:\n            mid = (lo + hi) // 2\n            if nums[mid] == target:\n                return mid\n            if nums[lo] <= nums[mid]:  # <= because lo may equal mid\n                if nums[lo] <= target < nums[mid]:\n                    hi = mid - 1\n                else:\n                    lo = mid + 1\n            else:  # then the right half is in order\n                if nums[mid] < target <= nums[hi]:\n                    lo = mid + 1\n                else:\n                    hi = mid - 1\n        return -1\n```"
+  ],
+  "solutions": {
+   "bruteForce": "class Solution:\n    def search(self, nums: list[int], target: int) -> int:\n        return nums.index(target) if target in nums else -1\n",
+   "bruteForceNote": "Two linear scans, although the list is almost sorted.",
+   "optimal": "class Solution:\n    def search(self, nums: list[int], target: int) -> int:\n        lo, hi = 0, len(nums) - 1\n        while lo <= hi:\n            mid = (lo + hi) // 2\n            if nums[mid] == target:\n                return mid\n            if nums[lo] <= nums[mid]:  # <= because lo may equal mid\n                if nums[lo] <= target < nums[mid]:\n                    hi = mid - 1\n                else:\n                    lo = mid + 1\n            else:  # then the right half is in order\n                if nums[mid] < target <= nums[hi]:\n                    lo = mid + 1\n                else:\n                    hi = mid - 1\n        return -1\n",
+   "comparison": "Chained comparisons make the range tests read like the drawing on paper. Two separate binary searches (first the pivot, then the target) are also O(log n) but longer."
+  },
+  "complexity": {
+   "time": "O(log n)",
+   "space": "O(1)",
+   "rationale": "Each step discards half of the range.",
+   "distractors": [
+    {
+     "time": "O(n)",
+     "space": "O(1)"
+    },
+    {
+     "time": "O(log² n)",
+     "space": "O(1)"
+    },
+    {
+     "time": "O(n log n)",
+     "space": "O(1)"
+    }
+   ]
+  },
+  "takeaway": "Searching a rotated list: one half is always sorted, so test whether the target lies in that half.",
+  "tests": {
+   "spec": {
+    "kind": "function",
+    "method": "search",
+    "paramNames": [
+     "nums",
+     "target"
+    ]
+   },
+   "visible": [
+    {
+     "name": "Example 1",
+     "args": [
+      [
+       5,
+       7,
+       9,
+       1,
+       3
+      ],
+      1
+     ],
+     "expected": 3
+    },
+    {
+     "name": "Example 2",
+     "args": [
+      [
+       5,
+       7,
+       9,
+       1,
+       3
+      ],
+      6
+     ],
+     "expected": -1
+    },
+    {
+     "name": "Example 3",
+     "args": [
+      [
+       1,
+       2,
+       3
+      ],
+      3
+     ],
+     "expected": 2
+    }
+   ],
+   "hidden": [
+    {
+     "name": "single, found",
+     "hidden": true,
+     "args": [
+      [
+       4
+      ],
+      4
+     ],
+     "expected": 0
+    },
+    {
+     "name": "single, missing",
+     "hidden": true,
+     "args": [
+      [
+       4
+      ],
+      0
+     ],
+     "expected": -1
+    },
+    {
+     "name": "two elements",
+     "hidden": true,
+     "args": [
+      [
+       3,
+       1
+      ],
+      1
+     ],
+     "expected": 1
+    },
+    {
+     "name": "first element",
+     "hidden": true,
+     "args": [
+      [
+       4,
+       5,
+       6,
+       7,
+       0,
+       1,
+       2
+      ],
+      4
+     ],
+     "expected": 0
+    },
+    {
+     "name": "last element",
+     "hidden": true,
+     "args": [
+      [
+       4,
+       5,
+       6,
+       7,
+       0,
+       1,
+       2
+      ],
+      2
+     ],
+     "expected": 6
+    },
+    {
+     "name": "in the high part",
+     "hidden": true,
+     "args": [
+      [
+       4,
+       5,
+       6,
+       7,
+       0,
+       1,
+       2
+      ],
+      6
+     ],
+     "expected": 2
+    },
+    {
+     "name": "large input",
+     "hidden": true,
+     "argsExpr": "[list(range(3000, 5000)) + list(range(3000)), 2999]",
+     "expected": 4999
+    }
+   ]
+  }
+ },
+ {
+  "day": 33,
+  "id": 981,
+  "slug": "time-based-key-value-store",
+  "title": "Time Based Key-Value Store",
+  "difficulty": "Medium",
+  "category": "Binary Search",
+  "leetcodeURL": "https://leetcode.com/problems/time-based-key-value-store/",
+  "premium": false,
+  "prerequisites": [
+   "704",
+   "49"
+  ],
+  "estimatedMinutes": 30,
+  "pythonConcepts": {
+   "badge": "bisect module",
+   "toolOfTheDay": "`bisect_right(a, x)` returns the position after all items ≤ x in a sorted list, using binary search. Subtract 1 to get the last item ≤ x. `key=` lets it look at one part of each item (Python 3.10+).",
+   "warmupCode": "from bisect import bisect_right\ntimes = [2, 5, 9]\nprint(bisect_right(times, 5), bisect_right(times, 4), bisect_right(times, 1))\nprint(times[bisect_right(times, 7) - 1])\n",
+   "expectedWarmupOutput": "2 1 0\n5\n",
+   "cStyleComparison": "Swift's standard library has no equivalent. You would write the binary search by hand."
+  },
+  "statement": {
+   "description": "Build a class `TimeMap`. `set(key, value, timestamp)` stores a value for a key at a moment in time. `get(key, timestamp)` returns the value stored for that key at the latest moment not after `timestamp`, or `\"\"` if there is none.",
+   "constraints": [
+    "Timestamps of set calls always increase",
+    "Up to 200,000 calls",
+    "Keys and values are non-empty strings"
+   ],
+   "examples": [
+    {
+     "input": "TimeMap()\nset('mood', 'calm', 1)\nget('mood', 1)\nget('mood', 3)\nset('mood', 'happy', 4)\nget('mood', 4)\nget('mood', 9)",
+     "output": "[None, None, 'calm', 'calm', None, 'happy', 'happy']",
+     "explanation": "At time 3 the latest entry is still the one from time 1."
+    },
+    {
+     "input": "TimeMap()\nset('a', 'x', 10)\nget('a', 9)\nget('b', 20)",
+     "output": "[None, None, '', '']",
+     "explanation": "Too early, and an unknown key."
+    }
+   ],
+   "edgeCaseQuiz": {
+    "question": "A key was set only at time 10. What does `get(key, 9)` return?",
+    "choices": [
+     "The value from time 10",
+     "It raises KeyError",
+     "\"\", because nothing existed yet"
+    ],
+    "answer": 2,
+    "rationale": "You may look back but never into the future."
+   }
+  },
+  "visualizer": {
+   "title": "Binary search in a key's history",
+   "frames": [
+    {
+     "caption": "Each set call appends (time, value). Time only moves forward, so the list is sorted.",
+     "panels": [
+      {
+       "type": "map",
+       "title": "history",
+       "entries": [
+        {
+         "key": "mood",
+         "value": "['1: calm', '4: happy', '8: tired']"
+        }
+       ]
+      },
+      {
+       "type": "array",
+       "title": "history[\"mood\"]",
+       "values": [
+        "1: calm",
+        "4: happy",
+        "8: tired"
+       ]
+      }
+     ]
+    },
+    {
+     "caption": "get(\"mood\", 6): bisect_right counts 2 entries with a time ≤ 6.",
+     "panels": [
+      {
+       "type": "array",
+       "title": "history[\"mood\"]",
+       "values": [
+        "1: calm",
+        "4: happy",
+        "8: tired"
+       ],
+       "window": [
+        0,
+        1
+       ],
+       "pointers": [
+        {
+         "name": "i",
+         "index": 2
+        }
+       ]
+      },
+      {
+       "type": "vars",
+       "title": "Variables",
+       "entries": [
+        {
+         "key": "timestamp",
+         "value": "6"
+        },
+        {
+         "key": "i",
+         "value": "2"
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "caption": "The last of them is entry 1: “happy”.",
+     "panels": [
+      {
+       "type": "array",
+       "title": "history[\"mood\"]",
+       "values": [
+        "1: calm",
+        "4: happy",
+        "8: tired"
+       ],
+       "active": [
+        1
+       ]
+      },
+      {
+       "type": "vars",
+       "title": "Variables",
+       "entries": [
+        {
+         "key": "timestamp",
+         "value": "6"
+        },
+        {
+         "key": "result",
+         "value": "happy"
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "caption": "get(\"mood\", 0): bisect_right counts 0 entries with a time ≤ 0.",
+     "panels": [
+      {
+       "type": "array",
+       "title": "history[\"mood\"]",
+       "values": [
+        "1: calm",
+        "4: happy",
+        "8: tired"
+       ],
+       "pointers": [
+        {
+         "name": "i",
+         "index": 0
+        }
+       ]
+      },
+      {
+       "type": "vars",
+       "title": "Variables",
+       "entries": [
+        {
+         "key": "timestamp",
+         "value": "0"
+        },
+        {
+         "key": "i",
+         "value": "0"
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "caption": "There is no earlier entry, so return an empty string. Without this check, index -1 would return the newest value.",
+     "panels": [
+      {
+       "type": "array",
+       "title": "history[\"mood\"]",
+       "values": [
+        "1: calm",
+        "4: happy",
+        "8: tired"
+       ]
+      },
+      {
+       "type": "vars",
+       "title": "Variables",
+       "entries": [
+        {
+         "key": "timestamp",
+         "value": "0"
+        },
+        {
+         "key": "result",
+         "value": "\"\""
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "caption": "get(\"mood\", 8): bisect_right counts 3 entries with a time ≤ 8.",
+     "panels": [
+      {
+       "type": "array",
+       "title": "history[\"mood\"]",
+       "values": [
+        "1: calm",
+        "4: happy",
+        "8: tired"
+       ],
+       "window": [
+        0,
+        2
+       ]
+      },
+      {
+       "type": "vars",
+       "title": "Variables",
+       "entries": [
+        {
+         "key": "timestamp",
+         "value": "8"
+        },
+        {
+         "key": "i",
+         "value": "3"
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "caption": "The last of them is entry 2: “tired”.",
+     "panels": [
+      {
+       "type": "array",
+       "title": "history[\"mood\"]",
+       "values": [
+        "1: calm",
+        "4: happy",
+        "8: tired"
+       ],
+       "active": [
+        2
+       ]
+      },
+      {
+       "type": "vars",
+       "title": "Variables",
+       "entries": [
+        {
+         "key": "timestamp",
+         "value": "8"
+        },
+        {
+         "key": "result",
+         "value": "tired"
+        }
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  "starterCode": {
+   "independent": "class TimeMap:\n    def __init__(self):\n        pass\n\n    def set(self, key: str, value: str, timestamp: int) -> None:\n        pass\n\n    def get(self, key: str, timestamp: int) -> str:\n        pass\n",
+   "guided": "from bisect import bisect_right\nfrom collections import defaultdict\n\n\nclass TimeMap:\n    def __init__(self):\n        self.history = ____  # key -> list of entries\n\n    def set(self, key: str, value: str, timestamp: int) -> None:\n        self.history[key].append(____)  # a pair, time first\n\n    def get(self, key: str, timestamp: int) -> str:\n        entries = self.history[key]\n        i = ____  # how many entries are not too late?\n        return ____  # value of the last valid entry, or empty\n",
+   "blanks": [
+    {
+     "answer": "defaultdict(list)",
+     "nudge": "key -> list of entries"
+    },
+    {
+     "answer": "(timestamp, value)",
+     "nudge": "a pair, time first"
+    },
+    {
+     "answer": "bisect_right(entries, timestamp, key=lambda e: e[0])",
+     "nudge": "how many entries are not too late?"
+    },
+    {
+     "answer": "entries[i - 1][1] if i else \"\"",
+     "nudge": "value of the last valid entry, or empty"
+    }
+   ]
+  },
+  "hints": [
+   "For each key you have a history that is already sorted, because time only moves forward.",
+   "Use a dict from key to a list of (timestamp, value). To answer get, binary search for the last timestamp that is not too late.",
+   "```\nset: append (timestamp, value) to the key's list\nget:\n    i = number of entries with timestamp <= the given one\n    if i is 0: return \"\"\n    return the value of entry i - 1\n```\nUse `defaultdict(list)` and `bisect_right(entries, timestamp, key=...)`.",
+   "Read the comments from top to bottom. Then close this hint and write it again from memory.\n\n```python\nfrom bisect import bisect_right\nfrom collections import defaultdict\n\n\nclass TimeMap:\n    def __init__(self):\n        self.history = defaultdict(list)  # each list is sorted by time\n\n    def set(self, key: str, value: str, timestamp: int) -> None:\n        self.history[key].append((timestamp, value))\n\n    def get(self, key: str, timestamp: int) -> str:\n        entries = self.history[key]\n        i = bisect_right(entries, timestamp, key=lambda e: e[0])  # lambda picks the time\n        return entries[i - 1][1] if i else \"\"  # i == 0 means none\n```"
+  ],
+  "solutions": {
+   "bruteForce": "class TimeMap:\n    def __init__(self):\n        self.log = []\n\n    def set(self, key: str, value: str, timestamp: int) -> None:\n        self.log.append((key, value, timestamp))\n\n    def get(self, key: str, timestamp: int) -> str:\n        for k, value, t in reversed(self.log):\n            if k == key and t <= timestamp:\n                return value\n        return \"\"\n",
+   "bruteForceNote": "One long log for all keys, scanned backwards on every get.",
+   "optimal": "from bisect import bisect_right\nfrom collections import defaultdict\n\n\nclass TimeMap:\n    def __init__(self):\n        self.history = defaultdict(list)  # each list is sorted by time\n\n    def set(self, key: str, value: str, timestamp: int) -> None:\n        self.history[key].append((timestamp, value))\n\n    def get(self, key: str, timestamp: int) -> str:\n        entries = self.history[key]\n        i = bisect_right(entries, timestamp, key=lambda e: e[0])  # lambda picks the time\n        return entries[i - 1][1] if i else \"\"  # i == 0 means none\n",
+   "comparison": "`bisect` is binary search that has already been tested for you. Without the `if i` check, `entries[-1]` would quietly return the *newest* entry, a typical negative-index bug."
+  },
+  "complexity": {
+   "time": "O(log n) per get",
+   "space": "O(n)",
+   "rationale": "set appends in O(1). get searches the key's sorted history. All entries are kept.",
+   "distractors": [
+    {
+     "time": "O(n) per get",
+     "space": "O(n)"
+    },
+    {
+     "time": "O(1) per get",
+     "space": "O(n)"
+    },
+    {
+     "time": "O(log n) per get",
+     "space": "O(1)"
+    }
+   ]
+  },
+  "takeaway": "Latest entry not after a moment: keep a sorted history per key and use bisect_right - 1.",
+  "tests": {
+   "spec": {
+    "kind": "design",
+    "className": "TimeMap"
+   },
+   "visible": [
+    {
+     "name": "Example 1",
+     "args": [
+      [
+       "TimeMap",
+       "set",
+       "get",
+       "get",
+       "set",
+       "get",
+       "get"
+      ],
+      [
+       [],
+       [
+        "mood",
+        "calm",
+        1
+       ],
+       [
+        "mood",
+        1
+       ],
+       [
+        "mood",
+        3
+       ],
+       [
+        "mood",
+        "happy",
+        4
+       ],
+       [
+        "mood",
+        4
+       ],
+       [
+        "mood",
+        9
+       ]
+      ]
+     ],
+     "expected": [
+      null,
+      null,
+      "calm",
+      "calm",
+      null,
+      "happy",
+      "happy"
+     ]
+    },
+    {
+     "name": "Example 2",
+     "args": [
+      [
+       "TimeMap",
+       "set",
+       "get",
+       "get"
+      ],
+      [
+       [],
+       [
+        "a",
+        "x",
+        10
+       ],
+       [
+        "a",
+        9
+       ],
+       [
+        "b",
+        20
+       ]
+      ]
+     ],
+     "expected": [
+      null,
+      null,
+      "",
+      ""
+     ]
+    }
+   ],
+   "hidden": [
+    {
+     "name": "exact and between",
+     "hidden": true,
+     "args": [
+      [
+       "TimeMap",
+       "set",
+       "set",
+       "set",
+       "get",
+       "get",
+       "get",
+       "get"
+      ],
+      [
+       [],
+       [
+        "k",
+        "a",
+        10
+       ],
+       [
+        "k",
+        "b",
+        20
+       ],
+       [
+        "k",
+        "c",
+        30
+       ],
+       [
+        "k",
+        10
+       ],
+       [
+        "k",
+        15
+       ],
+       [
+        "k",
+        29
+       ],
+       [
+        "k",
+        30
+       ]
+      ]
+     ],
+     "expected": [
+      null,
+      null,
+      null,
+      null,
+      "a",
+      "a",
+      "b",
+      "c"
+     ]
+    },
+    {
+     "name": "two keys",
+     "hidden": true,
+     "args": [
+      [
+       "TimeMap",
+       "set",
+       "set",
+       "get",
+       "get"
+      ],
+      [
+       [],
+       [
+        "x",
+        "1",
+        1
+       ],
+       [
+        "y",
+        "2",
+        2
+       ],
+       [
+        "x",
+        5
+       ],
+       [
+        "y",
+        1
+       ]
+      ]
+     ],
+     "expected": [
+      null,
+      null,
+      null,
+      "1",
+      ""
+     ]
+    },
+    {
+     "name": "only gets",
+     "hidden": true,
+     "args": [
+      [
+       "TimeMap",
+       "get"
+      ],
+      [
+       [],
+       [
+        "none",
+        1
+       ]
+      ]
+     ],
+     "expected": [
+      null,
+      ""
+     ]
+    },
+    {
+     "name": "same value again",
+     "hidden": true,
+     "args": [
+      [
+       "TimeMap",
+       "set",
+       "set",
+       "get"
+      ],
+      [
+       [],
+       [
+        "k",
+        "v",
+        1
+       ],
+       [
+        "k",
+        "v",
+        2
+       ],
+       [
+        "k",
+        2
+       ]
+      ]
+     ],
+     "expected": [
+      null,
+      null,
+      null,
+      "v"
+     ]
+    },
+    {
+     "name": "far future",
+     "hidden": true,
+     "args": [
+      [
+       "TimeMap",
+       "set",
+       "get"
+      ],
+      [
+       [],
+       [
+        "k",
+        "old",
+        1
+       ],
+       [
+        "k",
+        10000000
+       ]
+      ]
+     ],
+     "expected": [
+      null,
+      null,
+      "old"
+     ]
+    },
+    {
+     "name": "many calls",
+     "hidden": true,
+     "argsExpr": "[['TimeMap'] + ['set'] * 10000 + ['get'] * 10000, [[]] + [['k', 'v%d' % i, i * 2 + 1] for i in range(10000)] + [['k', i] for i in range(1, 10001)]]",
+     "expectedHash": "eb671a199eac5228b214bcded4826778a076a07311e86713f61d4bce50746e51",
+     "expectedPreview": "[None, None, None, None, None, None, None, None, None, None, None, None, None, None, None, None, None, None, None, None, None, None, None, None, None, None, None, None, None, None, None, None, None, None, None, None, None, None, None, None, None, None, None, None, None, None, None, None, None, None, … (147786 characters)"
+    }
+   ]
+  }
+ },
+ {
+  "day": 34,
+  "id": 4,
+  "slug": "median-of-two-sorted-arrays",
+  "title": "Median of Two Sorted Arrays",
+  "difficulty": "Hard",
+  "category": "Binary Search",
+  "leetcodeURL": "https://leetcode.com/problems/median-of-two-sorted-arrays/",
+  "premium": false,
+  "prerequisites": [
+   "704",
+   "875"
+  ],
+  "estimatedMinutes": 60,
+  "pythonConcepts": {
+   "badge": "conditional expressions",
+   "toolOfTheDay": "`value_if_true if condition else value_if_false` picks one of two values. It is useful for guarding an index: `a[i] if i < len(a) else float(\"inf\")`. Only the chosen side is evaluated, so the index cannot fail.",
+   "warmupCode": "a = [4, 9]\nfor i in range(3):\n    x = a[i] if i < len(a) else float(\"inf\")\n    print(x)\n",
+   "expectedWarmupOutput": "4\n9\ninf\n",
+   "cStyleComparison": "This is `condition ? a : b` with the condition in the middle."
+  },
+  "statement": {
+   "description": "`nums1` and `nums2` are two sorted lists. Return the median of all their numbers taken together: the middle value, or the average of the two middle values if the total count is even. Aim for O(log(m + n)).",
+   "constraints": [
+    "0 ≤ m, n ≤ 1,000 and m + n ≥ 1",
+    "One list may be empty"
+   ],
+   "examples": [
+    {
+     "input": "nums1 = [1, 3], nums2 = [2]",
+     "output": "2",
+     "explanation": "Together 1, 2, 3."
+    },
+    {
+     "input": "nums1 = [1, 2], nums2 = [3, 4]",
+     "output": "2.5",
+     "explanation": "(2 + 3) / 2."
+    },
+    {
+     "input": "nums1 = [], nums2 = [5]",
+     "output": "5",
+     "explanation": "One list is empty."
+    }
+   ],
+   "edgeCaseQuiz": {
+    "question": "What is the median of `[1, 2]` and `[3, 4]`?",
+    "choices": [
+     "3",
+     "2",
+     "2.5"
+    ],
+    "answer": 2,
+    "rationale": "With four numbers the median is the average of the second and third: (2 + 3) / 2."
+   }
+  },
+  "visualizer": {
+   "title": "Finding the right cut",
+   "frames": [
+    {
+     "caption": "Choose how many numbers of the shorter list a belong to the lower half. b supplies the rest. The lower half needs 4 numbers.",
+     "panels": [
+      {
+       "type": "array",
+       "title": "a",
+       "values": [
+        "7",
+        "8",
+        "9"
+       ]
+      },
+      {
+       "type": "array",
+       "title": "b",
+       "values": [
+        "1",
+        "2",
+        "3",
+        "4"
+       ]
+      },
+      {
+       "type": "vars",
+       "title": "Variables",
+       "entries": [
+        {
+         "key": "half",
+         "value": "4"
+        },
+        {
+         "key": "lo",
+         "value": "0"
+        },
+        {
+         "key": "hi",
+         "value": "3"
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "caption": "Try i = 1 from a and j = 3 from b. The shaded numbers form the lower half.",
+     "panels": [
+      {
+       "type": "array",
+       "title": "a",
+       "values": [
+        "7",
+        "8",
+        "9"
+       ],
+       "window": [
+        0,
+        0
+       ],
+       "pointers": [
+        {
+         "name": "i",
+         "index": 1
+        }
+       ]
+      },
+      {
+       "type": "array",
+       "title": "b",
+       "values": [
+        "1",
+        "2",
+        "3",
+        "4"
+       ],
+       "window": [
+        0,
+        2
+       ],
+       "pointers": [
+        {
+         "name": "j",
+         "index": 3
+        }
+       ]
+      },
+      {
+       "type": "vars",
+       "title": "Variables",
+       "entries": [
+        {
+         "key": "a_left",
+         "value": "7"
+        },
+        {
+         "key": "a_right",
+         "value": "8"
+        },
+        {
+         "key": "b_left",
+         "value": "3"
+        },
+        {
+         "key": "b_right",
+         "value": "4"
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "caption": "7 from a is larger than 4, which was left out of b. Take fewer from a.",
+     "panels": [
+      {
+       "type": "array",
+       "title": "a",
+       "values": [
+        "7",
+        "8",
+        "9"
+       ],
+       "window": [
+        0,
+        0
+       ],
+       "pointers": [
+        {
+         "name": "i",
+         "index": 1
+        }
+       ]
+      },
+      {
+       "type": "array",
+       "title": "b",
+       "values": [
+        "1",
+        "2",
+        "3",
+        "4"
+       ],
+       "window": [
+        0,
+        2
+       ],
+       "pointers": [
+        {
+         "name": "j",
+         "index": 3
+        }
+       ]
+      },
+      {
+       "type": "vars",
+       "title": "Variables",
+       "entries": [
+        {
+         "key": "a_left",
+         "value": "7"
+        },
+        {
+         "key": "b_right",
+         "value": "4"
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "caption": "Try i = 0 from a and j = 4 from b. The shaded numbers form the lower half.",
+     "panels": [
+      {
+       "type": "array",
+       "title": "a",
+       "values": [
+        "7",
+        "8",
+        "9"
+       ],
+       "pointers": [
+        {
+         "name": "i",
+         "index": 0
+        }
+       ]
+      },
+      {
+       "type": "array",
+       "title": "b",
+       "values": [
+        "1",
+        "2",
+        "3",
+        "4"
+       ],
+       "window": [
+        0,
+        3
+       ]
+      },
+      {
+       "type": "vars",
+       "title": "Variables",
+       "entries": [
+        {
+         "key": "a_left",
+         "value": "-∞"
+        },
+        {
+         "key": "a_right",
+         "value": "7"
+        },
+        {
+         "key": "b_left",
+         "value": "4"
+        },
+        {
+         "key": "b_right",
+         "value": "∞"
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "caption": "Both left values are ≤ both right values, so the cut is right. Seven numbers in total, so the median is max(-∞, 4) = 4.",
+     "panels": [
+      {
+       "type": "array",
+       "title": "a",
+       "values": [
+        "7",
+        "8",
+        "9"
+       ],
+       "pointers": [
+        {
+         "name": "i",
+         "index": 0
+        }
+       ]
+      },
+      {
+       "type": "array",
+       "title": "b",
+       "values": [
+        "1",
+        "2",
+        "3",
+        "4"
+       ],
+       "window": [
+        0,
+        3
+       ]
+      },
+      {
+       "type": "vars",
+       "title": "Variables",
+       "entries": [
+        {
+         "key": "median",
+         "value": "4"
+        }
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  "starterCode": {
+   "independent": "class Solution:\n    def findMedianSortedArrays(self, nums1: list[int], nums2: list[int]) -> float:\n        pass\n",
+   "guided": "class Solution:\n    def findMedianSortedArrays(self, nums1: list[int], nums2: list[int]) -> float:\n        a, b = ____  # the shorter list first\n        total = len(a) + len(b)\n        half = (total + 1) // 2  # size of the lower half\n        lo, hi = 0, len(a)\n        while True:  # a valid cut always exists, so we always return\n            i = (lo + hi) // 2  # how many of a go into the lower half\n            j = ____  # the rest of the lower half comes from b\n            a_left = a[i - 1] if i > 0 else float(\"-inf\")\n            a_right = ____  # value right of the cut, or infinity\n            b_left = b[j - 1] if j > 0 else float(\"-inf\")\n            b_right = b[j] if j < len(b) else float(\"inf\")\n            if ____:  # did we take too many from a?\n                hi = i - 1\n            elif b_left > a_right:\n                lo = ____  # take more from a\n            else:\n                low = max(a_left, b_left)\n                if total % 2:  # odd: 1 counts as True\n                    return low\n                return ____  # average of the two middle values\n",
+   "blanks": [
+    {
+     "answer": "sorted((nums1, nums2), key=len)",
+     "nudge": "the shorter list first"
+    },
+    {
+     "answer": "half - i",
+     "nudge": "the rest of the lower half comes from b"
+    },
+    {
+     "answer": "a[i] if i < len(a) else float(\"inf\")",
+     "nudge": "value right of the cut, or infinity"
+    },
+    {
+     "answer": "a_left > b_right",
+     "nudge": "did we take too many from a?"
+    },
+    {
+     "answer": "i + 1",
+     "nudge": "take more from a"
+    },
+    {
+     "answer": "(low + min(a_right, b_right)) / 2",
+     "nudge": "average of the two middle values"
+    }
+   ]
+  },
+  "hints": [
+   "The median splits all numbers into a lower half and an upper half of equal size. If you decide how many of the lower half come from the first list, the second list's share is fixed.",
+   "Binary search that share in the shorter list. A split is right when the largest number on the left of each list is not greater than the smallest number on the right of the other list.",
+   "```\nmake a the shorter list; half = (m + n + 1) // 2\nlo = 0, hi = len(a)\nloop:\n    i = (lo + hi) // 2;  j = half - i\n    a_left, a_right = values around cut i   (-inf / inf at the borders)\n    b_left, b_right = values around cut j\n    if a_left > b_right: hi = i - 1\n    elif b_left > a_right: lo = i + 1\n    else: the cut is right -> compute the median\n```\nOdd total: max(a_left, b_left). Even total: average with min(a_right, b_right).",
+   "Read the comments from top to bottom. Then close this hint and write it again from memory.\n\n```python\nclass Solution:\n    def findMedianSortedArrays(self, nums1: list[int], nums2: list[int]) -> float:\n        a, b = sorted((nums1, nums2), key=len)  # key=len compares lengths\n        total = len(a) + len(b)\n        half = (total + 1) // 2  # size of the lower half\n        lo, hi = 0, len(a)\n        while True:  # a valid cut always exists, so we always return\n            i = (lo + hi) // 2  # how many of a go into the lower half\n            j = half - i\n            a_left = a[i - 1] if i > 0 else float(\"-inf\")\n            a_right = a[i] if i < len(a) else float(\"inf\")\n            b_left = b[j - 1] if j > 0 else float(\"-inf\")\n            b_right = b[j] if j < len(b) else float(\"inf\")\n            if a_left > b_right:\n                hi = i - 1\n            elif b_left > a_right:\n                lo = i + 1\n            else:\n                low = max(a_left, b_left)\n                if total % 2:  # odd: 1 counts as True\n                    return low\n                return (low + min(a_right, b_right)) / 2\n```"
+  ],
+  "solutions": {
+   "bruteForce": "class Solution:\n    def findMedianSortedArrays(self, nums1: list[int], nums2: list[int]) -> float:\n        merged = sorted(nums1 + nums2)\n        mid = len(merged) // 2\n        if len(merged) % 2:\n            return merged[mid]\n        return (merged[mid - 1] + merged[mid]) / 2\n",
+   "bruteForceNote": "Merging everything is simple and good enough in practice, but it is not logarithmic.",
+   "optimal": "class Solution:\n    def findMedianSortedArrays(self, nums1: list[int], nums2: list[int]) -> float:\n        a, b = sorted((nums1, nums2), key=len)  # key=len compares lengths\n        total = len(a) + len(b)\n        half = (total + 1) // 2  # size of the lower half\n        lo, hi = 0, len(a)\n        while True:  # a valid cut always exists, so we always return\n            i = (lo + hi) // 2  # how many of a go into the lower half\n            j = half - i\n            a_left = a[i - 1] if i > 0 else float(\"-inf\")\n            a_right = a[i] if i < len(a) else float(\"inf\")\n            b_left = b[j - 1] if j > 0 else float(\"-inf\")\n            b_right = b[j] if j < len(b) else float(\"inf\")\n            if a_left > b_right:\n                hi = i - 1\n            elif b_left > a_right:\n                lo = i + 1\n            else:\n                low = max(a_left, b_left)\n                if total % 2:  # odd: 1 counts as True\n                    return low\n                return (low + min(a_right, b_right)) / 2\n",
+   "comparison": "Infinity at the borders removes all special cases for empty sides. Searching the shorter list guarantees that j never becomes negative."
+  },
+  "complexity": {
+   "time": "O(log min(m, n))",
+   "space": "O(1)",
+   "rationale": "Only the shorter list is searched, and its range halves every step.",
+   "distractors": [
+    {
+     "time": "O(m + n)",
+     "space": "O(m + n)"
+    },
+    {
+     "time": "O(log m · log n)",
+     "space": "O(1)"
+    },
+    {
+     "time": "O((m + n) log(m + n))",
+     "space": "O(1)"
+    }
+   ]
+  },
+  "takeaway": "Median of two sorted lists: binary search the cut so that both left sides are ≤ both right sides.",
+  "tests": {
+   "spec": {
+    "kind": "function",
+    "method": "findMedianSortedArrays",
+    "paramNames": [
+     "nums1",
+     "nums2"
+    ],
+    "compare": "float"
+   },
+   "visible": [
+    {
+     "name": "Example 1",
+     "args": [
+      [
+       1,
+       3
+      ],
+      [
+       2
+      ]
+     ],
+     "expected": 2
+    },
+    {
+     "name": "Example 2",
+     "args": [
+      [
+       1,
+       2
+      ],
+      [
+       3,
+       4
+      ]
+     ],
+     "expected": 2.5
+    },
+    {
+     "name": "Example 3",
+     "args": [
+      [],
+      [
+       5
+      ]
+     ],
+     "expected": 5
+    }
+   ],
+   "hidden": [
+    {
+     "name": "both have one",
+     "hidden": true,
+     "args": [
+      [
+       1
+      ],
+      [
+       2
+      ]
+     ],
+     "expected": 1.5
+    },
+    {
+     "name": "no overlap",
+     "hidden": true,
+     "args": [
+      [
+       10,
+       11,
+       12
+      ],
+      [
+       1,
+       2
+      ]
+     ],
+     "expected": 10
+    },
+    {
+     "name": "equal values",
+     "hidden": true,
+     "args": [
+      [
+       1,
+       1
+      ],
+      [
+       1,
+       1
+      ]
+     ],
+     "expected": 1.0
+    },
+    {
+     "name": "negatives",
+     "hidden": true,
+     "args": [
+      [
+       -5,
+       3,
+       6
+      ],
+      [
+       -2,
+       -1,
+       8,
+       9
+      ]
+     ],
+     "expected": 3
+    },
+    {
+     "name": "very different sizes",
+     "hidden": true,
+     "args": [
+      [
+       4
+      ],
+      [
+       1,
+       2,
+       3,
+       5,
+       6,
+       7,
+       8
+      ]
+     ],
+     "expected": 4.5
+    },
+    {
+     "name": "empty and even",
+     "hidden": true,
+     "args": [
+      [],
+      [
+       2,
+       3
+      ]
+     ],
+     "expected": 2.5
+    },
+    {
+     "name": "large input",
+     "hidden": true,
+     "argsExpr": "[list(range(0, 2000, 2)), list(range(1, 2000, 2))]",
+     "expected": 999.5
+    }
+   ]
+  }
+ }
+]

@@ -1,0 +1,4783 @@
+[
+ {
+  "day": 93,
+  "id": 743,
+  "slug": "network-delay-time",
+  "title": "Network Delay Time",
+  "difficulty": "Medium",
+  "category": "Advanced Graphs",
+  "leetcodeURL": "https://leetcode.com/problems/network-delay-time/",
+  "premium": false,
+  "prerequisites": [
+   "994",
+   "1046"
+  ],
+  "estimatedMinutes": 40,
+  "pythonConcepts": {
+   "badge": "Dijkstra",
+   "toolOfTheDay": "**Dijkstra's algorithm** is BFS with a heap instead of a queue: it always continues with the node that has the smallest total cost so far. Entries are tuples `(cost, node)`, so the heap sorts by cost.",
+   "warmupCode": "import heapq\nheap = [(0, \"start\")]\nheapq.heappush(heap, (7, \"far\"))\nheapq.heappush(heap, (2, \"near\"))\nwhile heap:\n    cost, node = heapq.heappop(heap)\n    print(cost, node)\n",
+   "expectedWarmupOutput": "0 start\n2 near\n7 far\n",
+   "cStyleComparison": "Swift needs a self-written priority queue or the Heap from swift-collections."
+  },
+  "statement": {
+   "description": "A network has `n` nodes numbered from 1. `times[i] = [u, v, w]` means that a signal takes w units from u to v, in this direction only. A signal starts at node `k`. Return after how many units *all* nodes have received it, or -1 if some never do.",
+   "constraints": [
+    "1 ≤ n ≤ 100",
+    "Up to 6,000 connections",
+    "0 ≤ w ≤ 100"
+   ],
+   "examples": [
+    {
+     "input": "times = [[2, 1, 1], [2, 3, 1], [3, 4, 1]], n = 4, k = 2",
+     "output": "2",
+     "explanation": "Node 4 is reached last, through 3."
+    },
+    {
+     "input": "times = [[1, 2, 1]], n = 2, k = 2",
+     "output": "-1",
+     "explanation": "The connection only goes from 1 to 2."
+    },
+    {
+     "input": "times = [], n = 1, k = 1",
+     "output": "0",
+     "explanation": "The only node has the signal at once."
+    }
+   ],
+   "edgeCaseQuiz": {
+    "question": "The signal reaches the nodes after 0, 3 and 7 units. What is the answer?",
+    "choices": [
+     "7",
+     "10",
+     "3"
+    ],
+    "answer": 0,
+    "rationale": "The slowest arrival counts. The signals travel at the same time, so the times are not added."
+   }
+  },
+  "visualizer": {
+   "title": "Always the earliest arrival",
+   "frames": [
+    {
+     "caption": "The signal starts at node 1. The heap is ordered by arrival time.",
+     "panels": [
+      {
+       "type": "graph",
+       "title": "network",
+       "nodes": [
+        {
+         "id": 0,
+         "label": "1",
+         "x": 0.0,
+         "y": 0.5
+        },
+        {
+         "id": 1,
+         "label": "2",
+         "x": 0.5,
+         "y": 0.0
+        },
+        {
+         "id": 2,
+         "label": "3",
+         "x": 0.5,
+         "y": 1.0
+        },
+        {
+         "id": 3,
+         "label": "4",
+         "x": 1.0,
+         "y": 0.5
+        }
+       ],
+       "edges": [
+        {
+         "from": 0,
+         "to": 1,
+         "label": "4"
+        },
+        {
+         "from": 0,
+         "to": 2,
+         "label": "1"
+        },
+        {
+         "from": 2,
+         "to": 1,
+         "label": "2"
+        },
+        {
+         "from": 1,
+         "to": 3,
+         "label": "1"
+        },
+        {
+         "from": 2,
+         "to": 3,
+         "label": "6"
+        }
+       ],
+       "directed": true,
+       "active": [
+        0
+       ]
+      },
+      {
+       "type": "heap",
+       "title": "heap",
+       "values": [
+        "0→1"
+       ]
+      }
+     ]
+    },
+    {
+     "caption": "The earliest open arrival is node 1 at time 0. No other way can be faster, so this is final. Add node 2 at 0+4, node 3 at 0+1.",
+     "panels": [
+      {
+       "type": "graph",
+       "title": "network",
+       "nodes": [
+        {
+         "id": 0,
+         "label": "1",
+         "x": 0.0,
+         "y": 0.5,
+         "badge": "0"
+        },
+        {
+         "id": 1,
+         "label": "2",
+         "x": 0.5,
+         "y": 0.0
+        },
+        {
+         "id": 2,
+         "label": "3",
+         "x": 0.5,
+         "y": 1.0
+        },
+        {
+         "id": 3,
+         "label": "4",
+         "x": 1.0,
+         "y": 0.5
+        }
+       ],
+       "edges": [
+        {
+         "from": 0,
+         "to": 1,
+         "label": "4",
+         "style": "active"
+        },
+        {
+         "from": 0,
+         "to": 2,
+         "label": "1",
+         "style": "active"
+        },
+        {
+         "from": 2,
+         "to": 1,
+         "label": "2"
+        },
+        {
+         "from": 1,
+         "to": 3,
+         "label": "1"
+        },
+        {
+         "from": 2,
+         "to": 3,
+         "label": "6"
+        }
+       ],
+       "directed": true,
+       "active": [
+        0
+       ],
+       "done": [
+        0
+       ]
+      },
+      {
+       "type": "heap",
+       "title": "heap",
+       "values": [
+        "1→3",
+        "4→2"
+       ]
+      }
+     ]
+    },
+    {
+     "caption": "The earliest open arrival is node 3 at time 1. No other way can be faster, so this is final. Add node 2 at 1+2, node 4 at 1+6.",
+     "panels": [
+      {
+       "type": "graph",
+       "title": "network",
+       "nodes": [
+        {
+         "id": 0,
+         "label": "1",
+         "x": 0.0,
+         "y": 0.5,
+         "badge": "0"
+        },
+        {
+         "id": 1,
+         "label": "2",
+         "x": 0.5,
+         "y": 0.0
+        },
+        {
+         "id": 2,
+         "label": "3",
+         "x": 0.5,
+         "y": 1.0,
+         "badge": "1"
+        },
+        {
+         "id": 3,
+         "label": "4",
+         "x": 1.0,
+         "y": 0.5
+        }
+       ],
+       "edges": [
+        {
+         "from": 0,
+         "to": 1,
+         "label": "4"
+        },
+        {
+         "from": 0,
+         "to": 2,
+         "label": "1"
+        },
+        {
+         "from": 2,
+         "to": 1,
+         "label": "2",
+         "style": "active"
+        },
+        {
+         "from": 1,
+         "to": 3,
+         "label": "1"
+        },
+        {
+         "from": 2,
+         "to": 3,
+         "label": "6",
+         "style": "active"
+        }
+       ],
+       "directed": true,
+       "active": [
+        2
+       ],
+       "done": [
+        0,
+        2
+       ]
+      },
+      {
+       "type": "heap",
+       "title": "heap",
+       "values": [
+        "3→2",
+        "4→2",
+        "7→4"
+       ]
+      }
+     ]
+    },
+    {
+     "caption": "The earliest open arrival is node 2 at time 3. No other way can be faster, so this is final. Add node 4 at 3+1.",
+     "panels": [
+      {
+       "type": "graph",
+       "title": "network",
+       "nodes": [
+        {
+         "id": 0,
+         "label": "1",
+         "x": 0.0,
+         "y": 0.5,
+         "badge": "0"
+        },
+        {
+         "id": 1,
+         "label": "2",
+         "x": 0.5,
+         "y": 0.0,
+         "badge": "3"
+        },
+        {
+         "id": 2,
+         "label": "3",
+         "x": 0.5,
+         "y": 1.0,
+         "badge": "1"
+        },
+        {
+         "id": 3,
+         "label": "4",
+         "x": 1.0,
+         "y": 0.5
+        }
+       ],
+       "edges": [
+        {
+         "from": 0,
+         "to": 1,
+         "label": "4"
+        },
+        {
+         "from": 0,
+         "to": 2,
+         "label": "1"
+        },
+        {
+         "from": 2,
+         "to": 1,
+         "label": "2"
+        },
+        {
+         "from": 1,
+         "to": 3,
+         "label": "1",
+         "style": "active"
+        },
+        {
+         "from": 2,
+         "to": 3,
+         "label": "6"
+        }
+       ],
+       "directed": true,
+       "active": [
+        1
+       ],
+       "done": [
+        0,
+        1,
+        2
+       ]
+      },
+      {
+       "type": "heap",
+       "title": "heap",
+       "values": [
+        "4→2",
+        "7→4",
+        "4→4"
+       ]
+      }
+     ]
+    },
+    {
+     "caption": "Entry (4, node 2) is outdated: node 2 was already reached at 3. Skip it.",
+     "panels": [
+      {
+       "type": "graph",
+       "title": "network",
+       "nodes": [
+        {
+         "id": 0,
+         "label": "1",
+         "x": 0.0,
+         "y": 0.5,
+         "badge": "0"
+        },
+        {
+         "id": 1,
+         "label": "2",
+         "x": 0.5,
+         "y": 0.0,
+         "badge": "3"
+        },
+        {
+         "id": 2,
+         "label": "3",
+         "x": 0.5,
+         "y": 1.0,
+         "badge": "1"
+        },
+        {
+         "id": 3,
+         "label": "4",
+         "x": 1.0,
+         "y": 0.5
+        }
+       ],
+       "edges": [
+        {
+         "from": 0,
+         "to": 1,
+         "label": "4"
+        },
+        {
+         "from": 0,
+         "to": 2,
+         "label": "1"
+        },
+        {
+         "from": 2,
+         "to": 1,
+         "label": "2"
+        },
+        {
+         "from": 1,
+         "to": 3,
+         "label": "1"
+        },
+        {
+         "from": 2,
+         "to": 3,
+         "label": "6"
+        }
+       ],
+       "directed": true,
+       "active": [
+        1
+       ],
+       "done": [
+        0,
+        1,
+        2
+       ]
+      },
+      {
+       "type": "heap",
+       "title": "heap",
+       "values": [
+        "4→4",
+        "7→4"
+       ]
+      }
+     ]
+    },
+    {
+     "caption": "The earliest open arrival is node 4 at time 4. No other way can be faster, so this is final.",
+     "panels": [
+      {
+       "type": "graph",
+       "title": "network",
+       "nodes": [
+        {
+         "id": 0,
+         "label": "1",
+         "x": 0.0,
+         "y": 0.5,
+         "badge": "0"
+        },
+        {
+         "id": 1,
+         "label": "2",
+         "x": 0.5,
+         "y": 0.0,
+         "badge": "3"
+        },
+        {
+         "id": 2,
+         "label": "3",
+         "x": 0.5,
+         "y": 1.0,
+         "badge": "1"
+        },
+        {
+         "id": 3,
+         "label": "4",
+         "x": 1.0,
+         "y": 0.5,
+         "badge": "4"
+        }
+       ],
+       "edges": [
+        {
+         "from": 0,
+         "to": 1,
+         "label": "4"
+        },
+        {
+         "from": 0,
+         "to": 2,
+         "label": "1"
+        },
+        {
+         "from": 2,
+         "to": 1,
+         "label": "2"
+        },
+        {
+         "from": 1,
+         "to": 3,
+         "label": "1"
+        },
+        {
+         "from": 2,
+         "to": 3,
+         "label": "6"
+        }
+       ],
+       "directed": true,
+       "active": [
+        3
+       ],
+       "done": [
+        0,
+        1,
+        2,
+        3
+       ]
+      },
+      {
+       "type": "heap",
+       "title": "heap",
+       "values": [
+        "7→4"
+       ]
+      }
+     ]
+    },
+    {
+     "caption": "Entry (7, node 4) is outdated: node 4 was already reached at 4. Skip it.",
+     "panels": [
+      {
+       "type": "graph",
+       "title": "network",
+       "nodes": [
+        {
+         "id": 0,
+         "label": "1",
+         "x": 0.0,
+         "y": 0.5,
+         "badge": "0"
+        },
+        {
+         "id": 1,
+         "label": "2",
+         "x": 0.5,
+         "y": 0.0,
+         "badge": "3"
+        },
+        {
+         "id": 2,
+         "label": "3",
+         "x": 0.5,
+         "y": 1.0,
+         "badge": "1"
+        },
+        {
+         "id": 3,
+         "label": "4",
+         "x": 1.0,
+         "y": 0.5,
+         "badge": "4"
+        }
+       ],
+       "edges": [
+        {
+         "from": 0,
+         "to": 1,
+         "label": "4"
+        },
+        {
+         "from": 0,
+         "to": 2,
+         "label": "1"
+        },
+        {
+         "from": 2,
+         "to": 1,
+         "label": "2"
+        },
+        {
+         "from": 1,
+         "to": 3,
+         "label": "1"
+        },
+        {
+         "from": 2,
+         "to": 3,
+         "label": "6"
+        }
+       ],
+       "directed": true,
+       "active": [
+        3
+       ],
+       "done": [
+        0,
+        1,
+        2,
+        3
+       ]
+      },
+      {
+       "type": "heap",
+       "title": "heap",
+       "values": []
+      }
+     ]
+    },
+    {
+     "caption": "All nodes are reached. The slowest arrival is 4.",
+     "panels": [
+      {
+       "type": "graph",
+       "title": "network",
+       "nodes": [
+        {
+         "id": 0,
+         "label": "1",
+         "x": 0.0,
+         "y": 0.5,
+         "badge": "0"
+        },
+        {
+         "id": 1,
+         "label": "2",
+         "x": 0.5,
+         "y": 0.0,
+         "badge": "3"
+        },
+        {
+         "id": 2,
+         "label": "3",
+         "x": 0.5,
+         "y": 1.0,
+         "badge": "1"
+        },
+        {
+         "id": 3,
+         "label": "4",
+         "x": 1.0,
+         "y": 0.5,
+         "badge": "4"
+        }
+       ],
+       "edges": [
+        {
+         "from": 0,
+         "to": 1,
+         "label": "4"
+        },
+        {
+         "from": 0,
+         "to": 2,
+         "label": "1"
+        },
+        {
+         "from": 2,
+         "to": 1,
+         "label": "2"
+        },
+        {
+         "from": 1,
+         "to": 3,
+         "label": "1"
+        },
+        {
+         "from": 2,
+         "to": 3,
+         "label": "6"
+        }
+       ],
+       "directed": true,
+       "done": [
+        0,
+        1,
+        2,
+        3
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  "starterCode": {
+   "independent": "class Solution:\n    def networkDelayTime(self, times: list[list[int]], n: int, k: int) -> int:\n        pass\n",
+   "guided": "import heapq\nfrom collections import defaultdict\n\n\nclass Solution:\n    def networkDelayTime(self, times: list[list[int]], n: int, k: int) -> int:\n        neighbors = defaultdict(list)\n        for u, v, w in times:\n            neighbors[u].append(____)  # target and travel time\n        heap = ____  # the signal is at k at time 0\n        arrival = {}  # node -> earliest arrival, final once entered\n        while heap:\n            time, node = ____  # the earliest arrival that is still open\n            if ____:  # was the node reached earlier?\n                continue\n            arrival[node] = time\n            for v, w in neighbors[node]:\n                if v not in arrival:\n                    heapq.heappush(heap, (____, v))  # arrival time at the neighbour\n        return ____  # the slowest one, or -1\n",
+   "blanks": [
+    {
+     "answer": "(v, w)",
+     "nudge": "target and travel time"
+    },
+    {
+     "answer": "[(0, k)]",
+     "nudge": "the signal is at k at time 0"
+    },
+    {
+     "answer": "heapq.heappop(heap)",
+     "nudge": "the earliest arrival that is still open"
+    },
+    {
+     "answer": "node in arrival",
+     "nudge": "was the node reached earlier?"
+    },
+    {
+     "answer": "time + w",
+     "nudge": "arrival time at the neighbour"
+    },
+    {
+     "answer": "max(arrival.values()) if len(arrival) == n else -1",
+     "nudge": "the slowest one, or -1"
+    }
+   ]
+  },
+  "hints": [
+   "BFS is right when every step costs the same. Here steps cost different amounts. In which order should nodes be processed now?",
+   "Dijkstra: keep a heap of (time, node). Take the smallest time. If the node is new, its time is final. Then add its neighbours with the time plus the weight.",
+   "```\nneighbors[u] = list of (v, w)\nheap = [(0, k)]; arrival = {}\nwhile heap:\n    time, node = heappop\n    if node in arrival: continue            # found earlier and faster\n    arrival[node] = time\n    for v, w in neighbors[node]:\n        if v not in arrival: heappush (time + w, v)\nreturn largest arrival if all n nodes are in it, else -1\n```",
+   "Read the comments from top to bottom. Then close this hint and write it again from memory.\n\n```python\nimport heapq\nfrom collections import defaultdict\n\n\nclass Solution:\n    def networkDelayTime(self, times: list[list[int]], n: int, k: int) -> int:\n        neighbors = defaultdict(list)\n        for u, v, w in times:\n            neighbors[u].append((v, w))\n        heap = [(0, k)]\n        arrival = {}  # node -> earliest arrival, final once entered\n        while heap:\n            time, node = heapq.heappop(heap)\n            if node in arrival:\n                continue\n            arrival[node] = time\n            for v, w in neighbors[node]:\n                if v not in arrival:\n                    heapq.heappush(heap, (time + w, v))\n        return max(arrival.values()) if len(arrival) == n else -1\n```"
+  ],
+  "solutions": {
+   "bruteForce": "class Solution:\n    def networkDelayTime(self, times: list[list[int]], n: int, k: int) -> int:\n        INF = float(\"inf\")\n        best = [INF] * (n + 1)\n        best[k] = 0\n        for _ in range(n - 1):\n            for u, v, w in times:\n                best[v] = min(best[v], best[u] + w)\n        slowest = max(best[1:])\n        return -1 if slowest == INF else slowest\n",
+   "bruteForceNote": "Bellman-Ford: goes through all connections n - 1 times. Simple, O(n · E), and it also handles negative weights.",
+   "optimal": "import heapq\nfrom collections import defaultdict\n\n\nclass Solution:\n    def networkDelayTime(self, times: list[list[int]], n: int, k: int) -> int:\n        neighbors = defaultdict(list)\n        for u, v, w in times:\n            neighbors[u].append((v, w))\n        heap = [(0, k)]\n        arrival = {}  # node -> earliest arrival, final once entered\n        while heap:\n            time, node = heapq.heappop(heap)\n            if node in arrival:\n                continue\n            arrival[node] = time\n            for v, w in neighbors[node]:\n                if v not in arrival:\n                    heapq.heappush(heap, (time + w, v))\n        return max(arrival.values()) if len(arrival) == n else -1\n",
+   "comparison": "Old, slower entries simply stay in the heap and are skipped with `continue`. This is shorter than updating entries, and usual in Python."
+  },
+  "complexity": {
+   "time": "O(E log E)",
+   "space": "O(V + E)",
+   "rationale": "Each connection adds at most one heap entry, and each heap operation costs O(log E).",
+   "distractors": [
+    {
+     "time": "O(V + E)",
+     "space": "O(V)"
+    },
+    {
+     "time": "O(V · E)",
+     "space": "O(1)"
+    },
+    {
+     "time": "O(V!)",
+     "space": "O(V)"
+    }
+   ]
+  },
+  "takeaway": "Shortest paths with non-negative weights: Dijkstra, a heap of (cost, node), first pop is final.",
+  "tests": {
+   "spec": {
+    "kind": "function",
+    "method": "networkDelayTime",
+    "paramNames": [
+     "times",
+     "n",
+     "k"
+    ]
+   },
+   "visible": [
+    {
+     "name": "Example 1",
+     "args": [
+      [
+       [
+        2,
+        1,
+        1
+       ],
+       [
+        2,
+        3,
+        1
+       ],
+       [
+        3,
+        4,
+        1
+       ]
+      ],
+      4,
+      2
+     ],
+     "expected": 2
+    },
+    {
+     "name": "Example 2",
+     "args": [
+      [
+       [
+        1,
+        2,
+        1
+       ]
+      ],
+      2,
+      2
+     ],
+     "expected": -1
+    },
+    {
+     "name": "Example 3",
+     "args": [
+      [],
+      1,
+      1
+     ],
+     "expected": 0
+    }
+   ],
+   "hidden": [
+    {
+     "name": "detour is faster",
+     "hidden": true,
+     "args": [
+      [
+       [
+        1,
+        2,
+        10
+       ],
+       [
+        1,
+        3,
+        1
+       ],
+       [
+        3,
+        2,
+        2
+       ]
+      ],
+      3,
+      1
+     ],
+     "expected": 3
+    },
+    {
+     "name": "cycle",
+     "hidden": true,
+     "args": [
+      [
+       [
+        1,
+        2,
+        1
+       ],
+       [
+        2,
+        1,
+        3
+       ]
+      ],
+      2,
+      1
+     ],
+     "expected": 1
+    },
+    {
+     "name": "unreachable node",
+     "hidden": true,
+     "args": [
+      [
+       [
+        1,
+        2,
+        5
+       ]
+      ],
+      3,
+      1
+     ],
+     "expected": -1
+    },
+    {
+     "name": "zero weights",
+     "hidden": true,
+     "args": [
+      [
+       [
+        1,
+        2,
+        0
+       ],
+       [
+        2,
+        3,
+        0
+       ]
+      ],
+      3,
+      1
+     ],
+     "expected": 0
+    },
+    {
+     "name": "two equal ways",
+     "hidden": true,
+     "args": [
+      [
+       [
+        1,
+        2,
+        2
+       ],
+       [
+        1,
+        3,
+        2
+       ],
+       [
+        2,
+        4,
+        1
+       ],
+       [
+        3,
+        4,
+        1
+       ]
+      ],
+      4,
+      1
+     ],
+     "expected": 3
+    },
+    {
+     "name": "large input",
+     "hidden": true,
+     "argsExpr": "[[[random.randint(1, 100), random.randint(1, 100), random.randint(1, 100)] for _ in range(5000)], 100, 1]",
+     "expected": 25
+    }
+   ]
+  }
+ },
+ {
+  "day": 94,
+  "id": 1584,
+  "slug": "min-cost-to-connect-all-points",
+  "title": "Min Cost to Connect All Points",
+  "difficulty": "Medium",
+  "category": "Advanced Graphs",
+  "leetcodeURL": "https://leetcode.com/problems/min-cost-to-connect-all-points/",
+  "premium": false,
+  "prerequisites": [
+   "743",
+   "323"
+  ],
+  "estimatedMinutes": 40,
+  "pythonConcepts": {
+   "badge": "Prim's algorithm",
+   "toolOfTheDay": "A **minimum spanning tree** connects all nodes with the smallest total cost. Prim's algorithm grows it from one node: always add the cheapest connection to a new node. `abs(x1 - x2) + abs(y1 - y2)` is the Manhattan distance.",
+   "warmupCode": "p, q = [0, 0], [2, 5]\nprint(abs(p[0] - q[0]) + abs(p[1] - q[1]))\ndist = [float(\"inf\"), 4, 7]\nprint(min(range(3), key=lambda i: dist[i]))\n",
+   "expectedWarmupOutput": "7\n1\n",
+   "cStyleComparison": "`(0..<3).min(by: { dist[$0] < dist[$1] })` in Swift."
+  },
+  "statement": {
+   "description": "`points` contains points `[x, y]`. Connecting two points costs their Manhattan distance |x1 - x2| + |y1 - y2|. Return the smallest total cost for which all points are connected with each other, directly or through others.",
+   "constraints": [
+    "1 ≤ len(points) ≤ 1,000",
+    "All points are different"
+   ],
+   "examples": [
+    {
+     "input": "points = [[0, 0], [2, 2], [3, 10], [5, 2], [7, 0]]",
+     "output": "20",
+     "explanation": "4 + 3 + 4 + 9."
+    },
+    {
+     "input": "points = [[1, 1]]",
+     "output": "0",
+     "explanation": "One point needs no connection."
+    },
+    {
+     "input": "points = [[0, 0], [3, 4]]",
+     "output": "7",
+     "explanation": "3 + 4."
+    }
+   ],
+   "edgeCaseQuiz": {
+    "question": "How many connections do 5 points need?",
+    "choices": [
+     "4",
+     "10",
+     "5"
+    ],
+    "answer": 0,
+    "rationale": "A tree with n nodes has n - 1 edges. Any additional edge would close a cycle and only cost more."
+   }
+  },
+  "visualizer": {
+   "title": "Growing the cheapest tree",
+   "frames": [
+    {
+     "caption": "Begin with the first point. For every other point we remember its cheapest link to the tree.",
+     "panels": [
+      {
+       "type": "graph",
+       "title": "points",
+       "nodes": [
+        {
+         "id": 0,
+         "label": "(0,0)",
+         "x": 0.0,
+         "y": 1.0
+        },
+        {
+         "id": 1,
+         "label": "(2,2)",
+         "x": 0.2857,
+         "y": 0.8
+        },
+        {
+         "id": 2,
+         "label": "(3,10)",
+         "x": 0.4286,
+         "y": 0.0
+        },
+        {
+         "id": 3,
+         "label": "(5,2)",
+         "x": 0.7143,
+         "y": 0.8
+        },
+        {
+         "id": 4,
+         "label": "(7,0)",
+         "x": 1.0,
+         "y": 1.0
+        }
+       ],
+       "active": [
+        0
+       ]
+      },
+      {
+       "type": "array",
+       "title": "dist",
+       "values": [
+        "0",
+        "∞",
+        "∞",
+        "∞",
+        "∞"
+       ]
+      },
+      {
+       "type": "vars",
+       "title": "Variables",
+       "entries": [
+        {
+         "key": "total",
+         "value": "0"
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "caption": "Add (0,0) at no cost. Then update the links of the remaining points.",
+     "panels": [
+      {
+       "type": "graph",
+       "title": "points",
+       "nodes": [
+        {
+         "id": 0,
+         "label": "(0,0)",
+         "x": 0.0,
+         "y": 1.0
+        },
+        {
+         "id": 1,
+         "label": "(2,2)",
+         "x": 0.2857,
+         "y": 0.8
+        },
+        {
+         "id": 2,
+         "label": "(3,10)",
+         "x": 0.4286,
+         "y": 0.0
+        },
+        {
+         "id": 3,
+         "label": "(5,2)",
+         "x": 0.7143,
+         "y": 0.8
+        },
+        {
+         "id": 4,
+         "label": "(7,0)",
+         "x": 1.0,
+         "y": 1.0
+        }
+       ],
+       "active": [
+        0
+       ]
+      },
+      {
+       "type": "array",
+       "title": "dist",
+       "values": [
+        "0",
+        "4",
+        "13",
+        "7",
+        "7"
+       ],
+       "active": [
+        0
+       ]
+      },
+      {
+       "type": "vars",
+       "title": "Variables",
+       "entries": [
+        {
+         "key": "total",
+         "value": "0"
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "caption": "The cheapest point outside is (2,2) at cost 4. Connect it. Then update the links of the remaining points.",
+     "panels": [
+      {
+       "type": "graph",
+       "title": "points",
+       "nodes": [
+        {
+         "id": 0,
+         "label": "(0,0)",
+         "x": 0.0,
+         "y": 1.0
+        },
+        {
+         "id": 1,
+         "label": "(2,2)",
+         "x": 0.2857,
+         "y": 0.8
+        },
+        {
+         "id": 2,
+         "label": "(3,10)",
+         "x": 0.4286,
+         "y": 0.0
+        },
+        {
+         "id": 3,
+         "label": "(5,2)",
+         "x": 0.7143,
+         "y": 0.8
+        },
+        {
+         "id": 4,
+         "label": "(7,0)",
+         "x": 1.0,
+         "y": 1.0
+        }
+       ],
+       "edges": [
+        {
+         "from": 0,
+         "to": 1,
+         "style": "active"
+        }
+       ],
+       "active": [
+        1
+       ],
+       "done": [
+        0
+       ]
+      },
+      {
+       "type": "array",
+       "title": "dist",
+       "values": [
+        "0",
+        "4",
+        "9",
+        "3",
+        "7"
+       ],
+       "active": [
+        1
+       ],
+       "done": [
+        0
+       ]
+      },
+      {
+       "type": "vars",
+       "title": "Variables",
+       "entries": [
+        {
+         "key": "total",
+         "value": "4"
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "caption": "The cheapest point outside is (5,2) at cost 3. Connect it. Then update the links of the remaining points.",
+     "panels": [
+      {
+       "type": "graph",
+       "title": "points",
+       "nodes": [
+        {
+         "id": 0,
+         "label": "(0,0)",
+         "x": 0.0,
+         "y": 1.0
+        },
+        {
+         "id": 1,
+         "label": "(2,2)",
+         "x": 0.2857,
+         "y": 0.8
+        },
+        {
+         "id": 2,
+         "label": "(3,10)",
+         "x": 0.4286,
+         "y": 0.0
+        },
+        {
+         "id": 3,
+         "label": "(5,2)",
+         "x": 0.7143,
+         "y": 0.8
+        },
+        {
+         "id": 4,
+         "label": "(7,0)",
+         "x": 1.0,
+         "y": 1.0
+        }
+       ],
+       "edges": [
+        {
+         "from": 0,
+         "to": 1
+        },
+        {
+         "from": 1,
+         "to": 3,
+         "style": "active"
+        }
+       ],
+       "active": [
+        3
+       ],
+       "done": [
+        0,
+        1
+       ]
+      },
+      {
+       "type": "array",
+       "title": "dist",
+       "values": [
+        "0",
+        "4",
+        "9",
+        "3",
+        "4"
+       ],
+       "active": [
+        3
+       ],
+       "done": [
+        0,
+        1
+       ]
+      },
+      {
+       "type": "vars",
+       "title": "Variables",
+       "entries": [
+        {
+         "key": "total",
+         "value": "7"
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "caption": "The cheapest point outside is (7,0) at cost 4. Connect it. Then update the links of the remaining points.",
+     "panels": [
+      {
+       "type": "graph",
+       "title": "points",
+       "nodes": [
+        {
+         "id": 0,
+         "label": "(0,0)",
+         "x": 0.0,
+         "y": 1.0
+        },
+        {
+         "id": 1,
+         "label": "(2,2)",
+         "x": 0.2857,
+         "y": 0.8
+        },
+        {
+         "id": 2,
+         "label": "(3,10)",
+         "x": 0.4286,
+         "y": 0.0
+        },
+        {
+         "id": 3,
+         "label": "(5,2)",
+         "x": 0.7143,
+         "y": 0.8
+        },
+        {
+         "id": 4,
+         "label": "(7,0)",
+         "x": 1.0,
+         "y": 1.0
+        }
+       ],
+       "edges": [
+        {
+         "from": 0,
+         "to": 1
+        },
+        {
+         "from": 1,
+         "to": 3
+        },
+        {
+         "from": 3,
+         "to": 4,
+         "style": "active"
+        }
+       ],
+       "active": [
+        4
+       ],
+       "done": [
+        0,
+        1,
+        3
+       ]
+      },
+      {
+       "type": "array",
+       "title": "dist",
+       "values": [
+        "0",
+        "4",
+        "9",
+        "3",
+        "4"
+       ],
+       "active": [
+        4
+       ],
+       "done": [
+        0,
+        1,
+        3
+       ]
+      },
+      {
+       "type": "vars",
+       "title": "Variables",
+       "entries": [
+        {
+         "key": "total",
+         "value": "11"
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "caption": "The cheapest point outside is (3,10) at cost 9. Connect it. All points are connected.",
+     "panels": [
+      {
+       "type": "graph",
+       "title": "points",
+       "nodes": [
+        {
+         "id": 0,
+         "label": "(0,0)",
+         "x": 0.0,
+         "y": 1.0
+        },
+        {
+         "id": 1,
+         "label": "(2,2)",
+         "x": 0.2857,
+         "y": 0.8
+        },
+        {
+         "id": 2,
+         "label": "(3,10)",
+         "x": 0.4286,
+         "y": 0.0
+        },
+        {
+         "id": 3,
+         "label": "(5,2)",
+         "x": 0.7143,
+         "y": 0.8
+        },
+        {
+         "id": 4,
+         "label": "(7,0)",
+         "x": 1.0,
+         "y": 1.0
+        }
+       ],
+       "edges": [
+        {
+         "from": 0,
+         "to": 1
+        },
+        {
+         "from": 1,
+         "to": 3
+        },
+        {
+         "from": 3,
+         "to": 4
+        },
+        {
+         "from": 1,
+         "to": 2,
+         "style": "active"
+        }
+       ],
+       "active": [
+        2
+       ],
+       "done": [
+        0,
+        1,
+        3,
+        4
+       ]
+      },
+      {
+       "type": "array",
+       "title": "dist",
+       "values": [
+        "0",
+        "4",
+        "9",
+        "3",
+        "4"
+       ],
+       "active": [
+        2
+       ],
+       "done": [
+        0,
+        1,
+        3,
+        4
+       ]
+      },
+      {
+       "type": "vars",
+       "title": "Variables",
+       "entries": [
+        {
+         "key": "total",
+         "value": "20"
+        }
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  "starterCode": {
+   "independent": "class Solution:\n    def minCostConnectPoints(self, points: list[list[int]]) -> int:\n        pass\n",
+   "guided": "class Solution:\n    def minCostConnectPoints(self, points: list[list[int]]) -> int:\n        n = len(points)\n        dist = [float(\"inf\")] * n  # cheapest link from each point to the tree\n        dist[0] = ____  # the first point costs nothing\n        outside = ____  # no point is in the tree yet\n        total = 0\n        while outside:\n            i = ____  # the cheapest point to add\n            outside.remove(i)\n            total += ____  # pay for its connection\n            for j in outside:\n                gap = abs(points[i][0] - points[j][0]) + abs(points[i][1] - points[j][1])\n                dist[j] = ____  # is the new point closer?\n        return total\n",
+   "blanks": [
+    {
+     "answer": "0",
+     "nudge": "the first point costs nothing"
+    },
+    {
+     "answer": "set(range(n))",
+     "nudge": "no point is in the tree yet"
+    },
+    {
+     "answer": "min(outside, key=lambda p: dist[p])",
+     "nudge": "the cheapest point to add"
+    },
+    {
+     "answer": "dist[i]",
+     "nudge": "pay for its connection"
+    },
+    {
+     "answer": "min(dist[j], gap)",
+     "nudge": "is the new point closer?"
+    }
+   ]
+  },
+  "hints": [
+   "Start with one point as a small island. Which point should join it next?",
+   "For every point outside, remember its cheapest connection to the island. Take the point with the smallest value, add its cost, and update the values of the others.",
+   "```\ndist = infinity for all points, 0 for the first\nrepeat n times:\n    i = point outside with the smallest dist\n    total += dist[i]; mark i as inside\n    for every j outside: dist[j] = min(dist[j], distance from i to j)\nreturn total\n```\n`min(outside, key=lambda i: dist[i])` finds the point.",
+   "Read the comments from top to bottom. Then close this hint and write it again from memory.\n\n```python\nclass Solution:\n    def minCostConnectPoints(self, points: list[list[int]]) -> int:\n        n = len(points)\n        dist = [float(\"inf\")] * n  # cheapest link from each point to the tree\n        dist[0] = 0\n        outside = set(range(n))\n        total = 0\n        while outside:\n            i = min(outside, key=lambda p: dist[p])\n            outside.remove(i)\n            total += dist[i]\n            for j in outside:\n                gap = abs(points[i][0] - points[j][0]) + abs(points[i][1] - points[j][1])\n                dist[j] = min(dist[j], gap)\n        return total\n```"
+  ],
+  "solutions": {
+   "bruteForce": "class Solution:\n    def minCostConnectPoints(self, points: list[list[int]]) -> int:\n        n = len(points)\n        edges = sorted((abs(points[i][0] - points[j][0]) + abs(points[i][1] - points[j][1]), i, j)\n                       for i in range(n) for j in range(i + 1, n))\n        group = list(range(n))\n        total = 0\n        for cost, i, j in edges:\n            if group[i] != group[j]:\n                old, new = group[i], group[j]\n                group = [new if g == old else g for g in group]\n                total += cost\n        return total\n",
+   "bruteForceNote": "Kruskal's algorithm: sort all n² connections and take each one that joins two groups. With Union-Find it is O(n² log n).",
+   "optimal": "class Solution:\n    def minCostConnectPoints(self, points: list[list[int]]) -> int:\n        n = len(points)\n        dist = [float(\"inf\")] * n  # cheapest link from each point to the tree\n        dist[0] = 0\n        outside = set(range(n))\n        total = 0\n        while outside:\n            i = min(outside, key=lambda p: dist[p])\n            outside.remove(i)\n            total += dist[i]\n            for j in outside:\n                gap = abs(points[i][0] - points[j][0]) + abs(points[i][1] - points[j][1])\n                dist[j] = min(dist[j], gap)\n        return total\n",
+   "comparison": "Every point is connected to every other, so there are n² edges. In such dense graphs a simple search for the minimum beats a heap with n² entries."
+  },
+  "complexity": {
+   "time": "O(n²)",
+   "space": "O(n)",
+   "rationale": "n rounds, each with one search for the minimum and one update over at most n points.",
+   "distractors": [
+    {
+     "time": "O(n log n)",
+     "space": "O(1)"
+    },
+    {
+     "time": "O(n³)",
+     "space": "O(n²)"
+    },
+    {
+     "time": "O(2ⁿ)",
+     "space": "O(n)"
+    }
+   ]
+  },
+  "takeaway": "Connect everything as cheaply as possible: Prim, always add the outside node with the cheapest link.",
+  "tests": {
+   "spec": {
+    "kind": "function",
+    "method": "minCostConnectPoints",
+    "paramNames": [
+     "points"
+    ]
+   },
+   "visible": [
+    {
+     "name": "Example 1",
+     "args": [
+      [
+       [
+        0,
+        0
+       ],
+       [
+        2,
+        2
+       ],
+       [
+        3,
+        10
+       ],
+       [
+        5,
+        2
+       ],
+       [
+        7,
+        0
+       ]
+      ]
+     ],
+     "expected": 20
+    },
+    {
+     "name": "Example 2",
+     "args": [
+      [
+       [
+        1,
+        1
+       ]
+      ]
+     ],
+     "expected": 0
+    },
+    {
+     "name": "Example 3",
+     "args": [
+      [
+       [
+        0,
+        0
+       ],
+       [
+        3,
+        4
+       ]
+      ]
+     ],
+     "expected": 7
+    }
+   ],
+   "hidden": [
+    {
+     "name": "on a line",
+     "hidden": true,
+     "args": [
+      [
+       [
+        0,
+        0
+       ],
+       [
+        5,
+        0
+       ],
+       [
+        1,
+        0
+       ],
+       [
+        3,
+        0
+       ]
+      ]
+     ],
+     "expected": 5
+    },
+    {
+     "name": "square",
+     "hidden": true,
+     "args": [
+      [
+       [
+        0,
+        0
+       ],
+       [
+        0,
+        1
+       ],
+       [
+        1,
+        0
+       ],
+       [
+        1,
+        1
+       ]
+      ]
+     ],
+     "expected": 3
+    },
+    {
+     "name": "negatives",
+     "hidden": true,
+     "args": [
+      [
+       [
+        -1000,
+        -1000
+       ],
+       [
+        1000,
+        1000
+       ]
+      ]
+     ],
+     "expected": 4000
+    },
+    {
+     "name": "two clusters",
+     "hidden": true,
+     "args": [
+      [
+       [
+        0,
+        0
+       ],
+       [
+        1,
+        0
+       ],
+       [
+        100,
+        0
+       ],
+       [
+        101,
+        0
+       ]
+      ]
+     ],
+     "expected": 101
+    },
+    {
+     "name": "three points",
+     "hidden": true,
+     "args": [
+      [
+       [
+        3,
+        12
+       ],
+       [
+        -2,
+        5
+       ],
+       [
+        -4,
+        1
+       ]
+      ]
+     ],
+     "expected": 18
+    },
+    {
+     "name": "large input",
+     "hidden": true,
+     "argsExpr": "[[[random.randint(-10000, 10000), random.randint(-10000, 10000)] for _ in range(1000)]]",
+     "expected": 528663
+    }
+   ]
+  }
+ },
+ {
+  "day": 95,
+  "id": 787,
+  "slug": "cheapest-flights-within-k-stops",
+  "title": "Cheapest Flights Within K Stops",
+  "difficulty": "Medium",
+  "category": "Advanced Graphs",
+  "leetcodeURL": "https://leetcode.com/problems/cheapest-flights-within-k-stops/",
+  "premium": false,
+  "prerequisites": [
+   "743"
+  ],
+  "estimatedMinutes": 40,
+  "pythonConcepts": {
+   "badge": "Bellman-Ford",
+   "toolOfTheDay": "**Bellman-Ford** relaxes all edges again and again. After round r you know the cheapest costs with at most r edges. `new = old[:]` copies a list. Without the copy, changes from this round would influence each other.",
+   "warmupCode": "old = [0, 5]\nsame = old\ncopy = old[:]\nold[1] = 9\nprint(same, copy)\n",
+   "expectedWarmupOutput": "[0, 9] [0, 5]\n",
+   "cStyleComparison": "Swift arrays are copied on assignment. In Python you have to ask for a copy."
+  },
+  "statement": {
+   "description": "There are `n` cities, numbered from 0. `flights[i] = [from, to, price]` is a one-way flight. Return the lowest price from `src` to `dst` with at most `k` stops in between, or -1 if that is impossible.",
+   "constraints": [
+    "1 ≤ n ≤ 100",
+    "0 ≤ k < n",
+    "1 ≤ price ≤ 10,000"
+   ],
+   "examples": [
+    {
+     "input": "n = 4, flights = [[0, 1, 100], [1, 2, 100], [2, 3, 200], [1, 3, 600]], src = 0, dst = 3, k = 1",
+     "output": "700",
+     "explanation": "With one stop only 0 → 1 → 3 is allowed."
+    },
+    {
+     "input": "n = 3, flights = [[0, 1, 100], [1, 2, 100], [0, 2, 500]], src = 0, dst = 2, k = 0",
+     "output": "500",
+     "explanation": "Only the direct flight."
+    },
+    {
+     "input": "n = 2, flights = [], src = 0, dst = 1, k = 1",
+     "output": "-1",
+     "explanation": "No flights."
+    }
+   ],
+   "edgeCaseQuiz": {
+    "question": "How many flights may a trip with at most k stops have?",
+    "choices": [
+     "k + 1",
+     "k - 1",
+     "k"
+    ],
+    "answer": 0,
+    "rationale": "A direct flight has 0 stops and 1 flight."
+   }
+  },
+  "visualizer": {
+   "title": "One more flight per round",
+   "frames": [
+    {
+     "caption": "From 0 to 3 with at most k = 1 stop, so at most 2 flights and 2 rounds.",
+     "panels": [
+      {
+       "type": "graph",
+       "title": "flights",
+       "nodes": [
+        {
+         "id": 0,
+         "label": "0",
+         "x": 0.0,
+         "y": 0.5
+        },
+        {
+         "id": 1,
+         "label": "1",
+         "x": 0.35,
+         "y": 0.0
+        },
+        {
+         "id": 2,
+         "label": "2",
+         "x": 0.65,
+         "y": 1.0
+        },
+        {
+         "id": 3,
+         "label": "3",
+         "x": 1.0,
+         "y": 0.5
+        }
+       ],
+       "edges": [
+        {
+         "from": 0,
+         "to": 1,
+         "label": "100"
+        },
+        {
+         "from": 1,
+         "to": 2,
+         "label": "100"
+        },
+        {
+         "from": 2,
+         "to": 3,
+         "label": "200"
+        },
+        {
+         "from": 1,
+         "to": 3,
+         "label": "600"
+        }
+       ],
+       "directed": true,
+       "active": [
+        0
+       ]
+      },
+      {
+       "type": "array",
+       "title": "cost",
+       "values": [
+        "0",
+        "∞",
+        "∞",
+        "∞"
+       ]
+      },
+      {
+       "type": "vars",
+       "title": "Variables",
+       "entries": [
+        {
+         "key": "k",
+         "value": "1"
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "caption": "Round 1: read from the old list, write to the new one. city 1 now costs 100.",
+     "panels": [
+      {
+       "type": "graph",
+       "title": "flights",
+       "nodes": [
+        {
+         "id": 0,
+         "label": "0",
+         "x": 0.0,
+         "y": 0.5
+        },
+        {
+         "id": 1,
+         "label": "1",
+         "x": 0.35,
+         "y": 0.0
+        },
+        {
+         "id": 2,
+         "label": "2",
+         "x": 0.65,
+         "y": 1.0
+        },
+        {
+         "id": 3,
+         "label": "3",
+         "x": 1.0,
+         "y": 0.5
+        }
+       ],
+       "edges": [
+        {
+         "from": 0,
+         "to": 1,
+         "label": "100",
+         "style": "active"
+        },
+        {
+         "from": 1,
+         "to": 2,
+         "label": "100"
+        },
+        {
+         "from": 2,
+         "to": 3,
+         "label": "200"
+        },
+        {
+         "from": 1,
+         "to": 3,
+         "label": "600"
+        }
+       ],
+       "directed": true,
+       "active": [
+        1
+       ]
+      },
+      {
+       "type": "array",
+       "title": "cost (old)",
+       "values": [
+        "0",
+        "∞",
+        "∞",
+        "∞"
+       ]
+      },
+      {
+       "type": "array",
+       "title": "new",
+       "values": [
+        "0",
+        "100",
+        "∞",
+        "∞"
+       ],
+       "active": [
+        1
+       ]
+      },
+      {
+       "type": "vars",
+       "title": "Variables",
+       "entries": [
+        {
+         "key": "k",
+         "value": "1"
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "caption": "Round 2: read from the old list, write to the new one. city 2 now costs 200, city 3 now costs 700.",
+     "panels": [
+      {
+       "type": "graph",
+       "title": "flights",
+       "nodes": [
+        {
+         "id": 0,
+         "label": "0",
+         "x": 0.0,
+         "y": 0.5
+        },
+        {
+         "id": 1,
+         "label": "1",
+         "x": 0.35,
+         "y": 0.0
+        },
+        {
+         "id": 2,
+         "label": "2",
+         "x": 0.65,
+         "y": 1.0
+        },
+        {
+         "id": 3,
+         "label": "3",
+         "x": 1.0,
+         "y": 0.5
+        }
+       ],
+       "edges": [
+        {
+         "from": 0,
+         "to": 1,
+         "label": "100"
+        },
+        {
+         "from": 1,
+         "to": 2,
+         "label": "100",
+         "style": "active"
+        },
+        {
+         "from": 2,
+         "to": 3,
+         "label": "200"
+        },
+        {
+         "from": 1,
+         "to": 3,
+         "label": "600",
+         "style": "active"
+        }
+       ],
+       "directed": true,
+       "active": [
+        2,
+        3
+       ]
+      },
+      {
+       "type": "array",
+       "title": "cost (old)",
+       "values": [
+        "0",
+        "100",
+        "∞",
+        "∞"
+       ]
+      },
+      {
+       "type": "array",
+       "title": "new",
+       "values": [
+        "0",
+        "100",
+        "200",
+        "700"
+       ],
+       "active": [
+        2,
+        3
+       ]
+      },
+      {
+       "type": "vars",
+       "title": "Variables",
+       "entries": [
+        {
+         "key": "k",
+         "value": "1"
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "caption": "After 2 rounds city 3 costs 700. The way 0 → 1 → 2 → 3 costs only 400 but has 2 stops. A third round would find it.",
+     "panels": [
+      {
+       "type": "graph",
+       "title": "flights",
+       "nodes": [
+        {
+         "id": 0,
+         "label": "0",
+         "x": 0.0,
+         "y": 0.5
+        },
+        {
+         "id": 1,
+         "label": "1",
+         "x": 0.35,
+         "y": 0.0
+        },
+        {
+         "id": 2,
+         "label": "2",
+         "x": 0.65,
+         "y": 1.0
+        },
+        {
+         "id": 3,
+         "label": "3",
+         "x": 1.0,
+         "y": 0.5
+        }
+       ],
+       "edges": [
+        {
+         "from": 0,
+         "to": 1,
+         "label": "100",
+         "style": "active"
+        },
+        {
+         "from": 1,
+         "to": 2,
+         "label": "100"
+        },
+        {
+         "from": 2,
+         "to": 3,
+         "label": "200"
+        },
+        {
+         "from": 1,
+         "to": 3,
+         "label": "600",
+         "style": "active"
+        }
+       ],
+       "directed": true,
+       "active": [
+        3
+       ]
+      },
+      {
+       "type": "array",
+       "title": "cost",
+       "values": [
+        "0",
+        "100",
+        "200",
+        "700"
+       ],
+       "active": [
+        3
+       ]
+      },
+      {
+       "type": "vars",
+       "title": "Variables",
+       "entries": [
+        {
+         "key": "result",
+         "value": "700"
+        }
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  "starterCode": {
+   "independent": "class Solution:\n    def findCheapestPrice(self, n: int, flights: list[list[int]], src: int, dst: int, k: int) -> int:\n        pass\n",
+   "guided": "class Solution:\n    def findCheapestPrice(self, n: int, flights: list[list[int]], src: int, dst: int, k: int) -> int:\n        INF = float(\"inf\")\n        cost = [INF] * n  # lowest price to each city so far\n        cost[src] = 0\n        for _ in range(____):  # k stops allow this many flights\n            new = ____  # a copy, so one round adds only one flight\n            for a, b, price in flights:\n                new[b] = min(new[b], ____)  # read from the previous round\n            cost = ____  # the next round builds on this one\n        return ____  # impossible, or the price\n",
+   "blanks": [
+    {
+     "answer": "k + 1",
+     "nudge": "k stops allow this many flights"
+    },
+    {
+     "answer": "cost[:]",
+     "nudge": "a copy, so one round adds only one flight"
+    },
+    {
+     "answer": "cost[a] + price",
+     "nudge": "read from the previous round"
+    },
+    {
+     "answer": "new",
+     "nudge": "the next round builds on this one"
+    },
+    {
+     "answer": "-1 if cost[dst] == INF else cost[dst]",
+     "nudge": "impossible, or the price"
+    }
+   ]
+  },
+  "hints": [
+   "Why does plain Dijkstra not work? The cheapest way to an intermediate city may use too many stops.",
+   "Work in rounds. After round r, `cost[city]` is the lowest price with at most r flights. You need k + 1 rounds, and each may only use the results of the previous one.",
+   "```\ncost = infinity for all cities, 0 for src\nrepeat k + 1 times:\n    new = copy of cost\n    for a, b, price in flights:\n        new[b] = min(new[b], cost[a] + price)\n    cost = new\nreturn cost[dst], or -1 if it is infinity\n```\nRead from `cost`, write to `new`.",
+   "Read the comments from top to bottom. Then close this hint and write it again from memory.\n\n```python\nclass Solution:\n    def findCheapestPrice(self, n: int, flights: list[list[int]], src: int, dst: int, k: int) -> int:\n        INF = float(\"inf\")\n        cost = [INF] * n  # lowest price to each city so far\n        cost[src] = 0\n        for _ in range(k + 1):\n            new = cost[:]\n            for a, b, price in flights:\n                new[b] = min(new[b], cost[a] + price)\n            cost = new\n        return -1 if cost[dst] == INF else cost[dst]\n```"
+  ],
+  "solutions": {
+   "bruteForce": "class Solution:\n    def findCheapestPrice(self, n: int, flights: list[list[int]], src: int, dst: int, k: int) -> int:\n        INF = float(\"inf\")\n\n        def cheapest(city, left):\n            if city == dst:\n                return 0\n            if left == 0:\n                return INF\n            return min((price + cheapest(b, left - 1) for a, b, price in flights if a == city), default=INF)\n\n        best = cheapest(src, k + 1)\n        return -1 if best == INF else best\n",
+   "bruteForceNote": "Tries all routes. Their number grows exponentially with k.",
+   "optimal": "class Solution:\n    def findCheapestPrice(self, n: int, flights: list[list[int]], src: int, dst: int, k: int) -> int:\n        INF = float(\"inf\")\n        cost = [INF] * n  # lowest price to each city so far\n        cost[src] = 0\n        for _ in range(k + 1):\n            new = cost[:]\n            for a, b, price in flights:\n                new[b] = min(new[b], cost[a] + price)\n            cost = new\n        return -1 if cost[dst] == INF else cost[dst]\n",
+   "comparison": "Infinity needs no special treatment here: `INF + price` stays infinity and never wins against a real price."
+  },
+  "complexity": {
+   "time": "O(k · E)",
+   "space": "O(n)",
+   "rationale": "k + 1 rounds over all E flights. Copying the list adds O(n) per round.",
+   "distractors": [
+    {
+     "time": "O(E log E)",
+     "space": "O(n)"
+    },
+    {
+     "time": "O(n!)",
+     "space": "O(k)"
+    },
+    {
+     "time": "O(n + E)",
+     "space": "O(1)"
+    }
+   ]
+  },
+  "takeaway": "Cheapest path with a limited number of edges: Bellman-Ford rounds on a copy of the costs.",
+  "tests": {
+   "spec": {
+    "kind": "function",
+    "method": "findCheapestPrice",
+    "paramNames": [
+     "n",
+     "flights",
+     "src",
+     "dst",
+     "k"
+    ]
+   },
+   "visible": [
+    {
+     "name": "Example 1",
+     "args": [
+      4,
+      [
+       [
+        0,
+        1,
+        100
+       ],
+       [
+        1,
+        2,
+        100
+       ],
+       [
+        2,
+        3,
+        200
+       ],
+       [
+        1,
+        3,
+        600
+       ]
+      ],
+      0,
+      3,
+      1
+     ],
+     "expected": 700
+    },
+    {
+     "name": "Example 2",
+     "args": [
+      3,
+      [
+       [
+        0,
+        1,
+        100
+       ],
+       [
+        1,
+        2,
+        100
+       ],
+       [
+        0,
+        2,
+        500
+       ]
+      ],
+      0,
+      2,
+      0
+     ],
+     "expected": 500
+    },
+    {
+     "name": "Example 3",
+     "args": [
+      2,
+      [],
+      0,
+      1,
+      1
+     ],
+     "expected": -1
+    }
+   ],
+   "hidden": [
+    {
+     "name": "more stops are cheaper",
+     "hidden": true,
+     "args": [
+      3,
+      [
+       [
+        0,
+        1,
+        100
+       ],
+       [
+        1,
+        2,
+        100
+       ],
+       [
+        0,
+        2,
+        500
+       ]
+      ],
+      0,
+      2,
+      1
+     ],
+     "expected": 200
+    },
+    {
+     "name": "one stop too few",
+     "hidden": true,
+     "args": [
+      4,
+      [
+       [
+        0,
+        1,
+        1
+       ],
+       [
+        1,
+        2,
+        1
+       ],
+       [
+        2,
+        3,
+        1
+       ]
+      ],
+      0,
+      3,
+      1
+     ],
+     "expected": -1
+    },
+    {
+     "name": "start equals goal",
+     "hidden": true,
+     "args": [
+      2,
+      [
+       [
+        0,
+        1,
+        5
+       ]
+      ],
+      0,
+      0,
+      0
+     ],
+     "expected": 0
+    },
+    {
+     "name": "order of flights is a trap",
+     "hidden": true,
+     "args": [
+      4,
+      [
+       [
+        0,
+        1,
+        1
+       ],
+       [
+        1,
+        2,
+        1
+       ],
+       [
+        2,
+        3,
+        1
+       ],
+       [
+        0,
+        3,
+        50
+       ]
+      ],
+      0,
+      3,
+      1
+     ],
+     "expected": 50
+    },
+    {
+     "name": "cycle",
+     "hidden": true,
+     "args": [
+      3,
+      [
+       [
+        0,
+        1,
+        2
+       ],
+       [
+        1,
+        0,
+        2
+       ],
+       [
+        1,
+        2,
+        9
+       ]
+      ],
+      0,
+      2,
+      2
+     ],
+     "expected": 11
+    },
+    {
+     "name": "large input",
+     "hidden": true,
+     "argsExpr": "[60, [[i, j, random.randint(1, 10000)] for i in range(60) for j in range(60) if i != j], 0, 59, 40]",
+     "expected": 478
+    }
+   ]
+  }
+ },
+ {
+  "day": 96,
+  "id": 778,
+  "slug": "swim-in-rising-water",
+  "title": "Swim in Rising Water",
+  "difficulty": "Hard",
+  "category": "Advanced Graphs",
+  "leetcodeURL": "https://leetcode.com/problems/swim-in-rising-water/",
+  "premium": false,
+  "prerequisites": [
+   "743",
+   "200"
+  ],
+  "estimatedMinutes": 40,
+  "pythonConcepts": {
+   "badge": "max along a path",
+   "toolOfTheDay": "Dijkstra works for other costs than sums. If a path is as expensive as its *highest* point, use `max(cost, height)` instead of `cost + weight`.",
+   "warmupCode": "path = [0, 3, 1, 4, 2]\nworst = 0\nfor h in path:\n    worst = max(worst, h)\nprint(worst, sum(path))\n",
+   "expectedWarmupOutput": "4 10\n",
+   "cStyleComparison": "Nothing new here for Swift."
+  },
+  "statement": {
+   "description": "`grid[r][c]` is the height of a cell in an n × n area. The water level is t at time t. You can swim between neighbouring cells if both heights are at most t, and swimming itself takes no time. Return the earliest time at which you can get from the top left to the bottom right.",
+   "constraints": [
+    "1 ≤ n ≤ 50",
+    "Every height from 0 to n² - 1 occurs exactly once"
+   ],
+   "examples": [
+    {
+     "input": "grid = [[0, 2], [1, 3]]",
+     "output": "3",
+     "explanation": "The goal has height 3."
+    },
+    {
+     "input": "grid = [[0, 1, 2], [8, 7, 3], [6, 5, 4]]",
+     "output": "4",
+     "explanation": "Around the high cells."
+    },
+    {
+     "input": "grid = [[0]]",
+     "output": "0",
+     "explanation": "Already there."
+    }
+   ],
+   "edgeCaseQuiz": {
+    "question": "The start cell has height 3. Can the answer be smaller than 3?",
+    "choices": [
+     "Yes, you start at time 0",
+     "Yes, if the way is flat",
+     "No, the start itself must be under water"
+    ],
+    "answer": 2,
+    "rationale": "The heights of the start and the goal count as well."
+   }
+  },
+  "visualizer": {
+   "title": "The lowest highest point",
+   "frames": [
+    {
+     "caption": "A path is usable from the time of its highest cell. The heap always offers the cell that is reachable earliest.",
+     "panels": [
+      {
+       "type": "grid",
+       "title": "grid",
+       "rows": [
+        [
+         "0",
+         "1",
+         "2"
+        ],
+        [
+         "8",
+         "7",
+         "3"
+        ],
+        [
+         "6",
+         "5",
+         "4"
+        ]
+       ],
+       "activeCells": [
+        [
+         0,
+         0
+        ]
+       ]
+      },
+      {
+       "type": "heap",
+       "title": "heap",
+       "values": [
+        "0"
+       ]
+      }
+     ]
+    },
+    {
+     "caption": "Time 0: swim to the cell with height 0. Its new neighbours are added with max(0, height).",
+     "panels": [
+      {
+       "type": "grid",
+       "title": "grid",
+       "rows": [
+        [
+         "0",
+         "1",
+         "2"
+        ],
+        [
+         "8",
+         "7",
+         "3"
+        ],
+        [
+         "6",
+         "5",
+         "4"
+        ]
+       ],
+       "activeCells": [
+        [
+         0,
+         0
+        ]
+       ],
+       "depCells": [
+        [
+         0,
+         1
+        ],
+        [
+         1,
+         0
+        ]
+       ]
+      },
+      {
+       "type": "heap",
+       "title": "heap (time)",
+       "values": [
+        "1",
+        "8"
+       ]
+      }
+     ]
+    },
+    {
+     "caption": "Time 1: swim to the cell with height 1. Its new neighbours are added with max(1, height).",
+     "panels": [
+      {
+       "type": "grid",
+       "title": "grid",
+       "rows": [
+        [
+         "0",
+         "1",
+         "2"
+        ],
+        [
+         "8",
+         "7",
+         "3"
+        ],
+        [
+         "6",
+         "5",
+         "4"
+        ]
+       ],
+       "activeCells": [
+        [
+         0,
+         1
+        ]
+       ],
+       "depCells": [
+        [
+         0,
+         2
+        ],
+        [
+         1,
+         1
+        ]
+       ],
+       "doneCells": [
+        [
+         0,
+         0
+        ]
+       ]
+      },
+      {
+       "type": "heap",
+       "title": "heap (time)",
+       "values": [
+        "2",
+        "8",
+        "7"
+       ]
+      }
+     ]
+    },
+    {
+     "caption": "Time 2: swim to the cell with height 2. Its new neighbours are added with max(2, height).",
+     "panels": [
+      {
+       "type": "grid",
+       "title": "grid",
+       "rows": [
+        [
+         "0",
+         "1",
+         "2"
+        ],
+        [
+         "8",
+         "7",
+         "3"
+        ],
+        [
+         "6",
+         "5",
+         "4"
+        ]
+       ],
+       "activeCells": [
+        [
+         0,
+         2
+        ]
+       ],
+       "depCells": [
+        [
+         1,
+         2
+        ]
+       ],
+       "doneCells": [
+        [
+         0,
+         0
+        ],
+        [
+         0,
+         1
+        ]
+       ]
+      },
+      {
+       "type": "heap",
+       "title": "heap (time)",
+       "values": [
+        "3",
+        "8",
+        "7"
+       ]
+      }
+     ]
+    },
+    {
+     "caption": "Time 3: swim to the cell with height 3. Its new neighbours are added with max(3, height).",
+     "panels": [
+      {
+       "type": "grid",
+       "title": "grid",
+       "rows": [
+        [
+         "0",
+         "1",
+         "2"
+        ],
+        [
+         "8",
+         "7",
+         "3"
+        ],
+        [
+         "6",
+         "5",
+         "4"
+        ]
+       ],
+       "activeCells": [
+        [
+         1,
+         2
+        ]
+       ],
+       "depCells": [
+        [
+         2,
+         2
+        ]
+       ],
+       "doneCells": [
+        [
+         0,
+         0
+        ],
+        [
+         0,
+         1
+        ],
+        [
+         0,
+         2
+        ]
+       ]
+      },
+      {
+       "type": "heap",
+       "title": "heap (time)",
+       "values": [
+        "4",
+        "8",
+        "7"
+       ]
+      }
+     ]
+    },
+    {
+     "caption": "The goal is taken from the heap with time 4. That is the answer.",
+     "panels": [
+      {
+       "type": "grid",
+       "title": "grid",
+       "rows": [
+        [
+         "0",
+         "1",
+         "2"
+        ],
+        [
+         "8",
+         "7",
+         "3"
+        ],
+        [
+         "6",
+         "5",
+         "4"
+        ]
+       ],
+       "activeCells": [
+        [
+         2,
+         2
+        ]
+       ],
+       "doneCells": [
+        [
+         0,
+         0
+        ],
+        [
+         0,
+         1
+        ],
+        [
+         0,
+         2
+        ],
+        [
+         1,
+         2
+        ]
+       ]
+      },
+      {
+       "type": "heap",
+       "title": "heap",
+       "values": [
+        "7",
+        "8"
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  "starterCode": {
+   "independent": "class Solution:\n    def swimInWater(self, grid: list[list[int]]) -> int:\n        pass\n",
+   "guided": "import heapq\n\n\nclass Solution:\n    def swimInWater(self, grid: list[list[int]]) -> int:\n        n = len(grid)\n        heap = [(____, 0, 0)]  # the start must be under water\n        seen = {(0, 0)}\n        while heap:\n            time, r, c = ____  # the cell reachable earliest\n            if ____:  # is this the bottom right corner?\n                return time\n            for a, b in ((r + 1, c), (r - 1, c), (r, c + 1), (r, c - 1)):\n                if 0 <= a < n and 0 <= b < n and (a, b) not in seen:\n                    ____  # never add it twice\n                    heapq.heappush(heap, (____, a, b))  # the highest point so far\n",
+   "blanks": [
+    {
+     "answer": "grid[0][0]",
+     "nudge": "the start must be under water"
+    },
+    {
+     "answer": "heapq.heappop(heap)",
+     "nudge": "the cell reachable earliest"
+    },
+    {
+     "answer": "r == c == n - 1",
+     "nudge": "is this the bottom right corner?"
+    },
+    {
+     "answer": "seen.add((a, b))",
+     "nudge": "never add it twice"
+    },
+    {
+     "answer": "max(time, grid[a][b])",
+     "nudge": "the highest point so far"
+    }
+   ]
+  },
+  "hints": [
+   "The length of the way does not matter. What decides when a path becomes usable?",
+   "A path is usable from the time of its highest cell. Look for the path whose highest cell is as low as possible: Dijkstra with max instead of plus.",
+   "```\nheap = [(grid[0][0], 0, 0)]; seen = {(0, 0)}\nwhile heap:\n    time, r, c = heappop\n    if this is the goal: return time\n    for each neighbour not in seen:\n        add it to seen\n        heappush (max(time, its height), its position)\n```",
+   "Read the comments from top to bottom. Then close this hint and write it again from memory.\n\n```python\nimport heapq\n\n\nclass Solution:\n    def swimInWater(self, grid: list[list[int]]) -> int:\n        n = len(grid)\n        heap = [(grid[0][0], 0, 0)]  # (time needed so far, row, column)\n        seen = {(0, 0)}\n        while heap:\n            time, r, c = heapq.heappop(heap)\n            if r == c == n - 1:\n                return time\n            for a, b in ((r + 1, c), (r - 1, c), (r, c + 1), (r, c - 1)):\n                if 0 <= a < n and 0 <= b < n and (a, b) not in seen:\n                    seen.add((a, b))\n                    heapq.heappush(heap, (max(time, grid[a][b]), a, b))\n```"
+  ],
+  "solutions": {
+   "bruteForce": "class Solution:\n    def swimInWater(self, grid: list[list[int]]) -> int:\n        n = len(grid)\n        for time in range(max(grid[0][0], grid[-1][-1]), n * n):\n            seen, open_nodes = {(0, 0)}, [(0, 0)]\n            while open_nodes:\n                r, c = open_nodes.pop()\n                for a, b in ((r + 1, c), (r - 1, c), (r, c + 1), (r, c - 1)):\n                    if 0 <= a < n and 0 <= b < n and (a, b) not in seen and grid[a][b] <= time:\n                        seen.add((a, b))\n                        open_nodes.append((a, b))\n            if (n - 1, n - 1) in seen:\n                return time\n",
+   "bruteForceNote": "Tries every time and searches the area from the beginning. A binary search over time would already make this fast.",
+   "optimal": "import heapq\n\n\nclass Solution:\n    def swimInWater(self, grid: list[list[int]]) -> int:\n        n = len(grid)\n        heap = [(grid[0][0], 0, 0)]  # (time needed so far, row, column)\n        seen = {(0, 0)}\n        while heap:\n            time, r, c = heapq.heappop(heap)\n            if r == c == n - 1:\n                return time\n            for a, b in ((r + 1, c), (r - 1, c), (r, c + 1), (r, c - 1)):\n                if 0 <= a < n and 0 <= b < n and (a, b) not in seen:\n                    seen.add((a, b))\n                    heapq.heappush(heap, (max(time, grid[a][b]), a, b))\n",
+   "comparison": "Here a cell may be marked when it is *added*: with max, the first way to a cell is already the best one, because we always expand the lowest cell first."
+  },
+  "complexity": {
+   "time": "O(n² log n)",
+   "space": "O(n²)",
+   "rationale": "n² cells enter the heap once, and each operation costs O(log n²) = O(log n).",
+   "distractors": [
+    {
+     "time": "O(n²)",
+     "space": "O(1)"
+    },
+    {
+     "time": "O(n⁴)",
+     "space": "O(n²)"
+    },
+    {
+     "time": "O(n log n)",
+     "space": "O(n)"
+    }
+   ]
+  },
+  "takeaway": "Path whose worst step should be as small as possible: Dijkstra with max instead of sum.",
+  "tests": {
+   "spec": {
+    "kind": "function",
+    "method": "swimInWater",
+    "paramNames": [
+     "grid"
+    ]
+   },
+   "visible": [
+    {
+     "name": "Example 1",
+     "args": [
+      [
+       [
+        0,
+        2
+       ],
+       [
+        1,
+        3
+       ]
+      ]
+     ],
+     "expected": 3
+    },
+    {
+     "name": "Example 2",
+     "args": [
+      [
+       [
+        0,
+        1,
+        2
+       ],
+       [
+        8,
+        7,
+        3
+       ],
+       [
+        6,
+        5,
+        4
+       ]
+      ]
+     ],
+     "expected": 4
+    },
+    {
+     "name": "Example 3",
+     "args": [
+      [
+       [
+        0
+       ]
+      ]
+     ],
+     "expected": 0
+    }
+   ],
+   "hidden": [
+    {
+     "name": "high start",
+     "hidden": true,
+     "args": [
+      [
+       [
+        3,
+        2
+       ],
+       [
+        1,
+        0
+       ]
+      ]
+     ],
+     "expected": 3
+    },
+    {
+     "name": "high goal",
+     "hidden": true,
+     "args": [
+      [
+       [
+        0,
+        1,
+        2
+       ],
+       [
+        3,
+        4,
+        5
+       ],
+       [
+        6,
+        7,
+        8
+       ]
+      ]
+     ],
+     "expected": 8
+    },
+    {
+     "name": "long detour",
+     "hidden": true,
+     "args": [
+      [
+       [
+        0,
+        1,
+        2,
+        3
+       ],
+       [
+        15,
+        14,
+        13,
+        4
+       ],
+       [
+        8,
+        7,
+        6,
+        5
+       ],
+       [
+        9,
+        10,
+        11,
+        12
+       ]
+      ]
+     ],
+     "expected": 12
+    },
+    {
+     "name": "spiral",
+     "hidden": true,
+     "args": [
+      [
+       [
+        0,
+        1,
+        2,
+        3,
+        4
+       ],
+       [
+        24,
+        23,
+        22,
+        21,
+        5
+       ],
+       [
+        12,
+        13,
+        14,
+        15,
+        16
+       ],
+       [
+        11,
+        17,
+        18,
+        19,
+        20
+       ],
+       [
+        10,
+        9,
+        8,
+        7,
+        6
+       ]
+      ]
+     ],
+     "expected": 16
+    },
+    {
+     "name": "wall in the middle",
+     "hidden": true,
+     "args": [
+      [
+       [
+        0,
+        8,
+        1
+       ],
+       [
+        2,
+        7,
+        3
+       ],
+       [
+        4,
+        6,
+        5
+       ]
+      ]
+     ],
+     "expected": 6
+    },
+    {
+     "name": "large input",
+     "hidden": true,
+     "argsExpr": "(lambda x: [[x[i * 50:i * 50 + 50] for i in range(50)]])(random.sample(range(2500), 2500))",
+     "expected": 2112
+    }
+   ]
+  }
+ },
+ {
+  "day": 97,
+  "id": 332,
+  "slug": "reconstruct-itinerary",
+  "title": "Reconstruct Itinerary",
+  "difficulty": "Hard",
+  "category": "Advanced Graphs",
+  "leetcodeURL": "https://leetcode.com/problems/reconstruct-itinerary/",
+  "premium": false,
+  "prerequisites": [
+   "207",
+   "150"
+  ],
+  "estimatedMinutes": 45,
+  "pythonConcepts": {
+   "badge": "post-order & reverse",
+   "toolOfTheDay": "`sorted(items, reverse=True)` together with `list.pop()` hands out the *smallest* item in O(1), because pop takes from the end. This is cheaper than `pop(0)`.",
+   "warmupCode": "goals = sorted([\"MUC\", \"ATL\", \"JFK\"], reverse=True)\nprint(goals)\nprint(goals.pop(), goals.pop())\nprint([3, 2, 1][::-1])\n",
+   "expectedWarmupOutput": "['MUC', 'JFK', 'ATL']\nATL JFK\n[1, 2, 3]\n",
+   "cStyleComparison": "`popLast()` in Swift."
+  },
+  "statement": {
+   "description": "`tickets` lists flights `[from, to]`. Put them in an order in which *every* ticket is used exactly once, starting at `\"JFK\"`. If several orders are possible, choose the one that comes first alphabetically when compared airport by airport. A valid order always exists.",
+   "constraints": [
+    "1 ≤ len(tickets) ≤ 300",
+    "Airports have three capital letters",
+    "The same ticket may occur several times"
+   ],
+   "examples": [
+    {
+     "input": "tickets = [['MUC', 'LHR'], ['JFK', 'MUC'], ['SFO', 'SJC'], ['LHR', 'SFO']]",
+     "output": "['JFK', 'MUC', 'LHR', 'SFO', 'SJC']",
+     "explanation": "Only one order is possible."
+    },
+    {
+     "input": "tickets = [['JFK', 'KUL'], ['JFK', 'NRT'], ['NRT', 'JFK']]",
+     "output": "['JFK', 'NRT', 'JFK', 'KUL']",
+     "explanation": "KUL is smaller but a dead end."
+    }
+   ],
+   "edgeCaseQuiz": {
+    "question": "Is it enough to always fly to the alphabetically smallest airport?",
+    "choices": [
+     "Yes, if no ticket occurs twice",
+     "Yes, that gives the smallest order",
+     "No, you can get stuck with unused tickets"
+    ],
+    "answer": 2,
+    "rationale": "The smallest goal can be a dead end that belongs at the very end of the trip."
+   }
+  },
+  "visualizer": {
+   "title": "Dead ends are written first",
+   "frames": [
+    {
+     "caption": "Start at JFK. The smallest goal is KUL.",
+     "panels": [
+      {
+       "type": "graph",
+       "title": "unused tickets",
+       "nodes": [
+        {
+         "id": 0,
+         "label": "JFK",
+         "x": 0.0,
+         "y": 0.5
+        },
+        {
+         "id": 1,
+         "label": "KUL",
+         "x": 1.0,
+         "y": 0.0
+        },
+        {
+         "id": 2,
+         "label": "NRT",
+         "x": 1.0,
+         "y": 1.0
+        }
+       ],
+       "edges": [
+        {
+         "from": 0,
+         "to": 1
+        },
+        {
+         "from": 0,
+         "to": 2
+        },
+        {
+         "from": 2,
+         "to": 0
+        }
+       ],
+       "directed": true,
+       "active": [
+        0
+       ]
+      },
+      {
+       "type": "callStack",
+       "title": "Call stack",
+       "values": [
+        "visit(JFK)"
+       ]
+      },
+      {
+       "type": "array",
+       "title": "route (from the end)",
+       "values": []
+      }
+     ]
+    },
+    {
+     "caption": "Use the ticket to KUL.",
+     "panels": [
+      {
+       "type": "graph",
+       "title": "unused tickets",
+       "nodes": [
+        {
+         "id": 0,
+         "label": "JFK",
+         "x": 0.0,
+         "y": 0.5
+        },
+        {
+         "id": 1,
+         "label": "KUL",
+         "x": 1.0,
+         "y": 0.0
+        },
+        {
+         "id": 2,
+         "label": "NRT",
+         "x": 1.0,
+         "y": 1.0
+        }
+       ],
+       "edges": [
+        {
+         "from": 0,
+         "to": 2
+        },
+        {
+         "from": 2,
+         "to": 0
+        }
+       ],
+       "directed": true,
+       "active": [
+        1
+       ]
+      },
+      {
+       "type": "callStack",
+       "title": "Call stack",
+       "values": [
+        "visit(JFK)",
+        "visit(KUL)"
+       ]
+      },
+      {
+       "type": "array",
+       "title": "route (from the end)",
+       "values": []
+      }
+     ]
+    },
+    {
+     "caption": "No ticket leaves KUL. A dead end can only be the last stop, so write it down first.",
+     "panels": [
+      {
+       "type": "graph",
+       "title": "unused tickets",
+       "nodes": [
+        {
+         "id": 0,
+         "label": "JFK",
+         "x": 0.0,
+         "y": 0.5
+        },
+        {
+         "id": 1,
+         "label": "KUL",
+         "x": 1.0,
+         "y": 0.0
+        },
+        {
+         "id": 2,
+         "label": "NRT",
+         "x": 1.0,
+         "y": 1.0
+        }
+       ],
+       "edges": [
+        {
+         "from": 0,
+         "to": 2
+        },
+        {
+         "from": 2,
+         "to": 0
+        }
+       ],
+       "directed": true,
+       "active": [
+        1
+       ]
+      },
+      {
+       "type": "callStack",
+       "title": "Call stack",
+       "values": [
+        "visit(JFK)",
+        "visit(KUL)"
+       ]
+      },
+      {
+       "type": "array",
+       "title": "route (from the end)",
+       "values": [
+        "KUL"
+       ],
+       "active": [
+        0
+       ]
+      }
+     ]
+    },
+    {
+     "caption": "Back at JFK there is still a ticket to NRT.",
+     "panels": [
+      {
+       "type": "graph",
+       "title": "unused tickets",
+       "nodes": [
+        {
+         "id": 0,
+         "label": "JFK",
+         "x": 0.0,
+         "y": 0.5
+        },
+        {
+         "id": 1,
+         "label": "KUL",
+         "x": 1.0,
+         "y": 0.0
+        },
+        {
+         "id": 2,
+         "label": "NRT",
+         "x": 1.0,
+         "y": 1.0
+        }
+       ],
+       "edges": [
+        {
+         "from": 2,
+         "to": 0
+        }
+       ],
+       "directed": true,
+       "active": [
+        2
+       ]
+      },
+      {
+       "type": "callStack",
+       "title": "Call stack",
+       "values": [
+        "visit(JFK)",
+        "visit(NRT)"
+       ]
+      },
+      {
+       "type": "array",
+       "title": "route (from the end)",
+       "values": [
+        "KUL"
+       ],
+       "active": [
+        0
+       ]
+      }
+     ]
+    },
+    {
+     "caption": "From NRT the way leads to JFK. All tickets are used.",
+     "panels": [
+      {
+       "type": "graph",
+       "title": "unused tickets",
+       "nodes": [
+        {
+         "id": 0,
+         "label": "JFK",
+         "x": 0.0,
+         "y": 0.5
+        },
+        {
+         "id": 1,
+         "label": "KUL",
+         "x": 1.0,
+         "y": 0.0
+        },
+        {
+         "id": 2,
+         "label": "NRT",
+         "x": 1.0,
+         "y": 1.0
+        }
+       ],
+       "directed": true,
+       "active": [
+        0
+       ]
+      },
+      {
+       "type": "callStack",
+       "title": "Call stack",
+       "values": [
+        "visit(JFK)",
+        "visit(NRT)",
+        "visit(JFK)"
+       ]
+      },
+      {
+       "type": "array",
+       "title": "route (from the end)",
+       "values": [
+        "KUL"
+       ],
+       "active": [
+        0
+       ]
+      }
+     ]
+    },
+    {
+     "caption": "Each airport is written down when its call ends: JFK, NRT, JFK.",
+     "panels": [
+      {
+       "type": "graph",
+       "title": "unused tickets",
+       "nodes": [
+        {
+         "id": 0,
+         "label": "JFK",
+         "x": 0.0,
+         "y": 0.5
+        },
+        {
+         "id": 1,
+         "label": "KUL",
+         "x": 1.0,
+         "y": 0.0
+        },
+        {
+         "id": 2,
+         "label": "NRT",
+         "x": 1.0,
+         "y": 1.0
+        }
+       ],
+       "directed": true,
+       "active": [
+        0
+       ]
+      },
+      {
+       "type": "callStack",
+       "title": "Call stack",
+       "values": []
+      },
+      {
+       "type": "array",
+       "title": "route (from the end)",
+       "values": [
+        "KUL",
+        "JFK",
+        "NRT",
+        "JFK"
+       ],
+       "active": [
+        3
+       ]
+      }
+     ]
+    },
+    {
+     "caption": "Reversed, this gives the route.",
+     "panels": [
+      {
+       "type": "array",
+       "title": "route",
+       "values": [
+        "JFK",
+        "NRT",
+        "JFK",
+        "KUL"
+       ],
+       "done": [
+        0,
+        1,
+        2,
+        3
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  "starterCode": {
+   "independent": "class Solution:\n    def findItinerary(self, tickets: list[list[str]]) -> list[str]:\n        pass\n",
+   "guided": "from collections import defaultdict\n\n\nclass Solution:\n    def findItinerary(self, tickets: list[list[str]]) -> list[str]:\n        goals = defaultdict(list)\n        for a, b in ____:  # alphabetically last first\n            goals[a].append(b)  # each list ends with its smallest goal\n        route = []\n\n        def visit(airport):\n            while ____:  # are there tickets left from here?\n                visit(____)  # use the smallest goal\n            ____  # no way on, so it goes to the back of the route\n\n        visit(\"JFK\")\n        return ____  # it was written from the end to the start\n",
+   "blanks": [
+    {
+     "answer": "sorted(tickets, reverse=True)",
+     "nudge": "alphabetically last first"
+    },
+    {
+     "answer": "goals[airport]",
+     "nudge": "are there tickets left from here?"
+    },
+    {
+     "answer": "goals[airport].pop()",
+     "nudge": "use the smallest goal"
+    },
+    {
+     "answer": "route.append(airport)",
+     "nudge": "no way on, so it goes to the back of the route"
+    },
+    {
+     "answer": "route[::-1]",
+     "nudge": "it was written from the end to the start"
+    }
+   ]
+  },
+  "hints": [
+   "If you get stuck somewhere, what does that say about this airport's place in the route?",
+   "Always take the smallest available ticket and go on. When an airport has no tickets left, write it down. The places where you get stuck are written first, so the list is reversed at the end.",
+   "```\ngoals[from] = destinations, sorted backwards\nvisit(airport):\n    while goals[airport]:\n        visit(goals[airport].pop())      # smallest first\n    route.append(airport)                # nothing left: write it down\nvisit(\"JFK\")\nreturn route reversed\n```\nThis is Hierholzer's algorithm for Eulerian paths.",
+   "Read the comments from top to bottom. Then close this hint and write it again from memory.\n\n```python\nfrom collections import defaultdict\n\n\nclass Solution:\n    def findItinerary(self, tickets: list[list[str]]) -> list[str]:\n        goals = defaultdict(list)\n        for a, b in sorted(tickets, reverse=True):\n            goals[a].append(b)  # each list ends with its smallest goal\n        route = []\n\n        def visit(airport):\n            while goals[airport]:\n                visit(goals[airport].pop())\n            route.append(airport)\n\n        visit(\"JFK\")\n        return route[::-1]\n```"
+  ],
+  "solutions": {
+   "bruteForce": "class Solution:\n    def findItinerary(self, tickets: list[list[str]]) -> list[str]:\n        tickets = sorted(tickets)\n        used = [False] * len(tickets)\n        route = [\"JFK\"]\n\n        def explore():\n            if len(route) == len(tickets) + 1:\n                return True\n            for i, (a, b) in enumerate(tickets):\n                if not used[i] and a == route[-1]:\n                    used[i] = True\n                    route.append(b)\n                    if explore():\n                        return True\n                    route.pop()\n                    used[i] = False\n            return False\n\n        explore()\n        return route\n",
+   "bruteForceNote": "Backtracking: in the worst case tries exponentially many orders.",
+   "optimal": "from collections import defaultdict\n\n\nclass Solution:\n    def findItinerary(self, tickets: list[list[str]]) -> list[str]:\n        goals = defaultdict(list)\n        for a, b in sorted(tickets, reverse=True):\n            goals[a].append(b)  # each list ends with its smallest goal\n        route = []\n\n        def visit(airport):\n            while goals[airport]:\n                visit(goals[airport].pop())\n            route.append(airport)\n\n        visit(\"JFK\")\n        return route[::-1]\n",
+   "comparison": "The line `route.append` stands *after* the loop. This post-order is the whole trick: a dead end is finished first and therefore ends up last."
+  },
+  "complexity": {
+   "time": "O(E log E)",
+   "space": "O(E)",
+   "rationale": "Sorting the tickets dominates. Afterwards every ticket is used once.",
+   "distractors": [
+    {
+     "time": "O(2^E)",
+     "space": "O(E)"
+    },
+    {
+     "time": "O(E²)",
+     "space": "O(1)"
+    },
+    {
+     "time": "O(V + E)",
+     "space": "O(1)"
+    }
+   ]
+  },
+  "takeaway": "Use every edge exactly once: DFS that removes edges, writes nodes when stuck, then reverses.",
+  "tests": {
+   "spec": {
+    "kind": "function",
+    "method": "findItinerary",
+    "paramNames": [
+     "tickets"
+    ]
+   },
+   "visible": [
+    {
+     "name": "Example 1",
+     "args": [
+      [
+       [
+        "MUC",
+        "LHR"
+       ],
+       [
+        "JFK",
+        "MUC"
+       ],
+       [
+        "SFO",
+        "SJC"
+       ],
+       [
+        "LHR",
+        "SFO"
+       ]
+      ]
+     ],
+     "expected": [
+      "JFK",
+      "MUC",
+      "LHR",
+      "SFO",
+      "SJC"
+     ]
+    },
+    {
+     "name": "Example 2",
+     "args": [
+      [
+       [
+        "JFK",
+        "KUL"
+       ],
+       [
+        "JFK",
+        "NRT"
+       ],
+       [
+        "NRT",
+        "JFK"
+       ]
+      ]
+     ],
+     "expected": [
+      "JFK",
+      "NRT",
+      "JFK",
+      "KUL"
+     ]
+    }
+   ],
+   "hidden": [
+    {
+     "name": "one ticket",
+     "hidden": true,
+     "args": [
+      [
+       [
+        "JFK",
+        "ATL"
+       ]
+      ]
+     ],
+     "expected": [
+      "JFK",
+      "ATL"
+     ]
+    },
+    {
+     "name": "same ticket twice",
+     "hidden": true,
+     "args": [
+      [
+       [
+        "JFK",
+        "ATL"
+       ],
+       [
+        "ATL",
+        "JFK"
+       ],
+       [
+        "JFK",
+        "ATL"
+       ]
+      ]
+     ],
+     "expected": [
+      "JFK",
+      "ATL",
+      "JFK",
+      "ATL"
+     ]
+    },
+    {
+     "name": "smallest of several",
+     "hidden": true,
+     "args": [
+      [
+       [
+        "JFK",
+        "SFO"
+       ],
+       [
+        "JFK",
+        "ATL"
+       ],
+       [
+        "SFO",
+        "ATL"
+       ],
+       [
+        "ATL",
+        "JFK"
+       ],
+       [
+        "ATL",
+        "SFO"
+       ]
+      ]
+     ],
+     "expected": [
+      "JFK",
+      "ATL",
+      "JFK",
+      "SFO",
+      "ATL",
+      "SFO"
+     ]
+    },
+    {
+     "name": "round trip",
+     "hidden": true,
+     "args": [
+      [
+       [
+        "JFK",
+        "ABC"
+       ],
+       [
+        "ABC",
+        "DEF"
+       ],
+       [
+        "DEF",
+        "JFK"
+       ]
+      ]
+     ],
+     "expected": [
+      "JFK",
+      "ABC",
+      "DEF",
+      "JFK"
+     ]
+    },
+    {
+     "name": "two loops",
+     "hidden": true,
+     "args": [
+      [
+       [
+        "JFK",
+        "AAA"
+       ],
+       [
+        "AAA",
+        "JFK"
+       ],
+       [
+        "JFK",
+        "BBB"
+       ],
+       [
+        "BBB",
+        "JFK"
+       ]
+      ]
+     ],
+     "expected": [
+      "JFK",
+      "AAA",
+      "JFK",
+      "BBB",
+      "JFK"
+     ]
+    },
+    {
+     "name": "long round trips",
+     "hidden": true,
+     "argsExpr": "[[t for i in range(150) for t in (['JFK', 'A%02d' % (i % 100)], ['A%02d' % (i % 100), 'JFK'])]]",
+     "expectedHash": "c87cd8da2257a3125d5b61b6e4bb20a63c168f9176c580b5cae4bb37fea47edd",
+     "expectedPreview": "['JFK', 'A00', 'JFK', 'A00', 'JFK', 'A01', 'JFK', 'A01', 'JFK', 'A02', 'JFK', 'A02', 'JFK', 'A03', 'JFK', 'A03', 'JFK', 'A04', 'JFK', 'A04', 'JFK', 'A05', 'JFK', 'A05', 'JFK', 'A06', 'JFK', 'A06', 'JFK', 'A07', 'JFK', 'A07', 'JFK', 'A08', 'JFK', 'A08', 'JFK', 'A09', 'JFK', 'A09', 'JFK', 'A10', 'JFK' … (2107 characters)"
+    }
+   ]
+  }
+ },
+ {
+  "day": 98,
+  "id": 269,
+  "slug": "alien-dictionary",
+  "title": "Alien Dictionary",
+  "difficulty": "Hard",
+  "category": "Advanced Graphs",
+  "leetcodeURL": "https://leetcode.com/problems/alien-dictionary/",
+  "premium": true,
+  "prerequisites": [
+   "210",
+   "208"
+  ],
+  "estimatedMinutes": 50,
+  "pythonConcepts": {
+   "badge": "zip & for-else",
+   "toolOfTheDay": "A `for` loop can have an `else` that runs only if the loop was *not* left with `break`. This suits searches: `break` when found, `else` when nothing was found. `zip(a, b)` stops at the end of the shorter sequence.",
+   "warmupCode": "for a, b in zip(\"wrt\", \"wrf\"):\n    if a != b:\n        print(a, \"before\", b)\n        break\nelse:\n    print(\"no difference\")\n",
+   "expectedWarmupOutput": "t before f\n",
+   "cStyleComparison": "Swift has no for-else. You would use a flag or `first(where:)`."
+  },
+  "statement": {
+   "description": "`words` is a list of words in the alphabetical order of an unknown language that uses our lowercase letters. Return a string with all letters that occur, in an order that fits the list. Any fitting order is accepted. If the list contradicts itself, return `\"\"`.",
+   "constraints": [
+    "1 ≤ len(words) ≤ 100",
+    "1 ≤ word length ≤ 100"
+   ],
+   "examples": [
+    {
+     "input": "words = ['wrt', 'wrf', 'er', 'ett', 'rftt']",
+     "output": "'wertf'",
+     "explanation": "t<f, w<e, r<t, e<r."
+    },
+    {
+     "input": "words = ['z', 'x', 'z']",
+     "output": "''",
+     "explanation": "z before x and x before z."
+    },
+    {
+     "input": "words = ['abc', 'ab']",
+     "output": "''",
+     "explanation": "The longer word cannot come first."
+    }
+   ],
+   "edgeCaseQuiz": {
+    "question": "`words = [\"abc\", \"ab\"]`. What is the answer?",
+    "choices": [
+     "\"abc\"",
+     "\"cab\"",
+     "\"\", because a word cannot come before its own beginning"
+    ],
+    "answer": 2,
+    "rationale": "In every alphabetical order the shorter word comes first if it is the beginning of the longer one."
+   }
+  },
+  "visualizer": {
+   "title": "Rules from neighbours",
+   "frames": [
+    {
+     "caption": "“wrt” and “wrf” first differ at t and f. So t comes before f. Later letters tell us nothing.",
+     "panels": [
+      {
+       "type": "array",
+       "title": "words",
+       "values": [
+        "wrt",
+        "wrf",
+        "er",
+        "ett",
+        "rftt"
+       ],
+       "active": [
+        0,
+        1
+       ]
+      },
+      {
+       "type": "graph",
+       "title": "x → y: x before y",
+       "nodes": [
+        {
+         "id": 0,
+         "label": "w",
+         "x": 0.5,
+         "y": 0.0
+        },
+        {
+         "id": 1,
+         "label": "e",
+         "x": 1.0,
+         "y": 0.382
+        },
+        {
+         "id": 2,
+         "label": "r",
+         "x": 0.809,
+         "y": 1.0
+        },
+        {
+         "id": 3,
+         "label": "t",
+         "x": 0.191,
+         "y": 1.0
+        },
+        {
+         "id": 4,
+         "label": "f",
+         "x": 0.0,
+         "y": 0.382
+        }
+       ],
+       "edges": [
+        {
+         "from": 3,
+         "to": 4,
+         "style": "active"
+        }
+       ],
+       "directed": true,
+       "active": [
+        3,
+        4
+       ]
+      }
+     ]
+    },
+    {
+     "caption": "“wrf” and “er” first differ at w and e. So w comes before e. Later letters tell us nothing.",
+     "panels": [
+      {
+       "type": "array",
+       "title": "words",
+       "values": [
+        "wrt",
+        "wrf",
+        "er",
+        "ett",
+        "rftt"
+       ],
+       "active": [
+        1,
+        2
+       ]
+      },
+      {
+       "type": "graph",
+       "title": "x → y: x before y",
+       "nodes": [
+        {
+         "id": 0,
+         "label": "w",
+         "x": 0.5,
+         "y": 0.0
+        },
+        {
+         "id": 1,
+         "label": "e",
+         "x": 1.0,
+         "y": 0.382
+        },
+        {
+         "id": 2,
+         "label": "r",
+         "x": 0.809,
+         "y": 1.0
+        },
+        {
+         "id": 3,
+         "label": "t",
+         "x": 0.191,
+         "y": 1.0
+        },
+        {
+         "id": 4,
+         "label": "f",
+         "x": 0.0,
+         "y": 0.382
+        }
+       ],
+       "edges": [
+        {
+         "from": 3,
+         "to": 4
+        },
+        {
+         "from": 0,
+         "to": 1,
+         "style": "active"
+        }
+       ],
+       "directed": true,
+       "active": [
+        0,
+        1
+       ]
+      }
+     ]
+    },
+    {
+     "caption": "“er” and “ett” first differ at r and t. So r comes before t. Later letters tell us nothing.",
+     "panels": [
+      {
+       "type": "array",
+       "title": "words",
+       "values": [
+        "wrt",
+        "wrf",
+        "er",
+        "ett",
+        "rftt"
+       ],
+       "active": [
+        2,
+        3
+       ]
+      },
+      {
+       "type": "graph",
+       "title": "x → y: x before y",
+       "nodes": [
+        {
+         "id": 0,
+         "label": "w",
+         "x": 0.5,
+         "y": 0.0
+        },
+        {
+         "id": 1,
+         "label": "e",
+         "x": 1.0,
+         "y": 0.382
+        },
+        {
+         "id": 2,
+         "label": "r",
+         "x": 0.809,
+         "y": 1.0
+        },
+        {
+         "id": 3,
+         "label": "t",
+         "x": 0.191,
+         "y": 1.0
+        },
+        {
+         "id": 4,
+         "label": "f",
+         "x": 0.0,
+         "y": 0.382
+        }
+       ],
+       "edges": [
+        {
+         "from": 3,
+         "to": 4
+        },
+        {
+         "from": 0,
+         "to": 1
+        },
+        {
+         "from": 2,
+         "to": 3,
+         "style": "active"
+        }
+       ],
+       "directed": true,
+       "active": [
+        2,
+        3
+       ]
+      }
+     ]
+    },
+    {
+     "caption": "“ett” and “rftt” first differ at e and r. So e comes before r. Later letters tell us nothing.",
+     "panels": [
+      {
+       "type": "array",
+       "title": "words",
+       "values": [
+        "wrt",
+        "wrf",
+        "er",
+        "ett",
+        "rftt"
+       ],
+       "active": [
+        3,
+        4
+       ]
+      },
+      {
+       "type": "graph",
+       "title": "x → y: x before y",
+       "nodes": [
+        {
+         "id": 0,
+         "label": "w",
+         "x": 0.5,
+         "y": 0.0
+        },
+        {
+         "id": 1,
+         "label": "e",
+         "x": 1.0,
+         "y": 0.382
+        },
+        {
+         "id": 2,
+         "label": "r",
+         "x": 0.809,
+         "y": 1.0
+        },
+        {
+         "id": 3,
+         "label": "t",
+         "x": 0.191,
+         "y": 1.0
+        },
+        {
+         "id": 4,
+         "label": "f",
+         "x": 0.0,
+         "y": 0.382
+        }
+       ],
+       "edges": [
+        {
+         "from": 3,
+         "to": 4
+        },
+        {
+         "from": 0,
+         "to": 1
+        },
+        {
+         "from": 2,
+         "to": 3
+        },
+        {
+         "from": 1,
+         "to": 2,
+         "style": "active"
+        }
+       ],
+       "directed": true,
+       "active": [
+        1,
+        2
+       ]
+      }
+     ]
+    },
+    {
+     "caption": "No open rule stands before w, so it is next.",
+     "panels": [
+      {
+       "type": "graph",
+       "title": "x → y: x before y",
+       "nodes": [
+        {
+         "id": 0,
+         "label": "w",
+         "x": 0.5,
+         "y": 0.0,
+         "badge": "0"
+        },
+        {
+         "id": 1,
+         "label": "e",
+         "x": 1.0,
+         "y": 0.382,
+         "badge": "0"
+        },
+        {
+         "id": 2,
+         "label": "r",
+         "x": 0.809,
+         "y": 1.0,
+         "badge": "1"
+        },
+        {
+         "id": 3,
+         "label": "t",
+         "x": 0.191,
+         "y": 1.0,
+         "badge": "1"
+        },
+        {
+         "id": 4,
+         "label": "f",
+         "x": 0.0,
+         "y": 0.382,
+         "badge": "1"
+        }
+       ],
+       "edges": [
+        {
+         "from": 3,
+         "to": 4
+        },
+        {
+         "from": 0,
+         "to": 1
+        },
+        {
+         "from": 2,
+         "to": 3
+        },
+        {
+         "from": 1,
+         "to": 2
+        }
+       ],
+       "directed": true,
+       "active": [
+        0
+       ]
+      },
+      {
+       "type": "array",
+       "title": "order",
+       "values": [
+        "w"
+       ],
+       "active": [
+        0
+       ]
+      }
+     ]
+    },
+    {
+     "caption": "No open rule stands before e, so it is next.",
+     "panels": [
+      {
+       "type": "graph",
+       "title": "x → y: x before y",
+       "nodes": [
+        {
+         "id": 0,
+         "label": "w",
+         "x": 0.5,
+         "y": 0.0,
+         "badge": "0"
+        },
+        {
+         "id": 1,
+         "label": "e",
+         "x": 1.0,
+         "y": 0.382,
+         "badge": "0"
+        },
+        {
+         "id": 2,
+         "label": "r",
+         "x": 0.809,
+         "y": 1.0,
+         "badge": "0"
+        },
+        {
+         "id": 3,
+         "label": "t",
+         "x": 0.191,
+         "y": 1.0,
+         "badge": "1"
+        },
+        {
+         "id": 4,
+         "label": "f",
+         "x": 0.0,
+         "y": 0.382,
+         "badge": "1"
+        }
+       ],
+       "edges": [
+        {
+         "from": 3,
+         "to": 4
+        },
+        {
+         "from": 0,
+         "to": 1
+        },
+        {
+         "from": 2,
+         "to": 3
+        },
+        {
+         "from": 1,
+         "to": 2
+        }
+       ],
+       "directed": true,
+       "active": [
+        1
+       ],
+       "done": [
+        0
+       ]
+      },
+      {
+       "type": "array",
+       "title": "order",
+       "values": [
+        "w",
+        "e"
+       ],
+       "active": [
+        1
+       ]
+      }
+     ]
+    },
+    {
+     "caption": "No open rule stands before r, so it is next.",
+     "panels": [
+      {
+       "type": "graph",
+       "title": "x → y: x before y",
+       "nodes": [
+        {
+         "id": 0,
+         "label": "w",
+         "x": 0.5,
+         "y": 0.0,
+         "badge": "0"
+        },
+        {
+         "id": 1,
+         "label": "e",
+         "x": 1.0,
+         "y": 0.382,
+         "badge": "0"
+        },
+        {
+         "id": 2,
+         "label": "r",
+         "x": 0.809,
+         "y": 1.0,
+         "badge": "0"
+        },
+        {
+         "id": 3,
+         "label": "t",
+         "x": 0.191,
+         "y": 1.0,
+         "badge": "0"
+        },
+        {
+         "id": 4,
+         "label": "f",
+         "x": 0.0,
+         "y": 0.382,
+         "badge": "1"
+        }
+       ],
+       "edges": [
+        {
+         "from": 3,
+         "to": 4
+        },
+        {
+         "from": 0,
+         "to": 1
+        },
+        {
+         "from": 2,
+         "to": 3
+        },
+        {
+         "from": 1,
+         "to": 2
+        }
+       ],
+       "directed": true,
+       "active": [
+        2
+       ],
+       "done": [
+        0,
+        1
+       ]
+      },
+      {
+       "type": "array",
+       "title": "order",
+       "values": [
+        "w",
+        "e",
+        "r"
+       ],
+       "active": [
+        2
+       ]
+      }
+     ]
+    },
+    {
+     "caption": "No open rule stands before t, so it is next.",
+     "panels": [
+      {
+       "type": "graph",
+       "title": "x → y: x before y",
+       "nodes": [
+        {
+         "id": 0,
+         "label": "w",
+         "x": 0.5,
+         "y": 0.0,
+         "badge": "0"
+        },
+        {
+         "id": 1,
+         "label": "e",
+         "x": 1.0,
+         "y": 0.382,
+         "badge": "0"
+        },
+        {
+         "id": 2,
+         "label": "r",
+         "x": 0.809,
+         "y": 1.0,
+         "badge": "0"
+        },
+        {
+         "id": 3,
+         "label": "t",
+         "x": 0.191,
+         "y": 1.0,
+         "badge": "0"
+        },
+        {
+         "id": 4,
+         "label": "f",
+         "x": 0.0,
+         "y": 0.382,
+         "badge": "0"
+        }
+       ],
+       "edges": [
+        {
+         "from": 3,
+         "to": 4
+        },
+        {
+         "from": 0,
+         "to": 1
+        },
+        {
+         "from": 2,
+         "to": 3
+        },
+        {
+         "from": 1,
+         "to": 2
+        }
+       ],
+       "directed": true,
+       "active": [
+        3
+       ],
+       "done": [
+        0,
+        1,
+        2
+       ]
+      },
+      {
+       "type": "array",
+       "title": "order",
+       "values": [
+        "w",
+        "e",
+        "r",
+        "t"
+       ],
+       "active": [
+        3
+       ]
+      }
+     ]
+    },
+    {
+     "caption": "No open rule stands before f, so it is next.",
+     "panels": [
+      {
+       "type": "graph",
+       "title": "x → y: x before y",
+       "nodes": [
+        {
+         "id": 0,
+         "label": "w",
+         "x": 0.5,
+         "y": 0.0,
+         "badge": "0"
+        },
+        {
+         "id": 1,
+         "label": "e",
+         "x": 1.0,
+         "y": 0.382,
+         "badge": "0"
+        },
+        {
+         "id": 2,
+         "label": "r",
+         "x": 0.809,
+         "y": 1.0,
+         "badge": "0"
+        },
+        {
+         "id": 3,
+         "label": "t",
+         "x": 0.191,
+         "y": 1.0,
+         "badge": "0"
+        },
+        {
+         "id": 4,
+         "label": "f",
+         "x": 0.0,
+         "y": 0.382,
+         "badge": "0"
+        }
+       ],
+       "edges": [
+        {
+         "from": 3,
+         "to": 4
+        },
+        {
+         "from": 0,
+         "to": 1
+        },
+        {
+         "from": 2,
+         "to": 3
+        },
+        {
+         "from": 1,
+         "to": 2
+        }
+       ],
+       "directed": true,
+       "active": [
+        4
+       ],
+       "done": [
+        0,
+        1,
+        2,
+        3
+       ]
+      },
+      {
+       "type": "array",
+       "title": "order",
+       "values": [
+        "w",
+        "e",
+        "r",
+        "t",
+        "f"
+       ],
+       "active": [
+        4
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  "starterCode": {
+   "independent": "class Solution:\n    def alienOrder(self, words: list[str]) -> str:\n        pass\n",
+   "guided": "from collections import deque\n\n\nclass Solution:\n    def alienOrder(self, words: list[str]) -> str:\n        after = ____  # every letter gets an empty set\n        for first, second in ____:  # neighbouring words\n            for x, y in zip(first, second):\n                if x != y:\n                    ____  # x comes before y\n                    ____  # only the first difference counts\n            else:  # no difference within the shorter length\n                if ____:  # is the longer word in front?\n                    return \"\"\n        waiting = {ch: 0 for ch in after}\n        for letters in after.values():\n            for ch in letters:\n                waiting[ch] += 1\n        queue = deque(ch for ch in waiting if waiting[ch] == 0)\n        order = []\n        while queue:\n            ch = queue.popleft()\n            order.append(ch)\n            for nxt in after[ch]:\n                waiting[nxt] -= 1\n                if ____:  # are all letters before it placed?\n                    queue.append(nxt)\n        return \"\".join(order) if ____ else \"\"  # do all letters have a place?\n",
+   "blanks": [
+    {
+     "answer": "{ch: set() for word in words for ch in word}",
+     "nudge": "every letter gets an empty set"
+    },
+    {
+     "answer": "zip(words, words[1:])",
+     "nudge": "neighbouring words"
+    },
+    {
+     "answer": "after[x].add(y)",
+     "nudge": "x comes before y"
+    },
+    {
+     "answer": "break",
+     "nudge": "only the first difference counts"
+    },
+    {
+     "answer": "len(first) > len(second)",
+     "nudge": "is the longer word in front?"
+    },
+    {
+     "answer": "waiting[nxt] == 0",
+     "nudge": "are all letters before it placed?"
+    },
+    {
+     "answer": "len(order) == len(after)",
+     "nudge": "do all letters have a place?"
+    }
+   ]
+  },
+  "hints": [
+   "What do two words that stand next to each other in a dictionary tell you about single letters?",
+   "Compare neighbouring words: the first position where they differ gives one rule “x before y”. The rules form a directed graph, and you need a topological order of all letters.",
+   "```\nafter = {letter: set() for every letter that occurs}\nfor each pair of neighbouring words:\n    find the first differing letters x, y: after[x].add(y)\n    no difference, but the first word is longer: return \"\"\ncount for each letter how many come before it, then Kahn's algorithm\nreturn the order if all letters are in it, else \"\"\n```\nUse sets so that a rule that appears twice counts once.",
+   "Read the comments from top to bottom. Then close this hint and write it again from memory.\n\n```python\nfrom collections import deque\n\n\nclass Solution:\n    def alienOrder(self, words: list[str]) -> str:\n        after = {ch: set() for word in words for ch in word}\n        for first, second in zip(words, words[1:]):\n            for x, y in zip(first, second):\n                if x != y:\n                    after[x].add(y)\n                    break\n            else:  # no difference within the shorter length\n                if len(first) > len(second):\n                    return \"\"\n        waiting = {ch: 0 for ch in after}\n        for letters in after.values():\n            for ch in letters:\n                waiting[ch] += 1\n        queue = deque(ch for ch in waiting if waiting[ch] == 0)\n        order = []\n        while queue:\n            ch = queue.popleft()\n            order.append(ch)\n            for nxt in after[ch]:\n                waiting[nxt] -= 1\n                if waiting[nxt] == 0:\n                    queue.append(nxt)\n        return \"\".join(order) if len(order) == len(after) else \"\"\n```"
+  ],
+  "solutions": {
+   "bruteForce": "class Solution:\n    def alienOrder(self, words: list[str]) -> str:\n        rules = set()\n        for a, b in zip(words, words[1:]):\n            pairs = [(x, y) for x, y in zip(a, b) if x != y]\n            if pairs:\n                rules.add(pairs[0])\n            elif len(a) > len(b):\n                return \"\"\n        left, order = set(\"\".join(words)), \"\"\n        while left:\n            free = [ch for ch in left if not any(y == ch and x in left for x, y in rules)]\n            if not free:\n                return \"\"\n            order += free[0]\n            left.remove(free[0])\n        return order\n",
+   "bruteForceNote": "Searches all rules again for each letter. With only 26 letters this is hardly noticeable.",
+   "optimal": "from collections import deque\n\n\nclass Solution:\n    def alienOrder(self, words: list[str]) -> str:\n        after = {ch: set() for word in words for ch in word}\n        for first, second in zip(words, words[1:]):\n            for x, y in zip(first, second):\n                if x != y:\n                    after[x].add(y)\n                    break\n            else:  # no difference within the shorter length\n                if len(first) > len(second):\n                    return \"\"\n        waiting = {ch: 0 for ch in after}\n        for letters in after.values():\n            for ch in letters:\n                waiting[ch] += 1\n        queue = deque(ch for ch in waiting if waiting[ch] == 0)\n        order = []\n        while queue:\n            ch = queue.popleft()\n            order.append(ch)\n            for nxt in after[ch]:\n                waiting[nxt] -= 1\n                if waiting[nxt] == 0:\n                    queue.append(nxt)\n        return \"\".join(order) if len(order) == len(after) else \"\"\n",
+   "comparison": "The dict comprehension with two `for` clauses creates an entry for each letter, including letters without any rule. This is the case most often forgotten."
+  },
+  "complexity": {
+   "time": "O(C)",
+   "space": "O(1)",
+   "rationale": "C is the total number of letters in all words. The graph has at most 26 nodes and 26² edges.",
+   "distractors": [
+    {
+     "time": "O(26!)",
+     "space": "O(26)"
+    },
+    {
+     "time": "O(n² · L)",
+     "space": "O(n)"
+    },
+    {
+     "time": "O(C²)",
+     "space": "O(C)"
+    }
+   ]
+  },
+  "takeaway": "Order from a sorted list: the first difference of neighbouring words is an edge; then sort topologically.",
+  "tests": {
+   "spec": {
+    "kind": "function",
+    "method": "alienOrder",
+    "paramNames": [
+     "words"
+    ],
+    "compare": "alien"
+   },
+   "visible": [
+    {
+     "name": "Example 1",
+     "args": [
+      [
+       "wrt",
+       "wrf",
+       "er",
+       "ett",
+       "rftt"
+      ]
+     ],
+     "expected": "wertf"
+    },
+    {
+     "name": "Example 2",
+     "args": [
+      [
+       "z",
+       "x",
+       "z"
+      ]
+     ],
+     "expected": ""
+    },
+    {
+     "name": "Example 3",
+     "args": [
+      [
+       "abc",
+       "ab"
+      ]
+     ],
+     "expected": ""
+    }
+   ],
+   "hidden": [
+    {
+     "name": "one word",
+     "hidden": true,
+     "args": [
+      [
+       "zyx"
+      ]
+     ],
+     "expected": "zyx"
+    },
+    {
+     "name": "two letters",
+     "hidden": true,
+     "args": [
+      [
+       "z",
+       "x"
+      ]
+     ],
+     "expected": "zx"
+    },
+    {
+     "name": "same word twice",
+     "hidden": true,
+     "args": [
+      [
+       "ab",
+       "ab"
+      ]
+     ],
+     "expected": "ab"
+    },
+    {
+     "name": "letters without rules",
+     "hidden": true,
+     "args": [
+      [
+       "ab",
+       "adc"
+      ]
+     ],
+     "expected": "abcd"
+    },
+    {
+     "name": "cycle of three",
+     "hidden": true,
+     "args": [
+      [
+       "a",
+       "b",
+       "c",
+       "a"
+      ]
+     ],
+     "expected": ""
+    },
+    {
+     "name": "prefix in the right order",
+     "hidden": true,
+     "args": [
+      [
+       "ab",
+       "abc",
+       "b"
+      ]
+     ],
+     "expected": "acb"
+    },
+    {
+     "name": "complete alphabet",
+     "hidden": true,
+     "args": [
+      [
+       "z",
+       "y",
+       "x",
+       "w",
+       "v",
+       "u",
+       "t",
+       "s",
+       "r",
+       "q",
+       "p",
+       "o",
+       "n",
+       "m",
+       "l",
+       "k",
+       "j",
+       "i",
+       "h",
+       "g",
+       "f",
+       "e",
+       "d",
+       "c",
+       "b",
+       "a"
+      ]
+     ],
+     "expected": "zyxwvutsrqponmlkjihgfedcba"
+    }
+   ]
+  }
+ }
+]

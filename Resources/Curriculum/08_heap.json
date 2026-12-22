@@ -1,0 +1,4124 @@
+[
+ {
+  "day": 61,
+  "id": 1046,
+  "slug": "last-stone-weight",
+  "title": "Last Stone Weight",
+  "difficulty": "Easy",
+  "category": "Heap / Priority Queue",
+  "leetcodeURL": "https://leetcode.com/problems/last-stone-weight/",
+  "premium": false,
+  "prerequisites": [
+   "155"
+  ],
+  "estimatedMinutes": 20,
+  "pythonConcepts": {
+   "badge": "heapq & negatives",
+   "toolOfTheDay": "`heapq` turns a plain list into a **min-heap**: `heappush(h, x)` adds, `heappop(h)` removes the *smallest*, `h[0]` peeks. Both take O(log n). For a max-heap, the version that works on Python 3.10+ is to store negated numbers and negate again when reading.",
+   "warmupCode": "import heapq\nh = [-n for n in [2, 7, 4]]\nheapq.heapify(h)\nprint(-heapq.heappop(h), -h[0])\nheapq.heappush(h, -9)\nprint(-h[0])\n",
+   "expectedWarmupOutput": "7 4\n9\n",
+   "cStyleComparison": "Swift's standard library has no heap; swift-collections has `Heap`. In Python the functions belong to the module, not to the list."
+  },
+  "statement": {
+   "description": "You have stones with weights `stones`. In each round the two heaviest are smashed together: equal weights destroy both, otherwise a stone with the difference remains. Return the weight of the last stone, or 0 if none is left.",
+   "constraints": [
+    "1 ≤ len(stones) ≤ 30",
+    "1 ≤ weight ≤ 1,000"
+   ],
+   "examples": [
+    {
+     "input": "stones = [2, 7, 4, 1, 8, 1]",
+     "output": "1",
+     "explanation": "8 and 7 leave 1, 4 and 2 leave 2, and so on."
+    },
+    {
+     "input": "stones = [3, 3]",
+     "output": "0",
+     "explanation": "Both are destroyed."
+    },
+    {
+     "input": "stones = [5]",
+     "output": "5",
+     "explanation": "Nothing to smash."
+    }
+   ],
+   "edgeCaseQuiz": {
+    "question": "`stones = [3, 3]`. What is returned?",
+    "choices": [
+     "0, because both are destroyed",
+     "6",
+     "3"
+    ],
+    "answer": 0,
+    "rationale": "Equal stones leave nothing, so the collection can become empty. Handle that case at the end."
+   }
+  },
+  "visualizer": {
+   "title": "Two heaviest out, difference in",
+   "frames": [
+    {
+     "caption": "The heap stores negated weights, so the smallest number belongs to the heaviest stone. It is always at the top.",
+     "panels": [
+      {
+       "type": "heap",
+       "title": "heap (negated)",
+       "values": [
+        "-7",
+        "-2",
+        "-4",
+        "-1"
+       ],
+       "active": [
+        0
+       ]
+      }
+     ]
+    },
+    {
+     "caption": "Take out the two heaviest: 7 and 4.",
+     "panels": [
+      {
+       "type": "heap",
+       "title": "heap (negated)",
+       "values": [
+        "-2",
+        "-1"
+       ]
+      },
+      {
+       "type": "vars",
+       "title": "Variables",
+       "entries": [
+        {
+         "key": "first",
+         "value": "7"
+        },
+        {
+         "key": "second",
+         "value": "4"
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "caption": "7 - 4 = 3, so a stone of weight 3 goes back.",
+     "panels": [
+      {
+       "type": "heap",
+       "title": "heap (negated)",
+       "values": [
+        "-3",
+        "-1",
+        "-2"
+       ],
+       "active": [
+        0
+       ]
+      }
+     ]
+    },
+    {
+     "caption": "Take out the two heaviest: 3 and 2.",
+     "panels": [
+      {
+       "type": "heap",
+       "title": "heap (negated)",
+       "values": [
+        "-1"
+       ]
+      },
+      {
+       "type": "vars",
+       "title": "Variables",
+       "entries": [
+        {
+         "key": "first",
+         "value": "3"
+        },
+        {
+         "key": "second",
+         "value": "2"
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "caption": "3 - 2 = 1, so a stone of weight 1 goes back.",
+     "panels": [
+      {
+       "type": "heap",
+       "title": "heap (negated)",
+       "values": [
+        "-1",
+        "-1"
+       ],
+       "active": [
+        0
+       ]
+      }
+     ]
+    },
+    {
+     "caption": "Take out the two heaviest: 1 and 1.",
+     "panels": [
+      {
+       "type": "heap",
+       "title": "heap (negated)",
+       "values": []
+      },
+      {
+       "type": "vars",
+       "title": "Variables",
+       "entries": [
+        {
+         "key": "first",
+         "value": "1"
+        },
+        {
+         "key": "second",
+         "value": "1"
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "caption": "They are equal, so both are destroyed.",
+     "panels": [
+      {
+       "type": "heap",
+       "title": "heap (negated)",
+       "values": []
+      }
+     ]
+    },
+    {
+     "caption": "No stone is left. Return 0.",
+     "panels": [
+      {
+       "type": "heap",
+       "title": "heap (negated)",
+       "values": []
+      }
+     ]
+    }
+   ]
+  },
+  "starterCode": {
+   "independent": "class Solution:\n    def lastStoneWeight(self, stones: list[int]) -> int:\n        pass\n",
+   "guided": "import heapq\n\n\nclass Solution:\n    def lastStoneWeight(self, stones: list[int]) -> int:\n        heap = ____  # negate, so the largest comes out first\n        heapq.heapify(heap)  # turns the list into a heap in O(n)\n        while ____:  # are there two stones to smash?\n            first = -heapq.heappop(heap)  # the heaviest\n            second = ____  # the second heaviest, as a positive number\n            if first > second:\n                heapq.heappush(heap, ____)  # the negated difference\n        return ____  # the last stone, or 0\n",
+   "blanks": [
+    {
+     "answer": "[-weight for weight in stones]",
+     "nudge": "negate, so the largest comes out first"
+    },
+    {
+     "answer": "len(heap) > 1",
+     "nudge": "are there two stones to smash?"
+    },
+    {
+     "answer": "-heapq.heappop(heap)",
+     "nudge": "the second heaviest, as a positive number"
+    },
+    {
+     "answer": "second - first",
+     "nudge": "the negated difference"
+    },
+    {
+     "answer": "-heap[0] if heap else 0",
+     "nudge": "the last stone, or 0"
+    }
+   ]
+  },
+  "hints": [
+   "You need the two largest items again and again, while the collection keeps changing. Sorting each time is wasteful.",
+   "Put all stones in a max-heap. Pop two, push the difference if there is one, and repeat until at most one stone is left.",
+   "```\nheap = negated weights, heapify\nwhile len(heap) > 1:\n    first = -heappop, second = -heappop\n    if first > second: heappush(-(first - second))\nreturn -heap[0] if heap else 0\n```",
+   "Read the comments from top to bottom. Then close this hint and write it again from memory.\n\n```python\nimport heapq\n\n\nclass Solution:\n    def lastStoneWeight(self, stones: list[int]) -> int:\n        heap = [-weight for weight in stones]\n        heapq.heapify(heap)  # turns the list into a heap in O(n)\n        while len(heap) > 1:\n            first = -heapq.heappop(heap)  # the heaviest\n            second = -heapq.heappop(heap)\n            if first > second:\n                heapq.heappush(heap, second - first)  # -(first - second)\n        return -heap[0] if heap else 0\n```"
+  ],
+  "solutions": {
+   "bruteForce": "class Solution:\n    def lastStoneWeight(self, stones: list[int]) -> int:\n        stones = sorted(stones)\n        while len(stones) > 1:\n            first, second = stones.pop(), stones.pop()\n            if first != second:\n                stones.append(first - second)\n                stones.sort()\n        return stones[0] if stones else 0\n",
+   "bruteForceNote": "Sorts again after each round.",
+   "optimal": "import heapq\n\n\nclass Solution:\n    def lastStoneWeight(self, stones: list[int]) -> int:\n        heap = [-weight for weight in stones]\n        heapq.heapify(heap)  # turns the list into a heap in O(n)\n        while len(heap) > 1:\n            first = -heapq.heappop(heap)  # the heaviest\n            second = -heapq.heappop(heap)\n            if first > second:\n                heapq.heappush(heap, second - first)  # -(first - second)\n        return -heap[0] if heap else 0\n",
+   "comparison": "`heapify` is O(n), which is better than n pushes. The minus signs are the price for using a min-heap as a max-heap; keep them right next to the heap calls."
+  },
+  "complexity": {
+   "time": "O(n log n)",
+   "space": "O(n)",
+   "rationale": "At most n - 1 rounds, each with up to three heap operations of O(log n).",
+   "distractors": [
+    {
+     "time": "O(n)",
+     "space": "O(1)"
+    },
+    {
+     "time": "O(n² log n)",
+     "space": "O(1)"
+    },
+    {
+     "time": "O(log n)",
+     "space": "O(n)"
+    }
+   ]
+  },
+  "takeaway": "Repeatedly need the largest of a changing collection: a heap with negated values.",
+  "tests": {
+   "spec": {
+    "kind": "function",
+    "method": "lastStoneWeight",
+    "paramNames": [
+     "stones"
+    ]
+   },
+   "visible": [
+    {
+     "name": "Example 1",
+     "args": [
+      [
+       2,
+       7,
+       4,
+       1,
+       8,
+       1
+      ]
+     ],
+     "expected": 1
+    },
+    {
+     "name": "Example 2",
+     "args": [
+      [
+       3,
+       3
+      ]
+     ],
+     "expected": 0
+    },
+    {
+     "name": "Example 3",
+     "args": [
+      [
+       5
+      ]
+     ],
+     "expected": 5
+    }
+   ],
+   "hidden": [
+    {
+     "name": "two different",
+     "hidden": true,
+     "args": [
+      [
+       10,
+       4
+      ]
+     ],
+     "expected": 6
+    },
+    {
+     "name": "three equal",
+     "hidden": true,
+     "args": [
+      [
+       2,
+       2,
+       2
+      ]
+     ],
+     "expected": 2
+    },
+    {
+     "name": "powers of two",
+     "hidden": true,
+     "args": [
+      [
+       1,
+       2,
+       4,
+       8
+      ]
+     ],
+     "expected": 1
+    },
+    {
+     "name": "one heavy stone",
+     "hidden": true,
+     "args": [
+      [
+       1,
+       1,
+       1,
+       100
+      ]
+     ],
+     "expected": 97
+    },
+    {
+     "name": "even count of equals",
+     "hidden": true,
+     "args": [
+      [
+       9,
+       9,
+       9,
+       9
+      ]
+     ],
+     "expected": 0
+    },
+    {
+     "name": "30 stones",
+     "hidden": true,
+     "argsExpr": "[[random.randint(1, 1000) for _ in range(30)]]",
+     "expected": 1
+    }
+   ]
+  }
+ },
+ {
+  "day": 62,
+  "id": 703,
+  "slug": "kth-largest-element-in-a-stream",
+  "title": "Kth Largest Element in a Stream",
+  "difficulty": "Easy",
+  "category": "Heap / Priority Queue",
+  "leetcodeURL": "https://leetcode.com/problems/kth-largest-element-in-a-stream/",
+  "premium": false,
+  "prerequisites": [
+   "1046"
+  ],
+  "estimatedMinutes": 25,
+  "pythonConcepts": {
+   "badge": "heappushpop",
+   "toolOfTheDay": "Keep a heap at a fixed size: push the new item and pop the smallest whenever the heap gets too long. `heapq.heappushpop(h, x)` does both in one faster call. A min-heap of the k *largest* values has the k-th largest at its top.",
+   "warmupCode": "import heapq\nh = [4, 5, 8]\nheapq.heapify(h)\nprint(heapq.heappushpop(h, 6), h[0])\nprint(heapq.heappushpop(h, 1), h[0])\n",
+   "expectedWarmupOutput": "4 5\n1 5\n",
+   "cStyleComparison": "No direct counterpart in the standard library."
+  },
+  "statement": {
+   "description": "Write a class that is created with a number `k` and starting values `nums`. The method `add(val)` adds a value and returns the k-th largest of all values so far (equal values count separately).",
+   "constraints": [
+    "1 ≤ k ≤ 10,000",
+    "There are always at least k values when a result is needed",
+    "Up to 10,000 calls to add"
+   ],
+   "examples": [
+    {
+     "input": "KthLargest(3, [4, 5, 8, 2])\nadd(3)\nadd(5)\nadd(10)\nadd(9)",
+     "output": "[None, 4, 5, 5, 8]",
+     "explanation": "After adding 3 the top three are 8, 5, 4."
+    },
+    {
+     "input": "KthLargest(1, [])\nadd(-3)\nadd(-5)",
+     "output": "[None, -3, -3]",
+     "explanation": "With k = 1 it is always the maximum."
+    }
+   ],
+   "edgeCaseQuiz": {
+    "question": "k = 2 and the values are 5, 5, 3. What is the second largest?",
+    "choices": [
+     "4",
+     "3",
+     "5"
+    ],
+    "answer": 2,
+    "rationale": "Sorted from the top: 5, 5, 3. Equal values each take a place."
+   }
+  },
+  "visualizer": {
+   "title": "A gate with k places",
+   "frames": [
+    {
+     "caption": "k = 3. From 4, 5, 8, 2 only the three largest stay. The smallest of them, 4, is the third largest.",
+     "panels": [
+      {
+       "type": "heap",
+       "title": "min-heap",
+       "values": [
+        "4",
+        "5",
+        "8"
+       ],
+       "active": [
+        0
+       ]
+      },
+      {
+       "type": "vars",
+       "title": "Variables",
+       "entries": [
+        {
+         "key": "k",
+         "value": "3"
+        },
+        {
+         "key": "answer",
+         "value": "4"
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "caption": "Add 3. Now there are four values, one too many.",
+     "panels": [
+      {
+       "type": "heap",
+       "title": "min-heap",
+       "values": [
+        "3",
+        "4",
+        "8",
+        "5"
+       ],
+       "active": [
+        0
+       ]
+      },
+      {
+       "type": "vars",
+       "title": "Variables",
+       "entries": [
+        {
+         "key": "k",
+         "value": "3"
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "caption": "Remove the smallest, 3. The new top 4 is the third largest.",
+     "panels": [
+      {
+       "type": "heap",
+       "title": "min-heap",
+       "values": [
+        "4",
+        "5",
+        "8"
+       ],
+       "active": [
+        0
+       ]
+      },
+      {
+       "type": "vars",
+       "title": "Variables",
+       "entries": [
+        {
+         "key": "k",
+         "value": "3"
+        },
+        {
+         "key": "answer",
+         "value": "4"
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "caption": "Add 10. Now there are four values, one too many.",
+     "panels": [
+      {
+       "type": "heap",
+       "title": "min-heap",
+       "values": [
+        "4",
+        "5",
+        "8",
+        "10"
+       ],
+       "active": [
+        3
+       ]
+      },
+      {
+       "type": "vars",
+       "title": "Variables",
+       "entries": [
+        {
+         "key": "k",
+         "value": "3"
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "caption": "Remove the smallest, 4. The new top 5 is the third largest.",
+     "panels": [
+      {
+       "type": "heap",
+       "title": "min-heap",
+       "values": [
+        "5",
+        "10",
+        "8"
+       ],
+       "active": [
+        0
+       ]
+      },
+      {
+       "type": "vars",
+       "title": "Variables",
+       "entries": [
+        {
+         "key": "k",
+         "value": "3"
+        },
+        {
+         "key": "answer",
+         "value": "5"
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "caption": "Add 6. Now there are four values, one too many.",
+     "panels": [
+      {
+       "type": "heap",
+       "title": "min-heap",
+       "values": [
+        "5",
+        "6",
+        "8",
+        "10"
+       ],
+       "active": [
+        1
+       ]
+      },
+      {
+       "type": "vars",
+       "title": "Variables",
+       "entries": [
+        {
+         "key": "k",
+         "value": "3"
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "caption": "Remove the smallest, 5. The new top 6 is the third largest.",
+     "panels": [
+      {
+       "type": "heap",
+       "title": "min-heap",
+       "values": [
+        "6",
+        "10",
+        "8"
+       ],
+       "active": [
+        0
+       ]
+      },
+      {
+       "type": "vars",
+       "title": "Variables",
+       "entries": [
+        {
+         "key": "k",
+         "value": "3"
+        },
+        {
+         "key": "answer",
+         "value": "6"
+        }
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  "starterCode": {
+   "independent": "class KthLargest:\n    def __init__(self, k: int, nums: list[int]):\n        pass\n\n    def add(self, val: int) -> int:\n        pass\n",
+   "guided": "import heapq\n\n\nclass KthLargest:\n    def __init__(self, k: int, nums: list[int]):\n        self.k = k\n        self.heap = ____  # a copy, so the caller's list stays intact\n        heapq.heapify(self.heap)\n        while ____:  # are there more than k values?\n            heapq.heappop(self.heap)  # too small to ever matter\n\n    def add(self, val: int) -> int:\n        ____  # put the new value in\n        if len(self.heap) > self.k:\n            ____  # remove the smallest again\n        return ____  # the smallest of the k largest\n",
+   "blanks": [
+    {
+     "answer": "list(nums)",
+     "nudge": "a copy, so the caller's list stays intact"
+    },
+    {
+     "answer": "len(self.heap) > k",
+     "nudge": "are there more than k values?"
+    },
+    {
+     "answer": "heapq.heappush(self.heap, val)",
+     "nudge": "put the new value in"
+    },
+    {
+     "answer": "heapq.heappop(self.heap)",
+     "nudge": "remove the smallest again"
+    },
+    {
+     "answer": "self.heap[0]",
+     "nudge": "the smallest of the k largest"
+    }
+   ]
+  },
+  "hints": [
+   "Which values can never matter again? If k values are larger, a small one is out for good.",
+   "Keep only the k largest values in a min-heap. The smallest of these is the k-th largest overall, and it is at the top.",
+   "```\ncreate: heapify the numbers; pop until only k are left\nadd:    push the value; if there are more than k, pop the smallest\n        return heap[0]\n```\nNote that it is a *min*-heap although you are looking for large values.",
+   "Read the comments from top to bottom. Then close this hint and write it again from memory.\n\n```python\nimport heapq\n\n\nclass KthLargest:\n    def __init__(self, k: int, nums: list[int]):\n        self.k = k\n        self.heap = list(nums)\n        heapq.heapify(self.heap)\n        while len(self.heap) > k:\n            heapq.heappop(self.heap)  # too small to ever matter\n\n    def add(self, val: int) -> int:\n        heapq.heappush(self.heap, val)\n        if len(self.heap) > self.k:\n            heapq.heappop(self.heap)\n        return self.heap[0]\n```"
+  ],
+  "solutions": {
+   "bruteForce": "class KthLargest:\n    def __init__(self, k: int, nums: list[int]):\n        self.k = k\n        self.nums = list(nums)\n\n    def add(self, val: int) -> int:\n        self.nums.append(val)\n        return sorted(self.nums)[-self.k]\n",
+   "bruteForceNote": "Keeps everything and sorts on every call.",
+   "optimal": "import heapq\n\n\nclass KthLargest:\n    def __init__(self, k: int, nums: list[int]):\n        self.k = k\n        self.heap = list(nums)\n        heapq.heapify(self.heap)\n        while len(self.heap) > k:\n            heapq.heappop(self.heap)  # too small to ever matter\n\n    def add(self, val: int) -> int:\n        heapq.heappush(self.heap, val)\n        if len(self.heap) > self.k:\n            heapq.heappop(self.heap)\n        return self.heap[0]\n",
+   "comparison": "The heap acts as a gate with k places. `list(nums)` copies the list, which avoids surprising the caller when the heap reorders it."
+  },
+  "complexity": {
+   "time": "O(log k) per add",
+   "space": "O(k)",
+   "rationale": "The heap never holds more than k + 1 values. Creation costs O(n log n) at worst.",
+   "distractors": [
+    {
+     "time": "O(n log n) per add",
+     "space": "O(n)"
+    },
+    {
+     "time": "O(1) per add",
+     "space": "O(k)"
+    },
+    {
+     "time": "O(k) per add",
+     "space": "O(1)"
+    }
+   ]
+  },
+  "takeaway": "K-th largest in a stream: a min-heap of size k, with the answer on top.",
+  "tests": {
+   "spec": {
+    "kind": "design",
+    "className": "KthLargest"
+   },
+   "visible": [
+    {
+     "name": "Example 1",
+     "args": [
+      [
+       "KthLargest",
+       "add",
+       "add",
+       "add",
+       "add"
+      ],
+      [
+       [
+        3,
+        [
+         4,
+         5,
+         8,
+         2
+        ]
+       ],
+       [
+        3
+       ],
+       [
+        5
+       ],
+       [
+        10
+       ],
+       [
+        9
+       ]
+      ]
+     ],
+     "expected": [
+      null,
+      4,
+      5,
+      5,
+      8
+     ]
+    },
+    {
+     "name": "Example 2",
+     "args": [
+      [
+       "KthLargest",
+       "add",
+       "add"
+      ],
+      [
+       [
+        1,
+        []
+       ],
+       [
+        -3
+       ],
+       [
+        -5
+       ]
+      ]
+     ],
+     "expected": [
+      null,
+      -3,
+      -3
+     ]
+    }
+   ],
+   "hidden": [
+    {
+     "name": "equal values",
+     "hidden": true,
+     "args": [
+      [
+       "KthLargest",
+       "add",
+       "add"
+      ],
+      [
+       [
+        2,
+        [
+         5,
+         5
+        ]
+       ],
+       [
+        5
+       ],
+       [
+        6
+       ]
+      ]
+     ],
+     "expected": [
+      null,
+      5,
+      5
+     ]
+    },
+    {
+     "name": "one value missing at start",
+     "hidden": true,
+     "args": [
+      [
+       "KthLargest",
+       "add",
+       "add"
+      ],
+      [
+       [
+        2,
+        [
+         0
+        ]
+       ],
+       [
+        -1
+       ],
+       [
+        1
+       ]
+      ]
+     ],
+     "expected": [
+      null,
+      -1,
+      0
+     ]
+    },
+    {
+     "name": "negatives",
+     "hidden": true,
+     "args": [
+      [
+       "KthLargest",
+       "add",
+       "add",
+       "add"
+      ],
+      [
+       [
+        3,
+        [
+         -10,
+         -20,
+         -30
+        ]
+       ],
+       [
+        -25
+       ],
+       [
+        -5
+       ],
+       [
+        0
+       ]
+      ]
+     ],
+     "expected": [
+      null,
+      -25,
+      -20,
+      -10
+     ]
+    },
+    {
+     "name": "small values are ignored",
+     "hidden": true,
+     "args": [
+      [
+       "KthLargest",
+       "add",
+       "add"
+      ],
+      [
+       [
+        1,
+        [
+         100
+        ]
+       ],
+       [
+        1
+       ],
+       [
+        2
+       ]
+      ]
+     ],
+     "expected": [
+      null,
+      100,
+      100
+     ]
+    },
+    {
+     "name": "increasing",
+     "hidden": true,
+     "args": [
+      [
+       "KthLargest",
+       "add",
+       "add",
+       "add"
+      ],
+      [
+       [
+        2,
+        [
+         1,
+         2
+        ]
+       ],
+       [
+        3
+       ],
+       [
+        4
+       ],
+       [
+        5
+       ]
+      ]
+     ],
+     "expected": [
+      null,
+      2,
+      3,
+      4
+     ]
+    },
+    {
+     "name": "many calls",
+     "hidden": true,
+     "argsExpr": "[['KthLargest'] + ['add'] * 5000, [[50, list(range(100))]] + [[i] for i in range(5000)]]",
+     "expectedHash": "934dedbdc59b32f96209eb3c29a1a2d00d31ac0ca631f8d0a8ba1ebb5cf5fac0",
+     "expectedPreview": "[None, 50, 50, 50, 50, 50, 50, 50, 50, 50, 50, 50, 50, 50, 50, 50, 50, 50, 50, 50, 50, 50, 50, 50, 50, 50, 50, 50, 50, 50, 50, 50, 50, 50, 50, 50, 50, 50, 50, 50, 50, 50, 50, 50, 50, 50, 50, 50, 50, 50, 50, 50, 51, 51, 52, 52, 53, 53, 54, 54, 55, 55, 56, 56, 57, 57, 58, 58, 59, 59, 60, 60, 61, 61, 6 … (28808 characters)"
+    }
+   ]
+  }
+ },
+ {
+  "day": 63,
+  "id": 973,
+  "slug": "k-closest-points-to-origin",
+  "title": "K Closest Points to Origin",
+  "difficulty": "Medium",
+  "category": "Heap / Priority Queue",
+  "leetcodeURL": "https://leetcode.com/problems/k-closest-points-to-origin/",
+  "premium": false,
+  "prerequisites": [
+   "1046"
+  ],
+  "estimatedMinutes": 25,
+  "pythonConcepts": {
+   "badge": "tuples in a heap",
+   "toolOfTheDay": "Heaps and `sort` compare tuples element by element, so a heap of `(distance, x, y)` is ordered by distance. `heapq.nsmallest(k, items, key=...)` returns the k smallest directly.",
+   "warmupCode": "import heapq\nh = [(5, \"far\"), (1, \"near\"), (3, \"mid\")]\nheapq.heapify(h)\nprint(heapq.heappop(h))\nprint(heapq.nsmallest(2, [9, 1, 5], key=lambda n: -n))\n",
+   "expectedWarmupOutput": "(1, 'near')\n[9, 5]\n",
+   "cStyleComparison": "Swift compares tuples of up to 6 elements with `<`, but they are not Comparable, so they do not fit generic heaps."
+  },
+  "statement": {
+   "description": "`points` contains points `[x, y]`. Return the `k` points closest to the origin (0, 0), in any order. The answer is unique.",
+   "constraints": [
+    "1 ≤ k ≤ len(points) ≤ 10,000",
+    "Straight-line distance"
+   ],
+   "examples": [
+    {
+     "input": "points = [[1, 3], [-2, 2]], k = 1",
+     "output": "[[-2, 2]]",
+     "explanation": "Squares: 10 and 8."
+    },
+    {
+     "input": "points = [[3, 3], [5, -1], [-2, 4]], k = 2",
+     "output": "[[3, 3], [-2, 4]]",
+     "explanation": "Squares: 18, 26, 20."
+    },
+    {
+     "input": "points = [[0, 0]], k = 1",
+     "output": "[[0, 0]]",
+     "explanation": "The origin itself."
+    }
+   ],
+   "edgeCaseQuiz": {
+    "question": "Do you need the square root to compare distances?",
+    "choices": [
+     "Yes, otherwise the result is wrong",
+     "Only for negative coordinates",
+     "No, comparing the squares gives the same order"
+    ],
+    "answer": 2,
+    "rationale": "The square root keeps the order of non-negative numbers. Without it you stay with exact integers."
+   }
+  },
+  "visualizer": {
+   "title": "Ordered by squared distance",
+   "frames": [
+    {
+     "caption": "Compute the squared distance for each point. The square root is not needed for comparing.",
+     "panels": [
+      {
+       "type": "array",
+       "title": "points",
+       "values": [
+        "(3,3)",
+        "(5,-1)",
+        "(-2,4)",
+        "(1,6)"
+       ]
+      },
+      {
+       "type": "array",
+       "title": "x² + y²",
+       "values": [
+        "18",
+        "26",
+        "20",
+        "37"
+       ]
+      }
+     ]
+    },
+    {
+     "caption": "heapify puts the smallest distance on top.",
+     "panels": [
+      {
+       "type": "heap",
+       "title": "heap (distances)",
+       "values": [
+        "18",
+        "26",
+        "20",
+        "37"
+       ],
+       "active": [
+        0
+       ]
+      },
+      {
+       "type": "array",
+       "title": "result",
+       "values": []
+      }
+     ]
+    },
+    {
+     "caption": "Pop 18, which belongs to (3, 3).",
+     "panels": [
+      {
+       "type": "heap",
+       "title": "heap (distances)",
+       "values": [
+        "20",
+        "26",
+        "37"
+       ],
+       "active": [
+        0
+       ]
+      },
+      {
+       "type": "array",
+       "title": "result",
+       "values": [
+        "(3,3)"
+       ],
+       "active": [
+        0
+       ]
+      }
+     ]
+    },
+    {
+     "caption": "Pop 20, which belongs to (-2, 4).",
+     "panels": [
+      {
+       "type": "heap",
+       "title": "heap (distances)",
+       "values": [
+        "26",
+        "37"
+       ],
+       "active": [
+        0
+       ]
+      },
+      {
+       "type": "array",
+       "title": "result",
+       "values": [
+        "(3,3)",
+        "(-2,4)"
+       ],
+       "active": [
+        1
+       ]
+      }
+     ]
+    },
+    {
+     "caption": "k = 2 points are found. The rest never had to be sorted.",
+     "panels": [
+      {
+       "type": "heap",
+       "title": "heap (distances)",
+       "values": [
+        "26",
+        "37"
+       ]
+      },
+      {
+       "type": "array",
+       "title": "result",
+       "values": [
+        "(3,3)",
+        "(-2,4)"
+       ],
+       "done": [
+        0,
+        1
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  "starterCode": {
+   "independent": "class Solution:\n    def kClosest(self, points: list[list[int]], k: int) -> list[list[int]]:\n        pass\n",
+   "guided": "import heapq\n\n\nclass Solution:\n    def kClosest(self, points: list[list[int]], k: int) -> list[list[int]]:\n        heap = [(____, x, y) for x, y in points]  # squared distance\n        ____  # turn the list into a heap in O(n)\n        result = []\n        for _ in range(k):\n            _, x, y = ____  # the closest remaining point\n            result.append(____)  # back to a list\n        return result\n",
+   "blanks": [
+    {
+     "answer": "x * x + y * y",
+     "nudge": "squared distance"
+    },
+    {
+     "answer": "heapq.heapify(heap)",
+     "nudge": "turn the list into a heap in O(n)"
+    },
+    {
+     "answer": "heapq.heappop(heap)",
+     "nudge": "the closest remaining point"
+    },
+    {
+     "answer": "[x, y]",
+     "nudge": "back to a list"
+    }
+   ]
+  },
+  "hints": [
+   "You do not need all points in order, only the k best. What is the cheapest structure for “give me the next smallest”?",
+   "Build a heap of (squared distance, point) for all points in O(n) and pop k times.",
+   "```\nheap = [(x*x + y*y, x, y) for every point]\nheapify\nresult = pop k times, keeping only [x, y]\n```\nUnpack with `_, x, y = heapq.heappop(heap)`.",
+   "Read the comments from top to bottom. Then close this hint and write it again from memory.\n\n```python\nimport heapq\n\n\nclass Solution:\n    def kClosest(self, points: list[list[int]], k: int) -> list[list[int]]:\n        heap = [(x * x + y * y, x, y) for x, y in points]  # unpacks each point\n        heapq.heapify(heap)\n        result = []\n        for _ in range(k):\n            _, x, y = heapq.heappop(heap)  # _ = distance, not needed\n            result.append([x, y])\n        return result\n```"
+  ],
+  "solutions": {
+   "bruteForce": "class Solution:\n    def kClosest(self, points: list[list[int]], k: int) -> list[list[int]]:\n        return sorted(points, key=lambda p: p[0] ** 2 + p[1] ** 2)[:k]\n",
+   "bruteForceNote": "One line and very readable. It sorts everything, O(n log n), although only k points are wanted.",
+   "optimal": "import heapq\n\n\nclass Solution:\n    def kClosest(self, points: list[list[int]], k: int) -> list[list[int]]:\n        heap = [(x * x + y * y, x, y) for x, y in points]  # unpacks each point\n        heapq.heapify(heap)\n        result = []\n        for _ in range(k):\n            _, x, y = heapq.heappop(heap)  # _ = distance, not needed\n            result.append([x, y])\n        return result\n",
+   "comparison": "`heapq.nsmallest(k, points, key=...)` says the same in one line. For huge n and small k, a heap limited to k items would save memory."
+  },
+  "complexity": {
+   "time": "O(n + k log n)",
+   "space": "O(n)",
+   "rationale": "heapify is linear, followed by k pops of O(log n) each.",
+   "distractors": [
+    {
+     "time": "O(n log n)",
+     "space": "O(1)"
+    },
+    {
+     "time": "O(n · k)",
+     "space": "O(k)"
+    },
+    {
+     "time": "O(k)",
+     "space": "O(n)"
+    }
+   ]
+  },
+  "takeaway": "K smallest by some measure: heapify (measure, item) tuples and pop k times.",
+  "tests": {
+   "spec": {
+    "kind": "function",
+    "method": "kClosest",
+    "paramNames": [
+     "points",
+     "k"
+    ],
+    "compare": "unordered"
+   },
+   "visible": [
+    {
+     "name": "Example 1",
+     "args": [
+      [
+       [
+        1,
+        3
+       ],
+       [
+        -2,
+        2
+       ]
+      ],
+      1
+     ],
+     "expected": [
+      [
+       -2,
+       2
+      ]
+     ]
+    },
+    {
+     "name": "Example 2",
+     "args": [
+      [
+       [
+        3,
+        3
+       ],
+       [
+        5,
+        -1
+       ],
+       [
+        -2,
+        4
+       ]
+      ],
+      2
+     ],
+     "expected": [
+      [
+       3,
+       3
+      ],
+      [
+       -2,
+       4
+      ]
+     ]
+    },
+    {
+     "name": "Example 3",
+     "args": [
+      [
+       [
+        0,
+        0
+       ]
+      ],
+      1
+     ],
+     "expected": [
+      [
+       0,
+       0
+      ]
+     ]
+    }
+   ],
+   "hidden": [
+    {
+     "name": "k is everything",
+     "hidden": true,
+     "args": [
+      [
+       [
+        1,
+        0
+       ],
+       [
+        0,
+        2
+       ]
+      ],
+      2
+     ],
+     "expected": [
+      [
+       1,
+       0
+      ],
+      [
+       0,
+       2
+      ]
+     ]
+    },
+    {
+     "name": "same point twice",
+     "hidden": true,
+     "args": [
+      [
+       [
+        1,
+        1
+       ],
+       [
+        1,
+        1
+       ],
+       [
+        5,
+        5
+       ]
+      ],
+      2
+     ],
+     "expected": [
+      [
+       1,
+       1
+      ],
+      [
+       1,
+       1
+      ]
+     ]
+    },
+    {
+     "name": "negatives",
+     "hidden": true,
+     "args": [
+      [
+       [
+        -1,
+        -1
+       ],
+       [
+        2,
+        2
+       ],
+       [
+        -3,
+        0
+       ]
+      ],
+      1
+     ],
+     "expected": [
+      [
+       -1,
+       -1
+      ]
+     ]
+    },
+    {
+     "name": "on the axes",
+     "hidden": true,
+     "args": [
+      [
+       [
+        0,
+        5
+       ],
+       [
+        4,
+        0
+       ],
+       [
+        0,
+        -3
+       ]
+      ],
+      2
+     ],
+     "expected": [
+      [
+       0,
+       -3
+      ],
+      [
+       4,
+       0
+      ]
+     ]
+    },
+    {
+     "name": "large coordinates",
+     "hidden": true,
+     "args": [
+      [
+       [
+        10000,
+        10000
+       ],
+       [
+        -9999,
+        9999
+       ]
+      ],
+      1
+     ],
+     "expected": [
+      [
+       -9999,
+       9999
+      ]
+     ]
+    },
+    {
+     "name": "large input",
+     "hidden": true,
+     "argsExpr": "[[[i, i + 1] for i in range(10000)][::-1], 100]",
+     "expected": [
+      [
+       0,
+       1
+      ],
+      [
+       1,
+       2
+      ],
+      [
+       2,
+       3
+      ],
+      [
+       3,
+       4
+      ],
+      [
+       4,
+       5
+      ],
+      [
+       5,
+       6
+      ],
+      [
+       6,
+       7
+      ],
+      [
+       7,
+       8
+      ],
+      [
+       8,
+       9
+      ],
+      [
+       9,
+       10
+      ],
+      [
+       10,
+       11
+      ],
+      [
+       11,
+       12
+      ],
+      [
+       12,
+       13
+      ],
+      [
+       13,
+       14
+      ],
+      [
+       14,
+       15
+      ],
+      [
+       15,
+       16
+      ],
+      [
+       16,
+       17
+      ],
+      [
+       17,
+       18
+      ],
+      [
+       18,
+       19
+      ],
+      [
+       19,
+       20
+      ],
+      [
+       20,
+       21
+      ],
+      [
+       21,
+       22
+      ],
+      [
+       22,
+       23
+      ],
+      [
+       23,
+       24
+      ],
+      [
+       24,
+       25
+      ],
+      [
+       25,
+       26
+      ],
+      [
+       26,
+       27
+      ],
+      [
+       27,
+       28
+      ],
+      [
+       28,
+       29
+      ],
+      [
+       29,
+       30
+      ],
+      [
+       30,
+       31
+      ],
+      [
+       31,
+       32
+      ],
+      [
+       32,
+       33
+      ],
+      [
+       33,
+       34
+      ],
+      [
+       34,
+       35
+      ],
+      [
+       35,
+       36
+      ],
+      [
+       36,
+       37
+      ],
+      [
+       37,
+       38
+      ],
+      [
+       38,
+       39
+      ],
+      [
+       39,
+       40
+      ],
+      [
+       40,
+       41
+      ],
+      [
+       41,
+       42
+      ],
+      [
+       42,
+       43
+      ],
+      [
+       43,
+       44
+      ],
+      [
+       44,
+       45
+      ],
+      [
+       45,
+       46
+      ],
+      [
+       46,
+       47
+      ],
+      [
+       47,
+       48
+      ],
+      [
+       48,
+       49
+      ],
+      [
+       49,
+       50
+      ],
+      [
+       50,
+       51
+      ],
+      [
+       51,
+       52
+      ],
+      [
+       52,
+       53
+      ],
+      [
+       53,
+       54
+      ],
+      [
+       54,
+       55
+      ],
+      [
+       55,
+       56
+      ],
+      [
+       56,
+       57
+      ],
+      [
+       57,
+       58
+      ],
+      [
+       58,
+       59
+      ],
+      [
+       59,
+       60
+      ],
+      [
+       60,
+       61
+      ],
+      [
+       61,
+       62
+      ],
+      [
+       62,
+       63
+      ],
+      [
+       63,
+       64
+      ],
+      [
+       64,
+       65
+      ],
+      [
+       65,
+       66
+      ],
+      [
+       66,
+       67
+      ],
+      [
+       67,
+       68
+      ],
+      [
+       68,
+       69
+      ],
+      [
+       69,
+       70
+      ],
+      [
+       70,
+       71
+      ],
+      [
+       71,
+       72
+      ],
+      [
+       72,
+       73
+      ],
+      [
+       73,
+       74
+      ],
+      [
+       74,
+       75
+      ],
+      [
+       75,
+       76
+      ],
+      [
+       76,
+       77
+      ],
+      [
+       77,
+       78
+      ],
+      [
+       78,
+       79
+      ],
+      [
+       79,
+       80
+      ],
+      [
+       80,
+       81
+      ],
+      [
+       81,
+       82
+      ],
+      [
+       82,
+       83
+      ],
+      [
+       83,
+       84
+      ],
+      [
+       84,
+       85
+      ],
+      [
+       85,
+       86
+      ],
+      [
+       86,
+       87
+      ],
+      [
+       87,
+       88
+      ],
+      [
+       88,
+       89
+      ],
+      [
+       89,
+       90
+      ],
+      [
+       90,
+       91
+      ],
+      [
+       91,
+       92
+      ],
+      [
+       92,
+       93
+      ],
+      [
+       93,
+       94
+      ],
+      [
+       94,
+       95
+      ],
+      [
+       95,
+       96
+      ],
+      [
+       96,
+       97
+      ],
+      [
+       97,
+       98
+      ],
+      [
+       98,
+       99
+      ],
+      [
+       99,
+       100
+      ]
+     ]
+    }
+   ]
+  }
+ },
+ {
+  "day": 64,
+  "id": 215,
+  "slug": "kth-largest-element-in-an-array",
+  "title": "Kth Largest Element in an Array",
+  "difficulty": "Medium",
+  "category": "Heap / Priority Queue",
+  "leetcodeURL": "https://leetcode.com/problems/kth-largest-element-in-an-array/",
+  "premium": false,
+  "prerequisites": [
+   "703"
+  ],
+  "estimatedMinutes": 25,
+  "pythonConcepts": {
+   "badge": "heapq.nlargest",
+   "toolOfTheDay": "`heapq.nlargest(k, nums)` returns the k largest values in descending order. The k-th largest is its last element, `[-1]`. Sorting costs O(n log n); a heap with k places costs O(n log k).",
+   "warmupCode": "import heapq\nnums = [3, 9, 4, 7]\nprint(heapq.nlargest(2, nums))\nprint(heapq.nlargest(2, nums)[-1], sorted(nums)[-2])\n",
+   "expectedWarmupOutput": "[9, 7]\n7 7\n",
+   "cStyleComparison": "`nums.sorted(by: >).prefix(k)` in Swift."
+  },
+  "statement": {
+   "description": "Return the k-th largest number in the unsorted list `nums`. Equal numbers count separately. Try to avoid sorting the whole list.",
+   "constraints": [
+    "1 ≤ k ≤ len(nums) ≤ 100,000"
+   ],
+   "examples": [
+    {
+     "input": "nums = [3, 2, 1, 5, 6, 4], k = 2",
+     "output": "5",
+     "explanation": "6 is first, 5 second."
+    },
+    {
+     "input": "nums = [7, 7, 6], k = 2",
+     "output": "7",
+     "explanation": "Equal numbers count separately."
+    },
+    {
+     "input": "nums = [1], k = 1",
+     "output": "1",
+     "explanation": "Only one number."
+    }
+   ],
+   "edgeCaseQuiz": {
+    "question": "`nums = [7, 7, 6]`, k = 2. What is the answer?",
+    "choices": [
+     "There is none",
+     "6",
+     "7"
+    ],
+    "answer": 2,
+    "rationale": "In sorted order 7, 7, 6 the second place is again 7."
+   }
+  },
+  "visualizer": {
+   "title": "Only k places on the podium",
+   "frames": [
+    {
+     "caption": "Push 3. There is still room.",
+     "panels": [
+      {
+       "type": "array",
+       "title": "nums",
+       "values": [
+        "3",
+        "2",
+        "1",
+        "5",
+        "6"
+       ],
+       "active": [
+        0
+       ],
+       "pointers": [
+        {
+         "name": "i",
+         "index": 0
+        }
+       ]
+      },
+      {
+       "type": "heap",
+       "title": "min-heap (k = 2)",
+       "values": [
+        "3"
+       ]
+      }
+     ]
+    },
+    {
+     "caption": "Push 2. There is still room.",
+     "panels": [
+      {
+       "type": "array",
+       "title": "nums",
+       "values": [
+        "3",
+        "2",
+        "1",
+        "5",
+        "6"
+       ],
+       "active": [
+        1
+       ],
+       "done": [
+        0
+       ],
+       "pointers": [
+        {
+         "name": "i",
+         "index": 1
+        }
+       ]
+      },
+      {
+       "type": "heap",
+       "title": "min-heap (k = 2)",
+       "values": [
+        "2",
+        "3"
+       ]
+      }
+     ]
+    },
+    {
+     "caption": "Push 1. Three numbers are too many, so the smallest, 1, is removed.",
+     "panels": [
+      {
+       "type": "array",
+       "title": "nums",
+       "values": [
+        "3",
+        "2",
+        "1",
+        "5",
+        "6"
+       ],
+       "active": [
+        2
+       ],
+       "done": [
+        0,
+        1
+       ],
+       "pointers": [
+        {
+         "name": "i",
+         "index": 2
+        }
+       ]
+      },
+      {
+       "type": "heap",
+       "title": "min-heap (k = 2)",
+       "values": [
+        "2",
+        "3"
+       ],
+       "active": [
+        0
+       ]
+      },
+      {
+       "type": "vars",
+       "title": "Variables",
+       "entries": [
+        {
+         "key": "removed",
+         "value": "1"
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "caption": "Push 5. Three numbers are too many, so the smallest, 2, is removed.",
+     "panels": [
+      {
+       "type": "array",
+       "title": "nums",
+       "values": [
+        "3",
+        "2",
+        "1",
+        "5",
+        "6"
+       ],
+       "active": [
+        3
+       ],
+       "done": [
+        0,
+        1,
+        2
+       ],
+       "pointers": [
+        {
+         "name": "i",
+         "index": 3
+        }
+       ]
+      },
+      {
+       "type": "heap",
+       "title": "min-heap (k = 2)",
+       "values": [
+        "3",
+        "5"
+       ],
+       "active": [
+        0
+       ]
+      },
+      {
+       "type": "vars",
+       "title": "Variables",
+       "entries": [
+        {
+         "key": "removed",
+         "value": "2"
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "caption": "Push 6. Three numbers are too many, so the smallest, 3, is removed.",
+     "panels": [
+      {
+       "type": "array",
+       "title": "nums",
+       "values": [
+        "3",
+        "2",
+        "1",
+        "5",
+        "6"
+       ],
+       "active": [
+        4
+       ],
+       "done": [
+        0,
+        1,
+        2,
+        3
+       ],
+       "pointers": [
+        {
+         "name": "i",
+         "index": 4
+        }
+       ]
+      },
+      {
+       "type": "heap",
+       "title": "min-heap (k = 2)",
+       "values": [
+        "5",
+        "6"
+       ],
+       "active": [
+        0
+       ]
+      },
+      {
+       "type": "vars",
+       "title": "Variables",
+       "entries": [
+        {
+         "key": "removed",
+         "value": "3"
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "caption": "All numbers are read. The heap holds the two largest, and its top 5 is the second largest.",
+     "panels": [
+      {
+       "type": "array",
+       "title": "nums",
+       "values": [
+        "3",
+        "2",
+        "1",
+        "5",
+        "6"
+       ],
+       "done": [
+        0,
+        1,
+        2,
+        3,
+        4
+       ]
+      },
+      {
+       "type": "heap",
+       "title": "min-heap (k = 2)",
+       "values": [
+        "5",
+        "6"
+       ],
+       "active": [
+        0
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  "starterCode": {
+   "independent": "class Solution:\n    def findKthLargest(self, nums: list[int], k: int) -> int:\n        pass\n",
+   "guided": "import heapq\n\n\nclass Solution:\n    def findKthLargest(self, nums: list[int], k: int) -> int:\n        heap = []  # the k largest numbers seen so far\n        for n in nums:\n            ____  # let the number onto the podium\n            if ____:  # is the podium too full?\n                ____  # the smallest has to go\n        return ____  # the weakest of the k largest\n",
+   "blanks": [
+    {
+     "answer": "heapq.heappush(heap, n)",
+     "nudge": "let the number onto the podium"
+    },
+    {
+     "answer": "len(heap) > k",
+     "nudge": "is the podium too full?"
+    },
+    {
+     "answer": "heapq.heappop(heap)",
+     "nudge": "the smallest has to go"
+    },
+    {
+     "answer": "heap[0]",
+     "nudge": "the weakest of the k largest"
+    }
+   ]
+  },
+  "hints": [
+   "Imagine a competition with k places on the podium. Each new number has to beat the weakest one on it.",
+   "Keep a min-heap with at most k numbers. Push each number, and if there are more than k, pop the smallest.",
+   "```\nheap = []\nfor n in nums:\n    push n\n    if len(heap) > k: pop\nreturn heap[0]\n```",
+   "Read the comments from top to bottom. Then close this hint and write it again from memory.\n\n```python\nimport heapq\n\n\nclass Solution:\n    def findKthLargest(self, nums: list[int], k: int) -> int:\n        heap = []  # the k largest numbers seen so far\n        for n in nums:\n            heapq.heappush(heap, n)\n            if len(heap) > k:\n                heapq.heappop(heap)\n        return heap[0]\n```"
+  ],
+  "solutions": {
+   "bruteForce": "class Solution:\n    def findKthLargest(self, nums: list[int], k: int) -> int:\n        remaining = list(nums)\n        for _ in range(k - 1):\n            remaining.remove(max(remaining))\n        return max(remaining)\n",
+   "bruteForceNote": "Searches for the maximum k times: O(n · k).",
+   "optimal": "import heapq\n\n\nclass Solution:\n    def findKthLargest(self, nums: list[int], k: int) -> int:\n        heap = []  # the k largest numbers seen so far\n        for n in nums:\n            heapq.heappush(heap, n)\n            if len(heap) > k:\n                heapq.heappop(heap)\n        return heap[0]\n",
+   "comparison": "`sorted(nums)[-k]` is perfectly fine in real code. Quickselect reaches O(n) on average, but it can degrade to O(n²) with an unlucky choice of pivot."
+  },
+  "complexity": {
+   "time": "O(n log k)",
+   "space": "O(k)",
+   "rationale": "n pushes into a heap that never holds more than k + 1 numbers.",
+   "distractors": [
+    {
+     "time": "O(n · k)",
+     "space": "O(1)"
+    },
+    {
+     "time": "O(k log n)",
+     "space": "O(1)"
+    },
+    {
+     "time": "O(log n)",
+     "space": "O(k)"
+    }
+   ]
+  },
+  "takeaway": "K-th largest of a list: push everything through a min-heap that keeps only k items.",
+  "tests": {
+   "spec": {
+    "kind": "function",
+    "method": "findKthLargest",
+    "paramNames": [
+     "nums",
+     "k"
+    ]
+   },
+   "visible": [
+    {
+     "name": "Example 1",
+     "args": [
+      [
+       3,
+       2,
+       1,
+       5,
+       6,
+       4
+      ],
+      2
+     ],
+     "expected": 5
+    },
+    {
+     "name": "Example 2",
+     "args": [
+      [
+       7,
+       7,
+       6
+      ],
+      2
+     ],
+     "expected": 7
+    },
+    {
+     "name": "Example 3",
+     "args": [
+      [
+       1
+      ],
+      1
+     ],
+     "expected": 1
+    }
+   ],
+   "hidden": [
+    {
+     "name": "k = n gives the minimum",
+     "hidden": true,
+     "args": [
+      [
+       4,
+       2,
+       9
+      ],
+      3
+     ],
+     "expected": 2
+    },
+    {
+     "name": "k = 1 gives the maximum",
+     "hidden": true,
+     "args": [
+      [
+       4,
+       2,
+       9
+      ],
+      1
+     ],
+     "expected": 9
+    },
+    {
+     "name": "negatives",
+     "hidden": true,
+     "args": [
+      [
+       -1,
+       -5,
+       -3
+      ],
+      2
+     ],
+     "expected": -3
+    },
+    {
+     "name": "all equal",
+     "hidden": true,
+     "args": [
+      [
+       2,
+       2,
+       2,
+       2
+      ],
+      3
+     ],
+     "expected": 2
+    },
+    {
+     "name": "mixed",
+     "hidden": true,
+     "args": [
+      [
+       3,
+       2,
+       3,
+       1,
+       2,
+       4,
+       5,
+       5,
+       6
+      ],
+      4
+     ],
+     "expected": 4
+    },
+    {
+     "name": "large input",
+     "hidden": true,
+     "argsExpr": "[[random.randint(-10000, 10000) for _ in range(50000)], 20000]",
+     "expected": 1989
+    }
+   ]
+  }
+ },
+ {
+  "day": 65,
+  "id": 621,
+  "slug": "task-scheduler",
+  "title": "Task Scheduler",
+  "difficulty": "Medium",
+  "category": "Heap / Priority Queue",
+  "leetcodeURL": "https://leetcode.com/problems/task-scheduler/",
+  "premium": false,
+  "prerequisites": [
+   "1046",
+   "347"
+  ],
+  "estimatedMinutes": 35,
+  "pythonConcepts": {
+   "badge": "max(d.values())",
+   "toolOfTheDay": "A dict's counts are available as `counts.values()`. Combine it with `max()` and `sum()`: `sum(1 for c in counts.values() if c == top)` counts how many keys reach the maximum.",
+   "warmupCode": "from collections import Counter\ncounts = Counter(\"AAABBBC\")\ntop = max(counts.values())\nprint(top, sum(1 for c in counts.values() if c == top))\n",
+   "expectedWarmupOutput": "3 2\n",
+   "cStyleComparison": "`counts.values.max()!` and `counts.values.filter { $0 == top }.count`."
+  },
+  "statement": {
+   "description": "A machine processes `tasks`, given as letters, one per time slot. Between two tasks with the *same* letter there must be at least `n` other slots, which can hold other tasks or stay idle. You choose the order. Return the smallest number of slots needed.",
+   "constraints": [
+    "1 ≤ len(tasks) ≤ 10,000",
+    "0 ≤ n ≤ 100",
+    "Letters A to Z"
+   ],
+   "examples": [
+    {
+     "input": "tasks = ['A', 'A', 'A', 'B', 'B', 'B'], n = 2",
+     "output": "8",
+     "explanation": "A B _ A B _ A B."
+    },
+    {
+     "input": "tasks = ['A', 'C', 'A', 'B', 'D', 'B'], n = 1",
+     "output": "6",
+     "explanation": "Enough other tasks, so no idle time."
+    },
+    {
+     "input": "tasks = ['A', 'A', 'A'], n = 2",
+     "output": "7",
+     "explanation": "A _ _ A _ _ A."
+    }
+   ],
+   "edgeCaseQuiz": {
+    "question": "`tasks = [A, A, A]`, n = 2. How many slots?",
+    "choices": [
+     "7",
+     "3",
+     "9"
+    ],
+    "answer": 0,
+    "rationale": "A _ _ A _ _ A. After the last A no pause is needed."
+   }
+  },
+  "visualizer": {
+   "title": "The most frequent task builds the frame",
+   "frames": [
+    {
+     "caption": "Tasks: A ×3, B ×3, C ×1, with n = 2. A is among the most frequent, so place it first.",
+     "panels": [
+      {
+       "type": "map",
+       "title": "counts",
+       "entries": [
+        {
+         "key": "A",
+         "value": "3"
+        },
+        {
+         "key": "B",
+         "value": "3"
+        },
+        {
+         "key": "C",
+         "value": "1"
+        }
+       ],
+       "activeKey": "A"
+      }
+     ]
+    },
+    {
+     "caption": "Between two A's there are 2 slots. This gives 2 complete blocks of length n + 1 = 3, and a last row.",
+     "panels": [
+      {
+       "type": "grid",
+       "title": "schedule (read row by row)",
+       "rows": [
+        [
+         "A",
+         "_",
+         "_"
+        ],
+        [
+         "A",
+         "_",
+         "_"
+        ],
+        [
+         "A",
+         "",
+         ""
+        ]
+       ],
+       "activeCells": [
+        [
+         0,
+         0
+        ],
+        [
+         1,
+         0
+        ],
+        [
+         2,
+         0
+        ]
+       ]
+      },
+      {
+       "type": "vars",
+       "title": "Variables",
+       "entries": [
+        {
+         "key": "top",
+         "value": "3"
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "caption": "B is equally frequent, so it also appears in the last row. That makes ties = 2.",
+     "panels": [
+      {
+       "type": "grid",
+       "title": "schedule (read row by row)",
+       "rows": [
+        [
+         "A",
+         "B",
+         "_"
+        ],
+        [
+         "A",
+         "B",
+         "_"
+        ],
+        [
+         "A",
+         "B",
+         ""
+        ]
+       ],
+       "activeCells": [
+        [
+         0,
+         1
+        ],
+        [
+         1,
+         1
+        ],
+        [
+         2,
+         1
+        ]
+       ],
+       "doneCells": [
+        [
+         0,
+         0
+        ],
+        [
+         1,
+         0
+        ],
+        [
+         2,
+         0
+        ]
+       ]
+      },
+      {
+       "type": "vars",
+       "title": "Variables",
+       "entries": [
+        {
+         "key": "top",
+         "value": "3"
+        },
+        {
+         "key": "ties",
+         "value": "2"
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "caption": "C fills one gap. One slot stays idle.",
+     "panels": [
+      {
+       "type": "grid",
+       "title": "schedule (read row by row)",
+       "rows": [
+        [
+         "A",
+         "B",
+         "C"
+        ],
+        [
+         "A",
+         "B",
+         "_"
+        ],
+        [
+         "A",
+         "B",
+         ""
+        ]
+       ],
+       "activeCells": [
+        [
+         0,
+         2
+        ]
+       ],
+       "depCells": [
+        [
+         1,
+         2
+        ]
+       ]
+      },
+      {
+       "type": "vars",
+       "title": "Variables",
+       "entries": [
+        {
+         "key": "frame",
+         "value": "(3-1)×(2+1)+2 = 8"
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "caption": "8 slots are needed. With more fillers the frame would overflow, and then the answer is simply the number of tasks.",
+     "panels": [
+      {
+       "type": "grid",
+       "title": "schedule (read row by row)",
+       "rows": [
+        [
+         "A",
+         "B",
+         "C"
+        ],
+        [
+         "A",
+         "B",
+         "_"
+        ],
+        [
+         "A",
+         "B",
+         ""
+        ]
+       ],
+       "doneCells": [
+        [
+         0,
+         0
+        ],
+        [
+         0,
+         1
+        ],
+        [
+         0,
+         2
+        ],
+        [
+         1,
+         0
+        ],
+        [
+         1,
+         1
+        ],
+        [
+         2,
+         0
+        ],
+        [
+         2,
+         1
+        ]
+       ]
+      },
+      {
+       "type": "vars",
+       "title": "Variables",
+       "entries": [
+        {
+         "key": "result",
+         "value": "8"
+        }
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  "starterCode": {
+   "independent": "class Solution:\n    def leastInterval(self, tasks: list[str], n: int) -> int:\n        pass\n",
+   "guided": "from collections import Counter\n\n\nclass Solution:\n    def leastInterval(self, tasks: list[str], n: int) -> int:\n        counts = ____  # how often each letter occurs\n        top = ____  # the highest count\n        ties = ____  # how many letters reach it\n        frame = ____  # full blocks plus the last partial one\n        return max(____, frame)  # never fewer slots than tasks\n",
+   "blanks": [
+    {
+     "answer": "Counter(tasks)",
+     "nudge": "how often each letter occurs"
+    },
+    {
+     "answer": "max(counts.values())",
+     "nudge": "the highest count"
+    },
+    {
+     "answer": "sum(1 for c in counts.values() if c == top)",
+     "nudge": "how many letters reach it"
+    },
+    {
+     "answer": "(top - 1) * (n + 1) + ties",
+     "nudge": "full blocks plus the last partial one"
+    },
+    {
+     "answer": "len(tasks)",
+     "nudge": "never fewer slots than tasks"
+    }
+   ]
+  },
+  "hints": [
+   "Which letter causes the idle slots? Place it first and look at the gaps it creates.",
+   "The most frequent letter creates (top - 1) blocks of length n + 1. At the end comes one slot for each letter that is equally frequent. If there are more tasks than that, no idle time is needed.",
+   "```\ncounts = Counter(tasks); top = highest count\nties = number of letters with that count\nframe = (top - 1) * (n + 1) + ties\nreturn max(len(tasks), frame)\n```",
+   "Read the comments from top to bottom. Then close this hint and write it again from memory.\n\n```python\nfrom collections import Counter\n\n\nclass Solution:\n    def leastInterval(self, tasks: list[str], n: int) -> int:\n        counts = Counter(tasks)\n        top = max(counts.values())\n        ties = sum(1 for c in counts.values() if c == top)\n        frame = (top - 1) * (n + 1) + ties\n        return max(len(tasks), frame)  # extra tasks fill the gaps or lengthen the blocks\n```"
+  ],
+  "solutions": {
+   "bruteForce": "import heapq\nfrom collections import Counter, deque\n\n\nclass Solution:\n    def leastInterval(self, tasks: list[str], n: int) -> int:\n        heap = [-c for c in Counter(tasks).values()]\n        heapq.heapify(heap)\n        waiting = deque()\n        time = 0\n        while heap or waiting:\n            time += 1\n            if heap:\n                left = heapq.heappop(heap) + 1\n                if left:\n                    waiting.append((time + n, left))\n            if waiting and waiting[0][0] == time:\n                heapq.heappush(heap, waiting.popleft()[1])\n        return time\n",
+   "bruteForceNote": "A simulation with a max-heap and a waiting queue. Worth knowing, because it also works when you have to output the actual order.",
+   "optimal": "from collections import Counter\n\n\nclass Solution:\n    def leastInterval(self, tasks: list[str], n: int) -> int:\n        counts = Counter(tasks)\n        top = max(counts.values())\n        ties = sum(1 for c in counts.values() if c == top)\n        frame = (top - 1) * (n + 1) + ties\n        return max(len(tasks), frame)  # extra tasks fill the gaps or lengthen the blocks\n",
+   "comparison": "The formula replaces the simulation because the exact order does not matter. When you use a formula, test it on the smallest cases: n = 0 gives (top - 1) + ties ≤ len(tasks)."
+  },
+  "complexity": {
+   "time": "O(n)",
+   "space": "O(1)",
+   "rationale": "n is the number of tasks. Counting is linear, and there are at most 26 different letters.",
+   "distractors": [
+    {
+     "time": "O(n log n)",
+     "space": "O(n)"
+    },
+    {
+     "time": "O(n²)",
+     "space": "O(1)"
+    },
+    {
+     "time": "O(26!)",
+     "space": "O(26)"
+    }
+   ]
+  },
+  "takeaway": "Scheduling with cooldown: the most frequent task builds the frame, (top - 1)(n + 1) + ties.",
+  "tests": {
+   "spec": {
+    "kind": "function",
+    "method": "leastInterval",
+    "paramNames": [
+     "tasks",
+     "n"
+    ]
+   },
+   "visible": [
+    {
+     "name": "Example 1",
+     "args": [
+      [
+       "A",
+       "A",
+       "A",
+       "B",
+       "B",
+       "B"
+      ],
+      2
+     ],
+     "expected": 8
+    },
+    {
+     "name": "Example 2",
+     "args": [
+      [
+       "A",
+       "C",
+       "A",
+       "B",
+       "D",
+       "B"
+      ],
+      1
+     ],
+     "expected": 6
+    },
+    {
+     "name": "Example 3",
+     "args": [
+      [
+       "A",
+       "A",
+       "A"
+      ],
+      2
+     ],
+     "expected": 7
+    }
+   ],
+   "hidden": [
+    {
+     "name": "no cooldown",
+     "hidden": true,
+     "args": [
+      [
+       "A",
+       "A",
+       "B"
+      ],
+      0
+     ],
+     "expected": 3
+    },
+    {
+     "name": "single task",
+     "hidden": true,
+     "args": [
+      [
+       "Z"
+      ],
+      100
+     ],
+     "expected": 1
+    },
+    {
+     "name": "all different",
+     "hidden": true,
+     "args": [
+      [
+       "A",
+       "B",
+       "C",
+       "D"
+      ],
+      5
+     ],
+     "expected": 4
+    },
+    {
+     "name": "three ties",
+     "hidden": true,
+     "args": [
+      [
+       "A",
+       "A",
+       "B",
+       "B",
+       "C",
+       "C"
+      ],
+      3
+     ],
+     "expected": 7
+    },
+    {
+     "name": "many fillers",
+     "hidden": true,
+     "args": [
+      [
+       "A",
+       "A",
+       "A",
+       "B",
+       "C",
+       "D",
+       "E",
+       "F",
+       "G"
+      ],
+      2
+     ],
+     "expected": 9
+    },
+    {
+     "name": "large input",
+     "hidden": true,
+     "argsExpr": "[[random.choice('AAAABC') for _ in range(5000)], 7]",
+     "expected": 27033
+    }
+   ]
+  }
+ },
+ {
+  "day": 66,
+  "id": 355,
+  "slug": "design-twitter",
+  "title": "Design Twitter",
+  "difficulty": "Medium",
+  "category": "Heap / Priority Queue",
+  "leetcodeURL": "https://leetcode.com/problems/design-twitter/",
+  "premium": false,
+  "prerequisites": [
+   "23",
+   "973",
+   "981"
+  ],
+  "estimatedMinutes": 45,
+  "pythonConcepts": {
+   "badge": "defaultdict(set)",
+   "toolOfTheDay": "Different defaults fit different jobs: `defaultdict(list)` for histories, `defaultdict(set)` for relations. `set.discard(x)` removes x and stays silent if it is missing. When heap entries carry extra information, put what should be compared first in the tuple.",
+   "warmupCode": "from collections import defaultdict\nfollows = defaultdict(set)\nfollows[1].add(2)\nfollows[1].discard(9)\nprint(follows[1], follows[7])\nprint(follows[1] | {1})\n",
+   "expectedWarmupOutput": "{2} set()\n{1, 2}\n",
+   "cStyleComparison": "`a | b` is `a.union(b)`. Reading a missing key of a defaultdict *creates* it, unlike Swift's `d[key, default: []]`."
+  },
+  "statement": {
+   "description": "Build a small `Twitter` class. `postTweet(user, tweetId)` publishes. `follow(a, b)` and `unfollow(a, b)` change whom user a follows. `getNewsFeed(user)` returns the up to 10 newest tweet ids by the user and everyone they follow, newest first.",
+   "constraints": [
+    "Tweet ids are unique",
+    "Up to 30,000 calls",
+    "Unfollowing somebody you do not follow has no effect"
+   ],
+   "examples": [
+    {
+     "input": "Twitter()\npostTweet(1, 50)\ngetNewsFeed(1)\nfollow(1, 2)\npostTweet(2, 60)\ngetNewsFeed(1)\nunfollow(1, 2)\ngetNewsFeed(1)",
+     "output": "[None, None, [50], None, None, [60, 50], None, [50]]",
+     "explanation": "After unfollowing, tweet 60 disappears from the feed."
+    },
+    {
+     "input": "Twitter()\ngetNewsFeed(3)",
+     "output": "[None, []]",
+     "explanation": "Nothing has been posted."
+    }
+   ],
+   "edgeCaseQuiz": {
+    "question": "A user follows nobody and has posted once. What is in the feed?",
+    "choices": [
+     "Nothing",
+     "An error occurs",
+     "Their own tweet"
+    ],
+    "answer": 2,
+    "rationale": "Your own tweets always belong to your feed, so add the user to the set of followed people when reading."
+   }
+  },
+  "visualizer": {
+   "title": "One candidate per person",
+   "frames": [
+    {
+     "caption": "Ana follows Ben and Cleo. Each person's tweets are sorted by time (id@time).",
+     "panels": [
+      {
+       "type": "map",
+       "title": "tweets",
+       "entries": [
+        {
+         "key": "Ana",
+         "value": "['#11@1', '#14@4']"
+        },
+        {
+         "key": "Ben",
+         "value": "['#12@2', '#15@5']"
+        },
+        {
+         "key": "Cleo",
+         "value": "['#13@3']"
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "caption": "Put only the newest tweet of each person in the heap. Time counts down, so the smallest number is the newest.",
+     "panels": [
+      {
+       "type": "heap",
+       "title": "heap",
+       "values": [
+        "-5 #15 Ben",
+        "-4 #14 Ana",
+        "-3 #13 Cleo"
+       ],
+       "active": [
+        0
+       ]
+      },
+      {
+       "type": "array",
+       "title": "feed",
+       "values": []
+      }
+     ]
+    },
+    {
+     "caption": "Pop tweet 15 by Ben. Ben's next older tweet takes its place in the heap.",
+     "panels": [
+      {
+       "type": "heap",
+       "title": "heap",
+       "values": [
+        "-4 #14 Ana",
+        "-3 #13 Cleo",
+        "-2 #12 Ben"
+       ],
+       "active": [
+        0
+       ]
+      },
+      {
+       "type": "array",
+       "title": "feed",
+       "values": [
+        "15"
+       ],
+       "active": [
+        0
+       ]
+      }
+     ]
+    },
+    {
+     "caption": "Pop tweet 14 by Ana. Ana's next older tweet takes its place in the heap.",
+     "panels": [
+      {
+       "type": "heap",
+       "title": "heap",
+       "values": [
+        "-3 #13 Cleo",
+        "-2 #12 Ben",
+        "-1 #11 Ana"
+       ],
+       "active": [
+        0
+       ]
+      },
+      {
+       "type": "array",
+       "title": "feed",
+       "values": [
+        "15",
+        "14"
+       ],
+       "active": [
+        1
+       ]
+      }
+     ]
+    },
+    {
+     "caption": "Pop tweet 13 by Cleo. Cleo has no older tweets.",
+     "panels": [
+      {
+       "type": "heap",
+       "title": "heap",
+       "values": [
+        "-2 #12 Ben",
+        "-1 #11 Ana"
+       ],
+       "active": [
+        0
+       ]
+      },
+      {
+       "type": "array",
+       "title": "feed",
+       "values": [
+        "15",
+        "14",
+        "13"
+       ],
+       "active": [
+        2
+       ]
+      }
+     ]
+    },
+    {
+     "caption": "Pop tweet 12 by Ben. Ben has no older tweets.",
+     "panels": [
+      {
+       "type": "heap",
+       "title": "heap",
+       "values": [
+        "-1 #11 Ana"
+       ],
+       "active": [
+        0
+       ]
+      },
+      {
+       "type": "array",
+       "title": "feed",
+       "values": [
+        "15",
+        "14",
+        "13",
+        "12"
+       ],
+       "active": [
+        3
+       ]
+      }
+     ]
+    },
+    {
+     "caption": "Pop tweet 11 by Ana. Ana has no older tweets.",
+     "panels": [
+      {
+       "type": "heap",
+       "title": "heap",
+       "values": []
+      },
+      {
+       "type": "array",
+       "title": "feed",
+       "values": [
+        "15",
+        "14",
+        "13",
+        "12",
+        "11"
+       ],
+       "active": [
+        4
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  "starterCode": {
+   "independent": "class Twitter:\n    def __init__(self):\n        pass\n\n    def postTweet(self, userId: int, tweetId: int) -> None:\n        pass\n\n    def getNewsFeed(self, userId: int) -> list[int]:\n        pass\n\n    def follow(self, followerId: int, followeeId: int) -> None:\n        pass\n\n    def unfollow(self, followerId: int, followeeId: int) -> None:\n        pass\n",
+   "guided": "import heapq\nfrom collections import defaultdict\n\n\nclass Twitter:\n    def __init__(self):\n        self.time = 0  # counts down: a smaller number means newer\n        self.tweets = ____  # user -> list of (time, id)\n        self.following = ____  # user -> set of followed users\n\n    def postTweet(self, userId: int, tweetId: int) -> None:\n        self.tweets[userId].append((self.time, tweetId))\n        self.time -= 1\n\n    def getNewsFeed(self, userId: int) -> list[int]:\n        heap = []\n        for user in ____:  # everyone followed, plus the user\n            if self.tweets[user]:\n                i = len(self.tweets[user]) - 1  # index of this user's newest tweet\n                time, tweet = self.tweets[user][i]\n                heap.append((time, tweet, user, i))\n        heapq.heapify(heap)\n        feed = []\n        while ____:  # tweets left and feed not full?\n            _, tweet, user, i = ____  # the newest tweet of all\n            feed.append(tweet)\n            if ____:  # does this user have an older tweet?\n                time, tweet = self.tweets[user][i - 1]\n                heapq.heappush(heap, (time, tweet, user, i - 1))\n        return feed\n\n    def follow(self, followerId: int, followeeId: int) -> None:\n        self.following[followerId].add(followeeId)\n\n    def unfollow(self, followerId: int, followeeId: int) -> None:\n        self.following[followerId].____  # remove, but do not fail if missing\n",
+   "blanks": [
+    {
+     "answer": "defaultdict(list)",
+     "nudge": "user -> list of (time, id)"
+    },
+    {
+     "answer": "defaultdict(set)",
+     "nudge": "user -> set of followed users"
+    },
+    {
+     "answer": "self.following[userId] | {userId}",
+     "nudge": "everyone followed, plus the user"
+    },
+    {
+     "answer": "heap and len(feed) < 10",
+     "nudge": "tweets left and feed not full?"
+    },
+    {
+     "answer": "heapq.heappop(heap)",
+     "nudge": "the newest tweet of all"
+    },
+    {
+     "answer": "i > 0",
+     "nudge": "does this user have an older tweet?"
+    },
+    {
+     "answer": "discard(followeeId)",
+     "nudge": "remove, but do not fail if missing"
+    }
+   ]
+  },
+  "hints": [
+   "Every user has a list of tweets that is already sorted by time. The feed is the beginning of a merge of these lists.",
+   "Store (time, id) per user. For the feed, put the newest tweet of each followed user in a heap. Pop the newest overall, then push the next older tweet of the same user. Stop after 10.",
+   "```\npostTweet: append (time, id); time -= 1       # smaller = newer\ngetNewsFeed:\n    heap = for each followed user and self: newest tweet + where it came from\n    while heap and fewer than 10 results:\n        pop the newest; add its id\n        if this user has an older tweet: push it\n```\nA time that counts down makes heapq's min-heap return the newest first.",
+   "Read the comments from top to bottom. Then close this hint and write it again from memory.\n\n```python\nimport heapq\nfrom collections import defaultdict\n\n\nclass Twitter:\n    def __init__(self):\n        self.time = 0  # counts down: a smaller number means newer\n        self.tweets = defaultdict(list)\n        self.following = defaultdict(set)\n\n    def postTweet(self, userId: int, tweetId: int) -> None:\n        self.tweets[userId].append((self.time, tweetId))\n        self.time -= 1\n\n    def getNewsFeed(self, userId: int) -> list[int]:\n        heap = []\n        for user in self.following[userId] | {userId}:  # | joins two sets\n            if self.tweets[user]:\n                i = len(self.tweets[user]) - 1  # index of this user's newest tweet\n                time, tweet = self.tweets[user][i]\n                heap.append((time, tweet, user, i))\n        heapq.heapify(heap)\n        feed = []\n        while heap and len(feed) < 10:\n            _, tweet, user, i = heapq.heappop(heap)\n            feed.append(tweet)\n            if i > 0:\n                time, tweet = self.tweets[user][i - 1]\n                heapq.heappush(heap, (time, tweet, user, i - 1))\n        return feed\n\n    def follow(self, followerId: int, followeeId: int) -> None:\n        self.following[followerId].add(followeeId)\n\n    def unfollow(self, followerId: int, followeeId: int) -> None:\n        self.following[followerId].discard(followeeId)\n```"
+  ],
+  "solutions": {
+   "bruteForce": "class Twitter:\n    def __init__(self):\n        self.tweets = []\n        self.pairs = set()\n\n    def postTweet(self, userId: int, tweetId: int) -> None:\n        self.tweets.append((userId, tweetId))\n\n    def getNewsFeed(self, userId: int) -> list[int]:\n        feed = [t for u, t in self.tweets if u == userId or (userId, u) in self.pairs]\n        return feed[::-1][:10]\n\n    def follow(self, followerId: int, followeeId: int) -> None:\n        self.pairs.add((followerId, followeeId))\n\n    def unfollow(self, followerId: int, followeeId: int) -> None:\n        self.pairs.discard((followerId, followeeId))\n",
+   "bruteForceNote": "Filters all tweets of all users for every feed.",
+   "optimal": "import heapq\nfrom collections import defaultdict\n\n\nclass Twitter:\n    def __init__(self):\n        self.time = 0  # counts down: a smaller number means newer\n        self.tweets = defaultdict(list)\n        self.following = defaultdict(set)\n\n    def postTweet(self, userId: int, tweetId: int) -> None:\n        self.tweets[userId].append((self.time, tweetId))\n        self.time -= 1\n\n    def getNewsFeed(self, userId: int) -> list[int]:\n        heap = []\n        for user in self.following[userId] | {userId}:  # | joins two sets\n            if self.tweets[user]:\n                i = len(self.tweets[user]) - 1  # index of this user's newest tweet\n                time, tweet = self.tweets[user][i]\n                heap.append((time, tweet, user, i))\n        heapq.heapify(heap)\n        feed = []\n        while heap and len(feed) < 10:\n            _, tweet, user, i = heapq.heappop(heap)\n            feed.append(tweet)\n            if i > 0:\n                time, tweet = self.tweets[user][i - 1]\n                heapq.heappush(heap, (time, tweet, user, i - 1))\n        return feed\n\n    def follow(self, followerId: int, followeeId: int) -> None:\n        self.following[followerId].add(followeeId)\n\n    def unfollow(self, followerId: int, followeeId: int) -> None:\n        self.following[followerId].discard(followeeId)\n",
+   "comparison": "This is Merge k Sorted Lists with a heap, stopped after 10 results. The tuple carries `user` and `i` so that we know where the next older tweet is."
+  },
+  "complexity": {
+   "time": "O(f + 10 log f) per feed",
+   "space": "O(t + r)",
+   "rationale": "f is the number of followed users. Posting and following are O(1). Stored are all tweets t and all follow relations r.",
+   "distractors": [
+    {
+     "time": "O(t log t) per feed",
+     "space": "O(1)"
+    },
+    {
+     "time": "O(1) per feed",
+     "space": "O(t)"
+    },
+    {
+     "time": "O(t²) per feed",
+     "space": "O(t)"
+    }
+   ]
+  },
+  "takeaway": "Newest items from many sorted sources: a heap with one candidate per source.",
+  "tests": {
+   "spec": {
+    "kind": "design",
+    "className": "Twitter"
+   },
+   "visible": [
+    {
+     "name": "Example 1",
+     "args": [
+      [
+       "Twitter",
+       "postTweet",
+       "getNewsFeed",
+       "follow",
+       "postTweet",
+       "getNewsFeed",
+       "unfollow",
+       "getNewsFeed"
+      ],
+      [
+       [],
+       [
+        1,
+        50
+       ],
+       [
+        1
+       ],
+       [
+        1,
+        2
+       ],
+       [
+        2,
+        60
+       ],
+       [
+        1
+       ],
+       [
+        1,
+        2
+       ],
+       [
+        1
+       ]
+      ]
+     ],
+     "expected": [
+      null,
+      null,
+      [
+       50
+      ],
+      null,
+      null,
+      [
+       60,
+       50
+      ],
+      null,
+      [
+       50
+      ]
+     ]
+    },
+    {
+     "name": "Example 2",
+     "args": [
+      [
+       "Twitter",
+       "getNewsFeed"
+      ],
+      [
+       [],
+       [
+        3
+       ]
+      ]
+     ],
+     "expected": [
+      null,
+      []
+     ]
+    }
+   ],
+   "hidden": [
+    {
+     "name": "more than ten",
+     "hidden": true,
+     "args": [
+      [
+       "Twitter",
+       "postTweet",
+       "postTweet",
+       "postTweet",
+       "postTweet",
+       "postTweet",
+       "postTweet",
+       "postTweet",
+       "postTweet",
+       "postTweet",
+       "postTweet",
+       "postTweet",
+       "postTweet",
+       "getNewsFeed"
+      ],
+      [
+       [],
+       [
+        1,
+        0
+       ],
+       [
+        1,
+        1
+       ],
+       [
+        1,
+        2
+       ],
+       [
+        1,
+        3
+       ],
+       [
+        1,
+        4
+       ],
+       [
+        1,
+        5
+       ],
+       [
+        1,
+        6
+       ],
+       [
+        1,
+        7
+       ],
+       [
+        1,
+        8
+       ],
+       [
+        1,
+        9
+       ],
+       [
+        1,
+        10
+       ],
+       [
+        1,
+        11
+       ],
+       [
+        1
+       ]
+      ]
+     ],
+     "expected": [
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      [
+       11,
+       10,
+       9,
+       8,
+       7,
+       6,
+       5,
+       4,
+       3,
+       2
+      ]
+     ]
+    },
+    {
+     "name": "following yourself",
+     "hidden": true,
+     "args": [
+      [
+       "Twitter",
+       "follow",
+       "postTweet",
+       "getNewsFeed"
+      ],
+      [
+       [],
+       [
+        1,
+        1
+       ],
+       [
+        1,
+        5
+       ],
+       [
+        1
+       ]
+      ]
+     ],
+     "expected": [
+      null,
+      null,
+      null,
+      [
+       5
+      ]
+     ]
+    },
+    {
+     "name": "unfollow a stranger",
+     "hidden": true,
+     "args": [
+      [
+       "Twitter",
+       "postTweet",
+       "unfollow",
+       "getNewsFeed"
+      ],
+      [
+       [],
+       [
+        1,
+        5
+       ],
+       [
+        1,
+        2
+       ],
+       [
+        1
+       ]
+      ]
+     ],
+     "expected": [
+      null,
+      null,
+      null,
+      [
+       5
+      ]
+     ]
+    },
+    {
+     "name": "mixed order",
+     "hidden": true,
+     "args": [
+      [
+       "Twitter",
+       "postTweet",
+       "postTweet",
+       "postTweet",
+       "follow",
+       "getNewsFeed",
+       "getNewsFeed"
+      ],
+      [
+       [],
+       [
+        1,
+        10
+       ],
+       [
+        2,
+        5
+       ],
+       [
+        1,
+        7
+       ],
+       [
+        2,
+        1
+       ],
+       [
+        2
+       ],
+       [
+        1
+       ]
+      ]
+     ],
+     "expected": [
+      null,
+      null,
+      null,
+      null,
+      null,
+      [
+       7,
+       5,
+       10
+      ],
+      [
+       7,
+       10
+      ]
+     ]
+    },
+    {
+     "name": "follow is one-way",
+     "hidden": true,
+     "args": [
+      [
+       "Twitter",
+       "follow",
+       "postTweet",
+       "getNewsFeed",
+       "getNewsFeed"
+      ],
+      [
+       [],
+       [
+        1,
+        2
+       ],
+       [
+        2,
+        9
+       ],
+       [
+        1
+       ],
+       [
+        2
+       ]
+      ]
+     ],
+     "expected": [
+      null,
+      null,
+      null,
+      [
+       9
+      ],
+      [
+       9
+      ]
+     ]
+    },
+    {
+     "name": "many posts and feeds",
+     "hidden": true,
+     "argsExpr": "[['Twitter'] + ['follow'] * 50 + ['postTweet'] * 5000 + ['getNewsFeed'] * 300, [[]] + [[0, i] for i in range(1, 51)] + [[i % 51, i] for i in range(5000)] + [[0] for _ in range(300)]]",
+     "expectedHash": "be40e86a8a53b950631fe722a46ce503fcbf0655d7f349eec1d519225ee14497",
+     "expectedPreview": "[None, None, None, None, None, None, None, None, None, None, None, None, None, None, None, None, None, None, None, None, None, None, None, None, None, None, None, None, None, None, None, None, None, None, None, None, None, None, None, None, None, None, None, None, None, None, None, None, None, None, … (48906 characters)"
+    }
+   ]
+  }
+ },
+ {
+  "day": 67,
+  "id": 295,
+  "slug": "find-median-from-data-stream",
+  "title": "Find Median from Data Stream",
+  "difficulty": "Hard",
+  "category": "Heap / Priority Queue",
+  "leetcodeURL": "https://leetcode.com/problems/find-median-from-data-stream/",
+  "premium": false,
+  "prerequisites": [
+   "1046",
+   "4"
+  ],
+  "estimatedMinutes": 45,
+  "pythonConcepts": {
+   "badge": "two heaps",
+   "toolOfTheDay": "Two heaps can hold the lower and the upper half of the data. The largest small number and the smallest large number are then both at the top of a heap. `heapq.heappushpop(h, x)` pushes x and returns the smallest, so an item can move from one heap to the other in one step.",
+   "warmupCode": "import heapq\nlow, high = [-1, -2], [5, 8]\nheapq.heapify(low)\nprint(-low[0], high[0], (-low[0] + high[0]) / 2)\n",
+   "expectedWarmupOutput": "2 5 3.5\n",
+   "cStyleComparison": "`/` between two ints gives a float in Python: 7 / 2 is 3.5. In Swift you would convert to Double first."
+  },
+  "statement": {
+   "description": "Build a class `MedianFinder`. `addNum(num)` takes in a number and `findMedian()` returns the median of all numbers so far: the middle one, or the average of the two middle ones.",
+   "constraints": [
+    "Up to 50,000 calls",
+    "findMedian is only called when there is at least one number"
+   ],
+   "examples": [
+    {
+     "input": "MedianFinder()\naddNum(1)\naddNum(2)\nfindMedian()\naddNum(3)\nfindMedian()",
+     "output": "[None, None, None, 1.5, None, 2]",
+     "explanation": "First (1 + 2) / 2, then the middle number 2."
+    },
+    {
+     "input": "MedianFinder()\naddNum(-7)\nfindMedian()",
+     "output": "[None, None, -7]",
+     "explanation": "A single number."
+    }
+   ],
+   "edgeCaseQuiz": {
+    "question": "The numbers 1 and 2 were added. What does findMedian return?",
+    "choices": [
+     "1.5",
+     "2",
+     "1"
+    ],
+    "answer": 0,
+    "rationale": "With an even count the median is the average of the two middle numbers."
+   }
+  },
+  "visualizer": {
+   "title": "Two halves, two tops",
+   "frames": [
+    {
+     "caption": "low holds the smaller half as a max-heap (shown negated), high holds the larger half.",
+     "panels": [
+      {
+       "type": "heap",
+       "title": "low (negated)",
+       "values": []
+      },
+      {
+       "type": "heap",
+       "title": "high",
+       "values": []
+      }
+     ]
+    },
+    {
+     "caption": "Add 5: it enters low, then the largest of low (5) moves to high. high would be larger, so 5 moves back.",
+     "panels": [
+      {
+       "type": "heap",
+       "title": "low (negated)",
+       "values": [
+        "-5"
+       ],
+       "active": [
+        0
+       ]
+      },
+      {
+       "type": "heap",
+       "title": "high",
+       "values": []
+      }
+     ]
+    },
+    {
+     "caption": "The median is 5: low has one more number, so its top is the middle.",
+     "panels": [
+      {
+       "type": "heap",
+       "title": "low (negated)",
+       "values": [
+        "-5"
+       ],
+       "active": [
+        0
+       ]
+      },
+      {
+       "type": "heap",
+       "title": "high",
+       "values": []
+      },
+      {
+       "type": "vars",
+       "title": "Variables",
+       "entries": [
+        {
+         "key": "median",
+         "value": "5"
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "caption": "Add 2: it enters low, then the largest of low (5) moves to high. Both halves now have the same size.",
+     "panels": [
+      {
+       "type": "heap",
+       "title": "low (negated)",
+       "values": [
+        "-2"
+       ],
+       "active": [
+        0
+       ]
+      },
+      {
+       "type": "heap",
+       "title": "high",
+       "values": [
+        "5"
+       ],
+       "active": [
+        0
+       ]
+      }
+     ]
+    },
+    {
+     "caption": "The median is 3.5: the average of the two tops 2 and 5.",
+     "panels": [
+      {
+       "type": "heap",
+       "title": "low (negated)",
+       "values": [
+        "-2"
+       ],
+       "active": [
+        0
+       ]
+      },
+      {
+       "type": "heap",
+       "title": "high",
+       "values": [
+        "5"
+       ],
+       "active": [
+        0
+       ]
+      },
+      {
+       "type": "vars",
+       "title": "Variables",
+       "entries": [
+        {
+         "key": "median",
+         "value": "3.5"
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "caption": "Add 9: it enters low, then the largest of low (9) moves to high. high would be larger, so 5 moves back.",
+     "panels": [
+      {
+       "type": "heap",
+       "title": "low (negated)",
+       "values": [
+        "-5",
+        "-2"
+       ],
+       "active": [
+        0
+       ]
+      },
+      {
+       "type": "heap",
+       "title": "high",
+       "values": [
+        "9"
+       ],
+       "active": [
+        0
+       ]
+      }
+     ]
+    },
+    {
+     "caption": "The median is 5: low has one more number, so its top is the middle.",
+     "panels": [
+      {
+       "type": "heap",
+       "title": "low (negated)",
+       "values": [
+        "-5",
+        "-2"
+       ],
+       "active": [
+        0
+       ]
+      },
+      {
+       "type": "heap",
+       "title": "high",
+       "values": [
+        "9"
+       ]
+      },
+      {
+       "type": "vars",
+       "title": "Variables",
+       "entries": [
+        {
+         "key": "median",
+         "value": "5"
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "caption": "Add 4: it enters low, then the largest of low (5) moves to high. Both halves now have the same size.",
+     "panels": [
+      {
+       "type": "heap",
+       "title": "low (negated)",
+       "values": [
+        "-4",
+        "-2"
+       ],
+       "active": [
+        0
+       ]
+      },
+      {
+       "type": "heap",
+       "title": "high",
+       "values": [
+        "5",
+        "9"
+       ],
+       "active": [
+        0
+       ]
+      }
+     ]
+    },
+    {
+     "caption": "The median is 4.5: the average of the two tops 4 and 5.",
+     "panels": [
+      {
+       "type": "heap",
+       "title": "low (negated)",
+       "values": [
+        "-4",
+        "-2"
+       ],
+       "active": [
+        0
+       ]
+      },
+      {
+       "type": "heap",
+       "title": "high",
+       "values": [
+        "5",
+        "9"
+       ],
+       "active": [
+        0
+       ]
+      },
+      {
+       "type": "vars",
+       "title": "Variables",
+       "entries": [
+        {
+         "key": "median",
+         "value": "4.5"
+        }
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  "starterCode": {
+   "independent": "class MedianFinder:\n    def __init__(self):\n        pass\n\n    def addNum(self, num: int) -> None:\n        pass\n\n    def findMedian(self) -> float:\n        pass\n",
+   "guided": "import heapq\n\n\nclass MedianFinder:\n    def __init__(self):\n        self.low = []  # smaller half as a max-heap (negated values)\n        self.high = []  # larger half as a min-heap\n\n    def addNum(self, num: int) -> None:\n        heapq.heappush(self.low, ____)  # negated, because low is a max-heap\n        heapq.heappush(self.high, ____)  # move the largest of the lower half over\n        if ____:  # is the upper half too large?\n            heapq.heappush(self.low, ____)  # move the smallest one back\n\n    def findMedian(self) -> float:\n        if len(self.low) > len(self.high):\n            return ____  # the middle number, sign restored\n        return ____  # average of the two middle numbers\n",
+   "blanks": [
+    {
+     "answer": "-num",
+     "nudge": "negated, because low is a max-heap"
+    },
+    {
+     "answer": "-heapq.heappop(self.low)",
+     "nudge": "move the largest of the lower half over"
+    },
+    {
+     "answer": "len(self.high) > len(self.low)",
+     "nudge": "is the upper half too large?"
+    },
+    {
+     "answer": "-heapq.heappop(self.high)",
+     "nudge": "move the smallest one back"
+    },
+    {
+     "answer": "-self.low[0]",
+     "nudge": "the middle number, sign restored"
+    },
+    {
+     "answer": "(-self.low[0] + self.high[0]) / 2",
+     "nudge": "average of the two middle numbers"
+    }
+   ]
+  },
+  "hints": [
+   "You only ever look at the middle. Could you keep the data in two halves so that the border between them is always within reach?",
+   "A max-heap holds the smaller half, a min-heap the larger half. Keep their sizes equal, or let the lower half have one more. The median is at the top.",
+   "```\naddNum: push num to low (negated)\n        move the largest of low over to high\n        if high is now larger than low: move the smallest of high back\nfindMedian: low is larger -> its top\n            otherwise     -> average of both tops\n```\nSending every number through both heaps keeps the halves correctly divided.",
+   "Read the comments from top to bottom. Then close this hint and write it again from memory.\n\n```python\nimport heapq\n\n\nclass MedianFinder:\n    def __init__(self):\n        self.low = []  # smaller half as a max-heap (negated values)\n        self.high = []  # larger half as a min-heap\n\n    def addNum(self, num: int) -> None:\n        heapq.heappush(self.low, -num)\n        heapq.heappush(self.high, -heapq.heappop(self.low))\n        if len(self.high) > len(self.low):\n            heapq.heappush(self.low, -heapq.heappop(self.high))\n\n    def findMedian(self) -> float:\n        if len(self.low) > len(self.high):\n            return -self.low[0]\n        return (-self.low[0] + self.high[0]) / 2\n```"
+  ],
+  "solutions": {
+   "bruteForce": "from bisect import insort\n\n\nclass MedianFinder:\n    def __init__(self):\n        self.values = []\n\n    def addNum(self, num: int) -> None:\n        insort(self.values, num)\n\n    def findMedian(self) -> float:\n        n = len(self.values)\n        return (self.values[(n - 1) // 2] + self.values[n // 2]) / 2\n",
+   "bruteForceNote": "A sorted list with `insort`: finding the place is fast, but inserting shifts up to n items.",
+   "optimal": "import heapq\n\n\nclass MedianFinder:\n    def __init__(self):\n        self.low = []  # smaller half as a max-heap (negated values)\n        self.high = []  # larger half as a min-heap\n\n    def addNum(self, num: int) -> None:\n        heapq.heappush(self.low, -num)\n        heapq.heappush(self.high, -heapq.heappop(self.low))\n        if len(self.high) > len(self.low):\n            heapq.heappush(self.low, -heapq.heappop(self.high))\n\n    def findMedian(self) -> float:\n        if len(self.low) > len(self.high):\n            return -self.low[0]\n        return (-self.low[0] + self.high[0]) / 2\n",
+   "comparison": "Three unconditional steps are easier to trust than comparing the number with both tops. The cost stays O(log n)."
+  },
+  "complexity": {
+   "time": "O(log n) per add",
+   "space": "O(n)",
+   "rationale": "Each addNum makes at most five heap operations. findMedian only reads the tops, O(1).",
+   "distractors": [
+    {
+     "time": "O(n) per add",
+     "space": "O(n)"
+    },
+    {
+     "time": "O(1) per add",
+     "space": "O(n)"
+    },
+    {
+     "time": "O(n log n) per add",
+     "space": "O(1)"
+    }
+   ]
+  },
+  "takeaway": "Running median: a max-heap for the lower half, a min-heap for the upper half.",
+  "tests": {
+   "spec": {
+    "kind": "design",
+    "className": "MedianFinder",
+    "compare": "float"
+   },
+   "visible": [
+    {
+     "name": "Example 1",
+     "args": [
+      [
+       "MedianFinder",
+       "addNum",
+       "addNum",
+       "findMedian",
+       "addNum",
+       "findMedian"
+      ],
+      [
+       [],
+       [
+        1
+       ],
+       [
+        2
+       ],
+       [],
+       [
+        3
+       ],
+       []
+      ]
+     ],
+     "expected": [
+      null,
+      null,
+      null,
+      1.5,
+      null,
+      2
+     ]
+    },
+    {
+     "name": "Example 2",
+     "args": [
+      [
+       "MedianFinder",
+       "addNum",
+       "findMedian"
+      ],
+      [
+       [],
+       [
+        -7
+       ],
+       []
+      ]
+     ],
+     "expected": [
+      null,
+      null,
+      -7
+     ]
+    }
+   ],
+   "hidden": [
+    {
+     "name": "decreasing",
+     "hidden": true,
+     "args": [
+      [
+       "MedianFinder",
+       "addNum",
+       "findMedian",
+       "addNum",
+       "findMedian",
+       "addNum",
+       "findMedian"
+      ],
+      [
+       [],
+       [
+        9
+       ],
+       [],
+       [
+        5
+       ],
+       [],
+       [
+        1
+       ],
+       []
+      ]
+     ],
+     "expected": [
+      null,
+      null,
+      9,
+      null,
+      7.0,
+      null,
+      5
+     ]
+    },
+    {
+     "name": "equal numbers",
+     "hidden": true,
+     "args": [
+      [
+       "MedianFinder",
+       "addNum",
+       "addNum",
+       "addNum",
+       "findMedian"
+      ],
+      [
+       [],
+       [
+        4
+       ],
+       [
+        4
+       ],
+       [
+        4
+       ],
+       []
+      ]
+     ],
+     "expected": [
+      null,
+      null,
+      null,
+      null,
+      4
+     ]
+    },
+    {
+     "name": "negatives and positives",
+     "hidden": true,
+     "args": [
+      [
+       "MedianFinder",
+       "addNum",
+       "addNum",
+       "addNum",
+       "addNum",
+       "findMedian"
+      ],
+      [
+       [],
+       [
+        -1
+       ],
+       [
+        100
+       ],
+       [
+        -50
+       ],
+       [
+        3
+       ],
+       []
+      ]
+     ],
+     "expected": [
+      null,
+      null,
+      null,
+      null,
+      null,
+      1.0
+     ]
+    },
+    {
+     "name": "zeros",
+     "hidden": true,
+     "args": [
+      [
+       "MedianFinder",
+       "addNum",
+       "addNum",
+       "findMedian"
+      ],
+      [
+       [],
+       [
+        0
+       ],
+       [
+        0
+       ],
+       []
+      ]
+     ],
+     "expected": [
+      null,
+      null,
+      null,
+      0.0
+     ]
+    },
+    {
+     "name": "jumping around",
+     "hidden": true,
+     "args": [
+      [
+       "MedianFinder",
+       "addNum",
+       "addNum",
+       "addNum",
+       "addNum",
+       "addNum",
+       "findMedian"
+      ],
+      [
+       [],
+       [
+        6
+       ],
+       [
+        10
+       ],
+       [
+        2
+       ],
+       [
+        6
+       ],
+       [
+        5
+       ],
+       []
+      ]
+     ],
+     "expected": [
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      6
+     ]
+    },
+    {
+     "name": "many calls",
+     "hidden": true,
+     "argsExpr": "[['MedianFinder'] + ['addNum', 'findMedian'] * 5000, [[]] + [x for i in range(5000) for x in ([(i * 7919) % 10007], [])]]",
+     "expectedHash": "90d3375e95f47dd86ae9b6529414a3df9d2aaa10e5e423e8481195056c99c44d",
+     "expectedPreview": "[None, None, 0, None, 3959.5, None, 5831, None, 4787.0, None, 3743, None, 4787.0, None, 5831, None, 5614.5, None, 5398, None, 4570.5, None, 5398, None, 5614.5, None, 5398, None, 5181.5, None, 4965, None, 5181.5, None, 5398, None, 5181.5, None, 4965, None, 4748.5, None, 4965, None, 5181.5, None, 4965 … (65003 characters)"
+    }
+   ]
+  }
+ }
+]

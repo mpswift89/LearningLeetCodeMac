@@ -1,0 +1,3875 @@
+[
+ {
+  "day": 15,
+  "id": 121,
+  "slug": "best-time-to-buy-and-sell-stock",
+  "title": "Best Time to Buy and Sell Stock",
+  "difficulty": "Easy",
+  "category": "Sliding Window",
+  "leetcodeURL": "https://leetcode.com/problems/best-time-to-buy-and-sell-stock/",
+  "premium": false,
+  "prerequisites": [
+   "11"
+  ],
+  "estimatedMinutes": 20,
+  "pythonConcepts": {
+   "badge": "float('inf')",
+   "toolOfTheDay": "`float(\"inf\")` is larger than every number, so it is the usual starting value when searching for a minimum. Negative infinity is `float(\"-inf\")`. A `for` loop can go straight over the values when the index is not needed.",
+   "warmupCode": "low = float(\"inf\")\nfor p in [6, 2, 9]:\n    low = min(low, p)\nprint(low, low < float(\"inf\"))\n",
+   "expectedWarmupOutput": "2 True\n",
+   "cStyleComparison": "Like starting from `Int.max`, except that infinity never overflows."
+  },
+  "statement": {
+   "description": "`prices[i]` is the price of a stock on day i. You may buy once and sell once on a *later* day. Return the largest profit you can make, or 0 if no trade would make money.",
+   "constraints": [
+    "1 ≤ len(prices) ≤ 100,000",
+    "0 ≤ prices[i] ≤ 10,000"
+   ],
+   "examples": [
+    {
+     "input": "prices = [8, 3, 5, 1, 6]",
+     "output": "5",
+     "explanation": "Buy at 1 and sell at 6."
+    },
+    {
+     "input": "prices = [9, 6, 2]",
+     "output": "0",
+     "explanation": "Prices only fall."
+    },
+    {
+     "input": "prices = [2, 9, 1, 4]",
+     "output": "7",
+     "explanation": "Buy at 2, sell at 9. The later low of 1 does not help."
+    }
+   ],
+   "edgeCaseQuiz": {
+    "question": "Prices fall every day: `[9, 6, 2]`. What is the answer?",
+    "choices": [
+     "-3, the smallest loss",
+     "7, from 9 and 2",
+     "0, because you may choose not to trade"
+    ],
+    "answer": 2,
+    "rationale": "You cannot sell before you buy, and you are never forced to trade."
+   }
+  },
+  "visualizer": {
+   "title": "Lowest price so far",
+   "frames": [
+    {
+     "caption": "Read each day once. Remember the lowest price so far and the best profit.",
+     "panels": [
+      {
+       "type": "array",
+       "title": "prices",
+       "values": [
+        "8",
+        "3",
+        "5",
+        "1",
+        "6"
+       ]
+      },
+      {
+       "type": "vars",
+       "title": "Variables",
+       "entries": [
+        {
+         "key": "lowest",
+         "value": "∞"
+        },
+        {
+         "key": "best",
+         "value": "0"
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "caption": "8 is a new low. Any later sale should use this day as the buy day.",
+     "panels": [
+      {
+       "type": "array",
+       "title": "prices",
+       "values": [
+        "8",
+        "3",
+        "5",
+        "1",
+        "6"
+       ],
+       "active": [
+        0
+       ],
+       "pointers": [
+        {
+         "name": "buy",
+         "index": 0
+        },
+        {
+         "name": "i",
+         "index": 0
+        }
+       ]
+      },
+      {
+       "type": "vars",
+       "title": "Variables",
+       "entries": [
+        {
+         "key": "lowest",
+         "value": "8"
+        },
+        {
+         "key": "best",
+         "value": "0"
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "caption": "3 is a new low. Any later sale should use this day as the buy day.",
+     "panels": [
+      {
+       "type": "array",
+       "title": "prices",
+       "values": [
+        "8",
+        "3",
+        "5",
+        "1",
+        "6"
+       ],
+       "active": [
+        1
+       ],
+       "pointers": [
+        {
+         "name": "buy",
+         "index": 1
+        },
+        {
+         "name": "i",
+         "index": 1
+        }
+       ]
+      },
+      {
+       "type": "vars",
+       "title": "Variables",
+       "entries": [
+        {
+         "key": "lowest",
+         "value": "3"
+        },
+        {
+         "key": "best",
+         "value": "0"
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "caption": "Selling today earns 5 - 3 = 2. That is a new best.",
+     "panels": [
+      {
+       "type": "array",
+       "title": "prices",
+       "values": [
+        "8",
+        "3",
+        "5",
+        "1",
+        "6"
+       ],
+       "window": [
+        1,
+        2
+       ],
+       "active": [
+        2
+       ],
+       "pointers": [
+        {
+         "name": "buy",
+         "index": 1
+        },
+        {
+         "name": "sell",
+         "index": 2
+        }
+       ]
+      },
+      {
+       "type": "vars",
+       "title": "Variables",
+       "entries": [
+        {
+         "key": "lowest",
+         "value": "3"
+        },
+        {
+         "key": "best",
+         "value": "2"
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "caption": "1 is a new low. Any later sale should use this day as the buy day.",
+     "panels": [
+      {
+       "type": "array",
+       "title": "prices",
+       "values": [
+        "8",
+        "3",
+        "5",
+        "1",
+        "6"
+       ],
+       "active": [
+        3
+       ],
+       "pointers": [
+        {
+         "name": "buy",
+         "index": 3
+        },
+        {
+         "name": "i",
+         "index": 3
+        }
+       ]
+      },
+      {
+       "type": "vars",
+       "title": "Variables",
+       "entries": [
+        {
+         "key": "lowest",
+         "value": "1"
+        },
+        {
+         "key": "best",
+         "value": "2"
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "caption": "Selling today earns 6 - 1 = 5. That is a new best.",
+     "panels": [
+      {
+       "type": "array",
+       "title": "prices",
+       "values": [
+        "8",
+        "3",
+        "5",
+        "1",
+        "6"
+       ],
+       "window": [
+        3,
+        4
+       ],
+       "active": [
+        4
+       ],
+       "pointers": [
+        {
+         "name": "buy",
+         "index": 3
+        },
+        {
+         "name": "sell",
+         "index": 4
+        }
+       ]
+      },
+      {
+       "type": "vars",
+       "title": "Variables",
+       "entries": [
+        {
+         "key": "lowest",
+         "value": "1"
+        },
+        {
+         "key": "best",
+         "value": "5"
+        }
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  "starterCode": {
+   "independent": "class Solution:\n    def maxProfit(self, prices: list[int]) -> int:\n        pass\n",
+   "guided": "class Solution:\n    def maxProfit(self, prices: list[int]) -> int:\n        lowest = ____  # a start value larger than any price\n        best = 0  # doing nothing earns 0\n        for price in prices:\n            lowest = ____  # cheapest day so far\n            best = ____  # profit if we sell today\n        return best\n",
+   "blanks": [
+    {
+     "answer": "float(\"inf\")",
+     "nudge": "a start value larger than any price"
+    },
+    {
+     "answer": "min(lowest, price)",
+     "nudge": "cheapest day so far"
+    },
+    {
+     "answer": "max(best, price - lowest)",
+     "nudge": "profit if we sell today"
+    }
+   ]
+  },
+  "hints": [
+   "If you sell today, the best day to have bought is the cheapest day so far. You do not need to know the future.",
+   "Read the prices once, remembering the lowest price seen. On each day compare today's price minus that low with the best profit so far.",
+   "```\nlowest = infinity, best = 0\nfor price in prices:\n    lowest = min(lowest, price)\n    best = max(best, price - lowest)\nreturn best\n```\nStarting `best` at 0 covers the no-trade case.",
+   "Read the comments from top to bottom. Then close this hint and write it again from memory.\n\n```python\nclass Solution:\n    def maxProfit(self, prices: list[int]) -> int:\n        lowest = float(\"inf\")\n        best = 0  # doing nothing earns 0\n        for price in prices:\n            lowest = min(lowest, price)\n            best = max(best, price - lowest)\n        return best\n```"
+  ],
+  "solutions": {
+   "bruteForce": "class Solution:\n    def maxProfit(self, prices: list[int]) -> int:\n        best = 0\n        for buy in range(len(prices)):\n            for sell in range(buy + 1, len(prices)):\n                best = max(best, prices[sell] - prices[buy])\n        return best\n",
+   "bruteForceNote": "Tries every buy and sell pair.",
+   "optimal": "class Solution:\n    def maxProfit(self, prices: list[int]) -> int:\n        lowest = float(\"inf\")\n        best = 0  # doing nothing earns 0\n        for price in prices:\n            lowest = min(lowest, price)\n            best = max(best, price - lowest)\n        return best\n",
+   "comparison": "`min` and `max` as running updates replace two `if` statements. Think of it as a window whose left edge jumps to each new low."
+  },
+  "complexity": {
+   "time": "O(n)",
+   "space": "O(1)",
+   "rationale": "One pass that remembers two numbers.",
+   "distractors": [
+    {
+     "time": "O(n²)",
+     "space": "O(1)"
+    },
+    {
+     "time": "O(n)",
+     "space": "O(n)"
+    },
+    {
+     "time": "O(n log n)",
+     "space": "O(1)"
+    }
+   ]
+  },
+  "takeaway": "Best “later minus earlier”: carry the smallest value so far and test each new value against it.",
+  "tests": {
+   "spec": {
+    "kind": "function",
+    "method": "maxProfit",
+    "paramNames": [
+     "prices"
+    ]
+   },
+   "visible": [
+    {
+     "name": "Example 1",
+     "args": [
+      [
+       8,
+       3,
+       5,
+       1,
+       6
+      ]
+     ],
+     "expected": 5
+    },
+    {
+     "name": "Example 2",
+     "args": [
+      [
+       9,
+       6,
+       2
+      ]
+     ],
+     "expected": 0
+    },
+    {
+     "name": "Example 3",
+     "args": [
+      [
+       2,
+       9,
+       1,
+       4
+      ]
+     ],
+     "expected": 7
+    }
+   ],
+   "hidden": [
+    {
+     "name": "one day",
+     "hidden": true,
+     "args": [
+      [
+       5
+      ]
+     ],
+     "expected": 0
+    },
+    {
+     "name": "two days up",
+     "hidden": true,
+     "args": [
+      [
+       1,
+       2
+      ]
+     ],
+     "expected": 1
+    },
+    {
+     "name": "two days down",
+     "hidden": true,
+     "args": [
+      [
+       2,
+       1
+      ]
+     ],
+     "expected": 0
+    },
+    {
+     "name": "flat",
+     "hidden": true,
+     "args": [
+      [
+       4,
+       4,
+       4
+      ]
+     ],
+     "expected": 0
+    },
+    {
+     "name": "best before the lowest",
+     "hidden": true,
+     "args": [
+      [
+       3,
+       10,
+       1,
+       2
+      ]
+     ],
+     "expected": 7
+    },
+    {
+     "name": "low on the last day",
+     "hidden": true,
+     "args": [
+      [
+       5,
+       6,
+       0
+      ]
+     ],
+     "expected": 1
+    },
+    {
+     "name": "large input",
+     "hidden": true,
+     "argsExpr": "[[random.randint(0, 10000) for _ in range(20000)]]",
+     "expected": 10000
+    }
+   ]
+  }
+ },
+ {
+  "day": 16,
+  "id": 3,
+  "slug": "longest-substring-without-repeating-characters",
+  "title": "Longest Substring Without Repeating Characters",
+  "difficulty": "Medium",
+  "category": "Sliding Window",
+  "leetcodeURL": "https://leetcode.com/problems/longest-substring-without-repeating-characters/",
+  "premium": false,
+  "prerequisites": [
+   "121",
+   "217"
+  ],
+  "estimatedMinutes": 30,
+  "pythonConcepts": {
+   "badge": "set.remove()",
+   "toolOfTheDay": "A set can shrink as well as grow: `.remove(x)` deletes x and raises KeyError if it is missing, while `.discard(x)` stays silent. `right - left + 1` is the size of a window that includes both ends.",
+   "warmupCode": "window = set(\"abc\")\nwindow.remove(\"a\")\nwindow.discard(\"z\")\nprint(sorted(window))\nprint(5 - 2 + 1)\n",
+   "expectedWarmupOutput": "['b', 'c']\n4\n",
+   "cStyleComparison": "Swift's `remove` returns an optional and never fails, so it behaves like Python's `discard`."
+  },
+  "statement": {
+   "description": "Return the length of the longest stretch of neighbouring characters in `s` that contains no character twice.",
+   "constraints": [
+    "0 ≤ len(s) ≤ 50,000",
+    "Letters, digits, symbols and spaces"
+   ],
+   "examples": [
+    {
+     "input": "s = 'abcab'",
+     "output": "3",
+     "explanation": "abc, bca and cab all have length 3."
+    },
+    {
+     "input": "s = 'zzz'",
+     "output": "1",
+     "explanation": "Only one z fits."
+    },
+    {
+     "input": "s = 'pwwkew'",
+     "output": "3",
+     "explanation": "wke, for example."
+    }
+   ],
+   "edgeCaseQuiz": {
+    "question": "For `\"pwwkew\"`, why is `\"pwke\"` not an answer?",
+    "choices": [
+     "It contains a repeat",
+     "It is too short",
+     "Its letters are not next to each other in the string"
+    ],
+    "answer": 2,
+    "rationale": "The stretch must be contiguous. The best is 3, for example \"wke\"."
+   }
+  },
+  "visualizer": {
+   "title": "Grow right, shrink left",
+   "frames": [
+    {
+     "caption": "The shaded window never contains a repeat. The set mirrors its contents.",
+     "panels": [
+      {
+       "type": "array",
+       "title": "s",
+       "values": [
+        "a",
+        "b",
+        "c",
+        "b",
+        "d"
+       ]
+      },
+      {
+       "type": "set",
+       "title": "window",
+       "entries": []
+      },
+      {
+       "type": "vars",
+       "title": "Variables",
+       "entries": [
+        {
+         "key": "best",
+         "value": "0"
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "caption": "'a' fits. The window now has 1 different characters.",
+     "panels": [
+      {
+       "type": "array",
+       "title": "s",
+       "values": [
+        "a",
+        "b",
+        "c",
+        "b",
+        "d"
+       ],
+       "window": [
+        0,
+        0
+       ],
+       "active": [
+        0
+       ],
+       "pointers": [
+        {
+         "name": "left",
+         "index": 0
+        },
+        {
+         "name": "right",
+         "index": 0
+        }
+       ]
+      },
+      {
+       "type": "set",
+       "title": "window",
+       "entries": [
+        {
+         "key": "a"
+        }
+       ],
+       "activeKey": "a"
+      },
+      {
+       "type": "vars",
+       "title": "Variables",
+       "entries": [
+        {
+         "key": "best",
+         "value": "1"
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "caption": "'b' fits. The window now has 2 different characters.",
+     "panels": [
+      {
+       "type": "array",
+       "title": "s",
+       "values": [
+        "a",
+        "b",
+        "c",
+        "b",
+        "d"
+       ],
+       "window": [
+        0,
+        1
+       ],
+       "active": [
+        1
+       ],
+       "pointers": [
+        {
+         "name": "left",
+         "index": 0
+        },
+        {
+         "name": "right",
+         "index": 1
+        }
+       ]
+      },
+      {
+       "type": "set",
+       "title": "window",
+       "entries": [
+        {
+         "key": "a"
+        },
+        {
+         "key": "b"
+        }
+       ],
+       "activeKey": "b"
+      },
+      {
+       "type": "vars",
+       "title": "Variables",
+       "entries": [
+        {
+         "key": "best",
+         "value": "2"
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "caption": "'c' fits. The window now has 3 different characters.",
+     "panels": [
+      {
+       "type": "array",
+       "title": "s",
+       "values": [
+        "a",
+        "b",
+        "c",
+        "b",
+        "d"
+       ],
+       "window": [
+        0,
+        2
+       ],
+       "active": [
+        2
+       ],
+       "pointers": [
+        {
+         "name": "left",
+         "index": 0
+        },
+        {
+         "name": "right",
+         "index": 2
+        }
+       ]
+      },
+      {
+       "type": "set",
+       "title": "window",
+       "entries": [
+        {
+         "key": "a"
+        },
+        {
+         "key": "b"
+        },
+        {
+         "key": "c"
+        }
+       ],
+       "activeKey": "c"
+      },
+      {
+       "type": "vars",
+       "title": "Variables",
+       "entries": [
+        {
+         "key": "best",
+         "value": "3"
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "caption": "'b' is already inside. Remove 'a' from the left and check again.",
+     "panels": [
+      {
+       "type": "array",
+       "title": "s",
+       "values": [
+        "a",
+        "b",
+        "c",
+        "b",
+        "d"
+       ],
+       "window": [
+        0,
+        2
+       ],
+       "active": [
+        0,
+        3
+       ],
+       "pointers": [
+        {
+         "name": "left",
+         "index": 0
+        },
+        {
+         "name": "right",
+         "index": 3
+        }
+       ]
+      },
+      {
+       "type": "set",
+       "title": "window",
+       "entries": [
+        {
+         "key": "a"
+        },
+        {
+         "key": "b"
+        },
+        {
+         "key": "c"
+        }
+       ],
+       "activeKey": "b"
+      },
+      {
+       "type": "vars",
+       "title": "Variables",
+       "entries": [
+        {
+         "key": "best",
+         "value": "3"
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "caption": "'b' is already inside. Remove 'b' from the left and check again.",
+     "panels": [
+      {
+       "type": "array",
+       "title": "s",
+       "values": [
+        "a",
+        "b",
+        "c",
+        "b",
+        "d"
+       ],
+       "window": [
+        1,
+        2
+       ],
+       "active": [
+        1,
+        3
+       ],
+       "pointers": [
+        {
+         "name": "left",
+         "index": 1
+        },
+        {
+         "name": "right",
+         "index": 3
+        }
+       ]
+      },
+      {
+       "type": "set",
+       "title": "window",
+       "entries": [
+        {
+         "key": "b"
+        },
+        {
+         "key": "c"
+        }
+       ],
+       "activeKey": "b"
+      },
+      {
+       "type": "vars",
+       "title": "Variables",
+       "entries": [
+        {
+         "key": "best",
+         "value": "3"
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "caption": "'b' fits. The window now has 2 different characters.",
+     "panels": [
+      {
+       "type": "array",
+       "title": "s",
+       "values": [
+        "a",
+        "b",
+        "c",
+        "b",
+        "d"
+       ],
+       "window": [
+        2,
+        3
+       ],
+       "active": [
+        3
+       ],
+       "pointers": [
+        {
+         "name": "left",
+         "index": 2
+        },
+        {
+         "name": "right",
+         "index": 3
+        }
+       ]
+      },
+      {
+       "type": "set",
+       "title": "window",
+       "entries": [
+        {
+         "key": "c"
+        },
+        {
+         "key": "b"
+        }
+       ],
+       "activeKey": "b"
+      },
+      {
+       "type": "vars",
+       "title": "Variables",
+       "entries": [
+        {
+         "key": "best",
+         "value": "3"
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "caption": "'d' fits. The window now has 3 different characters.",
+     "panels": [
+      {
+       "type": "array",
+       "title": "s",
+       "values": [
+        "a",
+        "b",
+        "c",
+        "b",
+        "d"
+       ],
+       "window": [
+        2,
+        4
+       ],
+       "active": [
+        4
+       ],
+       "pointers": [
+        {
+         "name": "left",
+         "index": 2
+        },
+        {
+         "name": "right",
+         "index": 4
+        }
+       ]
+      },
+      {
+       "type": "set",
+       "title": "window",
+       "entries": [
+        {
+         "key": "c"
+        },
+        {
+         "key": "b"
+        },
+        {
+         "key": "d"
+        }
+       ],
+       "activeKey": "d"
+      },
+      {
+       "type": "vars",
+       "title": "Variables",
+       "entries": [
+        {
+         "key": "best",
+         "value": "3"
+        }
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  "starterCode": {
+   "independent": "class Solution:\n    def lengthOfLongestSubstring(self, s: str) -> int:\n        pass\n",
+   "guided": "class Solution:\n    def lengthOfLongestSubstring(self, s: str) -> int:\n        window = set()  # characters between left and right\n        left = best = 0\n        for right, ch in enumerate(s):\n            while ____:  # would ch be a repeat?\n                window.remove(____)  # the character leaving on the left\n                left += 1\n            ____  # now it is safe to include ch\n            best = max(best, ____)  # size of the window\n        return best\n",
+   "blanks": [
+    {
+     "answer": "ch in window",
+     "nudge": "would ch be a repeat?"
+    },
+    {
+     "answer": "s[left]",
+     "nudge": "the character leaving on the left"
+    },
+    {
+     "answer": "window.add(ch)",
+     "nudge": "now it is safe to include ch"
+    },
+    {
+     "answer": "right - left + 1",
+     "nudge": "size of the window"
+    }
+   ]
+  },
+  "hints": [
+   "When a character repeats, you do not need to start over. Only the part up to the earlier copy has to go.",
+   "Keep a window with no repeats, and a set of the characters inside it. Extend it on the right. While the new character is already inside, drop characters from the left.",
+   "```\nwindow = empty set, left = 0, best = 0\nfor right, ch in enumerate(s):\n    while ch is in window:\n        remove s[left]; left += 1\n    add ch\n    best = max(best, right - left + 1)\n```",
+   "Read the comments from top to bottom. Then close this hint and write it again from memory.\n\n```python\nclass Solution:\n    def lengthOfLongestSubstring(self, s: str) -> int:\n        window = set()  # characters between left and right\n        left = best = 0\n        for right, ch in enumerate(s):\n            while ch in window:\n                window.remove(s[left])\n                left += 1\n            window.add(ch)\n            best = max(best, right - left + 1)\n        return best\n```"
+  ],
+  "solutions": {
+   "bruteForce": "class Solution:\n    def lengthOfLongestSubstring(self, s: str) -> int:\n        best = 0\n        for i in range(len(s)):\n            for j in range(i + 1, len(s) + 1):\n                if len(set(s[i:j])) == j - i:\n                    best = max(best, j - i)\n        return best\n",
+   "bruteForceNote": "Builds a set for every possible substring: O(n³).",
+   "optimal": "class Solution:\n    def lengthOfLongestSubstring(self, s: str) -> int:\n        window = set()  # characters between left and right\n        left = best = 0\n        for right, ch in enumerate(s):\n            while ch in window:\n                window.remove(s[left])\n                left += 1\n            window.add(ch)\n            best = max(best, right - left + 1)\n        return best\n",
+   "comparison": "`enumerate` moves the right edge and the `while` moves the left edge. This shape (grow, shrink while invalid, measure) fits most window problems."
+  },
+  "complexity": {
+   "time": "O(n)",
+   "space": "O(min(n, k))",
+   "rationale": "Each character enters the window once and leaves at most once. The set holds at most k characters, where k is the size of the alphabet.",
+   "distractors": [
+    {
+     "time": "O(n²)",
+     "space": "O(1)"
+    },
+    {
+     "time": "O(n³)",
+     "space": "O(n)"
+    },
+    {
+     "time": "O(n log n)",
+     "space": "O(n)"
+    }
+   ]
+  },
+  "takeaway": "Longest stretch without repeats: grow right, and while the new item is a duplicate, shrink from the left.",
+  "tests": {
+   "spec": {
+    "kind": "function",
+    "method": "lengthOfLongestSubstring",
+    "paramNames": [
+     "s"
+    ]
+   },
+   "visible": [
+    {
+     "name": "Example 1",
+     "args": [
+      "abcab"
+     ],
+     "expected": 3
+    },
+    {
+     "name": "Example 2",
+     "args": [
+      "zzz"
+     ],
+     "expected": 1
+    },
+    {
+     "name": "Example 3",
+     "args": [
+      "pwwkew"
+     ],
+     "expected": 3
+    }
+   ],
+   "hidden": [
+    {
+     "name": "empty",
+     "hidden": true,
+     "args": [
+      ""
+     ],
+     "expected": 0
+    },
+    {
+     "name": "one space",
+     "hidden": true,
+     "args": [
+      " "
+     ],
+     "expected": 1
+    },
+    {
+     "name": "all different",
+     "hidden": true,
+     "args": [
+      "abcdef"
+     ],
+     "expected": 6
+    },
+    {
+     "name": "left must not move back",
+     "hidden": true,
+     "args": [
+      "abba"
+     ],
+     "expected": 2
+    },
+    {
+     "name": "best at the end",
+     "hidden": true,
+     "args": [
+      "aabcde"
+     ],
+     "expected": 5
+    },
+    {
+     "name": "symbols",
+     "hidden": true,
+     "args": [
+      "a!b!c?"
+     ],
+     "expected": 4
+    },
+    {
+     "name": "large input",
+     "hidden": true,
+     "argsExpr": "[''.join(random.choice(string.ascii_letters) for _ in range(30000))]",
+     "expected": 30
+    }
+   ]
+  }
+ },
+ {
+  "day": 17,
+  "id": 424,
+  "slug": "longest-repeating-character-replacement",
+  "title": "Longest Repeating Character Replacement",
+  "difficulty": "Medium",
+  "category": "Sliding Window",
+  "leetcodeURL": "https://leetcode.com/problems/longest-repeating-character-replacement/",
+  "premium": false,
+  "prerequisites": [
+   "3",
+   "242"
+  ],
+  "estimatedMinutes": 35,
+  "pythonConcepts": {
+   "badge": "d.get(key, 0)",
+   "toolOfTheDay": "`counts.get(key, default)` reads a dict without failing on a missing key. The counting idiom is `counts[ch] = counts.get(ch, 0) + 1`. `max(counts.values())` finds the largest count.",
+   "warmupCode": "counts = {}\nfor ch in \"ABA\":\n    counts[ch] = counts.get(ch, 0) + 1\nprint(counts, max(counts.values()))\nprint(counts.get(\"Z\", 0))\n",
+   "expectedWarmupOutput": "{'A': 2, 'B': 1} 2\n0\n",
+   "cStyleComparison": "`counts.get(ch, 0)` is `counts[ch, default: 0]`."
+  },
+  "statement": {
+   "description": "`s` contains uppercase letters. You may change at most `k` of its characters to any other letter. Return the length of the longest stretch of one repeated letter you can create.",
+   "constraints": [
+    "1 ≤ len(s) ≤ 100,000",
+    "0 ≤ k ≤ len(s)"
+   ],
+   "examples": [
+    {
+     "input": "s = 'ABAB', k = 2",
+     "output": "4",
+     "explanation": "Change both B's or both A's."
+    },
+    {
+     "input": "s = 'AABABBA', k = 1",
+     "output": "4",
+     "explanation": "Change the middle A or B to get four in a row."
+    },
+    {
+     "input": "s = 'ABCDE', k = 1",
+     "output": "2",
+     "explanation": "One change makes a pair."
+    }
+   ],
+   "edgeCaseQuiz": {
+    "question": "A window holds `AABA` and k = 1. Can it become a single letter?",
+    "choices": [
+     "Yes, by changing the B",
+     "No, two letters are different",
+     "Only if k = 3"
+    ],
+    "answer": 0,
+    "rationale": "The cheapest plan keeps the most common letter and changes the rest: 4 - 3 = 1 change."
+   }
+  },
+  "visualizer": {
+   "title": "Window size minus the most common letter",
+   "frames": [
+    {
+     "caption": "A window works if everything except its most common letter can be changed with k = 1.",
+     "panels": [
+      {
+       "type": "array",
+       "title": "s",
+       "values": [
+        "A",
+        "A",
+        "B",
+        "C",
+        "B"
+       ]
+      },
+      {
+       "type": "map",
+       "title": "counts",
+       "entries": []
+      },
+      {
+       "type": "vars",
+       "title": "Variables",
+       "entries": [
+        {
+         "key": "k",
+         "value": "1"
+        },
+        {
+         "key": "best",
+         "value": "0"
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "caption": "Size 1 - most 1 = 0 change(s), which is allowed. Best is 1.",
+     "panels": [
+      {
+       "type": "array",
+       "title": "s",
+       "values": [
+        "A",
+        "A",
+        "B",
+        "C",
+        "B"
+       ],
+       "window": [
+        0,
+        0
+       ],
+       "active": [
+        0
+       ],
+       "pointers": [
+        {
+         "name": "left",
+         "index": 0
+        },
+        {
+         "name": "right",
+         "index": 0
+        }
+       ]
+      },
+      {
+       "type": "map",
+       "title": "counts",
+       "entries": [
+        {
+         "key": "A",
+         "value": "1"
+        }
+       ],
+       "activeKey": "A"
+      },
+      {
+       "type": "vars",
+       "title": "Variables",
+       "entries": [
+        {
+         "key": "most",
+         "value": "1"
+        },
+        {
+         "key": "best",
+         "value": "1"
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "caption": "Size 2 - most 2 = 0 change(s), which is allowed. Best is 2.",
+     "panels": [
+      {
+       "type": "array",
+       "title": "s",
+       "values": [
+        "A",
+        "A",
+        "B",
+        "C",
+        "B"
+       ],
+       "window": [
+        0,
+        1
+       ],
+       "active": [
+        1
+       ],
+       "pointers": [
+        {
+         "name": "left",
+         "index": 0
+        },
+        {
+         "name": "right",
+         "index": 1
+        }
+       ]
+      },
+      {
+       "type": "map",
+       "title": "counts",
+       "entries": [
+        {
+         "key": "A",
+         "value": "2"
+        }
+       ],
+       "activeKey": "A"
+      },
+      {
+       "type": "vars",
+       "title": "Variables",
+       "entries": [
+        {
+         "key": "most",
+         "value": "2"
+        },
+        {
+         "key": "best",
+         "value": "2"
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "caption": "Size 3 - most 2 = 1 change(s), which is allowed. Best is 3.",
+     "panels": [
+      {
+       "type": "array",
+       "title": "s",
+       "values": [
+        "A",
+        "A",
+        "B",
+        "C",
+        "B"
+       ],
+       "window": [
+        0,
+        2
+       ],
+       "active": [
+        2
+       ],
+       "pointers": [
+        {
+         "name": "left",
+         "index": 0
+        },
+        {
+         "name": "right",
+         "index": 2
+        }
+       ]
+      },
+      {
+       "type": "map",
+       "title": "counts",
+       "entries": [
+        {
+         "key": "A",
+         "value": "2"
+        },
+        {
+         "key": "B",
+         "value": "1"
+        }
+       ],
+       "activeKey": "B"
+      },
+      {
+       "type": "vars",
+       "title": "Variables",
+       "entries": [
+        {
+         "key": "most",
+         "value": "2"
+        },
+        {
+         "key": "best",
+         "value": "3"
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "caption": "Size 4 - most 2 = 2 changes, but only 1 is allowed.",
+     "panels": [
+      {
+       "type": "array",
+       "title": "s",
+       "values": [
+        "A",
+        "A",
+        "B",
+        "C",
+        "B"
+       ],
+       "window": [
+        0,
+        3
+       ],
+       "active": [
+        3
+       ],
+       "pointers": [
+        {
+         "name": "left",
+         "index": 0
+        },
+        {
+         "name": "right",
+         "index": 3
+        }
+       ]
+      },
+      {
+       "type": "map",
+       "title": "counts",
+       "entries": [
+        {
+         "key": "A",
+         "value": "2"
+        },
+        {
+         "key": "B",
+         "value": "1"
+        },
+        {
+         "key": "C",
+         "value": "1"
+        }
+       ],
+       "activeKey": "C"
+      },
+      {
+       "type": "vars",
+       "title": "Variables",
+       "entries": [
+        {
+         "key": "most",
+         "value": "2"
+        },
+        {
+         "key": "best",
+         "value": "3"
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "caption": "Slide the left edge by one. The window keeps its size, because a smaller one could not beat the best.",
+     "panels": [
+      {
+       "type": "array",
+       "title": "s",
+       "values": [
+        "A",
+        "A",
+        "B",
+        "C",
+        "B"
+       ],
+       "window": [
+        1,
+        3
+       ],
+       "pointers": [
+        {
+         "name": "left",
+         "index": 1
+        },
+        {
+         "name": "right",
+         "index": 3
+        }
+       ]
+      },
+      {
+       "type": "map",
+       "title": "counts",
+       "entries": [
+        {
+         "key": "A",
+         "value": "1"
+        },
+        {
+         "key": "B",
+         "value": "1"
+        },
+        {
+         "key": "C",
+         "value": "1"
+        }
+       ]
+      },
+      {
+       "type": "vars",
+       "title": "Variables",
+       "entries": [
+        {
+         "key": "most",
+         "value": "2"
+        },
+        {
+         "key": "best",
+         "value": "3"
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "caption": "Size 4 - most 2 = 2 changes, but only 1 is allowed.",
+     "panels": [
+      {
+       "type": "array",
+       "title": "s",
+       "values": [
+        "A",
+        "A",
+        "B",
+        "C",
+        "B"
+       ],
+       "window": [
+        1,
+        4
+       ],
+       "active": [
+        4
+       ],
+       "pointers": [
+        {
+         "name": "left",
+         "index": 1
+        },
+        {
+         "name": "right",
+         "index": 4
+        }
+       ]
+      },
+      {
+       "type": "map",
+       "title": "counts",
+       "entries": [
+        {
+         "key": "A",
+         "value": "1"
+        },
+        {
+         "key": "B",
+         "value": "2"
+        },
+        {
+         "key": "C",
+         "value": "1"
+        }
+       ],
+       "activeKey": "B"
+      },
+      {
+       "type": "vars",
+       "title": "Variables",
+       "entries": [
+        {
+         "key": "most",
+         "value": "2"
+        },
+        {
+         "key": "best",
+         "value": "3"
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "caption": "Slide the left edge by one. The window keeps its size, because a smaller one could not beat the best.",
+     "panels": [
+      {
+       "type": "array",
+       "title": "s",
+       "values": [
+        "A",
+        "A",
+        "B",
+        "C",
+        "B"
+       ],
+       "window": [
+        2,
+        4
+       ],
+       "pointers": [
+        {
+         "name": "left",
+         "index": 2
+        },
+        {
+         "name": "right",
+         "index": 4
+        }
+       ]
+      },
+      {
+       "type": "map",
+       "title": "counts",
+       "entries": [
+        {
+         "key": "A",
+         "value": "0"
+        },
+        {
+         "key": "B",
+         "value": "2"
+        },
+        {
+         "key": "C",
+         "value": "1"
+        }
+       ]
+      },
+      {
+       "type": "vars",
+       "title": "Variables",
+       "entries": [
+        {
+         "key": "most",
+         "value": "2"
+        },
+        {
+         "key": "best",
+         "value": "3"
+        }
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  "starterCode": {
+   "independent": "class Solution:\n    def characterReplacement(self, s: str, k: int) -> int:\n        pass\n",
+   "guided": "class Solution:\n    def characterReplacement(self, s: str, k: int) -> int:\n        counts = {}\n        left = most = best = 0  # most = highest count of one letter in any window so far\n        for right, ch in enumerate(s):\n            counts[ch] = ____  # add one, starting from 0\n            most = max(most, ____)  # only this count grew\n            if ____:  # too many letters to change?\n                counts[s[left]] -= 1\n                ____  # slide the window by one\n            best = max(best, right - left + 1)\n        return best\n",
+   "blanks": [
+    {
+     "answer": "counts.get(ch, 0) + 1",
+     "nudge": "add one, starting from 0"
+    },
+    {
+     "answer": "counts[ch]",
+     "nudge": "only this count grew"
+    },
+    {
+     "answer": "right - left + 1 - most > k",
+     "nudge": "too many letters to change?"
+    },
+    {
+     "answer": "left += 1",
+     "nudge": "slide the window by one"
+    }
+   ]
+  },
+  "hints": [
+   "Inside any window, which letter would you keep? The number of changes is everything else.",
+   "Slide a window and count its letters. It is valid while (window size - highest count) ≤ k. If it becomes invalid, move the left edge by one.",
+   "```\nfor right, ch in enumerate(s):\n    count ch; most = max(most, its count)\n    if window size - most > k:\n        uncount s[left]; left += 1\n    best = max(best, window size)\n```\n`most` may be left out of date when shrinking. Only a higher value can produce a longer answer.",
+   "Read the comments from top to bottom. Then close this hint and write it again from memory.\n\n```python\nclass Solution:\n    def characterReplacement(self, s: str, k: int) -> int:\n        counts = {}\n        left = most = best = 0  # most = highest count of one letter in any window so far\n        for right, ch in enumerate(s):\n            counts[ch] = counts.get(ch, 0) + 1\n            most = max(most, counts[ch])\n            if right - left + 1 - most > k:\n                counts[s[left]] -= 1\n                left += 1\n            best = max(best, right - left + 1)\n        return best\n```"
+  ],
+  "solutions": {
+   "bruteForce": "class Solution:\n    def characterReplacement(self, s: str, k: int) -> int:\n        best = 0\n        for i in range(len(s)):\n            counts = {}\n            for j in range(i, len(s)):\n                counts[s[j]] = counts.get(s[j], 0) + 1\n                size = j - i + 1\n                if size - max(counts.values()) <= k:\n                    best = max(best, size)\n        return best\n",
+   "bruteForceNote": "Starts a new count from every position.",
+   "optimal": "class Solution:\n    def characterReplacement(self, s: str, k: int) -> int:\n        counts = {}\n        left = most = best = 0  # most = highest count of one letter in any window so far\n        for right, ch in enumerate(s):\n            counts[ch] = counts.get(ch, 0) + 1\n            most = max(most, counts[ch])\n            if right - left + 1 - most > k:\n                counts[s[left]] -= 1\n                left += 1\n            best = max(best, right - left + 1)\n        return best\n",
+   "comparison": "An `if` is enough where Problem 3 needed a `while`: the window never has to get smaller than the best one found, so it slides instead of shrinking."
+  },
+  "complexity": {
+   "time": "O(n)",
+   "space": "O(1)",
+   "rationale": "One pass with constant work per letter. The dict has at most 26 keys.",
+   "distractors": [
+    {
+     "time": "O(n²)",
+     "space": "O(1)"
+    },
+    {
+     "time": "O(n · k)",
+     "space": "O(n)"
+    },
+    {
+     "time": "O(n log n)",
+     "space": "O(1)"
+    }
+   ]
+  },
+  "takeaway": "Longest window with at most k changes: valid while size - highest count ≤ k.",
+  "tests": {
+   "spec": {
+    "kind": "function",
+    "method": "characterReplacement",
+    "paramNames": [
+     "s",
+     "k"
+    ]
+   },
+   "visible": [
+    {
+     "name": "Example 1",
+     "args": [
+      "ABAB",
+      2
+     ],
+     "expected": 4
+    },
+    {
+     "name": "Example 2",
+     "args": [
+      "AABABBA",
+      1
+     ],
+     "expected": 4
+    },
+    {
+     "name": "Example 3",
+     "args": [
+      "ABCDE",
+      1
+     ],
+     "expected": 2
+    }
+   ],
+   "hidden": [
+    {
+     "name": "single letter",
+     "hidden": true,
+     "args": [
+      "A",
+      0
+     ],
+     "expected": 1
+    },
+    {
+     "name": "k = 0",
+     "hidden": true,
+     "args": [
+      "AAABBC",
+      0
+     ],
+     "expected": 3
+    },
+    {
+     "name": "k covers everything",
+     "hidden": true,
+     "args": [
+      "ABCD",
+      4
+     ],
+     "expected": 4
+    },
+    {
+     "name": "all the same",
+     "hidden": true,
+     "args": [
+      "BBBB",
+      2
+     ],
+     "expected": 4
+    },
+    {
+     "name": "best at the end",
+     "hidden": true,
+     "args": [
+      "ABCCCCD",
+      1
+     ],
+     "expected": 5
+    },
+    {
+     "name": "alternating",
+     "hidden": true,
+     "args": [
+      "ABABABAB",
+      3
+     ],
+     "expected": 7
+    },
+    {
+     "name": "large input",
+     "hidden": true,
+     "argsExpr": "[''.join(random.choice('ABC') for _ in range(20000)), 50]",
+     "expected": 103
+    }
+   ]
+  }
+ },
+ {
+  "day": 18,
+  "id": 567,
+  "slug": "permutation-in-string",
+  "title": "Permutation in String",
+  "difficulty": "Medium",
+  "category": "Sliding Window",
+  "leetcodeURL": "https://leetcode.com/problems/permutation-in-string/",
+  "premium": false,
+  "prerequisites": [
+   "242",
+   "3"
+  ],
+  "estimatedMinutes": 30,
+  "pythonConcepts": {
+   "badge": "Counter arithmetic",
+   "toolOfTheDay": "A Counter can be updated one key at a time: `c[x] += 1` works even for a new key. In Python 3.10+ two Counters are equal even if one stores zeros. Slicing past the end is safe: `\"abc\"[:9]` is just `\"abc\"`.",
+   "warmupCode": "from collections import Counter\nc = Counter(\"ab\")\nc[\"a\"] -= 1\nprint(c == Counter(\"b\"))\nprint(\"abc\"[:9])\n",
+   "expectedWarmupOutput": "True\nabc\n",
+   "cStyleComparison": "Slicing past the end crashes in Swift. In Python slices are clipped, but a single index past the end still raises IndexError."
+  },
+  "statement": {
+   "description": "Return `True` if `s2` contains a contiguous stretch that is a rearrangement of `s1`.",
+   "constraints": [
+    "1 ≤ len(s1), len(s2) ≤ 10,000",
+    "Lowercase letters"
+   ],
+   "examples": [
+    {
+     "input": "s1 = 'ab', s2 = 'xbay'",
+     "output": "True",
+     "explanation": "“ba” is a rearrangement of ab."
+    },
+    {
+     "input": "s1 = 'abc', s2 = 'ab'",
+     "output": "False",
+     "explanation": "s2 is shorter than s1."
+    },
+    {
+     "input": "s1 = 'aab', s2 = 'abba'",
+     "output": "False",
+     "explanation": "Windows “abb” and “bba” each have only one a."
+    }
+   ],
+   "edgeCaseQuiz": {
+    "question": "`s1 = \"abc\"`, `s2 = \"ab\"`. What is the answer?",
+    "choices": [
+     "True, because letters may be missing",
+     "True, because a and b both match",
+     "False, because s2 is too short"
+    ],
+    "answer": 2,
+    "rationale": "A rearrangement has exactly the same length, so a shorter s2 can never contain it."
+   }
+  },
+  "visualizer": {
+   "title": "A window of fixed size",
+   "frames": [
+    {
+     "caption": "The window always has 2 letters, the length of s1. Compare its counts with what is needed.",
+     "panels": [
+      {
+       "type": "array",
+       "title": "s2",
+       "values": [
+        "x",
+        "b",
+        "c",
+        "b",
+        "a"
+       ],
+       "window": [
+        0,
+        1
+       ]
+      },
+      {
+       "type": "map",
+       "title": "need",
+       "entries": [
+        {
+         "key": "a",
+         "value": "1"
+        },
+        {
+         "key": "b",
+         "value": "1"
+        }
+       ]
+      },
+      {
+       "type": "map",
+       "title": "window",
+       "entries": [
+        {
+         "key": "x",
+         "value": "1"
+        },
+        {
+         "key": "b",
+         "value": "1"
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "caption": "'c' enters and 'x' leaves. The counts still differ.",
+     "panels": [
+      {
+       "type": "array",
+       "title": "s2",
+       "values": [
+        "x",
+        "b",
+        "c",
+        "b",
+        "a"
+       ],
+       "window": [
+        1,
+        2
+       ],
+       "active": [
+        2
+       ],
+       "pointers": [
+        {
+         "name": "in",
+         "index": 2
+        },
+        {
+         "name": "out",
+         "index": 0
+        }
+       ]
+      },
+      {
+       "type": "map",
+       "title": "need",
+       "entries": [
+        {
+         "key": "a",
+         "value": "1"
+        },
+        {
+         "key": "b",
+         "value": "1"
+        }
+       ]
+      },
+      {
+       "type": "map",
+       "title": "window",
+       "entries": [
+        {
+         "key": "b",
+         "value": "1"
+        },
+        {
+         "key": "c",
+         "value": "1"
+        }
+       ],
+       "activeKey": "c"
+      }
+     ]
+    },
+    {
+     "caption": "'b' enters and 'b' leaves. The counts still differ.",
+     "panels": [
+      {
+       "type": "array",
+       "title": "s2",
+       "values": [
+        "x",
+        "b",
+        "c",
+        "b",
+        "a"
+       ],
+       "window": [
+        2,
+        3
+       ],
+       "active": [
+        3
+       ],
+       "pointers": [
+        {
+         "name": "in",
+         "index": 3
+        },
+        {
+         "name": "out",
+         "index": 1
+        }
+       ]
+      },
+      {
+       "type": "map",
+       "title": "need",
+       "entries": [
+        {
+         "key": "a",
+         "value": "1"
+        },
+        {
+         "key": "b",
+         "value": "1"
+        }
+       ]
+      },
+      {
+       "type": "map",
+       "title": "window",
+       "entries": [
+        {
+         "key": "b",
+         "value": "1"
+        },
+        {
+         "key": "c",
+         "value": "1"
+        }
+       ],
+       "activeKey": "b"
+      }
+     ]
+    },
+    {
+     "caption": "'a' enters and 'c' leaves. The counts match, so return True.",
+     "panels": [
+      {
+       "type": "array",
+       "title": "s2",
+       "values": [
+        "x",
+        "b",
+        "c",
+        "b",
+        "a"
+       ],
+       "window": [
+        3,
+        4
+       ],
+       "active": [
+        4
+       ],
+       "pointers": [
+        {
+         "name": "in",
+         "index": 4
+        },
+        {
+         "name": "out",
+         "index": 2
+        }
+       ]
+      },
+      {
+       "type": "map",
+       "title": "need",
+       "entries": [
+        {
+         "key": "a",
+         "value": "1"
+        },
+        {
+         "key": "b",
+         "value": "1"
+        }
+       ]
+      },
+      {
+       "type": "map",
+       "title": "window",
+       "entries": [
+        {
+         "key": "b",
+         "value": "1"
+        },
+        {
+         "key": "a",
+         "value": "1"
+        }
+       ],
+       "activeKey": "a"
+      }
+     ]
+    }
+   ]
+  },
+  "starterCode": {
+   "independent": "class Solution:\n    def checkInclusion(self, s1: str, s2: str) -> bool:\n        pass\n",
+   "guided": "from collections import Counter\n\n\nclass Solution:\n    def checkInclusion(self, s1: str, s2: str) -> bool:\n        n = len(s1)\n        need = Counter(s1)\n        window = Counter(____)  # the first n letters of s2\n        if window == need:\n            return True\n        for i in ____:  # each index that enters the window\n            window[____] += 1  # the letter entering\n            window[____] -= 1  # the letter leaving\n            if window == need:\n                return True\n        return False\n",
+   "blanks": [
+    {
+     "answer": "s2[:n]",
+     "nudge": "the first n letters of s2"
+    },
+    {
+     "answer": "range(n, len(s2))",
+     "nudge": "each index that enters the window"
+    },
+    {
+     "answer": "s2[i]",
+     "nudge": "the letter entering"
+    },
+    {
+     "answer": "s2[i - n]",
+     "nudge": "the letter leaving"
+    }
+   ]
+  },
+  "hints": [
+   "A rearrangement has the same letter counts and the same length. So you know the exact size of the window.",
+   "Slide a window of length len(s1) over s2. Add the letter that enters, subtract the letter that leaves, and compare the counts.",
+   "```\nneed = counts of s1\nwindow = counts of the first len(s1) letters of s2\nif equal: True\nfor each following position:\n    add the new letter, subtract the one that left\n    if equal: True\nreturn False\n```\nWith n = len(s1), the letter leaving at step i is `s2[i - n]`.",
+   "Read the comments from top to bottom. Then close this hint and write it again from memory.\n\n```python\nfrom collections import Counter\n\n\nclass Solution:\n    def checkInclusion(self, s1: str, s2: str) -> bool:\n        n = len(s1)\n        need = Counter(s1)\n        window = Counter(s2[:n])  # safe even if s2 is shorter\n        if window == need:\n            return True\n        for i in range(n, len(s2)):\n            window[s2[i]] += 1\n            window[s2[i - n]] -= 1  # may leave a 0, which == ignores\n            if window == need:\n                return True\n        return False\n```"
+  ],
+  "solutions": {
+   "bruteForce": "class Solution:\n    def checkInclusion(self, s1: str, s2: str) -> bool:\n        target = sorted(s1)\n        n = len(s1)\n        for i in range(len(s2) - n + 1):\n            if sorted(s2[i : i + n]) == target:\n                return True\n        return False\n",
+   "bruteForceNote": "Sorts every window from scratch.",
+   "optimal": "from collections import Counter\n\n\nclass Solution:\n    def checkInclusion(self, s1: str, s2: str) -> bool:\n        n = len(s1)\n        need = Counter(s1)\n        window = Counter(s2[:n])  # safe even if s2 is shorter\n        if window == need:\n            return True\n        for i in range(n, len(s2)):\n            window[s2[i]] += 1\n            window[s2[i - n]] -= 1  # may leave a 0, which == ignores\n            if window == need:\n                return True\n        return False\n",
+   "comparison": "Comparing two Counters costs at most 26 steps. Because the window has a fixed size, there is no inner `while`: one letter in, one letter out."
+  },
+  "complexity": {
+   "time": "O(n)",
+   "space": "O(1)",
+   "rationale": "Each position does two updates and one comparison of at most 26 letters.",
+   "distractors": [
+    {
+     "time": "O(n · m log m)",
+     "space": "O(m)"
+    },
+    {
+     "time": "O(n²)",
+     "space": "O(1)"
+    },
+    {
+     "time": "O(n!)",
+     "space": "O(n)"
+    }
+   ]
+  },
+  "takeaway": "Looking for a rearrangement inside a string: fixed-size window plus letter counts.",
+  "tests": {
+   "spec": {
+    "kind": "function",
+    "method": "checkInclusion",
+    "paramNames": [
+     "s1",
+     "s2"
+    ]
+   },
+   "visible": [
+    {
+     "name": "Example 1",
+     "args": [
+      "ab",
+      "xbay"
+     ],
+     "expected": true
+    },
+    {
+     "name": "Example 2",
+     "args": [
+      "abc",
+      "ab"
+     ],
+     "expected": false
+    },
+    {
+     "name": "Example 3",
+     "args": [
+      "aab",
+      "abba"
+     ],
+     "expected": false
+    }
+   ],
+   "hidden": [
+    {
+     "name": "one letter found",
+     "hidden": true,
+     "args": [
+      "a",
+      "cba"
+     ],
+     "expected": true
+    },
+    {
+     "name": "one letter missing",
+     "hidden": true,
+     "args": [
+      "z",
+      "abc"
+     ],
+     "expected": false
+    },
+    {
+     "name": "equal strings",
+     "hidden": true,
+     "args": [
+      "hello",
+      "hello"
+     ],
+     "expected": true
+    },
+    {
+     "name": "match at the end",
+     "hidden": true,
+     "args": [
+      "adc",
+      "xxxdca"
+     ],
+     "expected": true
+    },
+    {
+     "name": "letters present, not together",
+     "hidden": true,
+     "args": [
+      "ab",
+      "acb"
+     ],
+     "expected": false
+    },
+    {
+     "name": "repeat counts matter",
+     "hidden": true,
+     "args": [
+      "aab",
+      "abcabc"
+     ],
+     "expected": false
+    },
+    {
+     "name": "large, no match",
+     "hidden": true,
+     "argsExpr": "['ab' * 1000 + 'c', 'ab' * 5000]",
+     "expected": false
+    }
+   ]
+  }
+ },
+ {
+  "day": 19,
+  "id": 76,
+  "slug": "minimum-window-substring",
+  "title": "Minimum Window Substring",
+  "difficulty": "Hard",
+  "category": "Sliding Window",
+  "leetcodeURL": "https://leetcode.com/problems/minimum-window-substring/",
+  "premium": false,
+  "prerequisites": [
+   "3",
+   "567"
+  ],
+  "estimatedMinutes": 45,
+  "pythonConcepts": {
+   "badge": "Counter as a debt list",
+   "toolOfTheDay": "A Counter can go below zero. If it starts with what you *need*, `need[ch] -= 1` pays off one letter: positive means still missing, zero or negative means enough. A number is truthy unless it is 0, so `if not missing:` reads as \"nothing is missing\".",
+   "warmupCode": "from collections import Counter\nneed = Counter(\"aab\")\nfor ch in \"abbb\":\n    need[ch] -= 1\nprint(need[\"a\"], need[\"b\"])\nprint(not 0, not 2)\n",
+   "expectedWarmupOutput": "1 -2\nTrue False\n",
+   "cStyleComparison": "Swift does not treat numbers as booleans. You would write `missing == 0`."
+  },
+  "statement": {
+   "description": "Return the shortest contiguous piece of `s` that contains every character of `t`, including repeats. If there is none, return the empty string. The shortest piece is guaranteed to be unique.",
+   "constraints": [
+    "1 ≤ len(s), len(t) ≤ 100,000",
+    "Uppercase and lowercase letters are different"
+   ],
+   "examples": [
+    {
+     "input": "s = 'xaybzab', t = 'ab'",
+     "output": "'ab'",
+     "explanation": "“ayb” works too, but the last two characters are shorter."
+    },
+    {
+     "input": "s = 'a', t = 'aa'",
+     "output": "''",
+     "explanation": "Only one a is available."
+    },
+    {
+     "input": "s = 'cabwefgewcwaefgcf', t = 'cae'",
+     "output": "'cwae'",
+     "explanation": "The four characters c, w, a, e."
+    }
+   ],
+   "edgeCaseQuiz": {
+    "question": "`s = \"a\"`, `t = \"aa\"`. What do you return?",
+    "choices": [
+     "\"\", because one a is not enough",
+     "\"aa\"",
+     "\"a\""
+    ],
+    "answer": 0,
+    "rationale": "Repeats in t count. The window has to contain two a's."
+   }
+  },
+  "visualizer": {
+   "title": "Expand, then tighten",
+   "frames": [
+    {
+     "caption": "need shows how many of each letter are still outstanding.",
+     "panels": [
+      {
+       "type": "array",
+       "title": "s",
+       "values": [
+        "x",
+        "a",
+        "y",
+        "b",
+        "a",
+        "b"
+       ]
+      },
+      {
+       "type": "map",
+       "title": "need",
+       "entries": [
+        {
+         "key": "a",
+         "value": "1"
+        },
+        {
+         "key": "b",
+         "value": "1"
+        }
+       ]
+      },
+      {
+       "type": "vars",
+       "title": "Variables",
+       "entries": [
+        {
+         "key": "missing",
+         "value": "2"
+        },
+        {
+         "key": "best",
+         "value": "none"
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "caption": "Take in 'x'. It was not needed, so its count drops below what is required.",
+     "panels": [
+      {
+       "type": "array",
+       "title": "s",
+       "values": [
+        "x",
+        "a",
+        "y",
+        "b",
+        "a",
+        "b"
+       ],
+       "window": [
+        0,
+        0
+       ],
+       "active": [
+        0
+       ],
+       "pointers": [
+        {
+         "name": "left",
+         "index": 0
+        },
+        {
+         "name": "right",
+         "index": 0
+        }
+       ]
+      },
+      {
+       "type": "map",
+       "title": "need",
+       "entries": [
+        {
+         "key": "a",
+         "value": "1"
+        },
+        {
+         "key": "b",
+         "value": "1"
+        }
+       ],
+       "activeKey": "x"
+      },
+      {
+       "type": "vars",
+       "title": "Variables",
+       "entries": [
+        {
+         "key": "missing",
+         "value": "2"
+        },
+        {
+         "key": "best",
+         "value": "none"
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "caption": "Take in 'a'. It was needed, so one fewer is missing.",
+     "panels": [
+      {
+       "type": "array",
+       "title": "s",
+       "values": [
+        "x",
+        "a",
+        "y",
+        "b",
+        "a",
+        "b"
+       ],
+       "window": [
+        0,
+        1
+       ],
+       "active": [
+        1
+       ],
+       "pointers": [
+        {
+         "name": "left",
+         "index": 0
+        },
+        {
+         "name": "right",
+         "index": 1
+        }
+       ]
+      },
+      {
+       "type": "map",
+       "title": "need",
+       "entries": [
+        {
+         "key": "a",
+         "value": "0"
+        },
+        {
+         "key": "b",
+         "value": "1"
+        }
+       ],
+       "activeKey": "a"
+      },
+      {
+       "type": "vars",
+       "title": "Variables",
+       "entries": [
+        {
+         "key": "missing",
+         "value": "1"
+        },
+        {
+         "key": "best",
+         "value": "none"
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "caption": "Take in 'y'. It was not needed, so its count drops below what is required.",
+     "panels": [
+      {
+       "type": "array",
+       "title": "s",
+       "values": [
+        "x",
+        "a",
+        "y",
+        "b",
+        "a",
+        "b"
+       ],
+       "window": [
+        0,
+        2
+       ],
+       "active": [
+        2
+       ],
+       "pointers": [
+        {
+         "name": "left",
+         "index": 0
+        },
+        {
+         "name": "right",
+         "index": 2
+        }
+       ]
+      },
+      {
+       "type": "map",
+       "title": "need",
+       "entries": [
+        {
+         "key": "a",
+         "value": "0"
+        },
+        {
+         "key": "b",
+         "value": "1"
+        }
+       ],
+       "activeKey": "y"
+      },
+      {
+       "type": "vars",
+       "title": "Variables",
+       "entries": [
+        {
+         "key": "missing",
+         "value": "1"
+        },
+        {
+         "key": "best",
+         "value": "none"
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "caption": "Take in 'b'. It was needed, so one fewer is missing.",
+     "panels": [
+      {
+       "type": "array",
+       "title": "s",
+       "values": [
+        "x",
+        "a",
+        "y",
+        "b",
+        "a",
+        "b"
+       ],
+       "window": [
+        0,
+        3
+       ],
+       "active": [
+        3
+       ],
+       "pointers": [
+        {
+         "name": "left",
+         "index": 0
+        },
+        {
+         "name": "right",
+         "index": 3
+        }
+       ]
+      },
+      {
+       "type": "map",
+       "title": "need",
+       "entries": [
+        {
+         "key": "a",
+         "value": "0"
+        },
+        {
+         "key": "b",
+         "value": "0"
+        }
+       ],
+       "activeKey": "b"
+      },
+      {
+       "type": "vars",
+       "title": "Variables",
+       "entries": [
+        {
+         "key": "missing",
+         "value": "0"
+        },
+        {
+         "key": "best",
+         "value": "none"
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "caption": "“xayb” has everything (best: “xayb”). Drop 'x' on the left: still complete, so keep shrinking.",
+     "panels": [
+      {
+       "type": "array",
+       "title": "s",
+       "values": [
+        "x",
+        "a",
+        "y",
+        "b",
+        "a",
+        "b"
+       ],
+       "window": [
+        0,
+        3
+       ],
+       "active": [
+        0
+       ],
+       "pointers": [
+        {
+         "name": "left",
+         "index": 0
+        },
+        {
+         "name": "right",
+         "index": 3
+        }
+       ]
+      },
+      {
+       "type": "map",
+       "title": "need",
+       "entries": [
+        {
+         "key": "a",
+         "value": "0"
+        },
+        {
+         "key": "b",
+         "value": "0"
+        }
+       ],
+       "activeKey": "x"
+      },
+      {
+       "type": "vars",
+       "title": "Variables",
+       "entries": [
+        {
+         "key": "missing",
+         "value": "0"
+        },
+        {
+         "key": "best",
+         "value": "xayb"
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "caption": "“ayb” has everything (best: “ayb”). Drop 'a' on the left: it was needed, so expand again.",
+     "panels": [
+      {
+       "type": "array",
+       "title": "s",
+       "values": [
+        "x",
+        "a",
+        "y",
+        "b",
+        "a",
+        "b"
+       ],
+       "window": [
+        1,
+        3
+       ],
+       "active": [
+        1
+       ],
+       "pointers": [
+        {
+         "name": "left",
+         "index": 1
+        },
+        {
+         "name": "right",
+         "index": 3
+        }
+       ]
+      },
+      {
+       "type": "map",
+       "title": "need",
+       "entries": [
+        {
+         "key": "a",
+         "value": "1"
+        },
+        {
+         "key": "b",
+         "value": "0"
+        }
+       ],
+       "activeKey": "a"
+      },
+      {
+       "type": "vars",
+       "title": "Variables",
+       "entries": [
+        {
+         "key": "missing",
+         "value": "1"
+        },
+        {
+         "key": "best",
+         "value": "ayb"
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "caption": "Take in 'a'. It was needed, so one fewer is missing.",
+     "panels": [
+      {
+       "type": "array",
+       "title": "s",
+       "values": [
+        "x",
+        "a",
+        "y",
+        "b",
+        "a",
+        "b"
+       ],
+       "window": [
+        2,
+        4
+       ],
+       "active": [
+        4
+       ],
+       "pointers": [
+        {
+         "name": "left",
+         "index": 2
+        },
+        {
+         "name": "right",
+         "index": 4
+        }
+       ]
+      },
+      {
+       "type": "map",
+       "title": "need",
+       "entries": [
+        {
+         "key": "a",
+         "value": "0"
+        },
+        {
+         "key": "b",
+         "value": "0"
+        }
+       ],
+       "activeKey": "a"
+      },
+      {
+       "type": "vars",
+       "title": "Variables",
+       "entries": [
+        {
+         "key": "missing",
+         "value": "0"
+        },
+        {
+         "key": "best",
+         "value": "ayb"
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "caption": "“yba” has everything (best: “ayb”). Drop 'y' on the left: still complete, so keep shrinking.",
+     "panels": [
+      {
+       "type": "array",
+       "title": "s",
+       "values": [
+        "x",
+        "a",
+        "y",
+        "b",
+        "a",
+        "b"
+       ],
+       "window": [
+        2,
+        4
+       ],
+       "active": [
+        2
+       ],
+       "pointers": [
+        {
+         "name": "left",
+         "index": 2
+        },
+        {
+         "name": "right",
+         "index": 4
+        }
+       ]
+      },
+      {
+       "type": "map",
+       "title": "need",
+       "entries": [
+        {
+         "key": "a",
+         "value": "0"
+        },
+        {
+         "key": "b",
+         "value": "0"
+        }
+       ],
+       "activeKey": "y"
+      },
+      {
+       "type": "vars",
+       "title": "Variables",
+       "entries": [
+        {
+         "key": "missing",
+         "value": "0"
+        },
+        {
+         "key": "best",
+         "value": "ayb"
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "caption": "“ba” has everything (best: “ba”). Drop 'b' on the left: it was needed, so expand again.",
+     "panels": [
+      {
+       "type": "array",
+       "title": "s",
+       "values": [
+        "x",
+        "a",
+        "y",
+        "b",
+        "a",
+        "b"
+       ],
+       "window": [
+        3,
+        4
+       ],
+       "active": [
+        3
+       ],
+       "pointers": [
+        {
+         "name": "left",
+         "index": 3
+        },
+        {
+         "name": "right",
+         "index": 4
+        }
+       ]
+      },
+      {
+       "type": "map",
+       "title": "need",
+       "entries": [
+        {
+         "key": "a",
+         "value": "0"
+        },
+        {
+         "key": "b",
+         "value": "1"
+        }
+       ],
+       "activeKey": "b"
+      },
+      {
+       "type": "vars",
+       "title": "Variables",
+       "entries": [
+        {
+         "key": "missing",
+         "value": "1"
+        },
+        {
+         "key": "best",
+         "value": "ba"
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "caption": "Take in 'b'. It was needed, so one fewer is missing.",
+     "panels": [
+      {
+       "type": "array",
+       "title": "s",
+       "values": [
+        "x",
+        "a",
+        "y",
+        "b",
+        "a",
+        "b"
+       ],
+       "window": [
+        4,
+        5
+       ],
+       "active": [
+        5
+       ],
+       "pointers": [
+        {
+         "name": "left",
+         "index": 4
+        },
+        {
+         "name": "right",
+         "index": 5
+        }
+       ]
+      },
+      {
+       "type": "map",
+       "title": "need",
+       "entries": [
+        {
+         "key": "a",
+         "value": "0"
+        },
+        {
+         "key": "b",
+         "value": "0"
+        }
+       ],
+       "activeKey": "b"
+      },
+      {
+       "type": "vars",
+       "title": "Variables",
+       "entries": [
+        {
+         "key": "missing",
+         "value": "0"
+        },
+        {
+         "key": "best",
+         "value": "ba"
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "caption": "“ab” has everything (best: “ba”). Drop 'a' on the left: it was needed, so expand again.",
+     "panels": [
+      {
+       "type": "array",
+       "title": "s",
+       "values": [
+        "x",
+        "a",
+        "y",
+        "b",
+        "a",
+        "b"
+       ],
+       "window": [
+        4,
+        5
+       ],
+       "active": [
+        4
+       ],
+       "pointers": [
+        {
+         "name": "left",
+         "index": 4
+        },
+        {
+         "name": "right",
+         "index": 5
+        }
+       ]
+      },
+      {
+       "type": "map",
+       "title": "need",
+       "entries": [
+        {
+         "key": "a",
+         "value": "1"
+        },
+        {
+         "key": "b",
+         "value": "0"
+        }
+       ],
+       "activeKey": "a"
+      },
+      {
+       "type": "vars",
+       "title": "Variables",
+       "entries": [
+        {
+         "key": "missing",
+         "value": "1"
+        },
+        {
+         "key": "best",
+         "value": "ba"
+        }
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  "starterCode": {
+   "independent": "class Solution:\n    def minWindow(self, s: str, t: str) -> str:\n        pass\n",
+   "guided": "from collections import Counter\n\n\nclass Solution:\n    def minWindow(self, s: str, t: str) -> str:\n        need = Counter(t)  # > 0: still missing, <= 0: enough or spare\n        missing = ____  # how many characters are outstanding\n        left, start, size = 0, 0, float(\"inf\")\n        for right, ch in enumerate(s):\n            if ____:  # is ch one we still need?\n                missing -= 1\n            need[ch] -= 1\n            while ____:  # is the window complete?\n                if right - left + 1 < size:\n                    start, size = left, right - left + 1\n                need[s[left]] += 1  # give back the leftmost character\n                if ____:  # did we just lose a needed one?\n                    missing += 1\n                left += 1\n        return ____  # empty, or one slice\n",
+   "blanks": [
+    {
+     "answer": "len(t)",
+     "nudge": "how many characters are outstanding"
+    },
+    {
+     "answer": "need[ch] > 0",
+     "nudge": "is ch one we still need?"
+    },
+    {
+     "answer": "missing == 0",
+     "nudge": "is the window complete?"
+    },
+    {
+     "answer": "need[s[left]] > 0",
+     "nudge": "did we just lose a needed one?"
+    },
+    {
+     "answer": "\"\" if size == float(\"inf\") else s[start:start + size]",
+     "nudge": "empty, or one slice"
+    }
+   ]
+  },
+  "hints": [
+   "Expand until the window has everything, then tighten it from the left as far as possible. Repeat.",
+   "Keep a Counter of what is still needed and one number `missing` for how many characters are outstanding. When missing is 0 the window is valid: record it and shrink from the left until it breaks.",
+   "```\nneed = counts of t; missing = len(t)\nfor right, ch in enumerate(s):\n    if need[ch] > 0: missing -= 1\n    need[ch] -= 1\n    while missing == 0:\n        record the window if it is shorter\n        need[s[left]] += 1\n        if need[s[left]] > 0: missing += 1\n        left += 1\n```\nStore only the start and length of the best window. Slice once at the end.",
+   "Read the comments from top to bottom. Then close this hint and write it again from memory.\n\n```python\nfrom collections import Counter\n\n\nclass Solution:\n    def minWindow(self, s: str, t: str) -> str:\n        need = Counter(t)  # > 0: still missing, <= 0: enough or spare\n        missing = len(t)\n        left, start, size = 0, 0, float(\"inf\")\n        for right, ch in enumerate(s):\n            if need[ch] > 0:\n                missing -= 1\n            need[ch] -= 1\n            while missing == 0:\n                if right - left + 1 < size:\n                    start, size = left, right - left + 1\n                need[s[left]] += 1  # give back the leftmost character\n                if need[s[left]] > 0:\n                    missing += 1\n                left += 1\n        return \"\" if size == float(\"inf\") else s[start:start + size]\n```"
+  ],
+  "solutions": {
+   "bruteForce": "from collections import Counter\n\n\nclass Solution:\n    def minWindow(self, s: str, t: str) -> str:\n        need = Counter(t)\n        for size in range(len(t), len(s) + 1):\n            for i in range(len(s) - size + 1):\n                have = Counter(s[i : i + size])\n                if all(have[ch] >= amount for ch, amount in need.items()):\n                    return s[i : i + size]\n        return \"\"\n",
+   "bruteForceNote": "Counts every substring separately, shortest first.",
+   "optimal": "from collections import Counter\n\n\nclass Solution:\n    def minWindow(self, s: str, t: str) -> str:\n        need = Counter(t)  # > 0: still missing, <= 0: enough or spare\n        missing = len(t)\n        left, start, size = 0, 0, float(\"inf\")\n        for right, ch in enumerate(s):\n            if need[ch] > 0:\n                missing -= 1\n            need[ch] -= 1\n            while missing == 0:\n                if right - left + 1 < size:\n                    start, size = left, right - left + 1\n                need[s[left]] += 1  # give back the leftmost character\n                if need[s[left]] > 0:\n                    missing += 1\n                left += 1\n        return \"\" if size == float(\"inf\") else s[start:start + size]\n",
+   "comparison": "One integer, `missing`, replaces comparing two Counters at each step. `A if condition else B` is Python's version of `condition ? A : B`."
+  },
+  "complexity": {
+   "time": "O(n + m)",
+   "space": "O(k)",
+   "rationale": "Each character of s enters once and leaves at most once. The Counter holds one entry per different character (k).",
+   "distractors": [
+    {
+     "time": "O(n²)",
+     "space": "O(k)"
+    },
+    {
+     "time": "O(n · m)",
+     "space": "O(1)"
+    },
+    {
+     "time": "O(n log n)",
+     "space": "O(n)"
+    }
+   ]
+  },
+  "takeaway": "Shortest window that contains everything: expand until complete, then shrink while it stays complete.",
+  "tests": {
+   "spec": {
+    "kind": "function",
+    "method": "minWindow",
+    "paramNames": [
+     "s",
+     "t"
+    ]
+   },
+   "visible": [
+    {
+     "name": "Example 1",
+     "args": [
+      "xaybzab",
+      "ab"
+     ],
+     "expected": "ab"
+    },
+    {
+     "name": "Example 2",
+     "args": [
+      "a",
+      "aa"
+     ],
+     "expected": ""
+    },
+    {
+     "name": "Example 3",
+     "args": [
+      "cabwefgewcwaefgcf",
+      "cae"
+     ],
+     "expected": "cwae"
+    }
+   ],
+   "hidden": [
+    {
+     "name": "exact match",
+     "hidden": true,
+     "args": [
+      "abc",
+      "cba"
+     ],
+     "expected": "abc"
+    },
+    {
+     "name": "one letter",
+     "hidden": true,
+     "args": [
+      "b",
+      "b"
+     ],
+     "expected": "b"
+    },
+    {
+     "name": "repeats needed",
+     "hidden": true,
+     "args": [
+      "aabbaa",
+      "aaa"
+     ],
+     "expected": "aabba"
+    },
+    {
+     "name": "case matters",
+     "hidden": true,
+     "args": [
+      "aA",
+      "AA"
+     ],
+     "expected": ""
+    },
+    {
+     "name": "answer at the start",
+     "hidden": true,
+     "args": [
+      "abxxxxab_",
+      "ab_"
+     ],
+     "expected": "ab_"
+    },
+    {
+     "name": "letter not present",
+     "hidden": true,
+     "args": [
+      "hello",
+      "z"
+     ],
+     "expected": ""
+    },
+    {
+     "name": "large input",
+     "hidden": true,
+     "argsExpr": "['a' * 50000 + 'b' + 'a' * 50000, 'ab']",
+     "expected": "ab"
+    }
+   ]
+  }
+ },
+ {
+  "day": 20,
+  "id": 239,
+  "slug": "sliding-window-maximum",
+  "title": "Sliding Window Maximum",
+  "difficulty": "Hard",
+  "category": "Sliding Window",
+  "leetcodeURL": "https://leetcode.com/problems/sliding-window-maximum/",
+  "premium": false,
+  "prerequisites": [
+   "3",
+   "121"
+  ],
+  "estimatedMinutes": 45,
+  "pythonConcepts": {
+   "badge": "collections.deque",
+   "toolOfTheDay": "A `deque` (say \"deck\") adds and removes at *both* ends in O(1): `append`, `appendleft`, `pop`, `popleft`. A list is only fast at the right end, because `list.pop(0)` shifts every other item. `d[0]` and `d[-1]` peek at the ends.",
+   "warmupCode": "from collections import deque\nd = deque([1, 2, 3])\nd.popleft()\nd.append(9)\nprint(d[0], d[-1], len(d))\n",
+   "expectedWarmupOutput": "2 9 3\n",
+   "cStyleComparison": "Swift's standard library has no deque; `Deque` is in the swift-collections package."
+  },
+  "statement": {
+   "description": "A window of `k` numbers slides over `nums` one step at a time from left to right. Return a list with the largest number in each window position.",
+   "constraints": [
+    "1 ≤ k ≤ len(nums) ≤ 100,000",
+    "Aim for O(n)"
+   ],
+   "examples": [
+    {
+     "input": "nums = [4, 2, 7, 1, 3, 5], k = 3",
+     "output": "[7, 7, 7, 5]",
+     "explanation": "Windows [4,2,7], [2,7,1], [7,1,3] and [1,3,5]."
+    },
+    {
+     "input": "nums = [9], k = 1",
+     "output": "[9]",
+     "explanation": "One window with one number."
+    },
+    {
+     "input": "nums = [1, -1], k = 1",
+     "output": "[1, -1]",
+     "explanation": "With k = 1 every number is its own maximum."
+    }
+   ],
+   "edgeCaseQuiz": {
+    "question": "`nums` has 8 numbers and k = 3. How many values are in the answer?",
+    "choices": [
+     "8",
+     "3",
+     "6"
+    ],
+    "answer": 2,
+    "rationale": "The window fits at len(nums) - k + 1 positions: 8 - 3 + 1 = 6."
+   }
+  },
+  "visualizer": {
+   "title": "Only promising candidates stay",
+   "frames": [
+    {
+     "caption": "Add 4 at the back. The first window is not full yet.",
+     "panels": [
+      {
+       "type": "array",
+       "title": "nums",
+       "values": [
+        "4",
+        "2",
+        "7",
+        "1",
+        "3"
+       ],
+       "window": [
+        0,
+        0
+       ],
+       "active": [
+        0
+       ],
+       "pointers": [
+        {
+         "name": "i",
+         "index": 0
+        }
+       ]
+      },
+      {
+       "type": "queue",
+       "title": "deque (value@index)",
+       "values": [
+        "4@0"
+       ]
+      },
+      {
+       "type": "array",
+       "title": "result",
+       "values": []
+      }
+     ]
+    },
+    {
+     "caption": "Add 2 at the back. The first window is not full yet.",
+     "panels": [
+      {
+       "type": "array",
+       "title": "nums",
+       "values": [
+        "4",
+        "2",
+        "7",
+        "1",
+        "3"
+       ],
+       "window": [
+        0,
+        1
+       ],
+       "active": [
+        1
+       ],
+       "pointers": [
+        {
+         "name": "i",
+         "index": 1
+        }
+       ]
+      },
+      {
+       "type": "queue",
+       "title": "deque (value@index)",
+       "values": [
+        "4@0",
+        "2@1"
+       ]
+      },
+      {
+       "type": "array",
+       "title": "result",
+       "values": []
+      }
+     ]
+    },
+    {
+     "caption": "7 is newer and larger than 2, so 2 can never be a maximum again. Remove it from the back.",
+     "panels": [
+      {
+       "type": "array",
+       "title": "nums",
+       "values": [
+        "4",
+        "2",
+        "7",
+        "1",
+        "3"
+       ],
+       "window": [
+        0,
+        2
+       ],
+       "active": [
+        1,
+        2
+       ],
+       "pointers": [
+        {
+         "name": "i",
+         "index": 2
+        }
+       ]
+      },
+      {
+       "type": "queue",
+       "title": "deque (value@index)",
+       "values": [
+        "4@0",
+        "2@1"
+       ],
+       "active": [
+        1
+       ]
+      },
+      {
+       "type": "array",
+       "title": "result",
+       "values": []
+      }
+     ]
+    },
+    {
+     "caption": "7 is newer and larger than 4, so 4 can never be a maximum again. Remove it from the back.",
+     "panels": [
+      {
+       "type": "array",
+       "title": "nums",
+       "values": [
+        "4",
+        "2",
+        "7",
+        "1",
+        "3"
+       ],
+       "window": [
+        0,
+        2
+       ],
+       "active": [
+        0,
+        2
+       ],
+       "pointers": [
+        {
+         "name": "i",
+         "index": 2
+        }
+       ]
+      },
+      {
+       "type": "queue",
+       "title": "deque (value@index)",
+       "values": [
+        "4@0"
+       ],
+       "active": [
+        0
+       ]
+      },
+      {
+       "type": "array",
+       "title": "result",
+       "values": []
+      }
+     ]
+    },
+    {
+     "caption": "Add 7 at the back. The front holds the maximum: 7.",
+     "panels": [
+      {
+       "type": "array",
+       "title": "nums",
+       "values": [
+        "4",
+        "2",
+        "7",
+        "1",
+        "3"
+       ],
+       "window": [
+        0,
+        2
+       ],
+       "active": [
+        2
+       ],
+       "pointers": [
+        {
+         "name": "i",
+         "index": 2
+        }
+       ]
+      },
+      {
+       "type": "queue",
+       "title": "deque (value@index)",
+       "values": [
+        "7@2"
+       ],
+       "active": [
+        0
+       ]
+      },
+      {
+       "type": "array",
+       "title": "result",
+       "values": [
+        "7"
+       ],
+       "active": [
+        0
+       ]
+      }
+     ]
+    },
+    {
+     "caption": "Add 1 at the back. The front holds the maximum: 7.",
+     "panels": [
+      {
+       "type": "array",
+       "title": "nums",
+       "values": [
+        "4",
+        "2",
+        "7",
+        "1",
+        "3"
+       ],
+       "window": [
+        1,
+        3
+       ],
+       "active": [
+        3
+       ],
+       "pointers": [
+        {
+         "name": "i",
+         "index": 3
+        }
+       ]
+      },
+      {
+       "type": "queue",
+       "title": "deque (value@index)",
+       "values": [
+        "7@2",
+        "1@3"
+       ],
+       "active": [
+        0
+       ]
+      },
+      {
+       "type": "array",
+       "title": "result",
+       "values": [
+        "7",
+        "7"
+       ],
+       "active": [
+        1
+       ]
+      }
+     ]
+    },
+    {
+     "caption": "3 is newer and larger than 1, so 1 can never be a maximum again. Remove it from the back.",
+     "panels": [
+      {
+       "type": "array",
+       "title": "nums",
+       "values": [
+        "4",
+        "2",
+        "7",
+        "1",
+        "3"
+       ],
+       "window": [
+        2,
+        4
+       ],
+       "active": [
+        3,
+        4
+       ],
+       "pointers": [
+        {
+         "name": "i",
+         "index": 4
+        }
+       ]
+      },
+      {
+       "type": "queue",
+       "title": "deque (value@index)",
+       "values": [
+        "7@2",
+        "1@3"
+       ],
+       "active": [
+        1
+       ]
+      },
+      {
+       "type": "array",
+       "title": "result",
+       "values": [
+        "7",
+        "7"
+       ]
+      }
+     ]
+    },
+    {
+     "caption": "Add 3 at the back. The front holds the maximum: 7.",
+     "panels": [
+      {
+       "type": "array",
+       "title": "nums",
+       "values": [
+        "4",
+        "2",
+        "7",
+        "1",
+        "3"
+       ],
+       "window": [
+        2,
+        4
+       ],
+       "active": [
+        4
+       ],
+       "pointers": [
+        {
+         "name": "i",
+         "index": 4
+        }
+       ]
+      },
+      {
+       "type": "queue",
+       "title": "deque (value@index)",
+       "values": [
+        "7@2",
+        "3@4"
+       ],
+       "active": [
+        0
+       ]
+      },
+      {
+       "type": "array",
+       "title": "result",
+       "values": [
+        "7",
+        "7",
+        "7"
+       ],
+       "active": [
+        2
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  "starterCode": {
+   "independent": "class Solution:\n    def maxSlidingWindow(self, nums: list[int], k: int) -> list[int]:\n        pass\n",
+   "guided": "from collections import deque\n\n\nclass Solution:\n    def maxSlidingWindow(self, nums: list[int], k: int) -> list[int]:\n        window = deque()  # indexes; their values decrease from front to back\n        result = []\n        for i, n in enumerate(nums):\n            while window and ____:  # is the newest candidate smaller than n?\n                ____  # it can never be the maximum again\n            window.append(i)\n            if window[0] == ____:  # the index that just left the window\n                window.popleft()\n            if ____:  # is the first full window reached?\n                result.append(____)  # the largest value is at the front\n        return result\n",
+   "blanks": [
+    {
+     "answer": "nums[window[-1]] < n",
+     "nudge": "is the newest candidate smaller than n?"
+    },
+    {
+     "answer": "window.pop()",
+     "nudge": "it can never be the maximum again"
+    },
+    {
+     "answer": "i - k",
+     "nudge": "the index that just left the window"
+    },
+    {
+     "answer": "i >= k - 1",
+     "nudge": "is the first full window reached?"
+    },
+    {
+     "answer": "nums[window[0]]",
+     "nudge": "the largest value is at the front"
+    }
+   ]
+  },
+  "hints": [
+   "If a newer number is larger than an older one, the older one can never be a maximum again. It will leave the window first.",
+   "Keep a deque of indexes whose values are decreasing. The front is always the maximum. Remove smaller values from the back before adding, and remove the front when it slides out.",
+   "```\nwindow = deque of indexes\nfor i, n in enumerate(nums):\n    while the back value is smaller than n: pop the back\n    append i\n    if the front index is i - k: pop the front\n    if i >= k - 1: record nums[front]\n```\nStore indexes, not values, so you can tell when one expires.",
+   "Read the comments from top to bottom. Then close this hint and write it again from memory.\n\n```python\nfrom collections import deque\n\n\nclass Solution:\n    def maxSlidingWindow(self, nums: list[int], k: int) -> list[int]:\n        window = deque()  # indexes; their values decrease from front to back\n        result = []\n        for i, n in enumerate(nums):\n            while window and nums[window[-1]] < n:\n                window.pop()\n            window.append(i)\n            if window[0] == i - k:\n                window.popleft()\n            if i >= k - 1:\n                result.append(nums[window[0]])\n        return result\n```"
+  ],
+  "solutions": {
+   "bruteForce": "class Solution:\n    def maxSlidingWindow(self, nums: list[int], k: int) -> list[int]:\n        return [max(nums[i : i + k]) for i in range(len(nums) - k + 1)]\n",
+   "bruteForceNote": "One line, but it rescans k numbers per window: O(n · k).",
+   "optimal": "from collections import deque\n\n\nclass Solution:\n    def maxSlidingWindow(self, nums: list[int], k: int) -> list[int]:\n        window = deque()  # indexes; their values decrease from front to back\n        result = []\n        for i, n in enumerate(nums):\n            while window and nums[window[-1]] < n:\n                window.pop()\n            window.append(i)\n            if window[0] == i - k:\n                window.popleft()\n            if i >= k - 1:\n                result.append(nums[window[0]])\n        return result\n",
+   "comparison": "`while window and …` relies on two Python habits: an empty container is falsy, and `and` stops early, so `window[-1]` is never read when the deque is empty."
+  },
+  "complexity": {
+   "time": "O(n)",
+   "space": "O(k)",
+   "rationale": "Every index is added once and removed at most once. The deque never holds more than k indexes.",
+   "distractors": [
+    {
+     "time": "O(n · k)",
+     "space": "O(1)"
+    },
+    {
+     "time": "O(n log k)",
+     "space": "O(1)"
+    },
+    {
+     "time": "O(n)",
+     "space": "O(1)"
+    }
+   ]
+  },
+  "takeaway": "Maximum of every window: a deque of indexes with decreasing values; the front is the answer.",
+  "tests": {
+   "spec": {
+    "kind": "function",
+    "method": "maxSlidingWindow",
+    "paramNames": [
+     "nums",
+     "k"
+    ]
+   },
+   "visible": [
+    {
+     "name": "Example 1",
+     "args": [
+      [
+       4,
+       2,
+       7,
+       1,
+       3,
+       5
+      ],
+      3
+     ],
+     "expected": [
+      7,
+      7,
+      7,
+      5
+     ]
+    },
+    {
+     "name": "Example 2",
+     "args": [
+      [
+       9
+      ],
+      1
+     ],
+     "expected": [
+      9
+     ]
+    },
+    {
+     "name": "Example 3",
+     "args": [
+      [
+       1,
+       -1
+      ],
+      1
+     ],
+     "expected": [
+      1,
+      -1
+     ]
+    }
+   ],
+   "hidden": [
+    {
+     "name": "k is the whole list",
+     "hidden": true,
+     "args": [
+      [
+       3,
+       8,
+       5
+      ],
+      3
+     ],
+     "expected": [
+      8
+     ]
+    },
+    {
+     "name": "decreasing",
+     "hidden": true,
+     "args": [
+      [
+       9,
+       7,
+       5,
+       3
+      ],
+      2
+     ],
+     "expected": [
+      9,
+      7,
+      5
+     ]
+    },
+    {
+     "name": "increasing",
+     "hidden": true,
+     "args": [
+      [
+       1,
+       2,
+       3,
+       4
+      ],
+      2
+     ],
+     "expected": [
+      2,
+      3,
+      4
+     ]
+    },
+    {
+     "name": "equal values",
+     "hidden": true,
+     "args": [
+      [
+       4,
+       4,
+       4,
+       4
+      ],
+      2
+     ],
+     "expected": [
+      4,
+      4,
+      4
+     ]
+    },
+    {
+     "name": "negatives",
+     "hidden": true,
+     "args": [
+      [
+       -7,
+       -8,
+       -3,
+       -9,
+       -1
+      ],
+      3
+     ],
+     "expected": [
+      -3,
+      -3,
+      -1
+     ]
+    },
+    {
+     "name": "maximum expires",
+     "hidden": true,
+     "args": [
+      [
+       9,
+       1,
+       2,
+       3,
+       1
+      ],
+      3
+     ],
+     "expected": [
+      9,
+      3,
+      3
+     ]
+    },
+    {
+     "name": "large, decreasing",
+     "hidden": true,
+     "argsExpr": "[list(range(100000, 0, -1)), 40000]",
+     "expectedHash": "fd13b78df514fe42182cc602377fc9b39d706b43c00a903e4d045c381e067d82",
+     "expectedPreview": "[100000, 99999, 99998, 99997, 99996, 99995, 99994, 99993, 99992, 99991, 99990, 99989, 99988, 99987, 99986, 99985, 99984, 99983, 99982, 99981, 99980, 99979, 99978, 99977, 99976, 99975, 99974, 99973, 99972, 99971, 99970, 99969, 99968, 99967, 99966, 99965, 99964, 99963, 99962, 99961, 99960, 99959, 9995 … (420008 characters)"
+    }
+   ]
+  }
+ }
+]

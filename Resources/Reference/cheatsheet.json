@@ -1,0 +1,402 @@
+{
+ "entries": [
+  {
+   "group": "Patterns",
+   "title": "Two pointers",
+   "keywords": "sorted pair sum left right converge",
+   "text": "Sorted input, looking for a pair. Move the pointer that can improve the result.",
+   "code": "def pair_with_sum(a, target):\n    left, right = 0, len(a) - 1\n    while left < right:\n        total = a[left] + a[right]\n        if total == target:\n            return left, right\n        if total < target:\n            left += 1\n        else:\n            right -= 1\n\nprint(pair_with_sum([1, 3, 4, 8], 7))\n",
+   "expectedOutput": "(1, 2)\n"
+  },
+  {
+   "group": "Patterns",
+   "title": "Sliding window, variable",
+   "keywords": "substring longest at most shrink",
+   "text": "Longest contiguous part with a condition. Grow on the right, shrink on the left while the condition is broken.",
+   "code": "def longest_unique(s):\n    seen, left, best = set(), 0, 0\n    for right, ch in enumerate(s):\n        while ch in seen:\n            seen.remove(s[left])\n            left += 1\n        seen.add(ch)\n        best = max(best, right - left + 1)\n    return best\n\nprint(longest_unique(\"abcab\"))\n",
+   "expectedOutput": "3\n"
+  },
+  {
+   "group": "Patterns",
+   "title": "Sliding window, fixed size",
+   "keywords": "window size k average sum",
+   "text": "Add the new item and subtract the one that leaves.",
+   "code": "def max_sum(a, k):\n    total = best = sum(a[:k])\n    for i in range(k, len(a)):\n        total += a[i] - a[i - k]\n        best = max(best, total)\n    return best\n\nprint(max_sum([1, 5, 2, 6, 3], 2))\n",
+   "expectedOutput": "9\n"
+  },
+  {
+   "group": "Patterns",
+   "title": "Prefix sums",
+   "keywords": "range sum subarray cumulative",
+   "text": "The sum of a[i:j] is prefix[j] - prefix[i].",
+   "code": "from itertools import accumulate\n\na = [3, 1, 4, 1]\nprefix = [0, *accumulate(a)]\nprint(prefix, prefix[3] - prefix[1])\n",
+   "expectedOutput": "[0, 3, 4, 8, 9] 5\n"
+  },
+  {
+   "group": "Patterns",
+   "title": "Monotonic stack",
+   "keywords": "next greater element temperature histogram",
+   "text": "Next larger element: keep the indexes that are still waiting on a stack.",
+   "code": "def next_greater(a):\n    result, stack = [-1] * len(a), []\n    for i, x in enumerate(a):\n        while stack and a[stack[-1]] < x:\n            result[stack.pop()] = x\n        stack.append(i)\n    return result\n\nprint(next_greater([2, 1, 5, 3]))\n",
+   "expectedOutput": "[5, 5, -1, -1]\n"
+  },
+  {
+   "group": "Patterns",
+   "title": "Binary search",
+   "keywords": "sorted log n find index",
+   "text": "Classic version with both borders included.",
+   "code": "def search(a, target):\n    low, high = 0, len(a) - 1\n    while low <= high:\n        mid = (low + high) // 2\n        if a[mid] == target:\n            return mid\n        if a[mid] < target:\n            low = mid + 1\n        else:\n            high = mid - 1\n    return -1\n\nprint(search([1, 3, 5, 8], 5))\n",
+   "expectedOutput": "2\n"
+  },
+  {
+   "group": "Patterns",
+   "title": "Binary search on the answer",
+   "keywords": "minimum speed capacity feasible first true",
+   "text": "Smallest value for which a test succeeds. The test must be false first and then always true.",
+   "code": "def first_true(low, high, works):\n    while low < high:\n        mid = (low + high) // 2\n        if works(mid):\n            high = mid\n        else:\n            low = mid + 1\n    return low\n\nprint(first_true(1, 100, lambda x: x * x >= 50))\n",
+   "expectedOutput": "8\n"
+  },
+  {
+   "group": "Patterns",
+   "title": "DFS on a grid",
+   "keywords": "island flood fill matrix neighbours",
+   "text": "Mark a cell before visiting its neighbours.",
+   "code": "def flood(grid, r, c):\n    if not (0 <= r < len(grid) and 0 <= c < len(grid[0])) or grid[r][c] != 1:\n        return 0\n    grid[r][c] = 0\n    return 1 + sum(flood(grid, r + dr, c + dc) for dr, dc in ((1, 0), (-1, 0), (0, 1), (0, -1)))\n\nprint(flood([[1, 1, 0], [0, 1, 0]], 0, 0))\n",
+   "expectedOutput": "3\n"
+  },
+  {
+   "group": "Patterns",
+   "title": "BFS, shortest path",
+   "keywords": "queue deque unweighted levels distance",
+   "text": "Shortest path when every step costs the same. Mark nodes when adding them.",
+   "code": "from collections import deque\n\ndef distance(graph, start, goal):\n    queue, seen = deque([(start, 0)]), {start}\n    while queue:\n        node, steps = queue.popleft()\n        if node == goal:\n            return steps\n        for nxt in graph[node]:\n            if nxt not in seen:\n                seen.add(nxt)\n                queue.append((nxt, steps + 1))\n    return -1\n\nprint(distance({\"a\": [\"b\", \"c\"], \"b\": [\"d\"], \"c\": [\"d\"], \"d\": []}, \"a\", \"d\"))\n",
+   "expectedOutput": "2\n"
+  },
+  {
+   "group": "Patterns",
+   "title": "Tree DFS",
+   "keywords": "binary tree recursion depth postorder",
+   "text": "Ask the children, then combine.",
+   "code": "class TreeNode:\n    def __init__(self, val, left=None, right=None):\n        self.val, self.left, self.right = val, left, right\n\ndef depth(node):\n    if not node:\n        return 0\n    return 1 + max(depth(node.left), depth(node.right))\n\nprint(depth(TreeNode(1, TreeNode(2, TreeNode(3)))))\n",
+   "expectedOutput": "3\n"
+  },
+  {
+   "group": "Patterns",
+   "title": "Tree level by level",
+   "keywords": "binary tree bfs level order",
+   "text": "`len(queue)` fixes the size of the current level.",
+   "code": "from collections import deque\n\ntree = {1: [2, 3], 2: [4], 3: [], 4: []}\nqueue, levels = deque([1]), []\nwhile queue:\n    level = []\n    for _ in range(len(queue)):\n        node = queue.popleft()\n        level.append(node)\n        queue.extend(tree[node])\n    levels.append(level)\nprint(levels)\n",
+   "expectedOutput": "[[1], [2, 3], [4]]\n"
+  },
+  {
+   "group": "Patterns",
+   "title": "Topological sort",
+   "keywords": "kahn dependencies course schedule indegree cycle",
+   "text": "Take what has no open prerequisites. If something is left over, there is a cycle.",
+   "code": "from collections import deque\n\ndef order(n, edges):\n    after, waiting = [[] for _ in range(n)], [0] * n\n    for before, node in edges:\n        after[before].append(node)\n        waiting[node] += 1\n    queue, result = deque(i for i in range(n) if waiting[i] == 0), []\n    while queue:\n        node = queue.popleft()\n        result.append(node)\n        for nxt in after[node]:\n            waiting[nxt] -= 1\n            if waiting[nxt] == 0:\n                queue.append(nxt)\n    return result if len(result) == n else []\n\nprint(order(3, [(0, 1), (1, 2)]))\n",
+   "expectedOutput": "[0, 1, 2]\n"
+  },
+  {
+   "group": "Patterns",
+   "title": "Dijkstra",
+   "keywords": "shortest path weighted heap",
+   "text": "Shortest paths with non-negative weights.",
+   "code": "import heapq\n\ndef dijkstra(graph, start):\n    heap, dist = [(0, start)], {}\n    while heap:\n        d, node = heapq.heappop(heap)\n        if node in dist:\n            continue\n        dist[node] = d\n        for nxt, w in graph[node]:\n            if nxt not in dist:\n                heapq.heappush(heap, (d + w, nxt))\n    return dist\n\nprint(dijkstra({\"a\": [(\"b\", 4), (\"c\", 1)], \"b\": [], \"c\": [(\"b\", 2)]}, \"a\"))\n",
+   "expectedOutput": "{'a': 0, 'c': 1, 'b': 3}\n"
+  },
+  {
+   "group": "Patterns",
+   "title": "Backtracking",
+   "keywords": "subsets combinations permutations choose undo",
+   "text": "Choose, explore, undo. Save a copy of the path.",
+   "code": "def subsets(nums):\n    result, path = [], []\n\n    def explore(start):\n        result.append(path[:])\n        for i in range(start, len(nums)):\n            path.append(nums[i])\n            explore(i + 1)\n            path.pop()\n\n    explore(0)\n    return result\n\nprint(subsets([1, 2]))\n",
+   "expectedOutput": "[[], [1], [1, 2], [2]]\n"
+  },
+  {
+   "group": "Patterns",
+   "title": "DP with memory (top-down)",
+   "keywords": "dynamic programming memoization cache recursion",
+   "text": "Write the recursion and put `@cache` in front.",
+   "code": "from functools import cache\n\ndef fewest_coins(coins, amount):\n    @cache\n    def best(rest):\n        if rest == 0:\n            return 0\n        return min((1 + best(rest - c) for c in coins if c <= rest), default=float(\"inf\"))\n    return best(amount)\n\nprint(fewest_coins((1, 3, 4), 6))\n",
+   "expectedOutput": "2\n"
+  },
+  {
+   "group": "Patterns",
+   "title": "DP with a table (bottom-up)",
+   "keywords": "dynamic programming tabulation iterative",
+   "text": "Calculate small cases first. No recursion limit, and often less memory.",
+   "code": "def fewest_coins(coins, amount):\n    dp = [0] + [float(\"inf\")] * amount\n    for a in range(1, amount + 1):\n        for c in coins:\n            if c <= a:\n                dp[a] = min(dp[a], dp[a - c] + 1)\n    return dp[amount]\n\nprint(fewest_coins([1, 3, 4], 6))\n",
+   "expectedOutput": "2\n"
+  },
+  {
+   "group": "Patterns",
+   "title": "Merge intervals",
+   "keywords": "overlap sort start end",
+   "text": "Sort by start and extend the last one.",
+   "code": "def merge(intervals):\n    merged = []\n    for start, end in sorted(intervals):\n        if merged and start <= merged[-1][1]:\n            merged[-1][1] = max(merged[-1][1], end)\n        else:\n            merged.append([start, end])\n    return merged\n\nprint(merge([[4, 6], [1, 3], [2, 5]]))\n",
+   "expectedOutput": "[[1, 6]]\n"
+  },
+  {
+   "group": "Patterns",
+   "title": "Kadane",
+   "keywords": "maximum subarray sum greedy",
+   "text": "Largest contiguous sum: continue or start again.",
+   "code": "def max_subarray(a):\n    best = current = a[0]\n    for n in a[1:]:\n        current = max(n, current + n)\n        best = max(best, current)\n    return best\n\nprint(max_subarray([-2, 4, -1, 3, -5]))\n",
+   "expectedOutput": "6\n"
+  },
+  {
+   "group": "Data structures",
+   "title": "Union-Find",
+   "keywords": "disjoint set connected components kruskal",
+   "text": "Merging groups and asking whether two belong together.",
+   "code": "parent = list(range(5))\n\ndef find(x):\n    while parent[x] != x:\n        parent[x] = parent[parent[x]]\n        x = parent[x]\n    return x\n\ndef union(a, b):\n    root_a, root_b = find(a), find(b)\n    if root_a == root_b:\n        return False\n    parent[root_a] = root_b\n    return True\n\nprint(union(0, 1), union(1, 2), union(0, 2), find(0) == find(3))\n",
+   "expectedOutput": "True True False False\n"
+  },
+  {
+   "group": "Data structures",
+   "title": "Trie",
+   "keywords": "prefix tree autocomplete words",
+   "text": "Prefix tree made of nested dicts.",
+   "code": "trie = {}\nfor word in [\"car\", \"cat\"]:\n    node = trie\n    for ch in word:\n        node = node.setdefault(ch, {})\n    node[\"end\"] = True\nprint(trie)\n",
+   "expectedOutput": "{'c': {'a': {'r': {'end': True}, 't': {'end': True}}}}\n"
+  },
+  {
+   "group": "Data structures",
+   "title": "Heap",
+   "keywords": "priority queue heapq smallest largest top k",
+   "text": "Smallest item first. For the largest use negative values.",
+   "code": "import heapq\n\nh = [4, 1, 7]\nheapq.heapify(h)\nheapq.heappush(h, 2)\nprint(heapq.heappop(h), h[0], heapq.nlargest(2, h))\n",
+   "expectedOutput": "1 2 [7, 4]\n"
+  },
+  {
+   "group": "Data structures",
+   "title": "Linked list: reverse",
+   "keywords": "listnode pointer prev next",
+   "text": "Save next, turn the arrow around, move on.",
+   "code": "class ListNode:\n    def __init__(self, val, next=None):\n        self.val, self.next = val, next\n\ndef reverse(head):\n    prev = None\n    while head:\n        head.next, prev, head = prev, head, head.next\n    return prev\n\nnode = reverse(ListNode(1, ListNode(2, ListNode(3))))\nwhile node:\n    print(node.val, end=\" \")\n    node = node.next\n",
+   "expectedOutput": "3 2 1 "
+  },
+  {
+   "group": "Data structures",
+   "title": "Linked list: slow and fast",
+   "keywords": "middle cycle floyd two pointers",
+   "text": "When fast reaches the end, slow is in the middle. If they meet, there is a cycle.",
+   "code": "next_of = {1: 2, 2: 3, 3: 4, 4: 5, 5: None, None: None}\nslow = fast = 1\nwhile fast and next_of[fast]:\n    slow, fast = next_of[slow], next_of[next_of[fast]]\nprint(slow)\n",
+   "expectedOutput": "3\n"
+  },
+  {
+   "group": "Data structures",
+   "title": "deque",
+   "keywords": "queue popleft appendleft",
+   "text": "O(1) at both ends.",
+   "code": "from collections import deque\n\nq = deque([1, 2, 3], maxlen=3)\nq.append(4)\nprint(list(q), q.popleft(), q[-1])\n",
+   "expectedOutput": "[2, 3, 4] 2 4\n"
+  },
+  {
+   "group": "Data structures",
+   "title": "Counter",
+   "keywords": "frequency count most common multiset",
+   "text": "Counting, comparing and subtracting.",
+   "code": "from collections import Counter\n\nprint(Counter(\"aab\") == Counter(\"aba\"), Counter(\"aab\").most_common(1))\nprint(Counter(\"aab\") - Counter(\"ab\"))\n",
+   "expectedOutput": "True [('a', 2)]\nCounter({'a': 1})\n"
+  },
+  {
+   "group": "Python",
+   "title": "Slicing",
+   "keywords": "substring reverse step copy",
+   "text": "`a[start:stop:step]`, stop not included.",
+   "code": "a = [0, 1, 2, 3, 4]\nprint(a[1:3], a[-2:], a[::2], a[::-1], a[:])\n",
+   "expectedOutput": "[1, 2] [3, 4] [0, 2, 4] [4, 3, 2, 1, 0] [0, 1, 2, 3, 4]\n"
+  },
+  {
+   "group": "Python",
+   "title": "Sorting",
+   "keywords": "sort sorted key lambda reverse tuple",
+   "text": "By several criteria: return a tuple, with a minus for descending.",
+   "code": "people = [(\"Mia\", 30), (\"Tom\", 25), (\"Ada\", 30)]\nprint(sorted(people, key=lambda p: (-p[1], p[0])))\n",
+   "expectedOutput": "[('Ada', 30), ('Mia', 30), ('Tom', 25)]\n"
+  },
+  {
+   "group": "Python",
+   "title": "Comprehensions",
+   "keywords": "list dict set generator filter map",
+   "text": "Expression, `for`, optional `if`.",
+   "code": "print([n * n for n in range(5) if n % 2])\nprint({c: ord(c) for c in \"ab\"})\nprint(sum(1 for c in \"banana\" if c == \"a\"))\n",
+   "expectedOutput": "[1, 9]\n{'a': 97, 'b': 98}\n3\n"
+  },
+  {
+   "group": "Python",
+   "title": "2D list",
+   "keywords": "matrix grid initialize rows cols alias",
+   "text": "Always with a comprehension, never `[[0] * n] * m`.",
+   "code": "rows, cols = 2, 3\ngrid = [[0] * cols for _ in range(rows)]\ngrid[0][1] = 5\nprint(grid)\nprint([list(col) for col in zip(*grid)])\n",
+   "expectedOutput": "[[0, 5, 0], [0, 0, 0]]\n[[0, 0], [5, 0], [0, 0]]\n"
+  },
+  {
+   "group": "Python",
+   "title": "Division and remainder",
+   "keywords": "floor negative divmod modulo",
+   "text": "`//` rounds down, `int(a / b)` towards zero.",
+   "code": "print(7 // 2, -7 // 2, int(-7 / 2))\nprint(7 % 3, -7 % 3, divmod(17, 5))\n",
+   "expectedOutput": "3 -4 -3\n1 2 (3, 2)\n"
+  },
+  {
+   "group": "Python",
+   "title": "Infinity",
+   "keywords": "math inf min max",
+   "text": "Starting value for minimum and maximum.",
+   "code": "best = float(\"inf\")\nfor n in [4, 2, 8]:\n    best = min(best, n)\nprint(best, float(\"-inf\") < 0)\n",
+   "expectedOutput": "2 True\n"
+  },
+  {
+   "group": "Python",
+   "title": "Strings",
+   "keywords": "join split strip replace ord chr isalnum",
+   "text": "The most common methods. Strings cannot be changed.",
+   "code": "print(\" a b \".strip(), \"a,b\".split(\",\"), \"-\".join(\"abc\"))\nprint(ord(\"c\") - ord(\"a\"), chr(ord(\"a\") + 2), \"a1\".isalnum(), \"Ab\".lower())\n",
+   "expectedOutput": "a b ['a', 'b'] a-b-c\n2 c True ab\n"
+  },
+  {
+   "group": "Python",
+   "title": "f-strings",
+   "keywords": "format decimals binary padding",
+   "text": "Values in text.",
+   "code": "x = 3.14159\nprint(f\"{x:.2f}\", f\"{5:08b}\", f\"{42:>5}\", f\"{x=}\")\n",
+   "expectedOutput": "3.14 00000101    42 x=3.14159\n"
+  },
+  {
+   "group": "Python",
+   "title": "bisect",
+   "keywords": "insert position sorted lower bound upper bound",
+   "text": "Binary search from the standard library.",
+   "code": "from bisect import bisect_left, bisect_right, insort\n\na = [1, 3, 3, 5]\nprint(bisect_left(a, 3), bisect_right(a, 3))\ninsort(a, 4)\nprint(a)\n",
+   "expectedOutput": "1 3\n[1, 3, 3, 4, 5]\n"
+  },
+  {
+   "group": "Python",
+   "title": "Bit operations",
+   "keywords": "and or xor shift mask count",
+   "text": "`&` and, `|` or, `^` xor, `<<` and `>>` shift.",
+   "code": "n = 12\nprint(n & 1, n >> 2, n & (n - 1), n ^ n, bin(n), n.bit_count())\n",
+   "expectedOutput": "0 3 8 0 0b1100 2\n"
+  },
+  {
+   "group": "Python",
+   "title": "itertools",
+   "keywords": "combinations permutations product accumulate pairwise",
+   "text": "Ready-made combinations. Good for testing your own solutions.",
+   "code": "from itertools import combinations, permutations, product\n\nprint(list(combinations([1, 2, 3], 2)))\nprint(len(list(permutations([1, 2, 3]))), list(product(\"ab\", [0, 1])))\n",
+   "expectedOutput": "[(1, 2), (1, 3), (2, 3)]\n6 [('a', 0), ('a', 1), ('b', 0), ('b', 1)]\n"
+  },
+  {
+   "group": "Python",
+   "title": "Common traps",
+   "keywords": "alias copy mutable default nonlocal",
+   "text": "`b = a` does not copy. `a.sort()` returns None. Defaults are created once.",
+   "code": "a = [1]\nb = a\nb.append(2)\nprint(a, a.sort(), a[:] is a)\n",
+   "expectedOutput": "[1, 2] None False\n"
+  }
+ ],
+ "bigO": [
+  {
+   "operation": "a[i], a[i] = x",
+   "time": "O(1)",
+   "note": "List access by index"
+  },
+  {
+   "operation": "a.append(x), a.pop()",
+   "time": "O(1)",
+   "note": "At the end, on average"
+  },
+  {
+   "operation": "a.insert(0, x), a.pop(0)",
+   "time": "O(n)",
+   "note": "Everything moves; use a deque"
+  },
+  {
+   "operation": "x in list",
+   "time": "O(n)",
+   "note": "Checks item by item"
+  },
+  {
+   "operation": "x in set, x in dict",
+   "time": "O(1)",
+   "note": "On average"
+  },
+  {
+   "operation": "d[key], d[key] = x",
+   "time": "O(1)",
+   "note": "On average"
+  },
+  {
+   "operation": "a[i:j]",
+   "time": "O(j - i)",
+   "note": "Copies the part"
+  },
+  {
+   "operation": "a.sort(), sorted(a)",
+   "time": "O(n log n)",
+   "note": "Stable; sorted needs O(n) space"
+  },
+  {
+   "operation": "min(a), max(a), sum(a)",
+   "time": "O(n)",
+   "note": "One pass"
+  },
+  {
+   "operation": "deque.append, popleft",
+   "time": "O(1)",
+   "note": "At both ends"
+  },
+  {
+   "operation": "heappush, heappop",
+   "time": "O(log n)",
+   "note": "h[0] is O(1)"
+  },
+  {
+   "operation": "heapify(a)",
+   "time": "O(n)",
+   "note": "Faster than n pushes"
+  },
+  {
+   "operation": "bisect_left(a, x)",
+   "time": "O(log n)",
+   "note": "insort is O(n) because of moving"
+  },
+  {
+   "operation": "s + t, ''.join(parts)",
+   "time": "O(total length)",
+   "note": "s += c in a loop can be O(n²)"
+  },
+  {
+   "operation": "Binary search",
+   "time": "O(log n)",
+   "note": "Sorted data"
+  },
+  {
+   "operation": "DFS, BFS",
+   "time": "O(V + E)",
+   "note": "On a grid O(rows · cols)"
+  },
+  {
+   "operation": "Dijkstra with a heap",
+   "time": "O(E log E)",
+   "note": "No negative weights"
+  },
+  {
+   "operation": "Union-Find",
+   "time": "≈ O(1)",
+   "note": "Per operation, with path compression"
+  },
+  {
+   "operation": "All subsets",
+   "time": "O(n · 2ⁿ)",
+   "note": "Feasible up to about n = 20"
+  },
+  {
+   "operation": "All permutations",
+   "time": "O(n · n!)",
+   "note": "Feasible up to about n = 10"
+  }
+ ]
+}

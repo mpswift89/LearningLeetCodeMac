@@ -1,0 +1,806 @@
+{
+ "modules": [
+  {
+   "id": 1,
+   "title": "Your First Lines",
+   "symbol": "text.alignleft",
+   "badge": "Block Builder",
+   "intro": "Python has no curly braces. Indentation decides what belongs together, and variables need no declaration.",
+   "sections": [
+    {
+     "heading": "Printing and comments",
+     "text": "`print(...)` shows values, separated by a space. Everything after `#` is a comment.",
+     "code": "# This line is ignored\nprint(\"Hello\")\nprint(\"Two plus two is\", 2 + 2)\n",
+     "cStyleComparison": "No semicolons. One line is one statement.",
+     "expectedOutput": "Hello\nTwo plus two is 4\n"
+    },
+    {
+     "heading": "Variables and types",
+     "text": "A variable comes into being when you assign something to it. The *value* has a type, not the name. So the same name may later refer to something else.",
+     "code": "count = 3\nprint(count, type(count))\ncount = \"three\"\nprint(count, type(count))\n",
+     "cStyleComparison": "Swift: `var count = 3` fixes the type Int for good. Python has no `var`, `let` or `const`.",
+     "expectedOutput": "3 <class 'int'>\nthree <class 'str'>\n"
+    },
+    {
+     "heading": "Blocks: colon and indentation",
+     "text": "A line that opens a block ends with a colon. Everything that belongs to the block is indented by 4 spaces. The block ends where the indentation ends.",
+     "code": "temperature = 31\nif temperature > 30:\n    print(\"hot\")\n    print(\"drink water\")\nelif temperature > 15:\n    print(\"pleasant\")\nelse:\n    print(\"cold\")\nprint(\"done\")\n",
+     "cStyleComparison": "`{ }` becomes a colon plus indentation. `else if` is called `elif`.",
+     "expectedOutput": "hot\ndrink water\ndone\n"
+    },
+    {
+     "heading": "None",
+     "text": "`None` means “no value”. Check it with `is None`, not with `==`.",
+     "code": "result = None\nif result is None:\n    print(\"nothing found yet\")\nresult = 0\nprint(result is None)\n",
+     "cStyleComparison": "Comparable to `nil` in Swift or `null` in C#. But every variable can be None; there are no optionals that must be unwrapped.",
+     "expectedOutput": "nothing found yet\nFalse\n"
+    },
+    {
+     "heading": "Truthiness",
+     "text": "In an `if` every value counts as true or false. False are: `False`, `None`, `0`, `\"\"`, `[]`, `{}` and other empty containers. Everything else is true. `and`, `or` and `not` combine conditions.",
+     "code": "for value in [0, 7, \"\", \"no\", [], [0], None]:\n    print(repr(value), bool(value))\nprint(not [], True and False, True or False)\n",
+     "cStyleComparison": "`&&`, `||` and `!` become `and`, `or` and `not`. `if items` replaces `if !items.isEmpty`.",
+     "expectedOutput": "0 False\n7 True\n'' False\n'no' True\n[] False\n[0] True\nNone False\nTrue False True\n"
+    }
+   ],
+   "challenges": [
+    {
+     "kind": "predict",
+     "prompt": "What does this print?",
+     "code": "x = 5\nif x > 10:\n    print(\"A\")\nprint(\"B\")\n",
+     "explanation": "Only the indented line belongs to the `if`. `print(\"B\")` always runs.",
+     "choices": [
+      "A",
+      "Nothing",
+      "A\nB",
+      "B"
+     ],
+     "answer": 3,
+     "expectedOutput": "B"
+    },
+    {
+     "kind": "fix",
+     "prompt": "This should print “empty”, but it does not even start. Repair it.",
+     "code": "items = []\nif not items\n    print(\"empty\")\n",
+     "fixedCode": "items = []\nif not items:\n    print(\"empty\")\n",
+     "explanation": "The colon at the end of the `if` line was missing.",
+     "expectedOutput": "empty\n"
+    },
+    {
+     "kind": "predict",
+     "prompt": "Watch out: which values are true?",
+     "code": "print(bool(\"False\"), bool(0.0), bool([None]))\n",
+     "explanation": "A non-empty string is true, whatever it says. A list with one item is not empty either.",
+     "choices": [
+      "True False True",
+      "True False False",
+      "False False False",
+      "False True True"
+     ],
+     "answer": 0,
+     "expectedOutput": "True False True"
+    }
+   ]
+  },
+  {
+   "id": 2,
+   "title": "Strings",
+   "symbol": "textformat",
+   "badge": "String Slicer",
+   "intro": "Strings are sequences of characters. You can read any part of them but never change them.",
+   "sections": [
+    {
+     "heading": "Creating and joining",
+     "text": "Single and double quotes mean the same. `+` joins, `*` repeats, `len` gives the length.",
+     "code": "name = \"Ada\"\nprint(\"Hi \" + name + \"!\")\nprint(\"-\" * 10)\nprint(len(name))\n",
+     "cStyleComparison": "There is no separate character type: one character is a string of length 1.",
+     "expectedOutput": "Hi Ada!\n----------\n3\n"
+    },
+    {
+     "heading": "f-strings",
+     "text": "Put an `f` in front of the quotes, and expressions in `{}` are inserted. After a colon you can give a format.",
+     "code": "price, n = 3.14159, 4\nprint(f\"{n} items cost {n * price:.2f}\")\nprint(f\"{n:03d} {n:b}\")\n",
+     "cStyleComparison": "Swift: `\"\\(n) items\"`. C#: `$\"{n} items\"`.",
+     "expectedOutput": "4 items cost 12.57\n004 100\n"
+    },
+    {
+     "heading": "Index and slice",
+     "text": "`s[0]` is the first character and `s[-1]` the last. `s[a:b]` goes from a up to but not including b. A third number is the step: `s[::-1]` reverses.",
+     "code": "s = \"python\"\nprint(s[0], s[-1])\nprint(s[1:4], s[:2], s[2:])\nprint(s[::2], s[::-1])\n",
+     "cStyleComparison": "`s[1..<4]` in Swift, but without the detour through String.Index.",
+     "expectedOutput": "p n\nyth py thon\npto nohtyp\n"
+    },
+    {
+     "heading": "Immutable",
+     "text": "`s[0] = \"J\"` is an error. Create a new string instead. Methods such as `replace` and `upper` also return a new one.",
+     "code": "s = \"hello\"\nt = \"J\" + s[1:]\nprint(t, s)\ns.upper()\nprint(s)\ns = s.upper()\nprint(s)\n",
+     "expectedOutput": "Jello hello\nhello\nHELLO\n"
+    },
+    {
+     "heading": "split and join",
+     "text": "`split` turns text into a list, `join` turns a list into text. `join` belongs to the *separator*. For many parts, collect in a list and join at the end, which is much faster than `+=`.",
+     "code": "words = \"red green blue\".split()\nprint(words)\nprint(\", \".join(words))\nprint(\"\".join(reversed(\"abc\")))\nprint(\"a\" in \"cat\", \"cat\".find(\"t\"), \"42\".isdigit())\n",
+     "cStyleComparison": "`words.joined(separator: \", \")` in Swift: there the list comes first.",
+     "expectedOutput": "['red', 'green', 'blue']\nred, green, blue\ncba\nTrue 2 True\n"
+    }
+   ],
+   "challenges": [
+    {
+     "kind": "predict",
+     "prompt": "What does this slice contain?",
+     "code": "s = \"abcdef\"\nprint(s[1:-1])\n",
+     "explanation": "From index 1 up to but not including the last character.",
+     "choices": [
+      "bcdef",
+      "bcde",
+      "abcde",
+      "abcdef"
+     ],
+     "answer": 1,
+     "expectedOutput": "bcde"
+    },
+    {
+     "kind": "fix",
+     "prompt": "This should print “cat”, but it raises an error.",
+     "code": "s = \"bat\"\ns[0] = \"c\"\nprint(s)\n",
+     "fixedCode": "s = \"bat\"\ns = \"c\" + s[1:]\nprint(s)\n",
+     "explanation": "Strings cannot be changed. Build a new one from parts.",
+     "expectedOutput": "cat\n"
+    },
+    {
+     "kind": "predict",
+     "prompt": "Which text results?",
+     "code": "print(\"-\".join([\"a\", \"b\", \"c\"]))\n",
+     "explanation": "The separator stands only *between* the parts.",
+     "choices": [
+      "abc",
+      "a-b-c-",
+      "a-b-c",
+      "-a-b-c"
+     ],
+     "answer": 2,
+     "expectedOutput": "a-b-c"
+    }
+   ]
+  },
+  {
+   "id": 3,
+   "title": "Lists",
+   "symbol": "list.number",
+   "badge": "List Keeper",
+   "intro": "The list is the most important container: ordered, changeable, and as long as you like.",
+   "sections": [
+    {
+     "heading": "Reading and changing",
+     "text": "Index and slice work as with strings, but lists can be changed. A slice creates a new list.",
+     "code": "nums = [10, 20, 30, 40]\nnums[0] = 99\nprint(nums, nums[-1], nums[1:3])\nprint(len(nums), sum(nums), max(nums), 20 in nums)\n",
+     "cStyleComparison": "Like a Swift array. `nums[-1]` replaces `nums.last!`, and an index outside raises an IndexError.",
+     "expectedOutput": "[99, 20, 30, 40] 40 [20, 30]\n4 189 99 True\n"
+    },
+    {
+     "heading": "append and pop",
+     "text": "`append` adds at the end and `pop` removes the last item and returns it. Both are O(1). `insert(0, x)` and `pop(0)` have to move everything and are O(n).",
+     "code": "stack = []\nstack.append(\"a\")\nstack.append(\"b\")\nprint(stack.pop(), stack)\nstack.insert(0, \"z\")\nprint(stack)\nstack += [\"x\", \"y\"]\nprint(stack)\n",
+     "cStyleComparison": "`append` and `removeLast()` in Swift.",
+     "expectedOutput": "b ['a']\n['z', 'a']\n['z', 'a', 'x', 'y']\n"
+    },
+    {
+     "heading": "Sorting",
+     "text": "`sorted(a)` returns a new sorted list. `a.sort()` sorts in place and returns None. `key` takes a function that determines what to sort by; `lambda x: …` is a short function without a name.",
+     "code": "words = [\"pear\", \"fig\", \"banana\"]\nprint(sorted(words))\nprint(sorted(words, key=lambda w: len(w)))\nprint(sorted(words, key=len, reverse=True))\nwords.sort()\nprint(words)\n",
+     "cStyleComparison": "`words.sorted { $0.count < $1.count }` in Swift. Python takes a key per item, not a comparison of two.",
+     "expectedOutput": "['banana', 'fig', 'pear']\n['fig', 'pear', 'banana']\n['banana', 'pear', 'fig']\n['banana', 'fig', 'pear']\n"
+    },
+    {
+     "heading": "2D lists and their trap",
+     "text": "A grid is a list of rows. `[0] * n` is safe for one row. But `[[0] * n] * m` puts *the same* row in m times. Use a comprehension instead.",
+     "code": "m, n = 2, 3\nwrong = [[0] * n] * m\nwrong[0][0] = 7\nprint(\"wrong\", wrong)\nright = [[0] * n for _ in range(m)]\nright[0][0] = 7\nprint(\"right\", right)\n",
+     "cStyleComparison": "`Array(repeating: row, count: m)` copies in Swift, because arrays are values there. In Python lists are references.",
+     "expectedOutput": "wrong [[7, 0, 0], [7, 0, 0]]\nright [[7, 0, 0], [0, 0, 0]]\n"
+    }
+   ],
+   "challenges": [
+    {
+     "kind": "predict",
+     "prompt": "What is the value of `result`?",
+     "code": "nums = [3, 1, 2]\nresult = nums.sort()\nprint(result)\n",
+     "explanation": "`sort()` changes the list and returns None. Use `sorted(nums)` if you need a result.",
+     "choices": [
+      "[1, 2, 3]",
+      "None",
+      "True",
+      "[3, 1, 2]"
+     ],
+     "answer": 1,
+     "expectedOutput": "None"
+    },
+    {
+     "kind": "fix",
+     "prompt": "Only the first row should get a 1. The output should be [[1, 0], [0, 0]].",
+     "code": "grid = [[0] * 2] * 2\ngrid[0][0] = 1\nprint(grid)\n",
+     "fixedCode": "grid = [[0] * 2 for _ in range(2)]\ngrid[0][0] = 1\nprint(grid)\n",
+     "explanation": "`* 2` around a list repeats the reference to the same row. The comprehension creates a new row each time.",
+     "expectedOutput": "[[1, 0], [0, 0]]\n"
+    },
+    {
+     "kind": "predict",
+     "prompt": "What is left in the list?",
+     "code": "a = [1, 2, 3, 4]\na.pop()\na.append(a.pop(0))\nprint(a)\n",
+     "explanation": "First the 4 goes. Then the 1 is taken from the front and appended at the end.",
+     "choices": [
+      "[1, 2, 3]",
+      "[4, 2, 3]",
+      "[2, 3, 4, 1]",
+      "[2, 3, 1]"
+     ],
+     "answer": 3,
+     "expectedOutput": "[2, 3, 1]"
+    }
+   ]
+  },
+  {
+   "id": 4,
+   "title": "Tuples and Unpacking",
+   "symbol": "square.split.2x1",
+   "badge": "Unpacker",
+   "intro": "Tuples are small, unchangeable groups. Together with unpacking they make Python code short.",
+   "sections": [
+    {
+     "heading": "Tuples",
+     "text": "Parentheses and commas make a tuple. It cannot be changed, and therefore it can be a dict key or be in a set. Tuples are compared item by item.",
+     "code": "point = (3, 4)\nprint(point[0], len(point))\nprint((1, 9) < (2, 0), (1, 2) < (1, 3))\nprint({(0, 0), (0, 1)} == {(0, 1), (0, 0)})\n",
+     "cStyleComparison": "Unlike in Swift, tuples can be used as dictionary keys here.",
+     "expectedOutput": "3 2\nTrue True\nTrue\n"
+    },
+    {
+     "heading": "Unpacking and swapping",
+     "text": "Several names on the left receive the items on the right. The right side is calculated completely first, so you can swap without a helper variable. `*rest` collects whatever is left.",
+     "code": "x, y = (3, 4)\nx, y = y, x\nprint(x, y)\nfirst, *rest = [1, 2, 3, 4]\nprint(first, rest)\n",
+     "cStyleComparison": "`swap(&x, &y)` or `(x, y) = (y, x)` in Swift.",
+     "expectedOutput": "4 3\n1 [2, 3, 4]\n"
+    },
+    {
+     "heading": "range",
+     "text": "`range(n)` runs from 0 to n - 1. `range(a, b, step)` starts at a and stops before b.",
+     "code": "print(list(range(4)))\nprint(list(range(2, 6)))\nprint(list(range(5, 0, -2)))\n",
+     "cStyleComparison": "`for (int i = 0; i < n; i++)` becomes `for i in range(n):`. In Swift `0..<n`.",
+     "expectedOutput": "[0, 1, 2, 3]\n[2, 3, 4, 5]\n[5, 3, 1]\n"
+    },
+    {
+     "heading": "enumerate and zip",
+     "text": "`enumerate` supplies index and value, `zip` goes through several sequences in parallel and stops at the shortest.",
+     "code": "for i, ch in enumerate(\"ab\"):\n    print(i, ch)\nfor name, age in zip([\"Mia\", \"Tom\"], [30, 25, 99]):\n    print(name, age)\n",
+     "cStyleComparison": "`\"ab\".enumerated()` and `zip(a, b)` exist in Swift too.",
+     "expectedOutput": "0 a\n1 b\nMia 30\nTom 25\n"
+    }
+   ],
+   "challenges": [
+    {
+     "kind": "predict",
+     "prompt": "Which values do a and b have?",
+     "code": "a, b = 1, 2\na, b = b, a + b\nprint(a, b)\n",
+     "explanation": "The right side is calculated with the old values: b = 2 and a + b = 3.",
+     "choices": [
+      "2 4",
+      "2 3",
+      "1 3",
+      "2 2"
+     ],
+     "answer": 1,
+     "expectedOutput": "2 3"
+    },
+    {
+     "kind": "fix",
+     "prompt": "This should print the numbers 1 to 5.",
+     "code": "print(list(range(1, 5)))\n",
+     "fixedCode": "print(list(range(1, 6)))\n",
+     "explanation": "The end of a range is not included.",
+     "expectedOutput": "[1, 2, 3, 4, 5]\n"
+    },
+    {
+     "kind": "predict",
+     "prompt": "What does zip return?",
+     "code": "print(list(zip([1, 2, 3], \"ab\")))\n",
+     "explanation": "zip stops as soon as the shortest sequence ends.",
+     "choices": [
+      "[1, 'a', 2, 'b', 3]",
+      "[(1, 'a'), (2, 'b'), (3, None)]",
+      "[(1, 2, 3), ('a', 'b')]",
+      "[(1, 'a'), (2, 'b')]"
+     ],
+     "answer": 3,
+     "expectedOutput": "[(1, 'a'), (2, 'b')]"
+    }
+   ]
+  },
+  {
+   "id": 5,
+   "title": "Dicts and Sets",
+   "symbol": "key.horizontal",
+   "badge": "Key Master",
+   "intro": "Dicts and sets find things in O(1). They are the most frequent tool in interview solutions.",
+   "sections": [
+    {
+     "heading": "Dict basics",
+     "text": "A dict maps keys to values. `d[key]` raises a KeyError if the key is missing, `d.get(key, default)` does not. `in` checks for the key.",
+     "code": "ages = {\"Mia\": 30, \"Tom\": 25}\nages[\"Lea\"] = 41\nprint(ages[\"Mia\"], ages.get(\"Max\"), ages.get(\"Max\", 0))\nprint(\"Tom\" in ages, len(ages))\ndel ages[\"Tom\"]\nprint(ages)\n",
+     "cStyleComparison": "In Swift `ages[\"Max\"]` returns an optional. In Python it raises an error, and `.get` is the safe version.",
+     "expectedOutput": "30 None 0\nTrue 3\n{'Mia': 30, 'Lea': 41}\n"
+    },
+    {
+     "heading": "Looping over a dict",
+     "text": "A `for` over a dict yields the keys. `items()` yields pairs and `values()` the values. The insertion order is preserved.",
+     "code": "stock = {\"apple\": 3, \"pear\": 0}\nfor fruit, n in stock.items():\n    print(fruit, n)\nprint(list(stock), list(stock.values()))\nprint(max(stock, key=stock.get))\n",
+     "cStyleComparison": "Swift dictionaries have no fixed order; Python dicts do.",
+     "expectedOutput": "apple 3\npear 0\n['apple', 'pear'] [3, 0]\napple\n"
+    },
+    {
+     "heading": "Counting and grouping",
+     "text": "`get` with 0 is made for counting, and `setdefault` for grouping: it returns the existing value, or it stores the default first.",
+     "code": "counts = {}\nfor ch in \"banana\":\n    counts[ch] = counts.get(ch, 0) + 1\nprint(counts)\ngroups = {}\nfor word in [\"cat\", \"car\", \"dog\"]:\n    groups.setdefault(word[0], []).append(word)\nprint(groups)\n",
+     "cStyleComparison": "`counts[ch, default: 0] += 1` in Swift.",
+     "expectedOutput": "{'b': 1, 'a': 3, 'n': 2}\n{'c': ['cat', 'car'], 'd': ['dog']}\n"
+    },
+    {
+     "heading": "Sets",
+     "text": "A set contains each value once. `add` inserts and `in` is O(1). `&`, `|` and `-` are intersection, union and difference. An empty set is `set()`, because `{}` is an empty dict.",
+     "code": "seen = set()\nseen.add(3)\nseen.add(3)\nprint(seen, 3 in seen)\na, b = {1, 2, 3}, {3, 4}\nprint(a & b, a | b, a - b)\nprint(len(set(\"banana\")))\n",
+     "cStyleComparison": "`a.intersection(b)` in Swift. `x in list` is O(n), `x in set` is O(1).",
+     "expectedOutput": "{3} True\n{3} {1, 2, 3, 4} {1, 2}\n3\n"
+    },
+    {
+     "heading": "What can be a key?",
+     "text": "Keys must be unchangeable: numbers, strings and tuples work, lists do not.",
+     "code": "visited = {(0, 1): \"yes\"}\nprint(visited[(0, 1)])\ntry:\n    visited[[0, 1]] = \"no\"\nexcept TypeError as error:\n    print(\"TypeError:\", error)\n",
+     "expectedOutput": "yes\nTypeError: cannot use 'list' as a dict key (unhashable type: 'list')\n"
+    }
+   ],
+   "challenges": [
+    {
+     "kind": "predict",
+     "prompt": "What does this print?",
+     "code": "d = {\"a\": 1}\nd[\"a\"] = 5\nd[\"b\"] = d.get(\"c\", 7)\nprint(d)\n",
+     "explanation": "A key exists only once, and `get` never inserts anything.",
+     "choices": [
+      "{'a': 5, 'b': 7}",
+      "{'a': 5, 'b': None}",
+      "{'a': 1, 'a': 5, 'b': 7}",
+      "{'a': 5, 'b': 7, 'c': 7}"
+     ],
+     "answer": 0,
+     "expectedOutput": "{'a': 5, 'b': 7}"
+    },
+    {
+     "kind": "fix",
+     "prompt": "Count the letters. Expected output: {'a': 2, 'b': 1}",
+     "code": "counts = {}\nfor ch in \"aba\":\n    counts[ch] += 1\nprint(counts)\n",
+     "fixedCode": "counts = {}\nfor ch in \"aba\":\n    counts[ch] = counts.get(ch, 0) + 1\nprint(counts)\n",
+     "explanation": "At the first occurrence the key does not exist yet. `get(ch, 0)` supplies the starting value.",
+     "expectedOutput": "{'a': 2, 'b': 1}\n"
+    },
+    {
+     "kind": "predict",
+     "prompt": "What type is this?",
+     "code": "x = {}\nprint(type(x).__name__)\n",
+     "explanation": "Empty braces are a dict. An empty set is written `set()`.",
+     "choices": [
+      "NoneType",
+      "set",
+      "dict",
+      "list"
+     ],
+     "answer": 2,
+     "expectedOutput": "dict"
+    }
+   ]
+  },
+  {
+   "id": 6,
+   "title": "Functions",
+   "symbol": "function",
+   "badge": "Function Smith",
+   "intro": "Functions are defined with `def`. Every solution in this course is a function in a class.",
+   "sections": [
+    {
+     "heading": "def and return",
+     "text": "Without `return` a function returns None. Several values can be returned as a tuple.",
+     "code": "def min_max(nums):\n    return min(nums), max(nums)\n\nlow, high = min_max([4, 1, 9])\nprint(low, high)\n\ndef silent():\n    pass\n\nprint(silent())\n",
+     "cStyleComparison": "`func minMax(_ nums: [Int]) -> (Int, Int)` in Swift. `pass` is an empty body.",
+     "expectedOutput": "1 9\nNone\n"
+    },
+    {
+     "heading": "Default values and names",
+     "text": "Parameters may have default values. When calling, you can give arguments by name, in any order.",
+     "code": "def greet(name, greeting=\"Hello\", mark=\"!\"):\n    return f\"{greeting}, {name}{mark}\"\n\nprint(greet(\"Ada\"))\nprint(greet(\"Ada\", mark=\"?\"))\n",
+     "cStyleComparison": "In Swift argument names are part of the function. In Python they are optional when calling.",
+     "expectedOutput": "Hello, Ada!\nHello, Ada?\n"
+    },
+    {
+     "heading": "Type hints",
+     "text": "Hints such as `nums: list[int]` and `-> int` help people and editors. Python does *not* check them. `Optional[X]` means “X or None” and is also written `X | None`.",
+     "code": "from typing import Optional\n\ndef first(nums: list[int]) -> Optional[int]:\n    return nums[0] if nums else None\n\nprint(first([5, 6]), first([]))\nprint(first(\"text\"))\n",
+     "cStyleComparison": "`Optional[int]` corresponds to `Int?` in Swift, but nobody forces you to unwrap it.",
+     "expectedOutput": "5 None\nt\n"
+    },
+    {
+     "heading": "Scope: nonlocal and global",
+     "text": "Inner functions can *read* outer variables. If they want to *assign* them, they need `nonlocal` (variable of the surrounding function) or `global` (variable of the file).",
+     "code": "def outer():\n    count = 0\n\n    def step():\n        nonlocal count\n        count += 1\n\n    step()\n    step()\n    return count\n\nprint(outer())\n",
+     "cStyleComparison": "Swift closures may change outer variables without a keyword.",
+     "expectedOutput": "2\n"
+    },
+    {
+     "heading": "Changing versus assigning",
+     "text": "A list that is passed is not copied. `items.append(…)` changes the caller's list and needs no `nonlocal`. `items = […]` only gives the local name a new list.",
+     "code": "def change(items):\n    items.append(4)\n\ndef replace(items):\n    items = [0]\n\nnums = [1]\nchange(nums)\nreplace(nums)\nprint(nums)\n",
+     "cStyleComparison": "Like passing a class instance in Swift. Arrays there are values and need `inout`.",
+     "expectedOutput": "[1, 4]\n"
+    }
+   ],
+   "challenges": [
+    {
+     "kind": "predict",
+     "prompt": "What does this print?",
+     "code": "def f(x):\n    x * 2\n\nprint(f(4))\n",
+     "explanation": "There is no `return`, so the result is None.",
+     "choices": [
+      "Nothing",
+      "None",
+      "8",
+      "4"
+     ],
+     "answer": 1,
+     "expectedOutput": "None"
+    },
+    {
+     "kind": "fix",
+     "prompt": "The counter should be 2 at the end, but an UnboundLocalError occurs.",
+     "code": "def run():\n    total = 0\n\n    def add():\n        total += 1\n\n    add()\n    add()\n    return total\n\nprint(run())\n",
+     "fixedCode": "def run():\n    total = 0\n\n    def add():\n        nonlocal total\n        total += 1\n\n    add()\n    add()\n    return total\n\nprint(run())\n",
+     "explanation": "Because of the assignment Python considers `total` local. `nonlocal` refers to the outer variable.",
+     "expectedOutput": "2\n"
+    },
+    {
+     "kind": "predict",
+     "prompt": "How long is the list afterwards?",
+     "code": "def grow(items):\n    items.append(1)\n    items = []\n    items.append(2)\n\na = []\ngrow(a)\nprint(a)\n",
+     "explanation": "The first append changes the caller's list. After that the local name refers to a new list.",
+     "choices": [
+      "[1, 2]",
+      "[2]",
+      "[1]",
+      "[]"
+     ],
+     "answer": 2,
+     "expectedOutput": "[1]"
+    }
+   ]
+  },
+  {
+   "id": 7,
+   "title": "Loops and Comprehensions",
+   "symbol": "repeat",
+   "badge": "Loop Runner",
+   "intro": "`for` goes through the items of a container, `while` runs as long as a condition is true.",
+   "sections": [
+    {
+     "heading": "for, break, continue",
+     "text": "`for x in items` yields the items themselves. `break` ends the loop, `continue` goes on to the next item.",
+     "code": "for n in [3, 8, 5, 12, 7]:\n    if n % 2 == 1:\n        continue\n    if n > 10:\n        break\n    print(n)\n",
+     "cStyleComparison": "There is no counting loop as in C. Use `range` or `enumerate` if you need the index.",
+     "expectedOutput": "8\n"
+    },
+    {
+     "heading": "while",
+     "text": "Good for pointers that move towards each other. Python has no `++`; write `+= 1`.",
+     "code": "left, right = 0, 5\nwhile left < right:\n    print(left, right)\n    left += 1\n    right -= 2\n",
+     "cStyleComparison": "`i++` does not exist in Python. There is no `do … while` either; use `while True` with `break`.",
+     "expectedOutput": "0 5\n1 3\n"
+    },
+    {
+     "heading": "for … else",
+     "text": "The `else` after a loop runs only if the loop was *not* ended by `break`. Read it as “not found”.",
+     "code": "for target in (4, 9):\n    for n in [2, 4, 6]:\n        if n == target:\n            print(target, \"found\")\n            break\n    else:\n        print(target, \"not found\")\n",
+     "cStyleComparison": "There is nothing like it in Swift or C#. You would use a flag there.",
+     "expectedOutput": "4 found\n9 not found\n"
+    },
+    {
+     "heading": "Comprehensions",
+     "text": "They build a list, a set or a dict in one line: first the expression, then `for`, then an optional `if`.",
+     "code": "nums = [1, 2, 3, 4]\nprint([n * n for n in nums])\nprint([n for n in nums if n % 2 == 0])\nprint({n: n * n for n in nums if n > 2})\nprint({len(w) for w in [\"a\", \"bb\", \"cc\"]})\nprint([[r * c for c in range(3)] for r in range(2)])\n",
+     "cStyleComparison": "`nums.filter { $0 % 2 == 0 }.map { $0 * $0 }` is `[n * n for n in nums if n % 2 == 0]`.",
+     "expectedOutput": "[1, 4, 9, 16]\n[2, 4]\n{3: 9, 4: 16}\n{1, 2}\n[[0, 0, 0], [0, 1, 2]]\n"
+    },
+    {
+     "heading": "any, all, sum",
+     "text": "`any` is true if at least one is true, `all` if every one is. Without square brackets a *generator* is created: it calculates the items one by one and stops as early as possible.",
+     "code": "nums = [2, 4, 7]\nprint(any(n > 6 for n in nums), all(n % 2 == 0 for n in nums))\nprint(sum(n * n for n in nums))\nprint(any([]), all([]))\n",
+     "cStyleComparison": "`nums.contains { $0 > 6 }` and `nums.allSatisfy { … }` in Swift.",
+     "expectedOutput": "True False\n69\nFalse True\n"
+    }
+   ],
+   "challenges": [
+    {
+     "kind": "predict",
+     "prompt": "What does the list contain?",
+     "code": "print([x * 2 for x in range(5) if x % 2])\n",
+     "explanation": "`x % 2` is 1 (true) for odd numbers: 1 and 3. They are doubled.",
+     "choices": [
+      "[1, 3]",
+      "[2, 6, 10]",
+      "[0, 4, 8]",
+      "[2, 6]"
+     ],
+     "answer": 3,
+     "expectedOutput": "[2, 6]"
+    },
+    {
+     "kind": "fix",
+     "prompt": "This should print “no even number”. Where does the else belong?",
+     "code": "for n in [1, 3, 5]:\n    if n % 2 == 0:\n        print(\"found\")\n        break\n    else:\n        print(\"no even number\")\n",
+     "fixedCode": "for n in [1, 3, 5]:\n    if n % 2 == 0:\n        print(\"found\")\n        break\nelse:\n    print(\"no even number\")\n",
+     "explanation": "The `else` must be at the level of `for`. Otherwise it belongs to the `if` and prints three times.",
+     "expectedOutput": "no even number\n"
+    },
+    {
+     "kind": "predict",
+     "prompt": "What does this print?",
+     "code": "n = 10\nwhile n > 1:\n    n //= 2\nprint(n)\n",
+     "explanation": "10, 5, 2, 1. At 1 the condition is false.",
+     "choices": [
+      "0",
+      "5",
+      "2",
+      "1"
+     ],
+     "answer": 3,
+     "expectedOutput": "1"
+    }
+   ]
+  },
+  {
+   "id": 8,
+   "title": "The Standard Library",
+   "symbol": "shippingbox",
+   "badge": "Toolbox Owner",
+   "intro": "Five modules cover almost everything you need for algorithms.",
+   "sections": [
+    {
+     "heading": "Counter and defaultdict",
+     "text": "`Counter` counts everything in a sequence. `defaultdict(list)` creates a missing value by itself. The argument is the *function* that creates the default value, so without parentheses.",
+     "code": "from collections import Counter, defaultdict\n\nc = Counter(\"banana\")\nprint(c[\"a\"], c[\"x\"], c.most_common(1))\ngroups = defaultdict(list)\ngroups[\"fruit\"].append(\"fig\")\nprint(dict(groups))\n",
+     "cStyleComparison": "`dict[key, default: []].append(x)` in Swift.",
+     "expectedOutput": "3 0 [('a', 3)]\n{'fruit': ['fig']}\n"
+    },
+    {
+     "heading": "deque",
+     "text": "A queue with O(1) at both ends: `append`, `appendleft`, `pop`, `popleft`. Use it for BFS, because `list.pop(0)` is O(n).",
+     "code": "from collections import deque\n\nq = deque([1, 2])\nq.append(3)\nq.appendleft(0)\nprint(q.popleft(), q.pop(), list(q))\n",
+     "cStyleComparison": "`Deque` comes with the swift-collections package, not with the standard library.",
+     "expectedOutput": "0 3 [1, 2]\n"
+    },
+    {
+     "heading": "heapq",
+     "text": "A heap gives the *smallest* item in O(log n). It works on an ordinary list. For the largest item store negative numbers. Tuples are compared by their first item.",
+     "code": "import heapq\n\nh = [5, 1, 8]\nheapq.heapify(h)\nheapq.heappush(h, 0)\nprint(heapq.heappop(h), h[0])\nlargest = [-n for n in [5, 1, 8]]\nheapq.heapify(largest)\nprint(-heapq.heappop(largest))\n",
+     "cStyleComparison": "C# has `PriorityQueue<T, P>`. In Python the functions belong to the module, not to the list.",
+     "expectedOutput": "0 1\n8\n"
+    },
+    {
+     "heading": "bisect",
+     "text": "Binary search in a sorted list. `bisect_left` gives the position *before* equal values, `bisect_right` the one *behind* them.",
+     "code": "from bisect import bisect_left, bisect_right\n\na = [1, 3, 3, 7]\nprint(bisect_left(a, 3), bisect_right(a, 3), bisect_left(a, 5))\n",
+     "expectedOutput": "1 3 3\n"
+    },
+    {
+     "heading": "Infinity and division",
+     "text": "`float(\"inf\")` or `math.inf` is larger than any number. `/` always gives a float. `//` rounds *down*, and `%` matches it, so the remainder is never negative for a positive divisor.",
+     "code": "import math\n\nprint(min(math.inf, 5), float(\"-inf\") < -10 ** 100)\nprint(7 / 2, 7 // 2, 7 % 2)\nprint(-7 // 2, -7 % 2, int(-7 / 2))\n",
+     "cStyleComparison": "In Swift and C# -7 / 2 is -3 and -7 % 2 is -1, because they round towards zero. `int(a / b)` does the same in Python.",
+     "expectedOutput": "5 True\n3.5 3 1\n-4 1 -3\n"
+    }
+   ],
+   "challenges": [
+    {
+     "kind": "predict",
+     "prompt": "Pay attention to the sign.",
+     "code": "print(-5 // 2, 5 // 2)\n",
+     "explanation": "`//` rounds down: -2.5 becomes -3.",
+     "choices": [
+      "-3 2",
+      "-3 3",
+      "-2 2",
+      "-2.5 2.5"
+     ],
+     "answer": 0,
+     "expectedOutput": "-3 2"
+    },
+    {
+     "kind": "fix",
+     "prompt": "The largest number should come out: 9.",
+     "code": "import heapq\nh = [4, 9, 2]\nheapq.heapify(h)\nprint(heapq.heappop(h))\n",
+     "fixedCode": "import heapq\nh = [-n for n in [4, 9, 2]]\nheapq.heapify(h)\nprint(-heapq.heappop(h))\n",
+     "explanation": "heapq always gives the smallest item. With negative values the largest one becomes the smallest.",
+     "expectedOutput": "9\n"
+    },
+    {
+     "kind": "predict",
+     "prompt": "What remains in the queue?",
+     "code": "from collections import deque\nq = deque(\"abc\")\nq.append(q.popleft())\nprint(\"\".join(q))\n",
+     "explanation": "The a is removed from the front and appended at the end.",
+     "choices": [
+      "bca",
+      "cab",
+      "bc",
+      "abc"
+     ],
+     "answer": 0,
+     "expectedOutput": "bca"
+    }
+   ]
+  },
+  {
+   "id": 9,
+   "title": "Classes and Recursion",
+   "symbol": "point.3.connected.trianglepath.dotted",
+   "badge": "Recursion Rider",
+   "intro": "Linked lists and trees consist of small objects. Recursion is the natural way to walk through them.",
+   "sections": [
+    {
+     "heading": "Classes",
+     "text": "`__init__` is the constructor. `self` is the object itself and is the first parameter of every method. Attributes come into being when they are assigned.",
+     "code": "class Counter:\n    def __init__(self, start=0):\n        self.value = start\n\n    def step(self):\n        self.value += 1\n        return self.value\n\nc = Counter(5)\nc.step()\nprint(c.step(), c.value)\n",
+     "cStyleComparison": "`self` must be written out both as a parameter and when accessing attributes. There is no `new`.",
+     "expectedOutput": "7 7\n"
+    },
+    {
+     "heading": "Dunder methods",
+     "text": "Methods with double underscores plug into the language: `__repr__` for printing, `__eq__` for `==`, `__lt__` for sorting and heaps, `__len__` for `len`.",
+     "code": "class Box:\n    def __init__(self, size):\n        self.size = size\n\n    def __lt__(self, other):\n        return self.size < other.size\n\n    def __repr__(self):\n        return f\"Box({self.size})\"\n\nprint(sorted([Box(3), Box(1)]))\n",
+     "cStyleComparison": "Swift uses protocols: `Comparable`, `CustomStringConvertible`.",
+     "expectedOutput": "[Box(1), Box(3)]\n"
+    },
+    {
+     "heading": "ListNode and TreeNode",
+     "text": "These two classes are defined for you in the lessons. A node holds a value and references to others. None marks the end.",
+     "code": "class ListNode:\n    def __init__(self, val=0, next=None):\n        self.val = val\n        self.next = next\n\nhead = ListNode(1, ListNode(2, ListNode(3)))\nnode = head\nwhile node:\n    print(node.val, end=\" \")\n    node = node.next\nprint()\n",
+     "cStyleComparison": "`while node:` works because an object is true and None is false. `while let node` in Swift.",
+     "expectedOutput": "1 2 3 \n"
+    },
+    {
+     "heading": "Recursion",
+     "text": "A function calls itself with a smaller problem. There must be a *base case* that ends it. Trust that the smaller call works, and only combine the results.",
+     "code": "def total(nums):\n    if not nums:\n        return 0\n    return nums[0] + total(nums[1:])\n\nprint(total([1, 2, 3]))\n\ndef countdown(n):\n    if n == 0:\n        return\n    print(n, end=\" \")\n    countdown(n - 1)\n\ncountdown(3)\nprint()\n",
+     "cStyleComparison": "Python stops at a depth of about 1,000 calls with a RecursionError. The lessons raise this limit.",
+     "expectedOutput": "6\n3 2 1 \n"
+    },
+    {
+     "heading": "@cache",
+     "text": "`@cache` in front of a function remembers all results. This turns exponential recursion into a fast one. The arguments must be hashable. `lru_cache(maxsize=None)` is the older notation.",
+     "code": "from functools import cache\n\n@cache\ndef fib(n):\n    return n if n < 2 else fib(n - 1) + fib(n - 2)\n\nprint(fib(50))\n",
+     "cStyleComparison": "A decorator (`@…`) wraps a function, similar to a property wrapper in Swift.",
+     "expectedOutput": "12586269025\n"
+    }
+   ],
+   "challenges": [
+    {
+     "kind": "predict",
+     "prompt": "What is the result?",
+     "code": "def f(n):\n    if n <= 1:\n        return 1\n    return n * f(n - 1)\n\nprint(f(4))\n",
+     "explanation": "4 · 3 · 2 · 1 = 24, the factorial.",
+     "choices": [
+      "12",
+      "24",
+      "4",
+      "10"
+     ],
+     "answer": 1,
+     "expectedOutput": "24"
+    },
+    {
+     "kind": "fix",
+     "prompt": "This class should print 3. What is missing?",
+     "code": "class Adder:\n    def __init__(self, n):\n        self.n = n\n\n    def add(x):\n        return self.n + x\n\nprint(Adder(1).add(2))\n",
+     "fixedCode": "class Adder:\n    def __init__(self, n):\n        self.n = n\n\n    def add(self, x):\n        return self.n + x\n\nprint(Adder(1).add(2))\n",
+     "explanation": "Every method needs `self` as its first parameter.",
+     "expectedOutput": "3\n"
+    },
+    {
+     "kind": "predict",
+     "prompt": "In which order are the numbers printed?",
+     "code": "def walk(n):\n    if n == 0:\n        return\n    walk(n - 1)\n    print(n, end=\" \")\n\nwalk(3)\n",
+     "explanation": "`print` comes after the recursive call. So the deepest call prints first.",
+     "choices": [
+      "1 2 3 ",
+      "3 2 1 ",
+      "0 1 2 3 ",
+      "3 3 3 "
+     ],
+     "answer": 0,
+     "expectedOutput": "1 2 3 "
+    }
+   ]
+  },
+  {
+   "id": 10,
+   "title": "Traps",
+   "symbol": "exclamationmark.triangle",
+   "badge": "Trap Spotter",
+   "intro": "These mistakes happen to everyone who comes from another language. Know them, and you will save hours.",
+   "sections": [
+    {
+     "heading": "Aliasing",
+     "text": "`b = a` does not copy a list. Both names refer to the same object. `is` checks for the same object, `==` for equal contents.",
+     "code": "a = [1, 2]\nb = a\nc = a[:]\nb.append(3)\nprint(a, c)\nprint(a is b, a is c, [1] == [1], [1] is [1])\n",
+     "cStyleComparison": "Swift arrays behave like values. In Python only numbers, strings and tuples feel that way, because they cannot be changed.",
+     "expectedOutput": "[1, 2, 3] [1, 2]\nTrue False True False\n"
+    },
+    {
+     "heading": "Shallow and deep copies",
+     "text": "`a[:]`, `a.copy()` and `list(a)` copy only the outer level. Inner lists are shared. `copy.deepcopy` copies everything.",
+     "code": "import copy\n\ngrid = [[1, 2], [3, 4]]\nshallow = grid[:]\ndeep = copy.deepcopy(grid)\ngrid[0][0] = 99\nprint(shallow[0][0], deep[0][0])\n",
+     "cStyleComparison": "For a grid of numbers `[row[:] for row in grid]` is enough and faster.",
+     "expectedOutput": "99 1\n"
+    },
+    {
+     "heading": "Changing while looping",
+     "text": "If you remove items from a list while looping over it, the loop skips some. With a dict it even raises an error. Loop over a copy or build a new list.",
+     "code": "nums = [1, 2, 2, 3]\nfor n in nums:\n    if n == 2:\n        nums.remove(n)\nprint(\"wrong:\", nums)\nnums = [1, 2, 2, 3]\nnums = [n for n in nums if n != 2]\nprint(\"right:\", nums)\n",
+     "cStyleComparison": "In Swift the loop runs over a copy of the array. C# raises an exception.",
+     "expectedOutput": "wrong: [1, 2, 3]\nright: [1, 3]\n"
+    },
+    {
+     "heading": "Mutable default values",
+     "text": "A default value is created only *once*, when the function is defined. A list as a default is therefore shared by all calls. Use None and create the list inside.",
+     "code": "def wrong(x, items=[]):\n    items.append(x)\n    return items\n\ndef right(x, items=None):\n    if items is None:\n        items = []\n    items.append(x)\n    return items\n\nprint(wrong(1), wrong(2))\nprint(right(1), right(2))\n",
+     "cStyleComparison": "Swift evaluates default values anew at each call.",
+     "expectedOutput": "[1, 2] [1, 2]\n[1] [2]\n"
+    },
+    {
+     "heading": "Saving a list in the result",
+     "text": "In backtracking you change one `path` all the time. If you save it without copying, every entry in the result shows the same, final list.",
+     "code": "path, wrong, right = [], [], []\nfor n in [1, 2]:\n    path.append(n)\n    wrong.append(path)\n    right.append(path[:])\nprint(wrong)\nprint(right)\n",
+     "expectedOutput": "[[1, 2], [1, 2]]\n[[1], [1, 2]]\n"
+    }
+   ],
+   "challenges": [
+    {
+     "kind": "predict",
+     "prompt": "What does a contain?",
+     "code": "a = [1, 2, 3]\nb = a\nb[0] = 9\nprint(a)\n",
+     "explanation": "a and b are two names for the same list.",
+     "choices": [
+      "[9, 2, 3]",
+      "[9]",
+      "[1, 2, 3, 9]",
+      "[1, 2, 3]"
+     ],
+     "answer": 0,
+     "expectedOutput": "[9, 2, 3]"
+    },
+    {
+     "kind": "fix",
+     "prompt": "Each call should start with an empty list. Expected output: [1] [2]",
+     "code": "def collect(x, out=[]):\n    out.append(x)\n    return out\n\nprint(collect(1), collect(2))\n",
+     "fixedCode": "def collect(x, out=None):\n    if out is None:\n        out = []\n    out.append(x)\n    return out\n\nprint(collect(1), collect(2))\n",
+     "explanation": "The default list is created only once and shared by all calls.",
+     "expectedOutput": "[1] [2]\n"
+    },
+    {
+     "kind": "predict",
+     "prompt": "Is the inner list copied?",
+     "code": "a = [[1], [2]]\nb = a.copy()\nb[0].append(5)\nb.append([3])\nprint(a)\n",
+     "explanation": "The outer list is new, so the third entry is missing in a. The inner lists are shared, so the 5 is visible in a.",
+     "choices": [
+      "[[1, 5], [2]]",
+      "[[1], [2], [3]]",
+      "[[1, 5], [2], [3]]",
+      "[[1], [2]]"
+     ],
+     "answer": 0,
+     "expectedOutput": "[[1, 5], [2]]"
+    }
+   ]
+  }
+ ]
+}

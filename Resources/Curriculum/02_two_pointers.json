@@ -1,0 +1,2619 @@
+[
+ {
+  "day": 10,
+  "id": 125,
+  "slug": "valid-palindrome",
+  "title": "Valid Palindrome",
+  "difficulty": "Easy",
+  "category": "Two Pointers",
+  "leetcodeURL": "https://leetcode.com/problems/valid-palindrome/",
+  "premium": false,
+  "prerequisites": [
+   "Primer 2: Strings"
+  ],
+  "estimatedMinutes": 20,
+  "pythonConcepts": {
+   "badge": "str methods",
+   "toolOfTheDay": "Strings have test methods: `ch.isalnum()` is True for letters and digits, `ch.lower()` returns a lowercase copy. Strings are immutable, so `lower()` never changes the original. Use its return value.",
+   "warmupCode": "s = \"A?\"\nprint(s[0].isalnum(), s[1].isalnum())\nprint(s.lower(), s)\n",
+   "expectedWarmupOutput": "True False\na? A?\n",
+   "cStyleComparison": "Swift needs `ch.isLetter || ch.isNumber`; Python has one method. `s[0]` works directly, without `String.Index`."
+  },
+  "statement": {
+   "description": "Ignore everything in the string `s` except letters and digits, and treat uppercase and lowercase as equal. Return `True` if what remains reads the same forwards and backwards.",
+   "constraints": [
+    "1 ≤ len(s) ≤ 200,000",
+    "Printable ASCII characters"
+   ],
+   "examples": [
+    {
+     "input": "s = 'Was it a car or a cat I saw?'",
+     "output": "True",
+     "explanation": "Without spaces and case: wasitacaroracatisaw."
+    },
+    {
+     "input": "s = 'ab_a!'",
+     "output": "True",
+     "explanation": "The underscore and ! are ignored, leaving aba."
+    },
+    {
+     "input": "s = 'hello'",
+     "output": "False",
+     "explanation": "h and o differ immediately."
+    }
+   ],
+   "edgeCaseQuiz": {
+    "question": "What is the answer for `\"?!\"`, which has no letters or digits?",
+    "choices": [
+     "False, because there is nothing to compare",
+     "It should raise an error",
+     "True, because an empty text reads the same both ways"
+    ],
+    "answer": 2,
+    "rationale": "After removing punctuation nothing is left. No mismatch can be found, so the result is True."
+   }
+  },
+  "visualizer": {
+   "title": "Two ends moving inward",
+   "frames": [
+    {
+     "caption": "One pointer starts at each end.",
+     "panels": [
+      {
+       "type": "array",
+       "title": "s",
+       "values": [
+        "T",
+        "a",
+        ",",
+        " ",
+        "c",
+        "a",
+        "t"
+       ],
+       "pointers": [
+        {
+         "name": "left",
+         "index": 0
+        },
+        {
+         "name": "right",
+         "index": 6
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "caption": "'T' and 't' match when case is ignored. Step both inward.",
+     "panels": [
+      {
+       "type": "array",
+       "title": "s",
+       "values": [
+        "T",
+        "a",
+        ",",
+        " ",
+        "c",
+        "a",
+        "t"
+       ],
+       "active": [
+        0,
+        6
+       ],
+       "pointers": [
+        {
+         "name": "left",
+         "index": 0
+        },
+        {
+         "name": "right",
+         "index": 6
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "caption": "'a' and 'a' match when case is ignored. Step both inward.",
+     "panels": [
+      {
+       "type": "array",
+       "title": "s",
+       "values": [
+        "T",
+        "a",
+        ",",
+        " ",
+        "c",
+        "a",
+        "t"
+       ],
+       "active": [
+        1,
+        5
+       ],
+       "done": [
+        0,
+        6
+       ],
+       "pointers": [
+        {
+         "name": "left",
+         "index": 1
+        },
+        {
+         "name": "right",
+         "index": 5
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "caption": "',' does not count, so move left past it.",
+     "panels": [
+      {
+       "type": "array",
+       "title": "s",
+       "values": [
+        "T",
+        "a",
+        ",",
+        " ",
+        "c",
+        "a",
+        "t"
+       ],
+       "active": [
+        2
+       ],
+       "pointers": [
+        {
+         "name": "left",
+         "index": 2
+        },
+        {
+         "name": "right",
+         "index": 4
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "caption": "' ' does not count, so move left past it.",
+     "panels": [
+      {
+       "type": "array",
+       "title": "s",
+       "values": [
+        "T",
+        "a",
+        ",",
+        " ",
+        "c",
+        "a",
+        "t"
+       ],
+       "active": [
+        3
+       ],
+       "pointers": [
+        {
+         "name": "left",
+         "index": 3
+        },
+        {
+         "name": "right",
+         "index": 4
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "caption": "The pointers met without a mismatch, so this is a palindrome.",
+     "panels": [
+      {
+       "type": "array",
+       "title": "s",
+       "values": [
+        "T",
+        "a",
+        ",",
+        " ",
+        "c",
+        "a",
+        "t"
+       ],
+       "done": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6
+       ],
+       "pointers": [
+        {
+         "name": "left",
+         "index": 4
+        },
+        {
+         "name": "right",
+         "index": 4
+        }
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  "starterCode": {
+   "independent": "class Solution:\n    def isPalindrome(self, s: str) -> bool:\n        pass\n",
+   "guided": "class Solution:\n    def isPalindrome(self, s: str) -> bool:\n        left, right = ____  # first and last index\n        while left < right:\n            while left < right and ____:  # skip characters that do not count\n                left += 1\n            while left < right and not s[right].isalnum():\n                ____  # move inward from the right\n            if ____:  # do they differ, ignoring case?\n                return False\n            left += 1\n            right -= 1\n        return True\n",
+   "blanks": [
+    {
+     "answer": "0, len(s) - 1",
+     "nudge": "first and last index"
+    },
+    {
+     "answer": "not s[left].isalnum()",
+     "nudge": "skip characters that do not count"
+    },
+    {
+     "answer": "right -= 1",
+     "nudge": "move inward from the right"
+    },
+    {
+     "answer": "s[left].lower() != s[right].lower()",
+     "nudge": "do they differ, ignoring case?"
+    }
+   ]
+  },
+  "hints": [
+   "A palindrome mirrors around its centre: the first useful character must equal the last, the second must equal the second to last, and so on.",
+   "Put one index at each end. Move each inward past characters that do not count, compare, and continue until they meet.",
+   "```\nleft = 0, right = last index\nwhile left < right:\n    move left forward while it is not alphanumeric\n    move right backward while it is not alphanumeric\n    if the lowercase characters differ: return False\n    step both inward\nreturn True\n```\nUse `.isalnum()` and `.lower()`. The inner loops also need `left < right`.",
+   "Read the comments from top to bottom. Then close this hint and write it again from memory.\n\n```python\nclass Solution:\n    def isPalindrome(self, s: str) -> bool:\n        left, right = 0, len(s) - 1  # assigns two variables at once\n        while left < right:\n            while left < right and not s[left].isalnum():\n                left += 1\n            while left < right and not s[right].isalnum():\n                right -= 1  # Python has no -- operator\n            if s[left].lower() != s[right].lower():\n                return False\n            left += 1\n            right -= 1\n        return True\n```"
+  ],
+  "solutions": {
+   "bruteForce": "class Solution:\n    def isPalindrome(self, s: str) -> bool:\n        kept = \"\"\n        for ch in s:\n            if ch.isalnum():\n                kept = kept + ch.lower()\n        return kept == kept[::-1]\n",
+   "bruteForceNote": "Short and fine in practice, but it builds two extra strings of length n.",
+   "optimal": "class Solution:\n    def isPalindrome(self, s: str) -> bool:\n        left, right = 0, len(s) - 1  # assigns two variables at once\n        while left < right:\n            while left < right and not s[left].isalnum():\n                left += 1\n            while left < right and not s[right].isalnum():\n                right -= 1  # Python has no -- operator\n            if s[left].lower() != s[right].lower():\n                return False\n            left += 1\n            right -= 1\n        return True\n",
+   "comparison": "`kept == kept[::-1]` is the classic one-line palindrome test and a good thing to know. Two pointers give the same answer without storing anything."
+  },
+  "complexity": {
+   "time": "O(n)",
+   "space": "O(1)",
+   "rationale": "Each index only moves inward, so together they visit every character once. No copy of the string is made.",
+   "distractors": [
+    {
+     "time": "O(n²)",
+     "space": "O(1)"
+    },
+    {
+     "time": "O(n)",
+     "space": "O(n)"
+    },
+    {
+     "time": "O(log n)",
+     "space": "O(1)"
+    }
+   ]
+  },
+  "takeaway": "Comparing a sequence with its mirror image: one pointer at each end, moving inward.",
+  "tests": {
+   "spec": {
+    "kind": "function",
+    "method": "isPalindrome",
+    "paramNames": [
+     "s"
+    ]
+   },
+   "visible": [
+    {
+     "name": "Example 1",
+     "args": [
+      "Was it a car or a cat I saw?"
+     ],
+     "expected": true
+    },
+    {
+     "name": "Example 2",
+     "args": [
+      "ab_a!"
+     ],
+     "expected": true
+    },
+    {
+     "name": "Example 3",
+     "args": [
+      "hello"
+     ],
+     "expected": false
+    }
+   ],
+   "hidden": [
+    {
+     "name": "only punctuation",
+     "hidden": true,
+     "args": [
+      "?!"
+     ],
+     "expected": true
+    },
+    {
+     "name": "single character",
+     "hidden": true,
+     "args": [
+      "z"
+     ],
+     "expected": true
+    },
+    {
+     "name": "digit against letter",
+     "hidden": true,
+     "args": [
+      "0P"
+     ],
+     "expected": false
+    },
+    {
+     "name": "mixed case pair",
+     "hidden": true,
+     "args": [
+      "aA"
+     ],
+     "expected": true
+    },
+    {
+     "name": "even length mismatch",
+     "hidden": true,
+     "args": [
+      "abca"
+     ],
+     "expected": false
+    },
+    {
+     "name": "punctuation at the ends",
+     "hidden": true,
+     "args": [
+      "..level,,"
+     ],
+     "expected": true
+    },
+    {
+     "name": "large input",
+     "hidden": true,
+     "argsExpr": "['ab!' * 30000 + 'c' + '!ba' * 30000]",
+     "expected": true
+    }
+   ]
+  }
+ },
+ {
+  "day": 11,
+  "id": 167,
+  "slug": "two-sum-ii-input-array-is-sorted",
+  "title": "Two Sum II - Input Array Is Sorted",
+  "difficulty": "Medium",
+  "category": "Two Pointers",
+  "leetcodeURL": "https://leetcode.com/problems/two-sum-ii-input-array-is-sorted/",
+  "premium": false,
+  "prerequisites": [
+   "125",
+   "1"
+  ],
+  "estimatedMinutes": 20,
+  "pythonConcepts": {
+   "badge": "while & pointers",
+   "toolOfTheDay": "Use `while` when you do not know the number of steps in advance. `while left < right:` repeats until the pointers meet. `elif` is Python's \"else if\", and there are no parentheses or braces around conditions.",
+   "warmupCode": "a, b = 0, 5\nwhile a < b:\n    if a == 1:\n        b -= 2\n    else:\n        a += 1\nprint(a, b)\n",
+   "expectedWarmupOutput": "1 1\n",
+   "cStyleComparison": "`elif` replaces `else if`. Swift's `while left < right { }` is the same loop."
+  },
+  "statement": {
+   "description": "`numbers` is sorted in increasing order. Find the two different positions whose values add up to `target` and return them as `[i, j]` with i < j, counting positions *from 1*. Exactly one pair exists. Use only constant extra memory.",
+   "constraints": [
+    "2 ≤ len(numbers) ≤ 30,000",
+    "Sorted, may contain repeats and negatives",
+    "O(1) extra space"
+   ],
+   "examples": [
+    {
+     "input": "numbers = [1, 3, 4, 8, 11], target = 12",
+     "output": "[1, 5]",
+     "explanation": "1 + 11 = 12, at positions 1 and 5."
+    },
+    {
+     "input": "numbers = [2, 5, 6, 9], target = 11",
+     "output": "[1, 4]",
+     "explanation": "2 + 9 = 11."
+    },
+    {
+     "input": "numbers = [-3, 0, 2, 7], target = 2",
+     "output": "[2, 3]",
+     "explanation": "0 + 2 = 2, at positions 2 and 3."
+    }
+   ],
+   "edgeCaseQuiz": {
+    "question": "`numbers = [1, 4]`, `target = 5`. What do you return?",
+    "choices": [
+     "[0, 1]",
+     "[1, 4]",
+     "[1, 2]"
+    ],
+    "answer": 2,
+    "rationale": "The problem counts from 1, so add 1 to both Python indexes when returning."
+   }
+  },
+  "visualizer": {
+   "title": "The sum tells you which end to move",
+   "frames": [
+    {
+     "caption": "Start with the smallest and largest values. Target is 11.",
+     "panels": [
+      {
+       "type": "array",
+       "title": "numbers",
+       "values": [
+        "1",
+        "3",
+        "4",
+        "8",
+        "11"
+       ],
+       "pointers": [
+        {
+         "name": "left",
+         "index": 0
+        },
+        {
+         "name": "right",
+         "index": 4
+        }
+       ]
+      },
+      {
+       "type": "vars",
+       "title": "Variables",
+       "entries": [
+        {
+         "key": "target",
+         "value": "11"
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "caption": "1 + 11 = 12 is too big. Even the smallest partner is too much for 11, so drop it.",
+     "panels": [
+      {
+       "type": "array",
+       "title": "numbers",
+       "values": [
+        "1",
+        "3",
+        "4",
+        "8",
+        "11"
+       ],
+       "active": [
+        0,
+        4
+       ],
+       "pointers": [
+        {
+         "name": "left",
+         "index": 0
+        },
+        {
+         "name": "right",
+         "index": 4
+        }
+       ]
+      },
+      {
+       "type": "vars",
+       "title": "Variables",
+       "entries": [
+        {
+         "key": "target",
+         "value": "11"
+        },
+        {
+         "key": "total",
+         "value": "12"
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "caption": "1 + 8 = 9 is too small. Even the largest partner cannot save 1, so drop it.",
+     "panels": [
+      {
+       "type": "array",
+       "title": "numbers",
+       "values": [
+        "1",
+        "3",
+        "4",
+        "8",
+        "11"
+       ],
+       "active": [
+        0,
+        3
+       ],
+       "pointers": [
+        {
+         "name": "left",
+         "index": 0
+        },
+        {
+         "name": "right",
+         "index": 3
+        }
+       ]
+      },
+      {
+       "type": "vars",
+       "title": "Variables",
+       "entries": [
+        {
+         "key": "target",
+         "value": "11"
+        },
+        {
+         "key": "total",
+         "value": "9"
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "caption": "3 + 8 = 11. Return positions 2 and 4, counted from 1.",
+     "panels": [
+      {
+       "type": "array",
+       "title": "numbers",
+       "values": [
+        "1",
+        "3",
+        "4",
+        "8",
+        "11"
+       ],
+       "active": [
+        1,
+        3
+       ],
+       "pointers": [
+        {
+         "name": "left",
+         "index": 1
+        },
+        {
+         "name": "right",
+         "index": 3
+        }
+       ]
+      },
+      {
+       "type": "vars",
+       "title": "Variables",
+       "entries": [
+        {
+         "key": "target",
+         "value": "11"
+        },
+        {
+         "key": "total",
+         "value": "11"
+        }
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  "starterCode": {
+   "independent": "class Solution:\n    def twoSum(self, numbers: list[int], target: int) -> list[int]:\n        pass\n",
+   "guided": "class Solution:\n    def twoSum(self, numbers: list[int], target: int) -> list[int]:\n        left, right = 0, len(numbers) - 1\n        while left < right:\n            total = ____  # sum of the two ends\n            if total == target:\n                return ____  # positions counted from 1\n            if ____:  # is the sum too small?\n                left += 1  # only a larger left value can raise the sum\n            else:\n                ____  # only a smaller right value lowers the sum\n",
+   "blanks": [
+    {
+     "answer": "numbers[left] + numbers[right]",
+     "nudge": "sum of the two ends"
+    },
+    {
+     "answer": "[left + 1, right + 1]",
+     "nudge": "positions counted from 1"
+    },
+    {
+     "answer": "total < target",
+     "nudge": "is the sum too small?"
+    },
+    {
+     "answer": "right -= 1",
+     "nudge": "only a smaller right value lowers the sum"
+    }
+   ]
+  },
+  "hints": [
+   "Because the list is sorted, a sum that is too small or too big tells you which end to change.",
+   "Start with the smallest and the largest number. If the sum is too small, only a bigger left value can help. If it is too big, only a smaller right value can.",
+   "```\nleft = 0, right = last index\nwhile left < right:\n    total = numbers[left] + numbers[right]\n    if total == target: return positions, counted from 1\n    if total < target: left += 1\n    else: right -= 1\n```\nNo dict is needed.",
+   "Read the comments from top to bottom. Then close this hint and write it again from memory.\n\n```python\nclass Solution:\n    def twoSum(self, numbers: list[int], target: int) -> list[int]:\n        left, right = 0, len(numbers) - 1\n        while left < right:\n            total = numbers[left] + numbers[right]  # avoid the name sum: it is a built-in\n            if total == target:\n                return [left + 1, right + 1]\n            if total < target:\n                left += 1  # only a larger left value can raise the sum\n            else:\n                right -= 1\n```"
+  ],
+  "solutions": {
+   "bruteForce": "class Solution:\n    def twoSum(self, numbers: list[int], target: int) -> list[int]:\n        for i in range(len(numbers)):\n            for j in range(i + 1, len(numbers)):\n                if numbers[i] + numbers[j] == target:\n                    return [i + 1, j + 1]\n",
+   "bruteForceNote": "Ignores the fact that the list is sorted and tries every pair.",
+   "optimal": "class Solution:\n    def twoSum(self, numbers: list[int], target: int) -> list[int]:\n        left, right = 0, len(numbers) - 1\n        while left < right:\n            total = numbers[left] + numbers[right]  # avoid the name sum: it is a built-in\n            if total == target:\n                return [left + 1, right + 1]\n            if total < target:\n                left += 1  # only a larger left value can raise the sum\n            else:\n                right -= 1\n",
+   "comparison": "Compared with Two Sum's dict, the sorted order replaces the memory. Each comparison rules out one number for good."
+  },
+  "complexity": {
+   "time": "O(n)",
+   "space": "O(1)",
+   "rationale": "Every step moves one pointer inward, so there are at most n - 1 steps.",
+   "distractors": [
+    {
+     "time": "O(n)",
+     "space": "O(n)"
+    },
+    {
+     "time": "O(n log n)",
+     "space": "O(1)"
+    },
+    {
+     "time": "O(n²)",
+     "space": "O(1)"
+    }
+   ]
+  },
+  "takeaway": "Sorted list and a target sum: start at both ends; too small moves left, too big moves right.",
+  "tests": {
+   "spec": {
+    "kind": "function",
+    "method": "twoSum",
+    "paramNames": [
+     "numbers",
+     "target"
+    ]
+   },
+   "visible": [
+    {
+     "name": "Example 1",
+     "args": [
+      [
+       1,
+       3,
+       4,
+       8,
+       11
+      ],
+      12
+     ],
+     "expected": [
+      1,
+      5
+     ]
+    },
+    {
+     "name": "Example 2",
+     "args": [
+      [
+       2,
+       5,
+       6,
+       9
+      ],
+      11
+     ],
+     "expected": [
+      1,
+      4
+     ]
+    },
+    {
+     "name": "Example 3",
+     "args": [
+      [
+       -3,
+       0,
+       2,
+       7
+      ],
+      2
+     ],
+     "expected": [
+      2,
+      3
+     ]
+    }
+   ],
+   "hidden": [
+    {
+     "name": "two elements",
+     "hidden": true,
+     "args": [
+      [
+       1,
+       4
+      ],
+      5
+     ],
+     "expected": [
+      1,
+      2
+     ]
+    },
+    {
+     "name": "equal values",
+     "hidden": true,
+     "args": [
+      [
+       3,
+       3
+      ],
+      6
+     ],
+     "expected": [
+      1,
+      2
+     ]
+    },
+    {
+     "name": "negatives",
+     "hidden": true,
+     "args": [
+      [
+       -10,
+       -8,
+       -2,
+       -1
+      ],
+      -9
+     ],
+     "expected": [
+      2,
+      4
+     ]
+    },
+    {
+     "name": "neighbours in the middle",
+     "hidden": true,
+     "args": [
+      [
+       1,
+       2,
+       5,
+       6,
+       20,
+       30
+      ],
+      11
+     ],
+     "expected": [
+      3,
+      4
+     ]
+    },
+    {
+     "name": "target zero",
+     "hidden": true,
+     "args": [
+      [
+       -5,
+       -1,
+       0,
+       5
+      ],
+      0
+     ],
+     "expected": [
+      1,
+      4
+     ]
+    },
+    {
+     "name": "large input",
+     "hidden": true,
+     "argsExpr": "[list(range(0, 59998, 2)) + [100001, 100003], 200004]",
+     "expected": [
+      30000,
+      30001
+     ]
+    }
+   ]
+  }
+ },
+ {
+  "day": 12,
+  "id": 15,
+  "slug": "3sum",
+  "title": "3Sum",
+  "difficulty": "Medium",
+  "category": "Two Pointers",
+  "leetcodeURL": "https://leetcode.com/problems/3sum/",
+  "premium": false,
+  "prerequisites": [
+   "167"
+  ],
+  "estimatedMinutes": 40,
+  "pythonConcepts": {
+   "badge": "list.sort()",
+   "toolOfTheDay": "`nums.sort()` sorts in place and returns None. `sorted(nums)` returns a new sorted list and leaves the original alone. Writing `nums = nums.sort()` is a classic mistake: it stores None.",
+   "warmupCode": "a = [3, 1, 2]\nb = sorted(a)\nprint(a, b)\nprint(a.sort(), a)\n",
+   "expectedWarmupOutput": "[3, 1, 2] [1, 2, 3]\nNone [1, 2, 3]\n",
+   "cStyleComparison": "Same pair as Swift's `sort()` and `sorted()`."
+  },
+  "statement": {
+   "description": "From the list `nums`, find every combination of three values, taken from three different positions, that adds up to 0. Each combination of *values* may appear only once in the result. Order does not matter.",
+   "constraints": [
+    "3 ≤ len(nums) ≤ 3,000",
+    "Values may repeat and may be negative"
+   ],
+   "examples": [
+    {
+     "input": "nums = [-3, 1, 2, 0, 3]",
+     "output": "[[-3, 1, 2], [-3, 0, 3]]",
+     "explanation": "Two different combinations sum to 0."
+    },
+    {
+     "input": "nums = [1, 2, 3]",
+     "output": "[]",
+     "explanation": "All positive, so the sum is never 0."
+    },
+    {
+     "input": "nums = [0, 0, 0, 0]",
+     "output": "[[0, 0, 0]]",
+     "explanation": "The same values are listed only once."
+    }
+   ],
+   "edgeCaseQuiz": {
+    "question": "What is the answer for `[0, 0, 0, 0]`?",
+    "choices": [
+     "Four copies of [0, 0, 0]",
+     "[]",
+     "[[0, 0, 0]]"
+    ],
+    "answer": 2,
+    "rationale": "There are four ways to choose the positions, but all give the same values, so the triplet is listed once."
+   }
+  },
+  "visualizer": {
+   "title": "Fix one, squeeze the rest",
+   "frames": [
+    {
+     "caption": "After sorting, equal values sit next to each other.",
+     "panels": [
+      {
+       "type": "array",
+       "title": "nums",
+       "values": [
+        "-3",
+        "-3",
+        "0",
+        "1",
+        "2",
+        "3"
+       ]
+      },
+      {
+       "type": "array",
+       "title": "result",
+       "values": []
+      }
+     ]
+    },
+    {
+     "caption": "-3 + -3 + 3 = -3 is below 0, so a larger left value is needed.",
+     "panels": [
+      {
+       "type": "array",
+       "title": "nums",
+       "values": [
+        "-3",
+        "-3",
+        "0",
+        "1",
+        "2",
+        "3"
+       ],
+       "active": [
+        0,
+        1,
+        5
+       ],
+       "pointers": [
+        {
+         "name": "i",
+         "index": 0
+        },
+        {
+         "name": "left",
+         "index": 1
+        },
+        {
+         "name": "right",
+         "index": 5
+        }
+       ]
+      },
+      {
+       "type": "array",
+       "title": "result",
+       "values": []
+      }
+     ]
+    },
+    {
+     "caption": "-3 + 0 + 3 = 0. Record it and move left on.",
+     "panels": [
+      {
+       "type": "array",
+       "title": "nums",
+       "values": [
+        "-3",
+        "-3",
+        "0",
+        "1",
+        "2",
+        "3"
+       ],
+       "active": [
+        0,
+        2,
+        5
+       ],
+       "pointers": [
+        {
+         "name": "i",
+         "index": 0
+        },
+        {
+         "name": "left",
+         "index": 2
+        },
+        {
+         "name": "right",
+         "index": 5
+        }
+       ]
+      },
+      {
+       "type": "array",
+       "title": "result",
+       "values": [
+        "[-3, 0, 3]"
+       ]
+      }
+     ]
+    },
+    {
+     "caption": "-3 + 1 + 3 = 1 is above 0, so a smaller right value is needed.",
+     "panels": [
+      {
+       "type": "array",
+       "title": "nums",
+       "values": [
+        "-3",
+        "-3",
+        "0",
+        "1",
+        "2",
+        "3"
+       ],
+       "active": [
+        0,
+        3,
+        5
+       ],
+       "pointers": [
+        {
+         "name": "i",
+         "index": 0
+        },
+        {
+         "name": "left",
+         "index": 3
+        },
+        {
+         "name": "right",
+         "index": 5
+        }
+       ]
+      },
+      {
+       "type": "array",
+       "title": "result",
+       "values": [
+        "[-3, 0, 3]"
+       ]
+      }
+     ]
+    },
+    {
+     "caption": "-3 + 1 + 2 = 0. Record it and move left on.",
+     "panels": [
+      {
+       "type": "array",
+       "title": "nums",
+       "values": [
+        "-3",
+        "-3",
+        "0",
+        "1",
+        "2",
+        "3"
+       ],
+       "active": [
+        0,
+        3,
+        4
+       ],
+       "pointers": [
+        {
+         "name": "i",
+         "index": 0
+        },
+        {
+         "name": "left",
+         "index": 3
+        },
+        {
+         "name": "right",
+         "index": 4
+        }
+       ]
+      },
+      {
+       "type": "array",
+       "title": "result",
+       "values": [
+        "[-3, 0, 3]",
+        "[-3, 1, 2]"
+       ]
+      }
+     ]
+    },
+    {
+     "caption": "-3 was already used as the first number. Skip it to avoid repeating triplets.",
+     "panels": [
+      {
+       "type": "array",
+       "title": "nums",
+       "values": [
+        "-3",
+        "-3",
+        "0",
+        "1",
+        "2",
+        "3"
+       ],
+       "active": [
+        1
+       ],
+       "pointers": [
+        {
+         "name": "i",
+         "index": 1
+        }
+       ]
+      },
+      {
+       "type": "array",
+       "title": "result",
+       "values": [
+        "[-3, 0, 3]",
+        "[-3, 1, 2]"
+       ]
+      }
+     ]
+    },
+    {
+     "caption": "0 + 1 + 3 = 4 is above 0, so a smaller right value is needed.",
+     "panels": [
+      {
+       "type": "array",
+       "title": "nums",
+       "values": [
+        "-3",
+        "-3",
+        "0",
+        "1",
+        "2",
+        "3"
+       ],
+       "active": [
+        2,
+        3,
+        5
+       ],
+       "pointers": [
+        {
+         "name": "i",
+         "index": 2
+        },
+        {
+         "name": "left",
+         "index": 3
+        },
+        {
+         "name": "right",
+         "index": 5
+        }
+       ]
+      },
+      {
+       "type": "array",
+       "title": "result",
+       "values": [
+        "[-3, 0, 3]",
+        "[-3, 1, 2]"
+       ]
+      }
+     ]
+    },
+    {
+     "caption": "0 + 1 + 2 = 3 is above 0, so a smaller right value is needed.",
+     "panels": [
+      {
+       "type": "array",
+       "title": "nums",
+       "values": [
+        "-3",
+        "-3",
+        "0",
+        "1",
+        "2",
+        "3"
+       ],
+       "active": [
+        2,
+        3,
+        4
+       ],
+       "pointers": [
+        {
+         "name": "i",
+         "index": 2
+        },
+        {
+         "name": "left",
+         "index": 3
+        },
+        {
+         "name": "right",
+         "index": 4
+        }
+       ]
+      },
+      {
+       "type": "array",
+       "title": "result",
+       "values": [
+        "[-3, 0, 3]",
+        "[-3, 1, 2]"
+       ]
+      }
+     ]
+    },
+    {
+     "caption": "The next first number is positive, so no later triplet can sum to 0. Stop.",
+     "panels": [
+      {
+       "type": "array",
+       "title": "nums",
+       "values": [
+        "-3",
+        "-3",
+        "0",
+        "1",
+        "2",
+        "3"
+       ],
+       "active": [
+        3
+       ],
+       "pointers": [
+        {
+         "name": "i",
+         "index": 3
+        }
+       ]
+      },
+      {
+       "type": "array",
+       "title": "result",
+       "values": [
+        "[-3, 0, 3]",
+        "[-3, 1, 2]"
+       ],
+       "done": [
+        0,
+        1
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  "starterCode": {
+   "independent": "class Solution:\n    def threeSum(self, nums: list[int]) -> list[list[int]]:\n        pass\n",
+   "guided": "class Solution:\n    def threeSum(self, nums: list[int]) -> list[list[int]]:\n        ____  # sort in place\n        result = []\n        for i, first in enumerate(nums):\n            if first > 0:\n                break  # three positive numbers cannot sum to zero\n            if ____:  # same first value as last time?\n                continue  # its triplets are already recorded\n            left, right = ____  # the ends of the part after i\n            while left < right:\n                total = first + nums[left] + nums[right]\n                if total < 0:\n                    left += 1\n                elif total > 0:\n                    right -= 1\n                else:\n                    result.append([first, nums[left], nums[right]])\n                    left += 1\n                    while ____:  # still on the value just used?\n                        left += 1  # skip duplicates of the second number\n        return result\n",
+   "blanks": [
+    {
+     "answer": "nums.sort()",
+     "nudge": "sort in place"
+    },
+    {
+     "answer": "i > 0 and first == nums[i - 1]",
+     "nudge": "same first value as last time?"
+    },
+    {
+     "answer": "i + 1, len(nums) - 1",
+     "nudge": "the ends of the part after i"
+    },
+    {
+     "answer": "left < right and nums[left] == nums[left - 1]",
+     "nudge": "still on the value just used?"
+    }
+   ]
+  },
+  "hints": [
+   "Fix one number. What remains is a two-number problem you have already solved.",
+   "Sort the list. For each number, run the two-pointer search on the part to its right with target `-number`. Sorting also puts equal values together, so duplicates can be skipped.",
+   "```\nsort nums\nfor each index i:\n    skip if nums[i] equals the previous value\n    left = i + 1, right = end\n    while left < right:\n        too small -> left += 1;  too big -> right -= 1\n        zero -> record it, left += 1,\n                and keep moving left while it repeats the value just used\n```\n`continue` skips to the next i. You can stop once `nums[i] > 0`.",
+   "Read the comments from top to bottom. Then close this hint and write it again from memory.\n\n```python\nclass Solution:\n    def threeSum(self, nums: list[int]) -> list[list[int]]:\n        nums.sort()  # returns None, so do not assign it\n        result = []\n        for i, first in enumerate(nums):\n            if first > 0:\n                break  # three positive numbers cannot sum to zero\n            if i > 0 and first == nums[i - 1]:\n                continue  # its triplets are already recorded\n            left, right = i + 1, len(nums) - 1\n            while left < right:\n                total = first + nums[left] + nums[right]\n                if total < 0:\n                    left += 1\n                elif total > 0:\n                    right -= 1\n                else:\n                    result.append([first, nums[left], nums[right]])\n                    left += 1\n                    while left < right and nums[left] == nums[left - 1]:\n                        left += 1  # skip duplicates of the second number\n        return result\n```"
+  ],
+  "solutions": {
+   "bruteForce": "class Solution:\n    def threeSum(self, nums: list[int]) -> list[list[int]]:\n        found = set()\n        n = len(nums)\n        for i in range(n):\n            for j in range(i + 1, n):\n                for k in range(j + 1, n):\n                    if nums[i] + nums[j] + nums[k] == 0:\n                        found.add(tuple(sorted((nums[i], nums[j], nums[k]))))\n        return [list(t) for t in found]\n",
+   "bruteForceNote": "Three nested loops: 3,000 numbers give 4.5 billion triples.",
+   "optimal": "class Solution:\n    def threeSum(self, nums: list[int]) -> list[list[int]]:\n        nums.sort()  # returns None, so do not assign it\n        result = []\n        for i, first in enumerate(nums):\n            if first > 0:\n                break  # three positive numbers cannot sum to zero\n            if i > 0 and first == nums[i - 1]:\n                continue  # its triplets are already recorded\n            left, right = i + 1, len(nums) - 1\n            while left < right:\n                total = first + nums[left] + nums[right]\n                if total < 0:\n                    left += 1\n                elif total > 0:\n                    right -= 1\n                else:\n                    result.append([first, nums[left], nums[right]])\n                    left += 1\n                    while left < right and nums[left] == nums[left - 1]:\n                        left += 1  # skip duplicates of the second number\n        return result\n",
+   "comparison": "Sorting does two jobs: it enables the two-pointer search and it makes duplicates neighbours, so no set of tuples is needed."
+  },
+  "complexity": {
+   "time": "O(n²)",
+   "space": "O(1)",
+   "rationale": "Sorting is O(n log n). For each of n first numbers the pointers cross the rest once, giving O(n²). This ignores the output and the memory used by the sort itself.",
+   "distractors": [
+    {
+     "time": "O(n³)",
+     "space": "O(1)"
+    },
+    {
+     "time": "O(n log n)",
+     "space": "O(1)"
+    },
+    {
+     "time": "O(n²)",
+     "space": "O(n²)"
+    }
+   ]
+  },
+  "takeaway": "Three numbers with a target: sort, fix one, then use two pointers on the rest.",
+  "tests": {
+   "spec": {
+    "kind": "function",
+    "method": "threeSum",
+    "paramNames": [
+     "nums"
+    ],
+    "compare": "unorderedDeep"
+   },
+   "visible": [
+    {
+     "name": "Example 1",
+     "args": [
+      [
+       -3,
+       1,
+       2,
+       0,
+       3
+      ]
+     ],
+     "expected": [
+      [
+       -3,
+       1,
+       2
+      ],
+      [
+       -3,
+       0,
+       3
+      ]
+     ]
+    },
+    {
+     "name": "Example 2",
+     "args": [
+      [
+       1,
+       2,
+       3
+      ]
+     ],
+     "expected": []
+    },
+    {
+     "name": "Example 3",
+     "args": [
+      [
+       0,
+       0,
+       0,
+       0
+      ]
+     ],
+     "expected": [
+      [
+       0,
+       0,
+       0
+      ]
+     ]
+    }
+   ],
+   "hidden": [
+    {
+     "name": "minimum, no answer",
+     "hidden": true,
+     "args": [
+      [
+       1,
+       0,
+       1
+      ]
+     ],
+     "expected": []
+    },
+    {
+     "name": "duplicates of the second number",
+     "hidden": true,
+     "args": [
+      [
+       -2,
+       0,
+       0,
+       2,
+       2
+      ]
+     ],
+     "expected": [
+      [
+       -2,
+       0,
+       2
+      ]
+     ]
+    },
+    {
+     "name": "repeated first number",
+     "hidden": true,
+     "args": [
+      [
+       -1,
+       -1,
+       2,
+       -1,
+       0,
+       1
+      ]
+     ],
+     "expected": [
+      [
+       -1,
+       -1,
+       2
+      ],
+      [
+       -1,
+       0,
+       1
+      ]
+     ]
+    },
+    {
+     "name": "all negative",
+     "hidden": true,
+     "args": [
+      [
+       -5,
+       -4,
+       -3
+      ]
+     ],
+     "expected": []
+    },
+    {
+     "name": "double use needs two copies",
+     "hidden": true,
+     "args": [
+      [
+       -4,
+       2,
+       5,
+       -1
+      ]
+     ],
+     "expected": [
+      [
+       -4,
+       -1,
+       5
+      ]
+     ]
+    },
+    {
+     "name": "mixed",
+     "hidden": true,
+     "args": [
+      [
+       -4,
+       -2,
+       -2,
+       -2,
+       0,
+       1,
+       2,
+       2,
+       2,
+       3,
+       3,
+       4,
+       4,
+       6,
+       6
+      ]
+     ],
+     "expected": [
+      [
+       -4,
+       -2,
+       6
+      ],
+      [
+       -4,
+       0,
+       4
+      ],
+      [
+       -4,
+       1,
+       3
+      ],
+      [
+       -4,
+       2,
+       2
+      ],
+      [
+       -2,
+       -2,
+       4
+      ],
+      [
+       -2,
+       0,
+       2
+      ]
+     ]
+    },
+    {
+     "name": "large input",
+     "hidden": true,
+     "argsExpr": "[[random.randint(-300, 300) for _ in range(900)]]",
+     "expectedHash": "ab848972977e8f223876c090c4e139b15066038179964916f5d92dceaff6eab9",
+     "expectedPreview": "[[-300, 0, 300], [-300, 1, 299], [-300, 3, 297], [-300, 5, 295], [-300, 6, 294], [-300, 7, 293], [-300, 8, 292], [-300, 10, 290], [-300, 11, 289], [-300, 13, 287], [-300, 18, 282], [-300, 23, 277], [-300, 26, 274], [-300, 27, 273], [-300, 28, 272], [-300, 32, 268], [-300, 33, 267], [-300, 34, 266],  … (361061 characters)"
+    }
+   ]
+  }
+ },
+ {
+  "day": 13,
+  "id": 11,
+  "slug": "container-with-most-water",
+  "title": "Container With Most Water",
+  "difficulty": "Medium",
+  "category": "Two Pointers",
+  "leetcodeURL": "https://leetcode.com/problems/container-with-most-water/",
+  "premium": false,
+  "prerequisites": [
+   "167"
+  ],
+  "estimatedMinutes": 25,
+  "pythonConcepts": {
+   "badge": "min() / max()",
+   "toolOfTheDay": "`min(a, b)` and `max(a, b)` accept two or more values, or one list. They often replace an `if`. `best = max(best, area)` means \"keep the larger of the two\".",
+   "warmupCode": "heights = [4, 9, 2]\nprint(min(4, 9), max(heights))\nbest = 10\nbest = max(best, 7)\nprint(best)\n",
+   "expectedWarmupOutput": "4 9\n10\n",
+   "cStyleComparison": "Same functions. For a list, Python writes `max(items)` where Swift writes `items.max()!`."
+  },
+  "statement": {
+   "description": "`height[i]` is the height of a vertical wall at position i. Choose two walls. Together with the ground they hold water up to the *shorter* wall, over the distance between them. Return the largest area possible.",
+   "constraints": [
+    "2 ≤ len(height) ≤ 100,000",
+    "0 ≤ height[i] ≤ 10,000"
+   ],
+   "examples": [
+    {
+     "input": "height = [3, 7, 2, 6, 4]",
+     "output": "12",
+     "explanation": "Two pairs tie: 3 and 4 give 3 × 4 = 12, and 7 and 4 give 4 × 3 = 12."
+    },
+    {
+     "input": "height = [1, 1]",
+     "output": "1",
+     "explanation": "Width 1, height 1."
+    },
+    {
+     "input": "height = [1, 8, 6, 2, 9, 4]",
+     "output": "24",
+     "explanation": "Walls 8 and 9 are 3 apart: 8 × 3 = 24."
+    }
+   ],
+   "edgeCaseQuiz": {
+    "question": "Walls of height 3 and 8 stand 5 positions apart. How much do they hold?",
+    "choices": [
+     "15",
+     "27.5",
+     "40"
+    ],
+    "answer": 0,
+    "rationale": "The water spills over the shorter wall: 3 × 5 = 15."
+   }
+  },
+  "visualizer": {
+   "title": "Always move the shorter wall",
+   "frames": [
+    {
+     "caption": "Width 4 × shorter wall 3 = 12. The left wall limits this container and every narrower one it could form, so move it.",
+     "panels": [
+      {
+       "type": "array",
+       "title": "height",
+       "values": [
+        "3",
+        "7",
+        "2",
+        "6",
+        "4"
+       ],
+       "window": [
+        0,
+        4
+       ],
+       "active": [
+        0,
+        4
+       ],
+       "pointers": [
+        {
+         "name": "left",
+         "index": 0
+        },
+        {
+         "name": "right",
+         "index": 4
+        }
+       ]
+      },
+      {
+       "type": "vars",
+       "title": "Variables",
+       "entries": [
+        {
+         "key": "area",
+         "value": "12"
+        },
+        {
+         "key": "best",
+         "value": "12"
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "caption": "Width 3 × shorter wall 4 = 12. The right wall limits this container and every narrower one it could form, so move it.",
+     "panels": [
+      {
+       "type": "array",
+       "title": "height",
+       "values": [
+        "3",
+        "7",
+        "2",
+        "6",
+        "4"
+       ],
+       "window": [
+        1,
+        4
+       ],
+       "active": [
+        1,
+        4
+       ],
+       "pointers": [
+        {
+         "name": "left",
+         "index": 1
+        },
+        {
+         "name": "right",
+         "index": 4
+        }
+       ]
+      },
+      {
+       "type": "vars",
+       "title": "Variables",
+       "entries": [
+        {
+         "key": "area",
+         "value": "12"
+        },
+        {
+         "key": "best",
+         "value": "12"
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "caption": "Width 2 × shorter wall 6 = 12. The right wall limits this container and every narrower one it could form, so move it.",
+     "panels": [
+      {
+       "type": "array",
+       "title": "height",
+       "values": [
+        "3",
+        "7",
+        "2",
+        "6",
+        "4"
+       ],
+       "window": [
+        1,
+        3
+       ],
+       "active": [
+        1,
+        3
+       ],
+       "pointers": [
+        {
+         "name": "left",
+         "index": 1
+        },
+        {
+         "name": "right",
+         "index": 3
+        }
+       ]
+      },
+      {
+       "type": "vars",
+       "title": "Variables",
+       "entries": [
+        {
+         "key": "area",
+         "value": "12"
+        },
+        {
+         "key": "best",
+         "value": "12"
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "caption": "Width 1 × shorter wall 2 = 2. The right wall limits this container and every narrower one it could form, so move it.",
+     "panels": [
+      {
+       "type": "array",
+       "title": "height",
+       "values": [
+        "3",
+        "7",
+        "2",
+        "6",
+        "4"
+       ],
+       "window": [
+        1,
+        2
+       ],
+       "active": [
+        1,
+        2
+       ],
+       "pointers": [
+        {
+         "name": "left",
+         "index": 1
+        },
+        {
+         "name": "right",
+         "index": 2
+        }
+       ]
+      },
+      {
+       "type": "vars",
+       "title": "Variables",
+       "entries": [
+        {
+         "key": "area",
+         "value": "2"
+        },
+        {
+         "key": "best",
+         "value": "12"
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "caption": "The pointers met. The best area is 12.",
+     "panels": [
+      {
+       "type": "array",
+       "title": "height",
+       "values": [
+        "3",
+        "7",
+        "2",
+        "6",
+        "4"
+       ],
+       "pointers": [
+        {
+         "name": "left",
+         "index": 1
+        }
+       ]
+      },
+      {
+       "type": "vars",
+       "title": "Variables",
+       "entries": [
+        {
+         "key": "best",
+         "value": "12"
+        }
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  "starterCode": {
+   "independent": "class Solution:\n    def maxArea(self, height: list[int]) -> int:\n        pass\n",
+   "guided": "class Solution:\n    def maxArea(self, height: list[int]) -> int:\n        left, right = 0, len(height) - 1  # the widest container\n        best = 0\n        while left < right:\n            area = (right - left) * ____  # the shorter wall limits the water\n            best = ____  # remember the largest so far\n            if ____:  # is the left wall the shorter one?\n                left += 1  # this wall can never do better: any other partner is closer\n            else:\n                right -= 1\n        return best\n",
+   "blanks": [
+    {
+     "answer": "min(height[left], height[right])",
+     "nudge": "the shorter wall limits the water"
+    },
+    {
+     "answer": "max(best, area)",
+     "nudge": "remember the largest so far"
+    },
+    {
+     "answer": "height[left] < height[right]",
+     "nudge": "is the left wall the shorter one?"
+    }
+   ]
+  },
+  "hints": [
+   "The area is width × shorter wall. Start with the greatest width. From then on width only shrinks, so what has to grow?",
+   "Keep a pointer at each end. Moving the taller wall can never help, because the shorter one still limits the height. So always move the shorter one.",
+   "```\nleft = 0, right = last index, best = 0\nwhile left < right:\n    area = (right - left) * shorter height\n    best = max(best, area)\n    move the pointer at the shorter wall\nreturn best\n```\nUse `min(...)` for the shorter wall.",
+   "Read the comments from top to bottom. Then close this hint and write it again from memory.\n\n```python\nclass Solution:\n    def maxArea(self, height: list[int]) -> int:\n        left, right = 0, len(height) - 1  # the widest container\n        best = 0\n        while left < right:\n            area = (right - left) * min(height[left], height[right])\n            best = max(best, area)\n            if height[left] < height[right]:\n                left += 1  # this wall can never do better: any other partner is closer\n            else:\n                right -= 1\n        return best\n```"
+  ],
+  "solutions": {
+   "bruteForce": "class Solution:\n    def maxArea(self, height: list[int]) -> int:\n        best = 0\n        for i in range(len(height)):\n            for j in range(i + 1, len(height)):\n                best = max(best, (j - i) * min(height[i], height[j]))\n        return best\n",
+   "bruteForceNote": "Checks every pair of walls.",
+   "optimal": "class Solution:\n    def maxArea(self, height: list[int]) -> int:\n        left, right = 0, len(height) - 1  # the widest container\n        best = 0\n        while left < right:\n            area = (right - left) * min(height[left], height[right])\n            best = max(best, area)\n            if height[left] < height[right]:\n                left += 1  # this wall can never do better: any other partner is closer\n            else:\n                right -= 1\n        return best\n",
+   "comparison": "The code is as short as the brute force; only the argument is new. Every pair skipped is one that provably cannot beat what was already measured."
+  },
+  "complexity": {
+   "time": "O(n)",
+   "space": "O(1)",
+   "rationale": "One pointer moves at every step until they meet, so n - 1 steps in total.",
+   "distractors": [
+    {
+     "time": "O(n²)",
+     "space": "O(1)"
+    },
+    {
+     "time": "O(n log n)",
+     "space": "O(n)"
+    },
+    {
+     "time": "O(n)",
+     "space": "O(n)"
+    }
+   ]
+  },
+  "takeaway": "Width shrinks as you move inward, so always give up the shorter side.",
+  "tests": {
+   "spec": {
+    "kind": "function",
+    "method": "maxArea",
+    "paramNames": [
+     "height"
+    ]
+   },
+   "visible": [
+    {
+     "name": "Example 1",
+     "args": [
+      [
+       3,
+       7,
+       2,
+       6,
+       4
+      ]
+     ],
+     "expected": 12
+    },
+    {
+     "name": "Example 2",
+     "args": [
+      [
+       1,
+       1
+      ]
+     ],
+     "expected": 1
+    },
+    {
+     "name": "Example 3",
+     "args": [
+      [
+       1,
+       8,
+       6,
+       2,
+       9,
+       4
+      ]
+     ],
+     "expected": 24
+    }
+   ],
+   "hidden": [
+    {
+     "name": "a zero wall",
+     "hidden": true,
+     "args": [
+      [
+       0,
+       5
+      ]
+     ],
+     "expected": 0
+    },
+    {
+     "name": "all zero",
+     "hidden": true,
+     "args": [
+      [
+       0,
+       0,
+       0
+      ]
+     ],
+     "expected": 0
+    },
+    {
+     "name": "equal heights",
+     "hidden": true,
+     "args": [
+      [
+       5,
+       5,
+       5,
+       5
+      ]
+     ],
+     "expected": 15
+    },
+    {
+     "name": "increasing",
+     "hidden": true,
+     "args": [
+      [
+       1,
+       2,
+       3,
+       4,
+       5
+      ]
+     ],
+     "expected": 6
+    },
+    {
+     "name": "decreasing",
+     "hidden": true,
+     "args": [
+      [
+       5,
+       4,
+       3,
+       2,
+       1
+      ]
+     ],
+     "expected": 6
+    },
+    {
+     "name": "tall pair inside",
+     "hidden": true,
+     "args": [
+      [
+       1,
+       2,
+       100,
+       100,
+       2,
+       1
+      ]
+     ],
+     "expected": 100
+    },
+    {
+     "name": "large input",
+     "hidden": true,
+     "argsExpr": "[[random.randint(0, 10000) for _ in range(20000)]]",
+     "expected": 195629995
+    }
+   ]
+  }
+ },
+ {
+  "day": 14,
+  "id": 42,
+  "slug": "trapping-rain-water",
+  "title": "Trapping Rain Water",
+  "difficulty": "Hard",
+  "category": "Two Pointers",
+  "leetcodeURL": "https://leetcode.com/problems/trapping-rain-water/",
+  "premium": false,
+  "prerequisites": [
+   "11",
+   "238"
+  ],
+  "estimatedMinutes": 40,
+  "pythonConcepts": {
+   "badge": "multiple assignment",
+   "toolOfTheDay": "Python can assign several variables in one line: `left_max = right_max = 0` gives both the same value, and `a, b = 1, 2` gives each its own. The first form is safe for numbers but not for lists: `a = b = []` makes both names share one list.",
+   "warmupCode": "a = b = 0\na += 5\nprint(a, b)\nx = y = []\nx.append(1)\nprint(x, y)\n",
+   "expectedWarmupOutput": "5 0\n[1] [1]\n",
+   "cStyleComparison": "In Swift arrays are copied on assignment. In Python both names point to the same list."
+  },
+  "statement": {
+   "description": "`height` describes a row of bars, each one unit wide. Rain falls and collects in the dips between higher bars. Return how many units of water stay trapped.",
+   "constraints": [
+    "1 ≤ len(height) ≤ 20,000",
+    "0 ≤ height[i] ≤ 100,000"
+   ],
+   "examples": [
+    {
+     "input": "height = [3, 0, 2, 0, 4]",
+     "output": "7",
+     "explanation": "Depths 3, 1 and 3 between the outer bars."
+    },
+    {
+     "input": "height = [1, 2, 3]",
+     "output": "0",
+     "explanation": "Everything runs off."
+    },
+    {
+     "input": "height = [4, 2, 0, 3, 2, 5]",
+     "output": "9",
+     "explanation": "Depths 2, 4, 1 and 2."
+    }
+   ],
+   "edgeCaseQuiz": {
+    "question": "How much water stays on the bars `[1, 2, 3]`?",
+    "choices": [
+     "3",
+     "0, because it runs off the left side",
+     "1"
+    ],
+    "answer": 1,
+    "rationale": "Water needs a higher bar on both sides. On a staircase, no bar has one on the left."
+   }
+  },
+  "visualizer": {
+   "title": "The lower side is already decided",
+   "frames": [
+    {
+     "caption": "Track the tallest bar seen from each side. The side with the smaller maximum can be settled.",
+     "panels": [
+      {
+       "type": "array",
+       "title": "height",
+       "values": [
+        "3",
+        "0",
+        "2",
+        "0",
+        "4"
+       ],
+       "pointers": [
+        {
+         "name": "left",
+         "index": 0
+        },
+        {
+         "name": "right",
+         "index": 4
+        }
+       ]
+      },
+      {
+       "type": "array",
+       "title": "water",
+       "values": [
+        "·",
+        "·",
+        "·",
+        "·",
+        "·"
+       ]
+      },
+      {
+       "type": "vars",
+       "title": "Variables",
+       "entries": [
+        {
+         "key": "left_max",
+         "value": "0"
+        },
+        {
+         "key": "right_max",
+         "value": "0"
+        },
+        {
+         "key": "water",
+         "value": "0"
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "caption": "left_max 0 ≤ right_max 0, so settle the left bar. It holds 3 - 3 = 0.",
+     "panels": [
+      {
+       "type": "array",
+       "title": "height",
+       "values": [
+        "3",
+        "0",
+        "2",
+        "0",
+        "4"
+       ],
+       "active": [
+        0
+       ],
+       "pointers": [
+        {
+         "name": "left",
+         "index": 1
+        },
+        {
+         "name": "right",
+         "index": 4
+        }
+       ]
+      },
+      {
+       "type": "array",
+       "title": "water",
+       "values": [
+        "0",
+        "·",
+        "·",
+        "·",
+        "·"
+       ],
+       "active": [
+        0
+       ]
+      },
+      {
+       "type": "vars",
+       "title": "Variables",
+       "entries": [
+        {
+         "key": "left_max",
+         "value": "3"
+        },
+        {
+         "key": "right_max",
+         "value": "0"
+        },
+        {
+         "key": "water",
+         "value": "0"
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "caption": "right_max 0 is smaller than left_max 3, so settle the right bar. It holds 4 - 4 = 0.",
+     "panels": [
+      {
+       "type": "array",
+       "title": "height",
+       "values": [
+        "3",
+        "0",
+        "2",
+        "0",
+        "4"
+       ],
+       "active": [
+        4
+       ],
+       "pointers": [
+        {
+         "name": "left",
+         "index": 1
+        },
+        {
+         "name": "right",
+         "index": 3
+        }
+       ]
+      },
+      {
+       "type": "array",
+       "title": "water",
+       "values": [
+        "0",
+        "·",
+        "·",
+        "·",
+        "0"
+       ],
+       "active": [
+        4
+       ]
+      },
+      {
+       "type": "vars",
+       "title": "Variables",
+       "entries": [
+        {
+         "key": "left_max",
+         "value": "3"
+        },
+        {
+         "key": "right_max",
+         "value": "4"
+        },
+        {
+         "key": "water",
+         "value": "0"
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "caption": "left_max 3 ≤ right_max 4, so settle the left bar. It holds 3 - 0 = 3.",
+     "panels": [
+      {
+       "type": "array",
+       "title": "height",
+       "values": [
+        "3",
+        "0",
+        "2",
+        "0",
+        "4"
+       ],
+       "active": [
+        1
+       ],
+       "pointers": [
+        {
+         "name": "left",
+         "index": 2
+        },
+        {
+         "name": "right",
+         "index": 3
+        }
+       ]
+      },
+      {
+       "type": "array",
+       "title": "water",
+       "values": [
+        "0",
+        "3",
+        "·",
+        "·",
+        "0"
+       ],
+       "active": [
+        1
+       ]
+      },
+      {
+       "type": "vars",
+       "title": "Variables",
+       "entries": [
+        {
+         "key": "left_max",
+         "value": "3"
+        },
+        {
+         "key": "right_max",
+         "value": "4"
+        },
+        {
+         "key": "water",
+         "value": "3"
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "caption": "left_max 3 ≤ right_max 4, so settle the left bar. It holds 3 - 2 = 1.",
+     "panels": [
+      {
+       "type": "array",
+       "title": "height",
+       "values": [
+        "3",
+        "0",
+        "2",
+        "0",
+        "4"
+       ],
+       "active": [
+        2
+       ],
+       "pointers": [
+        {
+         "name": "left",
+         "index": 3
+        },
+        {
+         "name": "right",
+         "index": 3
+        }
+       ]
+      },
+      {
+       "type": "array",
+       "title": "water",
+       "values": [
+        "0",
+        "3",
+        "1",
+        "·",
+        "0"
+       ],
+       "active": [
+        2
+       ]
+      },
+      {
+       "type": "vars",
+       "title": "Variables",
+       "entries": [
+        {
+         "key": "left_max",
+         "value": "3"
+        },
+        {
+         "key": "right_max",
+         "value": "4"
+        },
+        {
+         "key": "water",
+         "value": "4"
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "caption": "left_max 3 ≤ right_max 4, so settle the left bar. It holds 3 - 0 = 3.",
+     "panels": [
+      {
+       "type": "array",
+       "title": "height",
+       "values": [
+        "3",
+        "0",
+        "2",
+        "0",
+        "4"
+       ],
+       "active": [
+        3
+       ],
+       "pointers": [
+        {
+         "name": "left",
+         "index": 4
+        },
+        {
+         "name": "right",
+         "index": 3
+        }
+       ]
+      },
+      {
+       "type": "array",
+       "title": "water",
+       "values": [
+        "0",
+        "3",
+        "1",
+        "3",
+        "0"
+       ],
+       "active": [
+        3
+       ]
+      },
+      {
+       "type": "vars",
+       "title": "Variables",
+       "entries": [
+        {
+         "key": "left_max",
+         "value": "3"
+        },
+        {
+         "key": "right_max",
+         "value": "4"
+        },
+        {
+         "key": "water",
+         "value": "7"
+        }
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  "starterCode": {
+   "independent": "class Solution:\n    def trap(self, height: list[int]) -> int:\n        pass\n",
+   "guided": "class Solution:\n    def trap(self, height: list[int]) -> int:\n        left, right = 0, len(height) - 1\n        left_max = right_max = 0  # tallest bar seen from each side\n        water = 0\n        while ____:  # until every bar is handled\n            if ____:  # which side is already decided?\n                left_max = ____  # update the tallest on the left\n                water += ____  # depth above this bar\n                left += 1\n            else:\n                right_max = max(right_max, height[right])\n                water += right_max - height[right]\n                right -= 1\n        return water\n",
+   "blanks": [
+    {
+     "answer": "left <= right",
+     "nudge": "until every bar is handled"
+    },
+    {
+     "answer": "left_max <= right_max",
+     "nudge": "which side is already decided?"
+    },
+    {
+     "answer": "max(left_max, height[left])",
+     "nudge": "update the tallest on the left"
+    },
+    {
+     "answer": "left_max - height[left]",
+     "nudge": "depth above this bar"
+    }
+   ]
+  },
+  "hints": [
+   "Look at a single bar. The water above it reaches the lower of two values: the tallest bar to its left and the tallest bar to its right.",
+   "Move two pointers inward and keep the tallest bar seen from each side. The side with the smaller maximum is already decided, because something at least as tall exists on the other side.",
+   "```\nleft, right at the ends; left_max = right_max = 0\nwhile left <= right:\n    if left_max <= right_max:\n        left_max = max(left_max, height[left])\n        water += left_max - height[left];  left += 1\n    else:\n        the same for the right side\n```\nUpdating the maximum first keeps the difference from going negative.",
+   "Read the comments from top to bottom. Then close this hint and write it again from memory.\n\n```python\nclass Solution:\n    def trap(self, height: list[int]) -> int:\n        left, right = 0, len(height) - 1\n        left_max = right_max = 0  # tallest bar seen from each side\n        water = 0\n        while left <= right:\n            if left_max <= right_max:\n                left_max = max(left_max, height[left])\n                water += left_max - height[left]  # 0 when this bar is the tallest\n                left += 1\n            else:\n                right_max = max(right_max, height[right])\n                water += right_max - height[right]\n                right -= 1\n        return water\n```"
+  ],
+  "solutions": {
+   "bruteForce": "class Solution:\n    def trap(self, height: list[int]) -> int:\n        water = 0\n        for i in range(len(height)):\n            level = min(max(height[: i + 1]), max(height[i:]))\n            water += level - height[i]\n        return water\n",
+   "bruteForceNote": "Finds both maxima again for each bar.",
+   "optimal": "class Solution:\n    def trap(self, height: list[int]) -> int:\n        left, right = 0, len(height) - 1\n        left_max = right_max = 0  # tallest bar seen from each side\n        water = 0\n        while left <= right:\n            if left_max <= right_max:\n                left_max = max(left_max, height[left])\n                water += left_max - height[left]  # 0 when this bar is the tallest\n                left += 1\n            else:\n                right_max = max(right_max, height[right])\n                water += right_max - height[right]\n                right -= 1\n        return water\n",
+   "comparison": "An easier O(n) version stores two lists of maxima (as in Product of Array Except Self). Two pointers keep only the two numbers that matter at each moment."
+  },
+  "complexity": {
+   "time": "O(n)",
+   "space": "O(1)",
+   "rationale": "Each bar is processed once, from whichever side is decided first.",
+   "distractors": [
+    {
+     "time": "O(n²)",
+     "space": "O(1)"
+    },
+    {
+     "time": "O(n)",
+     "space": "O(n)"
+    },
+    {
+     "time": "O(n log n)",
+     "space": "O(1)"
+    }
+   ]
+  },
+  "takeaway": "Water level = the smaller of the two side maxima, so process the side whose maximum is smaller.",
+  "tests": {
+   "spec": {
+    "kind": "function",
+    "method": "trap",
+    "paramNames": [
+     "height"
+    ]
+   },
+   "visible": [
+    {
+     "name": "Example 1",
+     "args": [
+      [
+       3,
+       0,
+       2,
+       0,
+       4
+      ]
+     ],
+     "expected": 7
+    },
+    {
+     "name": "Example 2",
+     "args": [
+      [
+       1,
+       2,
+       3
+      ]
+     ],
+     "expected": 0
+    },
+    {
+     "name": "Example 3",
+     "args": [
+      [
+       4,
+       2,
+       0,
+       3,
+       2,
+       5
+      ]
+     ],
+     "expected": 9
+    }
+   ],
+   "hidden": [
+    {
+     "name": "single bar",
+     "hidden": true,
+     "args": [
+      [
+       5
+      ]
+     ],
+     "expected": 0
+    },
+    {
+     "name": "flat",
+     "hidden": true,
+     "args": [
+      [
+       2,
+       2,
+       2
+      ]
+     ],
+     "expected": 0
+    },
+    {
+     "name": "simple cup",
+     "hidden": true,
+     "args": [
+      [
+       2,
+       0,
+       2
+      ]
+     ],
+     "expected": 2
+    },
+    {
+     "name": "mountain",
+     "hidden": true,
+     "args": [
+      [
+       1,
+       3,
+       5,
+       3,
+       1
+      ]
+     ],
+     "expected": 0
+    },
+    {
+     "name": "two basins",
+     "hidden": true,
+     "args": [
+      [
+       5,
+       1,
+       5,
+       0,
+       5
+      ]
+     ],
+     "expected": 9
+    },
+    {
+     "name": "classic mix",
+     "hidden": true,
+     "args": [
+      [
+       0,
+       1,
+       0,
+       2,
+       1,
+       0,
+       1,
+       3,
+       2,
+       1,
+       2,
+       1
+      ]
+     ],
+     "expected": 6
+    },
+    {
+     "name": "all zero",
+     "hidden": true,
+     "args": [
+      [
+       0,
+       0,
+       0
+      ]
+     ],
+     "expected": 0
+    },
+    {
+     "name": "large input",
+     "hidden": true,
+     "argsExpr": "[[random.randint(0, 100000) for _ in range(20000)]]",
+     "expected": 1002223168
+    }
+   ]
+  }
+ }
+]

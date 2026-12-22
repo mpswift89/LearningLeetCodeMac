@@ -1,0 +1,3914 @@
+[
+ {
+  "day": 130,
+  "id": 252,
+  "slug": "meeting-rooms",
+  "title": "Meeting Rooms",
+  "difficulty": "Easy",
+  "category": "Intervals",
+  "leetcodeURL": "https://leetcode.com/problems/meeting-rooms/",
+  "premium": true,
+  "prerequisites": [
+   "217"
+  ],
+  "estimatedMinutes": 20,
+  "pythonConcepts": {
+   "badge": "sort by start & pairwise",
+   "toolOfTheDay": "Lists of lists are sorted by their first item, then by the second. After sorting, only neighbours need to be compared: `zip(items, items[1:])` gives all pairs of neighbours.",
+   "warmupCode": "items = sorted([[5, 6], [1, 4], [1, 2]])\nprint(items)\nfor a, b in zip(items, items[1:]):\n    print(a, b)\n",
+   "expectedWarmupOutput": "[[1, 2], [1, 4], [5, 6]]\n[1, 2] [1, 4]\n[1, 4] [5, 6]\n",
+   "cStyleComparison": "Swift arrays of arrays are not Comparable; you would write `sorted { $0[0] < $1[0] }`."
+  },
+  "statement": {
+   "description": "`intervals` contains meetings `[start, end]`. Return whether one person can attend all of them. If one ends exactly when the next begins, that is not a conflict.",
+   "constraints": [
+    "0 ≤ len(intervals) ≤ 10,000",
+    "start < end"
+   ],
+   "examples": [
+    {
+     "input": "intervals = [[0, 30], [5, 10], [15, 20]]",
+     "output": "False",
+     "explanation": "The first lasts until 30."
+    },
+    {
+     "input": "intervals = [[7, 10], [2, 4]]",
+     "output": "True",
+     "explanation": "No overlap."
+    },
+    {
+     "input": "intervals = []",
+     "output": "True",
+     "explanation": "No meetings."
+    }
+   ],
+   "edgeCaseQuiz": {
+    "question": "Do [1, 5] and [5, 8] conflict?",
+    "choices": [
+     "Yes, both contain 5",
+     "No, one ends when the other begins",
+     "Only if a third one is added"
+    ],
+    "answer": 1,
+    "rationale": "The end does not count as part of the meeting."
+   }
+  },
+  "visualizer": {
+   "title": "Sort, then look at neighbours",
+   "frames": [
+    {
+     "caption": "Unsorted, any two meetings could conflict.",
+     "panels": [
+      {
+       "type": "intervals",
+       "title": "meetings",
+       "intervals": [
+        {
+         "start": 9,
+         "end": 12
+        },
+        {
+         "start": 1,
+         "end": 4
+        },
+        {
+         "start": 11,
+         "end": 14
+        },
+        {
+         "start": 5,
+         "end": 8
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "caption": "Sorted by start, it is enough to compare each meeting with the next.",
+     "panels": [
+      {
+       "type": "intervals",
+       "title": "sorted by start",
+       "intervals": [
+        {
+         "start": 1,
+         "end": 4,
+         "style": ""
+        },
+        {
+         "start": 5,
+         "end": 8,
+         "style": ""
+        },
+        {
+         "start": 9,
+         "end": 12,
+         "style": ""
+        },
+        {
+         "start": 11,
+         "end": 14,
+         "style": ""
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "caption": "[5, 8] begins at 5, and [1, 4] ends at 4. No conflict.",
+     "panels": [
+      {
+       "type": "intervals",
+       "title": "sorted by start",
+       "intervals": [
+        {
+         "start": 1,
+         "end": 4,
+         "style": "active"
+        },
+        {
+         "start": 5,
+         "end": 8,
+         "style": "active"
+        },
+        {
+         "start": 9,
+         "end": 12,
+         "style": ""
+        },
+        {
+         "start": 11,
+         "end": 14,
+         "style": ""
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "caption": "[9, 12] begins at 9, and [5, 8] ends at 8. No conflict.",
+     "panels": [
+      {
+       "type": "intervals",
+       "title": "sorted by start",
+       "intervals": [
+        {
+         "start": 1,
+         "end": 4,
+         "style": "done"
+        },
+        {
+         "start": 5,
+         "end": 8,
+         "style": "active"
+        },
+        {
+         "start": 9,
+         "end": 12,
+         "style": "active"
+        },
+        {
+         "start": 11,
+         "end": 14,
+         "style": ""
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "caption": "[11, 14] begins at 11, and [9, 12] ends at 12. It begins too early: return False.",
+     "panels": [
+      {
+       "type": "intervals",
+       "title": "sorted by start",
+       "intervals": [
+        {
+         "start": 1,
+         "end": 4,
+         "style": "done"
+        },
+        {
+         "start": 5,
+         "end": 8,
+         "style": "done"
+        },
+        {
+         "start": 9,
+         "end": 12,
+         "style": "active"
+        },
+        {
+         "start": 11,
+         "end": 14,
+         "style": "active"
+        }
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  "starterCode": {
+   "independent": "class Solution:\n    def canAttendMeetings(self, intervals: list[list[int]]) -> bool:\n        pass\n",
+   "guided": "class Solution:\n    def canAttendMeetings(self, intervals: list[list[int]]) -> bool:\n        meetings = ____  # in order of their start\n        for first, second in ____:  # every meeting with its successor\n            if ____:  # does the next one begin too early?\n                return ____  # a conflict was found\n        return ____  # no conflict anywhere\n",
+   "blanks": [
+    {
+     "answer": "sorted(intervals)",
+     "nudge": "in order of their start"
+    },
+    {
+     "answer": "zip(meetings, meetings[1:])",
+     "nudge": "every meeting with its successor"
+    },
+    {
+     "answer": "second[0] < first[1]",
+     "nudge": "does the next one begin too early?"
+    },
+    {
+     "answer": "False",
+     "nudge": "a conflict was found"
+    },
+    {
+     "answer": "True",
+     "nudge": "no conflict anywhere"
+    }
+   ]
+  },
+  "hints": [
+   "In which order would you write the meetings in a calendar to see conflicts at once?",
+   "Sort by start. Then a conflict exists exactly if some meeting begins before the previous one ends.",
+   "```\nsort by start\nfor each neighbouring pair a, b:\n    if b starts before a ends: return False\nreturn True\n```",
+   "Read the comments from top to bottom. Then close this hint and write it again from memory.\n\n```python\nclass Solution:\n    def canAttendMeetings(self, intervals: list[list[int]]) -> bool:\n        meetings = sorted(intervals)\n        for first, second in zip(meetings, meetings[1:]):\n            if second[0] < first[1]:\n                return False\n        return True\n```"
+  ],
+  "solutions": {
+   "bruteForce": "class Solution:\n    def canAttendMeetings(self, intervals: list[list[int]]) -> bool:\n        for i in range(len(intervals)):\n            for j in range(i + 1, len(intervals)):\n                a, b = intervals[i], intervals[j]\n                if a[0] < b[1] and b[0] < a[1]:\n                    return False\n        return True\n",
+   "bruteForceNote": "Compares every pair. The condition is worth remembering: two intervals overlap if each begins before the other ends.",
+   "optimal": "class Solution:\n    def canAttendMeetings(self, intervals: list[list[int]]) -> bool:\n        meetings = sorted(intervals)\n        for first, second in zip(meetings, meetings[1:]):\n            if second[0] < first[1]:\n                return False\n        return True\n",
+   "comparison": "`sorted` leaves the caller's list unchanged, while `intervals.sort()` would change it. In Python 3.10+ `itertools.pairwise(meetings)` replaces the zip."
+  },
+  "complexity": {
+   "time": "O(n log n)",
+   "space": "O(n)",
+   "rationale": "Sorting dominates. The sorted copy needs O(n).",
+   "distractors": [
+    {
+     "time": "O(n)",
+     "space": "O(1)"
+    },
+    {
+     "time": "O(n²)",
+     "space": "O(n)"
+    },
+    {
+     "time": "O(log n)",
+     "space": "O(1)"
+    }
+   ]
+  },
+  "takeaway": "Overlaps: sort by start, then compare only neighbours.",
+  "tests": {
+   "spec": {
+    "kind": "function",
+    "method": "canAttendMeetings",
+    "paramNames": [
+     "intervals"
+    ]
+   },
+   "visible": [
+    {
+     "name": "Example 1",
+     "args": [
+      [
+       [
+        0,
+        30
+       ],
+       [
+        5,
+        10
+       ],
+       [
+        15,
+        20
+       ]
+      ]
+     ],
+     "expected": false
+    },
+    {
+     "name": "Example 2",
+     "args": [
+      [
+       [
+        7,
+        10
+       ],
+       [
+        2,
+        4
+       ]
+      ]
+     ],
+     "expected": true
+    },
+    {
+     "name": "Example 3",
+     "args": [
+      []
+     ],
+     "expected": true
+    }
+   ],
+   "hidden": [
+    {
+     "name": "one",
+     "hidden": true,
+     "args": [
+      [
+       [
+        1,
+        2
+       ]
+      ]
+     ],
+     "expected": true
+    },
+    {
+     "name": "touching",
+     "hidden": true,
+     "args": [
+      [
+       [
+        1,
+        5
+       ],
+       [
+        5,
+        8
+       ]
+      ]
+     ],
+     "expected": true
+    },
+    {
+     "name": "equal",
+     "hidden": true,
+     "args": [
+      [
+       [
+        3,
+        4
+       ],
+       [
+        3,
+        4
+       ]
+      ]
+     ],
+     "expected": false
+    },
+    {
+     "name": "one inside another",
+     "hidden": true,
+     "args": [
+      [
+       [
+        1,
+        10
+       ],
+       [
+        3,
+        4
+       ]
+      ]
+     ],
+     "expected": false
+    },
+    {
+     "name": "unsorted conflict",
+     "hidden": true,
+     "args": [
+      [
+       [
+        8,
+        11
+       ],
+       [
+        1,
+        3
+       ],
+       [
+        2,
+        5
+       ]
+      ]
+     ],
+     "expected": false
+    },
+    {
+     "name": "large input",
+     "hidden": true,
+     "argsExpr": "[[[i * 2, i * 2 + 2] for i in range(10000)]]",
+     "expected": true
+    }
+   ]
+  }
+ },
+ {
+  "day": 131,
+  "id": 56,
+  "slug": "merge-intervals",
+  "title": "Merge Intervals",
+  "difficulty": "Medium",
+  "category": "Intervals",
+  "leetcodeURL": "https://leetcode.com/problems/merge-intervals/",
+  "premium": false,
+  "prerequisites": [
+   "252"
+  ],
+  "estimatedMinutes": 30,
+  "pythonConcepts": {
+   "badge": "changing the last item",
+   "toolOfTheDay": "`merged[-1]` is the last item. If it is a list, you can change it directly: `merged[-1][1] = 9`. This would not be possible with a tuple.",
+   "warmupCode": "merged = [[1, 3]]\nmerged[-1][1] = max(merged[-1][1], 6)\nmerged.append([8, 9])\nprint(merged)\n",
+   "expectedWarmupOutput": "[[1, 6], [8, 9]]\n",
+   "cStyleComparison": "`merged[merged.count - 1][1] = 9` in Swift."
+  },
+  "statement": {
+   "description": "Merge all overlapping `[start, end]` intervals and return the remaining ones. Intervals that only touch, such as [1, 4] and [4, 5], are merged as well.",
+   "constraints": [
+    "1 ≤ len(intervals) ≤ 10,000",
+    "start ≤ end"
+   ],
+   "examples": [
+    {
+     "input": "intervals = [[1, 3], [2, 6], [8, 10], [15, 18]]",
+     "output": "[[1, 6], [8, 10], [15, 18]]",
+     "explanation": "The first two overlap."
+    },
+    {
+     "input": "intervals = [[1, 4], [4, 5]]",
+     "output": "[[1, 5]]",
+     "explanation": "Touching is enough."
+    },
+    {
+     "input": "intervals = [[1, 2]]",
+     "output": "[[1, 2]]",
+     "explanation": "One interval."
+    }
+   ],
+   "edgeCaseQuiz": {
+    "question": "What results from [1, 10] and [2, 3]?",
+    "choices": [
+     "[1, 3]",
+     "[1, 10]",
+     "[2, 10]"
+    ],
+    "answer": 1,
+    "rationale": "The second one lies completely inside the first. Therefore use the maximum of both ends."
+   }
+  },
+  "visualizer": {
+   "title": "Extending the last one",
+   "frames": [
+    {
+     "caption": "The intervals are sorted by start.",
+     "panels": [
+      {
+       "type": "intervals",
+       "title": "intervals",
+       "intervals": [
+        {
+         "start": 1,
+         "end": 3
+        },
+        {
+         "start": 2,
+         "end": 6
+        },
+        {
+         "start": 4,
+         "end": 5
+        },
+        {
+         "start": 8,
+         "end": 10
+        },
+        {
+         "start": 10,
+         "end": 12
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "caption": "[1, 3] is the first one.",
+     "panels": [
+      {
+       "type": "intervals",
+       "title": "intervals",
+       "intervals": [
+        {
+         "start": 1,
+         "end": 3,
+         "style": "active"
+        },
+        {
+         "start": 2,
+         "end": 6,
+         "style": ""
+        },
+        {
+         "start": 4,
+         "end": 5,
+         "style": ""
+        },
+        {
+         "start": 8,
+         "end": 10,
+         "style": ""
+        },
+        {
+         "start": 10,
+         "end": 12,
+         "style": ""
+        }
+       ]
+      },
+      {
+       "type": "intervals",
+       "title": "merged",
+       "intervals": [
+        {
+         "start": 1,
+         "end": 3,
+         "style": "active"
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "caption": "[2, 6] begins at 2, not after the last end 3. Extend: the end is max(3, 6) = 6.",
+     "panels": [
+      {
+       "type": "intervals",
+       "title": "intervals",
+       "intervals": [
+        {
+         "start": 1,
+         "end": 3,
+         "style": "done"
+        },
+        {
+         "start": 2,
+         "end": 6,
+         "style": "active"
+        },
+        {
+         "start": 4,
+         "end": 5,
+         "style": ""
+        },
+        {
+         "start": 8,
+         "end": 10,
+         "style": ""
+        },
+        {
+         "start": 10,
+         "end": 12,
+         "style": ""
+        }
+       ]
+      },
+      {
+       "type": "intervals",
+       "title": "merged",
+       "intervals": [
+        {
+         "start": 1,
+         "end": 6,
+         "style": "active"
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "caption": "[4, 5] begins at 4, not after the last end 6. Extend: the end is max(6, 5) = 6.",
+     "panels": [
+      {
+       "type": "intervals",
+       "title": "intervals",
+       "intervals": [
+        {
+         "start": 1,
+         "end": 3,
+         "style": "done"
+        },
+        {
+         "start": 2,
+         "end": 6,
+         "style": "done"
+        },
+        {
+         "start": 4,
+         "end": 5,
+         "style": "active"
+        },
+        {
+         "start": 8,
+         "end": 10,
+         "style": ""
+        },
+        {
+         "start": 10,
+         "end": 12,
+         "style": ""
+        }
+       ]
+      },
+      {
+       "type": "intervals",
+       "title": "merged",
+       "intervals": [
+        {
+         "start": 1,
+         "end": 6,
+         "style": "active"
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "caption": "[8, 10] begins after 6, so it is a new interval.",
+     "panels": [
+      {
+       "type": "intervals",
+       "title": "intervals",
+       "intervals": [
+        {
+         "start": 1,
+         "end": 3,
+         "style": "done"
+        },
+        {
+         "start": 2,
+         "end": 6,
+         "style": "done"
+        },
+        {
+         "start": 4,
+         "end": 5,
+         "style": "done"
+        },
+        {
+         "start": 8,
+         "end": 10,
+         "style": "active"
+        },
+        {
+         "start": 10,
+         "end": 12,
+         "style": ""
+        }
+       ]
+      },
+      {
+       "type": "intervals",
+       "title": "merged",
+       "intervals": [
+        {
+         "start": 1,
+         "end": 6,
+         "style": ""
+        },
+        {
+         "start": 8,
+         "end": 10,
+         "style": "active"
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "caption": "[10, 12] begins at 10, not after the last end 10. Extend: the end is max(10, 12) = 12.",
+     "panels": [
+      {
+       "type": "intervals",
+       "title": "intervals",
+       "intervals": [
+        {
+         "start": 1,
+         "end": 3,
+         "style": "done"
+        },
+        {
+         "start": 2,
+         "end": 6,
+         "style": "done"
+        },
+        {
+         "start": 4,
+         "end": 5,
+         "style": "done"
+        },
+        {
+         "start": 8,
+         "end": 10,
+         "style": "done"
+        },
+        {
+         "start": 10,
+         "end": 12,
+         "style": "active"
+        }
+       ]
+      },
+      {
+       "type": "intervals",
+       "title": "merged",
+       "intervals": [
+        {
+         "start": 1,
+         "end": 6,
+         "style": ""
+        },
+        {
+         "start": 8,
+         "end": 12,
+         "style": "active"
+        }
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  "starterCode": {
+   "independent": "class Solution:\n    def merge(self, intervals: list[list[int]]) -> list[list[int]]:\n        pass\n",
+   "guided": "class Solution:\n    def merge(self, intervals: list[list[int]]) -> list[list[int]]:\n        merged = []\n        for start, end in ____:  # in order of their start\n            if merged and ____:  # does it overlap with the last one?\n                merged[-1][1] = ____  # the later end wins\n            else:\n                ____  # a new, separate interval\n        return merged\n",
+   "blanks": [
+    {
+     "answer": "sorted(intervals)",
+     "nudge": "in order of their start"
+    },
+    {
+     "answer": "start <= merged[-1][1]",
+     "nudge": "does it overlap with the last one?"
+    },
+    {
+     "answer": "max(merged[-1][1], end)",
+     "nudge": "the later end wins"
+    },
+    {
+     "answer": "merged.append([start, end])",
+     "nudge": "a new, separate interval"
+    }
+   ]
+  },
+  "hints": [
+   "If the intervals are sorted by start, with which of the merged ones can the next interval overlap?",
+   "Only with the last one. If it begins before or at the end of the last one, extend that end. Otherwise a new interval begins.",
+   "```\nsort by start\nmerged = [first interval]\nfor start, end in the rest:\n    if start <= merged[-1][1]: merged[-1][1] = max(old end, end)\n    else: append [start, end]\n```",
+   "Read the comments from top to bottom. Then close this hint and write it again from memory.\n\n```python\nclass Solution:\n    def merge(self, intervals: list[list[int]]) -> list[list[int]]:\n        merged = []\n        for start, end in sorted(intervals):\n            if merged and start <= merged[-1][1]:\n                merged[-1][1] = max(merged[-1][1], end)\n            else:\n                merged.append([start, end])\n        return merged\n```"
+  ],
+  "solutions": {
+   "bruteForce": "class Solution:\n    def merge(self, intervals: list[list[int]]) -> list[list[int]]:\n        result = []\n        for start, end in intervals:\n            apart = []\n            for a, b in result:\n                if a <= end and start <= b:\n                    start, end = min(start, a), max(end, b)\n                else:\n                    apart.append([a, b])\n            result = apart + [[start, end]]\n        return result\n",
+   "bruteForceNote": "Without sorting each new interval is compared with all previous ones: O(n²).",
+   "optimal": "class Solution:\n    def merge(self, intervals: list[list[int]]) -> list[list[int]]:\n        merged = []\n        for start, end in sorted(intervals):\n            if merged and start <= merged[-1][1]:\n                merged[-1][1] = max(merged[-1][1], end)\n            else:\n                merged.append([start, end])\n        return merged\n",
+   "comparison": "`for start, end in ...` unpacks each interval, which is easier to read than `x[0]` and `x[1]`. `[start, end]` creates a new list, so the input is not changed."
+  },
+  "complexity": {
+   "time": "O(n log n)",
+   "space": "O(n)",
+   "rationale": "Sorting dominates; the pass afterwards is linear.",
+   "distractors": [
+    {
+     "time": "O(n)",
+     "space": "O(1)"
+    },
+    {
+     "time": "O(n²)",
+     "space": "O(1)"
+    },
+    {
+     "time": "O(n log n)",
+     "space": "O(1)"
+    }
+   ]
+  },
+  "takeaway": "Merge intervals: sort by start and extend the last one with max(ends).",
+  "tests": {
+   "spec": {
+    "kind": "function",
+    "method": "merge",
+    "paramNames": [
+     "intervals"
+    ],
+    "compare": "unordered"
+   },
+   "visible": [
+    {
+     "name": "Example 1",
+     "args": [
+      [
+       [
+        1,
+        3
+       ],
+       [
+        2,
+        6
+       ],
+       [
+        8,
+        10
+       ],
+       [
+        15,
+        18
+       ]
+      ]
+     ],
+     "expected": [
+      [
+       1,
+       6
+      ],
+      [
+       8,
+       10
+      ],
+      [
+       15,
+       18
+      ]
+     ]
+    },
+    {
+     "name": "Example 2",
+     "args": [
+      [
+       [
+        1,
+        4
+       ],
+       [
+        4,
+        5
+       ]
+      ]
+     ],
+     "expected": [
+      [
+       1,
+       5
+      ]
+     ]
+    },
+    {
+     "name": "Example 3",
+     "args": [
+      [
+       [
+        1,
+        2
+       ]
+      ]
+     ],
+     "expected": [
+      [
+       1,
+       2
+      ]
+     ]
+    }
+   ],
+   "hidden": [
+    {
+     "name": "one inside another",
+     "hidden": true,
+     "args": [
+      [
+       [
+        1,
+        10
+       ],
+       [
+        2,
+        3
+       ]
+      ]
+     ],
+     "expected": [
+      [
+       1,
+       10
+      ]
+     ]
+    },
+    {
+     "name": "unsorted",
+     "hidden": true,
+     "args": [
+      [
+       [
+        5,
+        6
+       ],
+       [
+        1,
+        2
+       ],
+       [
+        2,
+        4
+       ]
+      ]
+     ],
+     "expected": [
+      [
+       1,
+       4
+      ],
+      [
+       5,
+       6
+      ]
+     ]
+    },
+    {
+     "name": "chain",
+     "hidden": true,
+     "args": [
+      [
+       [
+        1,
+        3
+       ],
+       [
+        3,
+        5
+       ],
+       [
+        5,
+        7
+       ]
+      ]
+     ],
+     "expected": [
+      [
+       1,
+       7
+      ]
+     ]
+    },
+    {
+     "name": "all apart",
+     "hidden": true,
+     "args": [
+      [
+       [
+        1,
+        2
+       ],
+       [
+        4,
+        5
+       ]
+      ]
+     ],
+     "expected": [
+      [
+       1,
+       2
+      ],
+      [
+       4,
+       5
+      ]
+     ]
+    },
+    {
+     "name": "equal",
+     "hidden": true,
+     "args": [
+      [
+       [
+        1,
+        2
+       ],
+       [
+        1,
+        2
+       ]
+      ]
+     ],
+     "expected": [
+      [
+       1,
+       2
+      ]
+     ]
+    },
+    {
+     "name": "point",
+     "hidden": true,
+     "args": [
+      [
+       [
+        3,
+        3
+       ],
+       [
+        1,
+        4
+       ]
+      ]
+     ],
+     "expected": [
+      [
+       1,
+       4
+      ]
+     ]
+    },
+    {
+     "name": "large input",
+     "hidden": true,
+     "argsExpr": "[(lambda s: [[x, x + random.randint(0, 9)] for x in s])([random.randint(0, 50000) for _ in range(5000)])]",
+     "expectedHash": "e4ef5545cffb34be37ca3909d56e2925fc116a20ede32cb91c876ecebe096dbc",
+     "expectedPreview": "[[6, 8], [52, 60], [64, 64], [65, 69], [70, 77], [78, 90], [99, 107], [147, 151], [154, 159], [162, 166], [170, 178], [182, 186], [191, 198], [203, 210], [221, 229], [238, 241], [244, 246], [249, 256], [267, 268], [269, 277], [282, 283], [284, 291], [300, 302], [309, 317], [322, 328], [333, 333], [3 … (47225 characters)"
+    }
+   ]
+  }
+ },
+ {
+  "day": 132,
+  "id": 57,
+  "slug": "insert-interval",
+  "title": "Insert Interval",
+  "difficulty": "Medium",
+  "category": "Intervals",
+  "leetcodeURL": "https://leetcode.com/problems/insert-interval/",
+  "premium": false,
+  "prerequisites": [
+   "56"
+  ],
+  "estimatedMinutes": 30,
+  "pythonConcepts": {
+   "badge": "three-phase loop",
+   "toolOfTheDay": "Three `while` loops with the same index `i` can divide a list into three sections: before, within and after. Each continues where the last one stopped. `result += items[i:]` appends all remaining items.",
+   "warmupCode": "nums, i = [1, 2, 6, 7, 9], 0\nwhile i < len(nums) and nums[i] < 5:\n    i += 1\nprint(nums[:i], nums[i:])\n",
+   "expectedWarmupOutput": "[1, 2] [6, 7, 9]\n",
+   "cStyleComparison": "`result += items[i...]` in Swift."
+  },
+  "statement": {
+   "description": "`intervals` is sorted by start and has no overlaps. Insert `newInterval` and merge whatever overlaps with it. Return the resulting list, again sorted. Touching counts as overlapping.",
+   "constraints": [
+    "0 ≤ len(intervals) ≤ 10,000",
+    "Sorted and without overlaps"
+   ],
+   "examples": [
+    {
+     "input": "intervals = [[1, 3], [6, 9]], newInterval = [2, 5]",
+     "output": "[[1, 5], [6, 9]]",
+     "explanation": "Overlaps only with the first."
+    },
+    {
+     "input": "intervals = [[1, 2], [3, 5], [6, 7], [8, 10], [12, 16]], newInterval = [4, 8]",
+     "output": "[[1, 2], [3, 10], [12, 16]]",
+     "explanation": "Three are merged."
+    },
+    {
+     "input": "intervals = [], newInterval = [5, 7]",
+     "output": "[[5, 7]]",
+     "explanation": "Empty list."
+    }
+   ],
+   "edgeCaseQuiz": {
+    "question": "What is the result if `intervals` is empty?",
+    "choices": [
+     "None",
+     "[]",
+     "[newInterval]"
+    ],
+    "answer": 2,
+    "rationale": "There is nothing to compare, so only the new one remains."
+   }
+  },
+  "visualizer": {
+   "title": "Before, overlapping, after",
+   "frames": [
+    {
+     "caption": "[4, 8] is to be inserted. It is shown in the last row.",
+     "panels": [
+      {
+       "type": "intervals",
+       "title": "intervals (last row: new)",
+       "intervals": [
+        {
+         "start": 1,
+         "end": 2,
+         "style": ""
+        },
+        {
+         "start": 3,
+         "end": 5,
+         "style": ""
+        },
+        {
+         "start": 6,
+         "end": 7,
+         "style": ""
+        },
+        {
+         "start": 8,
+         "end": 10,
+         "style": ""
+        },
+        {
+         "start": 12,
+         "end": 14,
+         "style": ""
+        },
+        {
+         "start": 4,
+         "end": 8,
+         "style": "active"
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "caption": "[1, 2] ends before 4. Copy it unchanged.",
+     "panels": [
+      {
+       "type": "intervals",
+       "title": "intervals (last row: new)",
+       "intervals": [
+        {
+         "start": 1,
+         "end": 2,
+         "style": "active"
+        },
+        {
+         "start": 3,
+         "end": 5,
+         "style": ""
+        },
+        {
+         "start": 6,
+         "end": 7,
+         "style": ""
+        },
+        {
+         "start": 8,
+         "end": 10,
+         "style": ""
+        },
+        {
+         "start": 12,
+         "end": 14,
+         "style": ""
+        },
+        {
+         "start": 4,
+         "end": 8,
+         "style": "active"
+        }
+       ]
+      },
+      {
+       "type": "array",
+       "title": "result",
+       "values": [
+        "[1, 2]"
+       ]
+      }
+     ]
+    },
+    {
+     "caption": "[3, 5] overlaps. The new interval grows to [3, 8].",
+     "panels": [
+      {
+       "type": "intervals",
+       "title": "intervals (last row: new)",
+       "intervals": [
+        {
+         "start": 1,
+         "end": 2,
+         "style": "done"
+        },
+        {
+         "start": 3,
+         "end": 5,
+         "style": "active"
+        },
+        {
+         "start": 6,
+         "end": 7,
+         "style": ""
+        },
+        {
+         "start": 8,
+         "end": 10,
+         "style": ""
+        },
+        {
+         "start": 12,
+         "end": 14,
+         "style": ""
+        },
+        {
+         "start": 3,
+         "end": 8,
+         "style": "active"
+        }
+       ]
+      },
+      {
+       "type": "array",
+       "title": "result",
+       "values": [
+        "[1, 2]"
+       ]
+      }
+     ]
+    },
+    {
+     "caption": "[6, 7] overlaps. The new interval grows to [3, 8].",
+     "panels": [
+      {
+       "type": "intervals",
+       "title": "intervals (last row: new)",
+       "intervals": [
+        {
+         "start": 1,
+         "end": 2,
+         "style": "done"
+        },
+        {
+         "start": 3,
+         "end": 5,
+         "style": "done"
+        },
+        {
+         "start": 6,
+         "end": 7,
+         "style": "active"
+        },
+        {
+         "start": 8,
+         "end": 10,
+         "style": ""
+        },
+        {
+         "start": 12,
+         "end": 14,
+         "style": ""
+        },
+        {
+         "start": 3,
+         "end": 8,
+         "style": "active"
+        }
+       ]
+      },
+      {
+       "type": "array",
+       "title": "result",
+       "values": [
+        "[1, 2]"
+       ]
+      }
+     ]
+    },
+    {
+     "caption": "[8, 10] overlaps. The new interval grows to [3, 10].",
+     "panels": [
+      {
+       "type": "intervals",
+       "title": "intervals (last row: new)",
+       "intervals": [
+        {
+         "start": 1,
+         "end": 2,
+         "style": "done"
+        },
+        {
+         "start": 3,
+         "end": 5,
+         "style": "done"
+        },
+        {
+         "start": 6,
+         "end": 7,
+         "style": "done"
+        },
+        {
+         "start": 8,
+         "end": 10,
+         "style": "active"
+        },
+        {
+         "start": 12,
+         "end": 14,
+         "style": ""
+        },
+        {
+         "start": 3,
+         "end": 10,
+         "style": "active"
+        }
+       ]
+      },
+      {
+       "type": "array",
+       "title": "result",
+       "values": [
+        "[1, 2]"
+       ]
+      }
+     ]
+    },
+    {
+     "caption": "[12, 14] begins after 10. Append the merged interval [3, 10].",
+     "panels": [
+      {
+       "type": "intervals",
+       "title": "intervals (last row: new)",
+       "intervals": [
+        {
+         "start": 1,
+         "end": 2,
+         "style": "done"
+        },
+        {
+         "start": 3,
+         "end": 5,
+         "style": "done"
+        },
+        {
+         "start": 6,
+         "end": 7,
+         "style": "done"
+        },
+        {
+         "start": 8,
+         "end": 10,
+         "style": "done"
+        },
+        {
+         "start": 12,
+         "end": 14,
+         "style": ""
+        },
+        {
+         "start": 3,
+         "end": 10,
+         "style": "active"
+        }
+       ]
+      },
+      {
+       "type": "array",
+       "title": "result",
+       "values": [
+        "[1, 2]",
+        "[3, 10]"
+       ],
+       "active": [
+        1
+       ]
+      }
+     ]
+    },
+    {
+     "caption": "Append the rest unchanged.",
+     "panels": [
+      {
+       "type": "intervals",
+       "title": "intervals (last row: new)",
+       "intervals": [
+        {
+         "start": 1,
+         "end": 2,
+         "style": "done"
+        },
+        {
+         "start": 3,
+         "end": 5,
+         "style": "done"
+        },
+        {
+         "start": 6,
+         "end": 7,
+         "style": "done"
+        },
+        {
+         "start": 8,
+         "end": 10,
+         "style": "done"
+        },
+        {
+         "start": 12,
+         "end": 14,
+         "style": "done"
+        },
+        {
+         "start": 3,
+         "end": 10,
+         "style": "active"
+        }
+       ]
+      },
+      {
+       "type": "array",
+       "title": "result",
+       "values": [
+        "[1, 2]",
+        "[3, 10]",
+        "[12, 14]"
+       ],
+       "done": [
+        0,
+        1,
+        2
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  "starterCode": {
+   "independent": "class Solution:\n    def insert(self, intervals: list[list[int]], newInterval: list[int]) -> list[list[int]]:\n        pass\n",
+   "guided": "class Solution:\n    def insert(self, intervals: list[list[int]], newInterval: list[int]) -> list[list[int]]:\n        start, end = newInterval\n        result, i, n = [], 0, len(intervals)\n        while i < n and ____:  # does it end before the new one?\n            result.append(intervals[i])\n            i += 1\n        while i < n and ____:  # does it begin before the new one ends?\n            start = ____  # the earlier start\n            end = ____  # the later end\n            i += 1\n        result.append([start, end])\n        return result + ____  # everything behind it\n",
+   "blanks": [
+    {
+     "answer": "intervals[i][1] < start",
+     "nudge": "does it end before the new one?"
+    },
+    {
+     "answer": "intervals[i][0] <= end",
+     "nudge": "does it begin before the new one ends?"
+    },
+    {
+     "answer": "min(start, intervals[i][0])",
+     "nudge": "the earlier start"
+    },
+    {
+     "answer": "max(end, intervals[i][1])",
+     "nudge": "the later end"
+    },
+    {
+     "answer": "intervals[i:]",
+     "nudge": "everything behind it"
+    }
+   ]
+  },
+  "hints": [
+   "The list consists of three sections in relation to the new interval. Which ones?",
+   "Everything that ends before the new one: copy. Everything that overlaps: merge into the new one. Everything after it: copy.",
+   "```\ni = 0\nwhile intervals[i] ends before start: copy it, i += 1\nwhile intervals[i] begins at or before end:\n    start = min(start, its start); end = max(end, its end); i += 1\nappend [start, end]\nappend the rest\n```\nEvery loop also has to check `i < len(intervals)`.",
+   "Read the comments from top to bottom. Then close this hint and write it again from memory.\n\n```python\nclass Solution:\n    def insert(self, intervals: list[list[int]], newInterval: list[int]) -> list[list[int]]:\n        start, end = newInterval\n        result, i, n = [], 0, len(intervals)\n        while i < n and intervals[i][1] < start:\n            result.append(intervals[i])\n            i += 1\n        while i < n and intervals[i][0] <= end:\n            start = min(start, intervals[i][0])\n            end = max(end, intervals[i][1])\n            i += 1\n        result.append([start, end])\n        return result + intervals[i:]\n```"
+  ],
+  "solutions": {
+   "bruteForce": "class Solution:\n    def insert(self, intervals: list[list[int]], newInterval: list[int]) -> list[list[int]]:\n        merged = []\n        for start, end in sorted(intervals + [newInterval]):\n            if merged and start <= merged[-1][1]:\n                merged[-1][1] = max(merged[-1][1], end)\n            else:\n                merged.append([start, end])\n        return merged\n",
+   "bruteForceNote": "Appends, sorts and uses Merge Intervals: O(n log n). Simple and often good enough, but the given order is not used.",
+   "optimal": "class Solution:\n    def insert(self, intervals: list[list[int]], newInterval: list[int]) -> list[list[int]]:\n        start, end = newInterval\n        result, i, n = [], 0, len(intervals)\n        while i < n and intervals[i][1] < start:\n            result.append(intervals[i])\n            i += 1\n        while i < n and intervals[i][0] <= end:\n            start = min(start, intervals[i][0])\n            end = max(end, intervals[i][1])\n            i += 1\n        result.append([start, end])\n        return result + intervals[i:]\n",
+   "comparison": "Three simple loops are easier to verify than one loop with many conditions. If the slice is empty at the end, `+` adds nothing."
+  },
+  "complexity": {
+   "time": "O(n)",
+   "space": "O(n)",
+   "rationale": "Each interval is looked at once. The result needs O(n).",
+   "distractors": [
+    {
+     "time": "O(n log n)",
+     "space": "O(1)"
+    },
+    {
+     "time": "O(log n)",
+     "space": "O(1)"
+    },
+    {
+     "time": "O(n²)",
+     "space": "O(n)"
+    }
+   ]
+  },
+  "takeaway": "Insert into sorted intervals: copy before, merge the overlap, copy after.",
+  "tests": {
+   "spec": {
+    "kind": "function",
+    "method": "insert",
+    "paramNames": [
+     "intervals",
+     "newInterval"
+    ]
+   },
+   "visible": [
+    {
+     "name": "Example 1",
+     "args": [
+      [
+       [
+        1,
+        3
+       ],
+       [
+        6,
+        9
+       ]
+      ],
+      [
+       2,
+       5
+      ]
+     ],
+     "expected": [
+      [
+       1,
+       5
+      ],
+      [
+       6,
+       9
+      ]
+     ]
+    },
+    {
+     "name": "Example 2",
+     "args": [
+      [
+       [
+        1,
+        2
+       ],
+       [
+        3,
+        5
+       ],
+       [
+        6,
+        7
+       ],
+       [
+        8,
+        10
+       ],
+       [
+        12,
+        16
+       ]
+      ],
+      [
+       4,
+       8
+      ]
+     ],
+     "expected": [
+      [
+       1,
+       2
+      ],
+      [
+       3,
+       10
+      ],
+      [
+       12,
+       16
+      ]
+     ]
+    },
+    {
+     "name": "Example 3",
+     "args": [
+      [],
+      [
+       5,
+       7
+      ]
+     ],
+     "expected": [
+      [
+       5,
+       7
+      ]
+     ]
+    }
+   ],
+   "hidden": [
+    {
+     "name": "at the front",
+     "hidden": true,
+     "args": [
+      [
+       [
+        5,
+        6
+       ]
+      ],
+      [
+       1,
+       2
+      ]
+     ],
+     "expected": [
+      [
+       1,
+       2
+      ],
+      [
+       5,
+       6
+      ]
+     ]
+    },
+    {
+     "name": "at the end",
+     "hidden": true,
+     "args": [
+      [
+       [
+        1,
+        2
+       ]
+      ],
+      [
+       5,
+       6
+      ]
+     ],
+     "expected": [
+      [
+       1,
+       2
+      ],
+      [
+       5,
+       6
+      ]
+     ]
+    },
+    {
+     "name": "inside",
+     "hidden": true,
+     "args": [
+      [
+       [
+        1,
+        9
+       ]
+      ],
+      [
+       3,
+       4
+      ]
+     ],
+     "expected": [
+      [
+       1,
+       9
+      ]
+     ]
+    },
+    {
+     "name": "around everything",
+     "hidden": true,
+     "args": [
+      [
+       [
+        2,
+        3
+       ],
+       [
+        5,
+        6
+       ]
+      ],
+      [
+       1,
+       9
+      ]
+     ],
+     "expected": [
+      [
+       1,
+       9
+      ]
+     ]
+    },
+    {
+     "name": "touching",
+     "hidden": true,
+     "args": [
+      [
+       [
+        1,
+        2
+       ],
+       [
+        5,
+        6
+       ]
+      ],
+      [
+       2,
+       5
+      ]
+     ],
+     "expected": [
+      [
+       1,
+       6
+      ]
+     ]
+    },
+    {
+     "name": "in a gap",
+     "hidden": true,
+     "args": [
+      [
+       [
+        1,
+        2
+       ],
+       [
+        8,
+        9
+       ]
+      ],
+      [
+       4,
+       5
+      ]
+     ],
+     "expected": [
+      [
+       1,
+       2
+      ],
+      [
+       4,
+       5
+      ],
+      [
+       8,
+       9
+      ]
+     ]
+    },
+    {
+     "name": "large input",
+     "hidden": true,
+     "argsExpr": "[[[i * 3, i * 3 + 1] for i in range(5000)], [600, 9000]]",
+     "expectedHash": "b16cd6c147db8833a55756c0c58f8f07ef8e1068e79ee7a13bb4d276659a70da",
+     "expectedPreview": "[[0, 1], [3, 4], [6, 7], [9, 10], [12, 13], [15, 16], [18, 19], [21, 22], [24, 25], [27, 28], [30, 31], [33, 34], [36, 37], [39, 40], [42, 43], [45, 46], [48, 49], [51, 52], [54, 55], [57, 58], [60, 61], [63, 64], [66, 67], [69, 70], [72, 73], [75, 76], [78, 79], [81, 82], [84, 85], [87, 88], [90, 9 … (33658 characters)"
+    }
+   ]
+  }
+ },
+ {
+  "day": 133,
+  "id": 253,
+  "slug": "meeting-rooms-ii",
+  "title": "Meeting Rooms II",
+  "difficulty": "Medium",
+  "category": "Intervals",
+  "leetcodeURL": "https://leetcode.com/problems/meeting-rooms-ii/",
+  "premium": true,
+  "prerequisites": [
+   "252",
+   "1046"
+  ],
+  "estimatedMinutes": 35,
+  "pythonConcepts": {
+   "badge": "two sorted lists",
+   "toolOfTheDay": "Start and end times may be sorted *separately* if only the number of simultaneous events matters. A generator with sorted: `sorted(x[0] for x in items)`.",
+   "warmupCode": "items = [[0, 30], [5, 10], [15, 20]]\nprint(sorted(x[0] for x in items))\nprint(sorted(x[1] for x in items))\n",
+   "expectedWarmupOutput": "[0, 5, 15]\n[10, 20, 30]\n",
+   "cStyleComparison": "`items.map { $0[0] }.sorted()` in Swift."
+  },
+  "statement": {
+   "description": "`intervals` contains meetings `[start, end]`. Return the smallest number of rooms that is needed so that no two meetings are in the same room at the same time. A room that becomes free at time t can be used again at t.",
+   "constraints": [
+    "0 ≤ len(intervals) ≤ 10,000",
+    "start < end"
+   ],
+   "examples": [
+    {
+     "input": "intervals = [[0, 30], [5, 10], [15, 20]]",
+     "output": "2",
+     "explanation": "The second and third can share a room."
+    },
+    {
+     "input": "intervals = [[7, 10], [2, 4]]",
+     "output": "1",
+     "explanation": "One after the other."
+    },
+    {
+     "input": "intervals = []",
+     "output": "0",
+     "explanation": "No meetings."
+    }
+   ],
+   "edgeCaseQuiz": {
+    "question": "[1, 5], [5, 8] and [8, 9]: how many rooms?",
+    "choices": [
+     "1",
+     "2",
+     "3"
+    ],
+    "answer": 0,
+    "rationale": "Each one begins just when the previous one ends."
+   }
+  },
+  "visualizer": {
+   "title": "Is a room free?",
+   "frames": [
+    {
+     "caption": "Sort the start times and the end times separately.",
+     "panels": [
+      {
+       "type": "intervals",
+       "title": "meetings",
+       "intervals": [
+        {
+         "start": 0,
+         "end": 9
+        },
+        {
+         "start": 1,
+         "end": 3
+        },
+        {
+         "start": 2,
+         "end": 5
+        },
+        {
+         "start": 4,
+         "end": 7
+        },
+        {
+         "start": 6,
+         "end": 8
+        }
+       ]
+      },
+      {
+       "type": "array",
+       "title": "starts",
+       "values": [
+        "0",
+        "1",
+        "2",
+        "4",
+        "6"
+       ]
+      },
+      {
+       "type": "array",
+       "title": "ends",
+       "values": [
+        "3",
+        "5",
+        "7",
+        "8",
+        "9"
+       ],
+       "pointers": [
+        {
+         "name": "e",
+         "index": 0
+        }
+       ]
+      },
+      {
+       "type": "vars",
+       "title": "Variables",
+       "entries": [
+        {
+         "key": "rooms",
+         "value": "0"
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "caption": "Start 0: the earliest end is only 3. No room is free, so open room 1.",
+     "panels": [
+      {
+       "type": "intervals",
+       "title": "meetings",
+       "marker": 0,
+       "intervals": [
+        {
+         "start": 0,
+         "end": 9,
+         "style": "active"
+        },
+        {
+         "start": 1,
+         "end": 3,
+         "style": ""
+        },
+        {
+         "start": 2,
+         "end": 5,
+         "style": ""
+        },
+        {
+         "start": 4,
+         "end": 7,
+         "style": ""
+        },
+        {
+         "start": 6,
+         "end": 8,
+         "style": ""
+        }
+       ]
+      },
+      {
+       "type": "array",
+       "title": "starts",
+       "values": [
+        "0",
+        "1",
+        "2",
+        "4",
+        "6"
+       ],
+       "active": [
+        0
+       ]
+      },
+      {
+       "type": "array",
+       "title": "ends",
+       "values": [
+        "3",
+        "5",
+        "7",
+        "8",
+        "9"
+       ],
+       "pointers": [
+        {
+         "name": "e",
+         "index": 0
+        }
+       ]
+      },
+      {
+       "type": "vars",
+       "title": "Variables",
+       "entries": [
+        {
+         "key": "rooms",
+         "value": "1"
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "caption": "Start 1: the earliest end is only 3. No room is free, so open room 2.",
+     "panels": [
+      {
+       "type": "intervals",
+       "title": "meetings",
+       "marker": 1,
+       "intervals": [
+        {
+         "start": 0,
+         "end": 9,
+         "style": ""
+        },
+        {
+         "start": 1,
+         "end": 3,
+         "style": "active"
+        },
+        {
+         "start": 2,
+         "end": 5,
+         "style": ""
+        },
+        {
+         "start": 4,
+         "end": 7,
+         "style": ""
+        },
+        {
+         "start": 6,
+         "end": 8,
+         "style": ""
+        }
+       ]
+      },
+      {
+       "type": "array",
+       "title": "starts",
+       "values": [
+        "0",
+        "1",
+        "2",
+        "4",
+        "6"
+       ],
+       "active": [
+        1
+       ],
+       "done": [
+        0
+       ]
+      },
+      {
+       "type": "array",
+       "title": "ends",
+       "values": [
+        "3",
+        "5",
+        "7",
+        "8",
+        "9"
+       ],
+       "pointers": [
+        {
+         "name": "e",
+         "index": 0
+        }
+       ]
+      },
+      {
+       "type": "vars",
+       "title": "Variables",
+       "entries": [
+        {
+         "key": "rooms",
+         "value": "2"
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "caption": "Start 2: the earliest end is only 3. No room is free, so open room 3.",
+     "panels": [
+      {
+       "type": "intervals",
+       "title": "meetings",
+       "marker": 2,
+       "intervals": [
+        {
+         "start": 0,
+         "end": 9,
+         "style": ""
+        },
+        {
+         "start": 1,
+         "end": 3,
+         "style": ""
+        },
+        {
+         "start": 2,
+         "end": 5,
+         "style": "active"
+        },
+        {
+         "start": 4,
+         "end": 7,
+         "style": ""
+        },
+        {
+         "start": 6,
+         "end": 8,
+         "style": ""
+        }
+       ]
+      },
+      {
+       "type": "array",
+       "title": "starts",
+       "values": [
+        "0",
+        "1",
+        "2",
+        "4",
+        "6"
+       ],
+       "active": [
+        2
+       ],
+       "done": [
+        0,
+        1
+       ]
+      },
+      {
+       "type": "array",
+       "title": "ends",
+       "values": [
+        "3",
+        "5",
+        "7",
+        "8",
+        "9"
+       ],
+       "pointers": [
+        {
+         "name": "e",
+         "index": 0
+        }
+       ]
+      },
+      {
+       "type": "vars",
+       "title": "Variables",
+       "entries": [
+        {
+         "key": "rooms",
+         "value": "3"
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "caption": "Start 4: the earliest end is 3, so a room has become free. Use it again.",
+     "panels": [
+      {
+       "type": "intervals",
+       "title": "meetings",
+       "marker": 4,
+       "intervals": [
+        {
+         "start": 0,
+         "end": 9,
+         "style": ""
+        },
+        {
+         "start": 1,
+         "end": 3,
+         "style": ""
+        },
+        {
+         "start": 2,
+         "end": 5,
+         "style": ""
+        },
+        {
+         "start": 4,
+         "end": 7,
+         "style": "active"
+        },
+        {
+         "start": 6,
+         "end": 8,
+         "style": ""
+        }
+       ]
+      },
+      {
+       "type": "array",
+       "title": "starts",
+       "values": [
+        "0",
+        "1",
+        "2",
+        "4",
+        "6"
+       ],
+       "active": [
+        3
+       ],
+       "done": [
+        0,
+        1,
+        2
+       ]
+      },
+      {
+       "type": "array",
+       "title": "ends",
+       "values": [
+        "3",
+        "5",
+        "7",
+        "8",
+        "9"
+       ],
+       "done": [
+        0
+       ],
+       "pointers": [
+        {
+         "name": "e",
+         "index": 1
+        }
+       ]
+      },
+      {
+       "type": "vars",
+       "title": "Variables",
+       "entries": [
+        {
+         "key": "rooms",
+         "value": "3"
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "caption": "Start 6: the earliest end is 5, so a room has become free. Use it again.",
+     "panels": [
+      {
+       "type": "intervals",
+       "title": "meetings",
+       "marker": 6,
+       "intervals": [
+        {
+         "start": 0,
+         "end": 9,
+         "style": ""
+        },
+        {
+         "start": 1,
+         "end": 3,
+         "style": ""
+        },
+        {
+         "start": 2,
+         "end": 5,
+         "style": ""
+        },
+        {
+         "start": 4,
+         "end": 7,
+         "style": ""
+        },
+        {
+         "start": 6,
+         "end": 8,
+         "style": "active"
+        }
+       ]
+      },
+      {
+       "type": "array",
+       "title": "starts",
+       "values": [
+        "0",
+        "1",
+        "2",
+        "4",
+        "6"
+       ],
+       "active": [
+        4
+       ],
+       "done": [
+        0,
+        1,
+        2,
+        3
+       ]
+      },
+      {
+       "type": "array",
+       "title": "ends",
+       "values": [
+        "3",
+        "5",
+        "7",
+        "8",
+        "9"
+       ],
+       "done": [
+        0,
+        1
+       ],
+       "pointers": [
+        {
+         "name": "e",
+         "index": 2
+        }
+       ]
+      },
+      {
+       "type": "vars",
+       "title": "Variables",
+       "entries": [
+        {
+         "key": "rooms",
+         "value": "3"
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "caption": "3 rooms are enough.",
+     "panels": [
+      {
+       "type": "intervals",
+       "title": "meetings",
+       "intervals": [
+        {
+         "start": 0,
+         "end": 9
+        },
+        {
+         "start": 1,
+         "end": 3
+        },
+        {
+         "start": 2,
+         "end": 5
+        },
+        {
+         "start": 4,
+         "end": 7
+        },
+        {
+         "start": 6,
+         "end": 8
+        }
+       ]
+      },
+      {
+       "type": "vars",
+       "title": "Variables",
+       "entries": [
+        {
+         "key": "rooms",
+         "value": "3"
+        }
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  "starterCode": {
+   "independent": "class Solution:\n    def minMeetingRooms(self, intervals: list[list[int]]) -> int:\n        pass\n",
+   "guided": "class Solution:\n    def minMeetingRooms(self, intervals: list[list[int]]) -> int:\n        starts = ____  # all start times in order\n        ends = ____  # all end times in order\n        rooms = e = 0\n        for start in starts:\n            if ____:  # has the earliest meeting ended already?\n                ____  # its room is used again\n            else:\n                ____  # all rooms are occupied\n        return rooms\n",
+   "blanks": [
+    {
+     "answer": "sorted(start for start, end in intervals)",
+     "nudge": "all start times in order"
+    },
+    {
+     "answer": "sorted(end for start, end in intervals)",
+     "nudge": "all end times in order"
+    },
+    {
+     "answer": "start >= ends[e]",
+     "nudge": "has the earliest meeting ended already?"
+    },
+    {
+     "answer": "e += 1",
+     "nudge": "its room is used again"
+    },
+    {
+     "answer": "rooms += 1",
+     "nudge": "all rooms are occupied"
+    }
+   ]
+  },
+  "hints": [
+   "The number of rooms is the largest number of meetings that take place at the same time. When does this number change?",
+   "At each start it rises by 1, at each end it falls by 1. Sort starts and ends separately and go through the starts: if the earliest end is not later, a room is free.",
+   "```\nstarts, ends = both sorted\nrooms = e = 0\nfor start in starts:\n    if start >= ends[e]: e += 1        # reuse the room\n    else: rooms += 1                   # open a new room\nreturn rooms\n```",
+   "Read the comments from top to bottom. Then close this hint and write it again from memory.\n\n```python\nclass Solution:\n    def minMeetingRooms(self, intervals: list[list[int]]) -> int:\n        starts = sorted(start for start, end in intervals)\n        ends = sorted(end for start, end in intervals)\n        rooms = e = 0\n        for start in starts:\n            if start >= ends[e]:\n                e += 1\n            else:\n                rooms += 1\n        return rooms\n```"
+  ],
+  "solutions": {
+   "bruteForce": "import heapq\n\n\nclass Solution:\n    def minMeetingRooms(self, intervals: list[list[int]]) -> int:\n        ends = []\n        for start, end in sorted(intervals):\n            if ends and ends[0] <= start:\n                heapq.heapreplace(ends, end)\n            else:\n                heapq.heappush(ends, end)\n        return len(ends)\n",
+   "bruteForceNote": "Not slower: a heap holds the end time of each room. This version also tells you which room becomes free.",
+   "optimal": "class Solution:\n    def minMeetingRooms(self, intervals: list[list[int]]) -> int:\n        starts = sorted(start for start, end in intervals)\n        ends = sorted(end for start, end in intervals)\n        rooms = e = 0\n        for start in starts:\n            if start >= ends[e]:\n                e += 1\n            else:\n                rooms += 1\n        return rooms\n",
+   "comparison": "It does not matter *which* meeting ends, only that one does. That is why the pairs may be separated."
+  },
+  "complexity": {
+   "time": "O(n log n)",
+   "space": "O(n)",
+   "rationale": "Sorting twice, then one pass.",
+   "distractors": [
+    {
+     "time": "O(n)",
+     "space": "O(1)"
+    },
+    {
+     "time": "O(n²)",
+     "space": "O(n)"
+    },
+    {
+     "time": "O(n log n)",
+     "space": "O(1)"
+    }
+   ]
+  },
+  "takeaway": "Largest number of simultaneous intervals: sort starts and ends separately and compare.",
+  "tests": {
+   "spec": {
+    "kind": "function",
+    "method": "minMeetingRooms",
+    "paramNames": [
+     "intervals"
+    ]
+   },
+   "visible": [
+    {
+     "name": "Example 1",
+     "args": [
+      [
+       [
+        0,
+        30
+       ],
+       [
+        5,
+        10
+       ],
+       [
+        15,
+        20
+       ]
+      ]
+     ],
+     "expected": 2
+    },
+    {
+     "name": "Example 2",
+     "args": [
+      [
+       [
+        7,
+        10
+       ],
+       [
+        2,
+        4
+       ]
+      ]
+     ],
+     "expected": 1
+    },
+    {
+     "name": "Example 3",
+     "args": [
+      []
+     ],
+     "expected": 0
+    }
+   ],
+   "hidden": [
+    {
+     "name": "one",
+     "hidden": true,
+     "args": [
+      [
+       [
+        1,
+        2
+       ]
+      ]
+     ],
+     "expected": 1
+    },
+    {
+     "name": "touching",
+     "hidden": true,
+     "args": [
+      [
+       [
+        1,
+        5
+       ],
+       [
+        5,
+        8
+       ],
+       [
+        8,
+        9
+       ]
+      ]
+     ],
+     "expected": 1
+    },
+    {
+     "name": "all at the same time",
+     "hidden": true,
+     "args": [
+      [
+       [
+        1,
+        4
+       ],
+       [
+        1,
+        4
+       ],
+       [
+        1,
+        4
+       ]
+      ]
+     ],
+     "expected": 3
+    },
+    {
+     "name": "staircase",
+     "hidden": true,
+     "args": [
+      [
+       [
+        1,
+        4
+       ],
+       [
+        2,
+        5
+       ],
+       [
+        3,
+        6
+       ],
+       [
+        4,
+        7
+       ]
+      ]
+     ],
+     "expected": 3
+    },
+    {
+     "name": "nested",
+     "hidden": true,
+     "args": [
+      [
+       [
+        1,
+        10
+       ],
+       [
+        2,
+        9
+       ],
+       [
+        3,
+        8
+       ]
+      ]
+     ],
+     "expected": 3
+    },
+    {
+     "name": "large input",
+     "hidden": true,
+     "argsExpr": "[[(lambda a: [a, a + random.randint(1, 100)])(random.randint(0, 5000)) for _ in range(5000)]]",
+     "expected": 81
+    }
+   ]
+  }
+ },
+ {
+  "day": 134,
+  "id": 435,
+  "slug": "non-overlapping-intervals",
+  "title": "Non-overlapping Intervals",
+  "difficulty": "Medium",
+  "category": "Intervals",
+  "leetcodeURL": "https://leetcode.com/problems/non-overlapping-intervals/",
+  "premium": false,
+  "prerequisites": [
+   "252",
+   "55"
+  ],
+  "estimatedMinutes": 30,
+  "pythonConcepts": {
+   "badge": "sort by end",
+   "toolOfTheDay": "`key=lambda x: x[1]` sorts by the second item. What you sort by is often the most important decision in a greedy algorithm: here the *end* and not the start.",
+   "warmupCode": "items = [[1, 9], [2, 3], [4, 5]]\nprint(sorted(items, key=lambda x: x[1]))\n",
+   "expectedWarmupOutput": "[[2, 3], [4, 5], [1, 9]]\n",
+   "cStyleComparison": "`items.sorted { $0[1] < $1[1] }` in Swift."
+  },
+  "statement": {
+   "description": "Return how many `intervals` have to be removed at least so that the remaining ones do not overlap. Intervals that only touch do not overlap.",
+   "constraints": [
+    "1 ≤ len(intervals) ≤ 100,000",
+    "start < end"
+   ],
+   "examples": [
+    {
+     "input": "intervals = [[1, 2], [2, 3], [3, 4], [1, 3]]",
+     "output": "1",
+     "explanation": "Without [1, 3] nothing overlaps."
+    },
+    {
+     "input": "intervals = [[1, 2], [1, 2], [1, 2]]",
+     "output": "2",
+     "explanation": "Only one can stay."
+    },
+    {
+     "input": "intervals = [[1, 2], [2, 3]]",
+     "output": "0",
+     "explanation": "They only touch."
+    }
+   ],
+   "edgeCaseQuiz": {
+    "question": "[1, 10], [2, 3], [4, 5]: which should be removed?",
+    "choices": [
+     "None",
+     "[2, 3] and [4, 5]",
+     "Only [1, 10]"
+    ],
+    "answer": 2,
+    "rationale": "Then two intervals remain instead of one."
+   }
+  },
+  "visualizer": {
+   "title": "Whoever ends first may stay",
+   "frames": [
+    {
+     "caption": "Sort by the end. An early end leaves the most room for the others.",
+     "panels": [
+      {
+       "type": "intervals",
+       "title": "sorted by end",
+       "intervals": [
+        {
+         "start": 2,
+         "end": 3,
+         "style": ""
+        },
+        {
+         "start": 3,
+         "end": 5,
+         "style": ""
+        },
+        {
+         "start": 1,
+         "end": 6,
+         "style": ""
+        },
+        {
+         "start": 4,
+         "end": 8,
+         "style": ""
+        },
+        {
+         "start": 7,
+         "end": 8,
+         "style": ""
+        },
+        {
+         "start": 6,
+         "end": 9,
+         "style": ""
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "caption": "[2, 3] ends first of all. Keep it.",
+     "panels": [
+      {
+       "type": "intervals",
+       "title": "sorted by end",
+       "marker": 3,
+       "intervals": [
+        {
+         "start": 2,
+         "end": 3,
+         "style": "active"
+        },
+        {
+         "start": 3,
+         "end": 5,
+         "style": ""
+        },
+        {
+         "start": 1,
+         "end": 6,
+         "style": ""
+        },
+        {
+         "start": 4,
+         "end": 8,
+         "style": ""
+        },
+        {
+         "start": 7,
+         "end": 8,
+         "style": ""
+        },
+        {
+         "start": 6,
+         "end": 9,
+         "style": ""
+        }
+       ]
+      },
+      {
+       "type": "vars",
+       "title": "Variables",
+       "entries": [
+        {
+         "key": "kept",
+         "value": "1"
+        },
+        {
+         "key": "free_from",
+         "value": "3"
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "caption": "[3, 5] begins at or after 3. Keep it; now everything up to 5 is occupied.",
+     "panels": [
+      {
+       "type": "intervals",
+       "title": "sorted by end",
+       "marker": 5,
+       "intervals": [
+        {
+         "start": 2,
+         "end": 3,
+         "style": "done"
+        },
+        {
+         "start": 3,
+         "end": 5,
+         "style": "active"
+        },
+        {
+         "start": 1,
+         "end": 6,
+         "style": ""
+        },
+        {
+         "start": 4,
+         "end": 8,
+         "style": ""
+        },
+        {
+         "start": 7,
+         "end": 8,
+         "style": ""
+        },
+        {
+         "start": 6,
+         "end": 9,
+         "style": ""
+        }
+       ]
+      },
+      {
+       "type": "vars",
+       "title": "Variables",
+       "entries": [
+        {
+         "key": "kept",
+         "value": "2"
+        },
+        {
+         "key": "free_from",
+         "value": "5"
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "caption": "[1, 6] begins before 5 and overlaps. Remove it.",
+     "panels": [
+      {
+       "type": "intervals",
+       "title": "sorted by end",
+       "marker": 5,
+       "intervals": [
+        {
+         "start": 2,
+         "end": 3,
+         "style": "done"
+        },
+        {
+         "start": 3,
+         "end": 5,
+         "style": "done"
+        },
+        {
+         "start": 1,
+         "end": 6,
+         "style": "active"
+        },
+        {
+         "start": 4,
+         "end": 8,
+         "style": ""
+        },
+        {
+         "start": 7,
+         "end": 8,
+         "style": ""
+        },
+        {
+         "start": 6,
+         "end": 9,
+         "style": ""
+        }
+       ]
+      },
+      {
+       "type": "vars",
+       "title": "Variables",
+       "entries": [
+        {
+         "key": "kept",
+         "value": "2"
+        },
+        {
+         "key": "free_from",
+         "value": "5"
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "caption": "[4, 8] begins before 5 and overlaps. Remove it.",
+     "panels": [
+      {
+       "type": "intervals",
+       "title": "sorted by end",
+       "marker": 5,
+       "intervals": [
+        {
+         "start": 2,
+         "end": 3,
+         "style": "done"
+        },
+        {
+         "start": 3,
+         "end": 5,
+         "style": "done"
+        },
+        {
+         "start": 1,
+         "end": 6,
+         "style": ""
+        },
+        {
+         "start": 4,
+         "end": 8,
+         "style": "active"
+        },
+        {
+         "start": 7,
+         "end": 8,
+         "style": ""
+        },
+        {
+         "start": 6,
+         "end": 9,
+         "style": ""
+        }
+       ]
+      },
+      {
+       "type": "vars",
+       "title": "Variables",
+       "entries": [
+        {
+         "key": "kept",
+         "value": "2"
+        },
+        {
+         "key": "free_from",
+         "value": "5"
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "caption": "[7, 8] begins at or after 5. Keep it; now everything up to 8 is occupied.",
+     "panels": [
+      {
+       "type": "intervals",
+       "title": "sorted by end",
+       "marker": 8,
+       "intervals": [
+        {
+         "start": 2,
+         "end": 3,
+         "style": "done"
+        },
+        {
+         "start": 3,
+         "end": 5,
+         "style": "done"
+        },
+        {
+         "start": 1,
+         "end": 6,
+         "style": ""
+        },
+        {
+         "start": 4,
+         "end": 8,
+         "style": ""
+        },
+        {
+         "start": 7,
+         "end": 8,
+         "style": "active"
+        },
+        {
+         "start": 6,
+         "end": 9,
+         "style": ""
+        }
+       ]
+      },
+      {
+       "type": "vars",
+       "title": "Variables",
+       "entries": [
+        {
+         "key": "kept",
+         "value": "3"
+        },
+        {
+         "key": "free_from",
+         "value": "8"
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "caption": "[6, 9] begins before 8 and overlaps. Remove it.",
+     "panels": [
+      {
+       "type": "intervals",
+       "title": "sorted by end",
+       "marker": 8,
+       "intervals": [
+        {
+         "start": 2,
+         "end": 3,
+         "style": "done"
+        },
+        {
+         "start": 3,
+         "end": 5,
+         "style": "done"
+        },
+        {
+         "start": 1,
+         "end": 6,
+         "style": ""
+        },
+        {
+         "start": 4,
+         "end": 8,
+         "style": ""
+        },
+        {
+         "start": 7,
+         "end": 8,
+         "style": "done"
+        },
+        {
+         "start": 6,
+         "end": 9,
+         "style": "active"
+        }
+       ]
+      },
+      {
+       "type": "vars",
+       "title": "Variables",
+       "entries": [
+        {
+         "key": "kept",
+         "value": "3"
+        },
+        {
+         "key": "free_from",
+         "value": "8"
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "caption": "3 intervals remain, so 3 are removed.",
+     "panels": [
+      {
+       "type": "intervals",
+       "title": "sorted by end",
+       "marker": 8,
+       "intervals": [
+        {
+         "start": 2,
+         "end": 3,
+         "style": "done"
+        },
+        {
+         "start": 3,
+         "end": 5,
+         "style": "done"
+        },
+        {
+         "start": 1,
+         "end": 6,
+         "style": ""
+        },
+        {
+         "start": 4,
+         "end": 8,
+         "style": ""
+        },
+        {
+         "start": 7,
+         "end": 8,
+         "style": "done"
+        },
+        {
+         "start": 6,
+         "end": 9,
+         "style": ""
+        }
+       ]
+      },
+      {
+       "type": "vars",
+       "title": "Variables",
+       "entries": [
+        {
+         "key": "kept",
+         "value": "3"
+        },
+        {
+         "key": "removed",
+         "value": "3"
+        }
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  "starterCode": {
+   "independent": "class Solution:\n    def eraseOverlapIntervals(self, intervals: list[list[int]]) -> int:\n        pass\n",
+   "guided": "class Solution:\n    def eraseOverlapIntervals(self, intervals: list[list[int]]) -> int:\n        kept = 0\n        free_from = ____  # the calendar is empty\n        for start, end in sorted(intervals, key=____):  # by the end time\n            if ____:  # does it fit behind the last one kept?\n                ____  # keep this interval\n                free_from = ____  # occupied until here\n        return len(intervals) - kept\n",
+   "blanks": [
+    {
+     "answer": "float(\"-inf\")",
+     "nudge": "the calendar is empty"
+    },
+    {
+     "answer": "lambda x: x[1]",
+     "nudge": "by the end time"
+    },
+    {
+     "answer": "start >= free_from",
+     "nudge": "does it fit behind the last one kept?"
+    },
+    {
+     "answer": "kept += 1",
+     "nudge": "keep this interval"
+    },
+    {
+     "answer": "end",
+     "nudge": "occupied until here"
+    }
+   ]
+  },
+  "hints": [
+   "Ask the opposite: how many intervals can remain? Which one should you keep first?",
+   "The one that ends first, because it leaves the most space. Then always the next one that begins after that end.",
+   "```\nsort by end\nkept = 0; free_from = -infinity\nfor start, end in intervals:\n    if start >= free_from:\n        kept += 1; free_from = end\nreturn len(intervals) - kept\n```",
+   "Read the comments from top to bottom. Then close this hint and write it again from memory.\n\n```python\nclass Solution:\n    def eraseOverlapIntervals(self, intervals: list[list[int]]) -> int:\n        kept = 0\n        free_from = float(\"-inf\")\n        for start, end in sorted(intervals, key=lambda x: x[1]):\n            if start >= free_from:\n                kept += 1\n                free_from = end\n        return len(intervals) - kept\n```"
+  ],
+  "solutions": {
+   "bruteForce": "class Solution:\n    def eraseOverlapIntervals(self, intervals: list[list[int]]) -> int:\n        items = sorted(intervals)\n        dp = [1] * len(items)\n        for i in range(len(items)):\n            for j in range(i):\n                if items[j][1] <= items[i][0]:\n                    dp[i] = max(dp[i], dp[j] + 1)\n        return len(items) - max(dp)\n",
+   "bruteForceNote": "DP as in Longest Increasing Subsequence: O(n²).",
+   "optimal": "class Solution:\n    def eraseOverlapIntervals(self, intervals: list[list[int]]) -> int:\n        kept = 0\n        free_from = float(\"-inf\")\n        for start, end in sorted(intervals, key=lambda x: x[1]):\n            if start >= free_from:\n                kept += 1\n                free_from = end\n        return len(intervals) - kept\n",
+   "comparison": "This is the classic activity selection problem. Sorting by start would fail on [1, 10], [2, 3], [4, 5]."
+  },
+  "complexity": {
+   "time": "O(n log n)",
+   "space": "O(n)",
+   "rationale": "Sorting dominates.",
+   "distractors": [
+    {
+     "time": "O(n)",
+     "space": "O(1)"
+    },
+    {
+     "time": "O(n²)",
+     "space": "O(n)"
+    },
+    {
+     "time": "O(2ⁿ)",
+     "space": "O(n)"
+    }
+   ]
+  },
+  "takeaway": "Keep as many intervals as possible: sort by end and take each one that still fits.",
+  "tests": {
+   "spec": {
+    "kind": "function",
+    "method": "eraseOverlapIntervals",
+    "paramNames": [
+     "intervals"
+    ]
+   },
+   "visible": [
+    {
+     "name": "Example 1",
+     "args": [
+      [
+       [
+        1,
+        2
+       ],
+       [
+        2,
+        3
+       ],
+       [
+        3,
+        4
+       ],
+       [
+        1,
+        3
+       ]
+      ]
+     ],
+     "expected": 1
+    },
+    {
+     "name": "Example 2",
+     "args": [
+      [
+       [
+        1,
+        2
+       ],
+       [
+        1,
+        2
+       ],
+       [
+        1,
+        2
+       ]
+      ]
+     ],
+     "expected": 2
+    },
+    {
+     "name": "Example 3",
+     "args": [
+      [
+       [
+        1,
+        2
+       ],
+       [
+        2,
+        3
+       ]
+      ]
+     ],
+     "expected": 0
+    }
+   ],
+   "hidden": [
+    {
+     "name": "one",
+     "hidden": true,
+     "args": [
+      [
+       [
+        5,
+        6
+       ]
+      ]
+     ],
+     "expected": 0
+    },
+    {
+     "name": "one long",
+     "hidden": true,
+     "args": [
+      [
+       [
+        1,
+        10
+       ],
+       [
+        2,
+        3
+       ],
+       [
+        4,
+        5
+       ]
+      ]
+     ],
+     "expected": 1
+    },
+    {
+     "name": "negatives",
+     "hidden": true,
+     "args": [
+      [
+       [
+        -5,
+        -1
+       ],
+       [
+        -3,
+        0
+       ],
+       [
+        0,
+        4
+       ]
+      ]
+     ],
+     "expected": 1
+    },
+    {
+     "name": "chain",
+     "hidden": true,
+     "args": [
+      [
+       [
+        1,
+        3
+       ],
+       [
+        2,
+        4
+       ],
+       [
+        3,
+        5
+       ],
+       [
+        4,
+        6
+       ]
+      ]
+     ],
+     "expected": 2
+    },
+    {
+     "name": "nested",
+     "hidden": true,
+     "args": [
+      [
+       [
+        1,
+        9
+       ],
+       [
+        2,
+        8
+       ],
+       [
+        3,
+        7
+       ]
+      ]
+     ],
+     "expected": 2
+    },
+    {
+     "name": "large input",
+     "hidden": true,
+     "argsExpr": "[[(lambda a: [a, a + random.randint(1, 50)])(random.randint(-5000, 5000)) for _ in range(5000)]]",
+     "expected": 4195
+    }
+   ]
+  }
+ },
+ {
+  "day": 135,
+  "id": 1851,
+  "slug": "minimum-interval-to-include-each-query",
+  "title": "Minimum Interval to Include Each Query",
+  "difficulty": "Hard",
+  "category": "Intervals",
+  "leetcodeURL": "https://leetcode.com/problems/minimum-interval-to-include-each-query/",
+  "premium": false,
+  "prerequisites": [
+   "253",
+   "215"
+  ],
+  "estimatedMinutes": 50,
+  "pythonConcepts": {
+   "badge": "offline queries",
+   "toolOfTheDay": "If the order of the queries does not matter for the calculation, sort them first. `sorted(set(queries))` also removes repeats. The results are kept in a dict and put in the original order at the end.",
+   "warmupCode": "queries = [5, 1, 5]\nanswer = {q: q * 10 for q in sorted(set(queries))}\nprint(answer)\nprint([answer[q] for q in queries])\n",
+   "expectedWarmupOutput": "{1: 10, 5: 50}\n[50, 10, 50]\n",
+   "cStyleComparison": "`Set(queries).sorted()` in Swift."
+  },
+  "statement": {
+   "description": "`intervals` contains `[left, right]`, and both ends belong to the interval. Its size is right - left + 1. For every number in `queries` return the size of the *smallest* interval that contains it, or -1 if there is none.",
+   "constraints": [
+    "1 ≤ number of intervals, queries ≤ 100,000",
+    "1 ≤ values ≤ 10⁷"
+   ],
+   "examples": [
+    {
+     "input": "intervals = [[1, 4], [2, 4], [3, 6], [4, 4]], queries = [2, 3, 4, 5]",
+     "output": "[3, 3, 1, 4]",
+     "explanation": "4 lies in [4, 4], which has size 1."
+    },
+    {
+     "input": "intervals = [[2, 3], [2, 5], [1, 8], [20, 25]], queries = [2, 19, 5, 22]",
+     "output": "[2, -1, 4, 6]",
+     "explanation": "19 is in no interval."
+    },
+    {
+     "input": "intervals = [[5, 5]], queries = [1]",
+     "output": "[-1]",
+     "explanation": "Too small."
+    }
+   ],
+   "edgeCaseQuiz": {
+    "question": "How large is the interval [4, 4]?",
+    "choices": [
+     "4",
+     "1",
+     "0"
+    ],
+    "answer": 1,
+    "rationale": "Both ends count: 4 - 4 + 1."
+   }
+  },
+  "visualizer": {
+   "title": "Smallest open interval on top",
+   "frames": [
+    {
+     "caption": "The intervals are sorted by start, the queries by value: 2, 4, 5, 7.",
+     "panels": [
+      {
+       "type": "intervals",
+       "title": "intervals (both ends included)",
+       "intervals": [
+        {
+         "start": 1,
+         "end": 5
+        },
+        {
+         "start": 2,
+         "end": 5
+        },
+        {
+         "start": 3,
+         "end": 7
+        },
+        {
+         "start": 4,
+         "end": 5
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "caption": "Query 2: add [1, 4], [2, 4]. The smallest has size 3.",
+     "panels": [
+      {
+       "type": "intervals",
+       "title": "intervals (both ends included)",
+       "marker": 2,
+       "intervals": [
+        {
+         "start": 1,
+         "end": 5,
+         "style": "active"
+        },
+        {
+         "start": 2,
+         "end": 5,
+         "style": "active"
+        },
+        {
+         "start": 3,
+         "end": 7,
+         "style": ""
+        },
+        {
+         "start": 4,
+         "end": 5,
+         "style": ""
+        }
+       ]
+      },
+      {
+       "type": "heap",
+       "title": "heap: size, right end",
+       "values": [
+        "3 to 4",
+        "4 to 4"
+       ]
+      },
+      {
+       "type": "map",
+       "title": "answer",
+       "entries": [
+        {
+         "key": "2",
+         "value": "3"
+        }
+       ],
+       "activeKey": "2"
+      }
+     ]
+    },
+    {
+     "caption": "Query 4: add [3, 6], [4, 4]. The smallest has size 1.",
+     "panels": [
+      {
+       "type": "intervals",
+       "title": "intervals (both ends included)",
+       "marker": 4,
+       "intervals": [
+        {
+         "start": 1,
+         "end": 5,
+         "style": "active"
+        },
+        {
+         "start": 2,
+         "end": 5,
+         "style": "active"
+        },
+        {
+         "start": 3,
+         "end": 7,
+         "style": "active"
+        },
+        {
+         "start": 4,
+         "end": 5,
+         "style": "active"
+        }
+       ]
+      },
+      {
+       "type": "heap",
+       "title": "heap: size, right end",
+       "values": [
+        "1 to 4",
+        "3 to 4",
+        "4 to 6",
+        "4 to 4"
+       ]
+      },
+      {
+       "type": "map",
+       "title": "answer",
+       "entries": [
+        {
+         "key": "2",
+         "value": "3"
+        },
+        {
+         "key": "4",
+         "value": "1"
+        }
+       ],
+       "activeKey": "4"
+      }
+     ]
+    },
+    {
+     "caption": "Query 5: Remove 3 interval(s) that ended before 5. The smallest has size 4.",
+     "panels": [
+      {
+       "type": "intervals",
+       "title": "intervals (both ends included)",
+       "marker": 5,
+       "intervals": [
+        {
+         "start": 1,
+         "end": 5,
+         "style": ""
+        },
+        {
+         "start": 2,
+         "end": 5,
+         "style": ""
+        },
+        {
+         "start": 3,
+         "end": 7,
+         "style": "active"
+        },
+        {
+         "start": 4,
+         "end": 5,
+         "style": ""
+        }
+       ]
+      },
+      {
+       "type": "heap",
+       "title": "heap: size, right end",
+       "values": [
+        "4 to 6"
+       ]
+      },
+      {
+       "type": "map",
+       "title": "answer",
+       "entries": [
+        {
+         "key": "2",
+         "value": "3"
+        },
+        {
+         "key": "4",
+         "value": "1"
+        },
+        {
+         "key": "5",
+         "value": "4"
+        }
+       ],
+       "activeKey": "5"
+      }
+     ]
+    },
+    {
+     "caption": "Query 7: Remove 1 interval(s) that ended before 7. No interval contains it, so -1.",
+     "panels": [
+      {
+       "type": "intervals",
+       "title": "intervals (both ends included)",
+       "marker": 7,
+       "intervals": [
+        {
+         "start": 1,
+         "end": 5,
+         "style": ""
+        },
+        {
+         "start": 2,
+         "end": 5,
+         "style": ""
+        },
+        {
+         "start": 3,
+         "end": 7,
+         "style": ""
+        },
+        {
+         "start": 4,
+         "end": 5,
+         "style": ""
+        }
+       ]
+      },
+      {
+       "type": "heap",
+       "title": "heap: size, right end",
+       "values": []
+      },
+      {
+       "type": "map",
+       "title": "answer",
+       "entries": [
+        {
+         "key": "2",
+         "value": "3"
+        },
+        {
+         "key": "4",
+         "value": "1"
+        },
+        {
+         "key": "5",
+         "value": "4"
+        },
+        {
+         "key": "7",
+         "value": "-1"
+        }
+       ],
+       "activeKey": "7"
+      }
+     ]
+    }
+   ]
+  },
+  "starterCode": {
+   "independent": "class Solution:\n    def minInterval(self, intervals: list[list[int]], queries: list[int]) -> list[int]:\n        pass\n",
+   "guided": "import heapq\n\n\nclass Solution:\n    def minInterval(self, intervals: list[list[int]], queries: list[int]) -> list[int]:\n        intervals = sorted(intervals)\n        heap, i, answer = [], 0, {}  # heap of (size, right end)\n        for q in ____:  # every different query, from small to large\n            while i < len(intervals) and ____:  # has this interval begun?\n                left, right = intervals[i]\n                heapq.heappush(heap, (____, right))  # size with both ends\n                i += 1\n            while heap and ____:  # did the smallest one end already?\n                ____  # it is of no use for later queries either\n            answer[q] = ____  # size of the smallest one, or -1\n        return [answer[q] for q in queries]\n",
+   "blanks": [
+    {
+     "answer": "sorted(set(queries))",
+     "nudge": "every different query, from small to large"
+    },
+    {
+     "answer": "intervals[i][0] <= q",
+     "nudge": "has this interval begun?"
+    },
+    {
+     "answer": "right - left + 1",
+     "nudge": "size with both ends"
+    },
+    {
+     "answer": "heap[0][1] < q",
+     "nudge": "did the smallest one end already?"
+    },
+    {
+     "answer": "heapq.heappop(heap)",
+     "nudge": "it is of no use for later queries either"
+    },
+    {
+     "answer": "heap[0][0] if heap else -1",
+     "nudge": "size of the smallest one, or -1"
+    }
+   ]
+  },
+  "hints": [
+   "If you process the queries from small to large, which intervals become relevant, and which are finished for good?",
+   "Sort intervals and queries. For each query add all intervals that begin by then to a heap ordered by size. Remove from the top whatever has already ended. The top is the answer.",
+   "```\nsort intervals by start\nfor q in the sorted queries:\n    push (size, right) of all intervals with left <= q\n    while the top of the heap has right < q: pop it\n    answer[q] = size at the top, or -1\nreturn the answers in the original order\n```",
+   "Read the comments from top to bottom. Then close this hint and write it again from memory.\n\n```python\nimport heapq\n\n\nclass Solution:\n    def minInterval(self, intervals: list[list[int]], queries: list[int]) -> list[int]:\n        intervals = sorted(intervals)\n        heap, i, answer = [], 0, {}  # heap of (size, right end)\n        for q in sorted(set(queries)):\n            while i < len(intervals) and intervals[i][0] <= q:\n                left, right = intervals[i]\n                heapq.heappush(heap, (right - left + 1, right))\n                i += 1\n            while heap and heap[0][1] < q:\n                heapq.heappop(heap)\n            answer[q] = heap[0][0] if heap else -1\n        return [answer[q] for q in queries]\n```"
+  ],
+  "solutions": {
+   "bruteForce": "class Solution:\n    def minInterval(self, intervals: list[list[int]], queries: list[int]) -> list[int]:\n        return [min((right - left + 1 for left, right in intervals if left <= q <= right), default=-1) for q in queries]\n",
+   "bruteForceNote": "Checks every interval for every query. One readable line, but O(n · q).",
+   "optimal": "import heapq\n\n\nclass Solution:\n    def minInterval(self, intervals: list[list[int]], queries: list[int]) -> list[int]:\n        intervals = sorted(intervals)\n        heap, i, answer = [], 0, {}  # heap of (size, right end)\n        for q in sorted(set(queries)):\n            while i < len(intervals) and intervals[i][0] <= q:\n                left, right = intervals[i]\n                heapq.heappush(heap, (right - left + 1, right))\n                i += 1\n            while heap and heap[0][1] < q:\n                heapq.heappop(heap)\n            answer[q] = heap[0][0] if heap else -1\n        return [answer[q] for q in queries]\n",
+   "comparison": "Expired intervals may stay deeper in the heap. They are removed only when they come to the top. This is called lazy deletion, and you know it from Dijkstra."
+  },
+  "complexity": {
+   "time": "O(n log n + q log q)",
+   "space": "O(n + q)",
+   "rationale": "Both lists are sorted, and every interval enters and leaves the heap at most once.",
+   "distractors": [
+    {
+     "time": "O(n · q)",
+     "space": "O(1)"
+    },
+    {
+     "time": "O(n + q)",
+     "space": "O(n)"
+    },
+    {
+     "time": "O(q log n)",
+     "space": "O(1)"
+    }
+   ]
+  },
+  "takeaway": "Many point queries on intervals: sort both, keep a heap by size, and drop expired ones at the top.",
+  "tests": {
+   "spec": {
+    "kind": "function",
+    "method": "minInterval",
+    "paramNames": [
+     "intervals",
+     "queries"
+    ]
+   },
+   "visible": [
+    {
+     "name": "Example 1",
+     "args": [
+      [
+       [
+        1,
+        4
+       ],
+       [
+        2,
+        4
+       ],
+       [
+        3,
+        6
+       ],
+       [
+        4,
+        4
+       ]
+      ],
+      [
+       2,
+       3,
+       4,
+       5
+      ]
+     ],
+     "expected": [
+      3,
+      3,
+      1,
+      4
+     ]
+    },
+    {
+     "name": "Example 2",
+     "args": [
+      [
+       [
+        2,
+        3
+       ],
+       [
+        2,
+        5
+       ],
+       [
+        1,
+        8
+       ],
+       [
+        20,
+        25
+       ]
+      ],
+      [
+       2,
+       19,
+       5,
+       22
+      ]
+     ],
+     "expected": [
+      2,
+      -1,
+      4,
+      6
+     ]
+    },
+    {
+     "name": "Example 3",
+     "args": [
+      [
+       [
+        5,
+        5
+       ]
+      ],
+      [
+       1
+      ]
+     ],
+     "expected": [
+      -1
+     ]
+    }
+   ],
+   "hidden": [
+    {
+     "name": "same query twice",
+     "hidden": true,
+     "args": [
+      [
+       [
+        1,
+        3
+       ]
+      ],
+      [
+       2,
+       2
+      ]
+     ],
+     "expected": [
+      3,
+      3
+     ]
+    },
+    {
+     "name": "both ends count",
+     "hidden": true,
+     "args": [
+      [
+       [
+        2,
+        6
+       ]
+      ],
+      [
+       2,
+       6
+      ]
+     ],
+     "expected": [
+      5,
+      5
+     ]
+    },
+    {
+     "name": "behind everything",
+     "hidden": true,
+     "args": [
+      [
+       [
+        1,
+        2
+       ]
+      ],
+      [
+       9
+      ]
+     ],
+     "expected": [
+      -1
+     ]
+    },
+    {
+     "name": "expired one hides another",
+     "hidden": true,
+     "args": [
+      [
+       [
+        1,
+        2
+       ],
+       [
+        1,
+        9
+       ]
+      ],
+      [
+       5
+      ]
+     ],
+     "expected": [
+      9
+     ]
+    },
+    {
+     "name": "unsorted",
+     "hidden": true,
+     "args": [
+      [
+       [
+        6,
+        7
+       ],
+       [
+        1,
+        10
+       ],
+       [
+        3,
+        4
+       ]
+      ],
+      [
+       7,
+       3,
+       9
+      ]
+     ],
+     "expected": [
+      2,
+      2,
+      10
+     ]
+    },
+    {
+     "name": "large input",
+     "hidden": true,
+     "argsExpr": "[[(lambda a: [a, a + random.randint(0, 300)])(random.randint(1, 9000)) for _ in range(3000)], [random.randint(1, 9500) for _ in range(3000)]]",
+     "expectedHash": "e76eff1cb9815b1d6ff9d7dade376b8fe667f33fc48f3d4884755934047bf44f",
+     "expectedPreview": "[44, 44, 91, 7, 214, 61, 29, 16, 43, 36, 31, 31, 87, 39, 56, 57, 49, 49, 54, 72, 21, 36, 44, 32, 28, 76, 14, 42, 40, 49, 46, 23, 15, 66, 32, 79, 37, 61, 57, 14, 13, 11, 49, 27, 38, 25, 43, 72, 57, 22, 56, 14, 14, 19, 11, 35, 7, 3, 68, 35, 74, 45, 33, 44, 37, 20, 92, 29, 16, 42, 37, 44, 55, 8, 57, 26 … (11915 characters)"
+    }
+   ]
+  }
+ }
+]
